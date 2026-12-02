@@ -1,3 +1,28 @@
+# R1.33 continuation checkpoint — 2026-12-02
+
+**Factory-grounded functional jack terminal ledger:** [AB763_CFD_FUNCTIONAL_JACK_TERMINAL_LEDGER_R1.33.md](../sources/AB763_CFD_FUNCTIONAL_JACK_TERMINAL_LEDGER_R1.33.md)  
+**Ledger commit:** `3e6a1d0a303fab213641367932262cc69d08a3c7`
+
+## R1.33 concrete work completed
+
+- Replaced manufacturer-lug-number thinking with the electrical terminals TIP, SLEEVE and NORMAL only where the factory drawing shows a switched contact.
+- Closed the four input jack functional states: with no plug, each jack's NORMAL contact grounds its own TIP; inserting a plug opens that short.
+- Preserved the two 68 kΩ input branches and the 1 MΩ leak at the Input 1 jack-side node for each channel.
+- Recorded the Vibrato pedal as an external TIP-to-SLEEVE switch: CLOSED-to-ground enables oscillation; OPEN allows the 2.2 MΩ stop path to act.
+- Recorded the Reverb pedal as an external return-mute shunt, separate from the jack's internal contact.
+- Kept Reverb INPUT and OUTPUT as separate TIP/SLEEVE tank ports.
+- Kept SPKR and EXT SPKR as separate connectors on the same TR3 secondary network; no unsupported manufacturer lug numbers were added.
+
+## R1.33 evidence boundaries
+
+- Functional jack topology: FACTORY SCHEMATIC / LAYOUT TRACE, with input normal-contact behaviour cross-checked independently.
+- Mechanical jack footprint and physical lug numbers: intentionally not part of the electrical model.
+- Speaker driver impedance curves and tank/transformer dynamic models: still require separate characterization.
+- Complete connected netlist: NOT ASSEMBLED.
+- Complete-reference SPICE validation: NOT RUN.
+
+---
+
 # R1.32 continuation checkpoint — 2026-12-02
 
 **Factory-grounded socket-pin ledger:** [AB763_CFD_SOCKET_PIN_LEDGER_V3_V6_R1.32.md](../sources/AB763_CFD_SOCKET_PIN_LEDGER_V3_V6_R1.32.md)  
