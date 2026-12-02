@@ -266,7 +266,7 @@ C_SPK2_MOT SPK2B OUT_RETURN 15.7u
 set noaskquit
 set filetype=ascii
 op
-ac dec 60 10 100k
+ac dec 60 10 10meg
 let GOUT = mag(v(OUT_HOT))
 let PHOUT = phase(v(OUT_HOT))
 wrdata artifacts/AB763_NFB_REVERSED_OUTPUT.dat frequency GOUT PHOUT
