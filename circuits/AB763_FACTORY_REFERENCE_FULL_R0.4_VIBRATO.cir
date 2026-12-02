@@ -246,7 +246,10 @@ B_NEON LAMP_FEED V5BP I=V(LAMP_FEED,V5BP)/10meg+V(LAMP_STATE)*(150u/(1+exp(-(V(L
 R_LAMP_BLEED B V5BP 10meg
 * LDR target: ~4 MΩ dark, ~500 Ω illuminated; 25 ms first-order response.
 B_LDR_TARGET LDR_TARGET 0 V=500+4meg*(1-V(LAMP_STATE))
-R_LDR_TAU LDR_TARGET LDR_STATE 25k
+* CdS LDR surrogate: fast light attack (~5 ms), slower dark recovery (~100 ms).
+R_LDR_ATTACK LDR_STATE LDR_ATTACK_NODE 5k
+D_LDR_ATTACK LDR_ATTACK_NODE LDR_TARGET D_LDR
+R_LDR_RELEASE LDR_TARGET LDR_STATE 100k
 C_LDR_TAU LDR_STATE 0 1u
 R_LDR_BLEED LDR_STATE 0 4meg
 B_LDR INT_WIPER 0 I=V(INT_WIPER)/V(LDR_STATE)
@@ -381,6 +384,7 @@ R_PILOT_LAMP H1 H2 42
 
 * ------------------------- Device models -------------------------------------
 .model SWPED SW(Ron=0.1 Roff=1e9 Vt=0.5 Vh=0.05)
+.model D_LDR D(Is=1n N=1.2 Rs=10)
 
 
 * ------------------------- Analyses ------------------------------------------
@@ -389,7 +393,7 @@ R_PILOT_LAMP H1 H2 42
 .control
 set noaskquit
 set filetype=ascii
-echo === FULL FACTORY REFERENCE R0.4 VIBRATO INPUT / CORRECTED TREMolo LADDER AND NEON MODEL ===
+echo === FULL FACTORY REFERENCE R0.4 VIBRATO INPUT / CORRECTED TREMolo LADDER AND ASYMMETRIC LDR MODEL ===
 tran 10u 3000m 0 10u uic
 meas tran A_AVG AVG v(A) from=2.8 to=3.0
 meas tran B_AVG AVG v(B) from=2.8 to=3.0
