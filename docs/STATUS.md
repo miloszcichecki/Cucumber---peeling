@@ -12,7 +12,7 @@
 - [x] First-pass factory-source block/node map recorded, including known shared-node and omitted-effects interactions.
 - [x] Initial component transcription register created with explicit confidence/status and unresolved endpoints.
 - [x] Factory C-FD schematic visually reviewed: two 70 µF / 350 V series reservoir sections with two 220 kΩ / 1 W balancing resistors; three downstream 20 µF / 525 V sections at B/C/D; six silicon rectifier diodes in two three-diode strings. Earlier three-70-µF OCR reading corrected.
-- [x] Generic physical basing and a provisional Twin socket/stage cross-reference recorded for V1–V10; stage-to-pin electrode net endpoints and PI/output-pair assignments remain OPEN.
+- [x] Generic physical basing and provisional Twin socket/stage cross-reference recorded for V1–V10; a nomenclature mismatch in the first-pass Vibrato map/register (V1 versus V2) is being corrected so V1 remains Normal and V2 is Vibrato. Stage-to-pin electrode net endpoints and PI/output-pair assignments remain OPEN.
 - [x] Shared cathode nodes [A]/[E] analysis note added: documents the 2.0 V factory anchor, 2.439 mA combined-current arithmetic, naive-deletion risk and scope-preserving companion-triode test variants. No variant is yet approved or validated.
 - [x] Legacy deck R1.8I identified as out-of-scope for direct reuse because it includes reverb and optical-tremolo circuitry.
 - [ ] Pin-to-pin transcription of the complete in-scope tube reference reviewed and frozen.
@@ -40,7 +40,7 @@
 
 ## Next actions
 
-1. Use the provisional V1–V10 socket/stage cross-reference as a guide, then trace each retained electrode net directly from the factory schematic; do not promote secondary-source stage assignments to confirmed factory endpoints.
+1. Keep the conventional socket nomenclature consistent: V1 = Normal preamp, V2 = Vibrato preamp, V3 = reverb driver, V4A = reverb recovery, V4B = dry mix driver, V5 = optical tremolo, V6 = PI, V7–V10 = output tubes. Trace each retained electrode net directly from C-FD; do not promote secondary-source stage assignments to confirmed factory endpoints.
 2. Trace the exact V1B/V2B and V4A/V4B pin-level endpoints, then compare the factory two-triode baseline against a companion-triode dry-only variant at [A]/[E]. Separately quantify omitted 500 pF reverb-send and optical-LDR loading.
 3. Build the scope-correct full netlist: original supply, Vibrato dry tube path, 12AT7 PI, four 6L6GC output tubes, OT, 4-ohm load, fixed bias, heaters and closed NFB.
 4. Reconcile NFB measurement convention and stability using a verified Middlebrook fixture before closing the integrated loop.
