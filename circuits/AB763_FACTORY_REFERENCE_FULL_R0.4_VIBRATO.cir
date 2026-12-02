@@ -33,7 +33,7 @@ D_HT_B1 HT_B HT_B1 DRECT
 D_HT_B2 HT_B1 HT_B2 DRECT
 D_HT_B3 HT_B2 BRAW DRECT
 * Standby opens the rectifier-to-reservoir path until 200 ms; bias is already up.
-V_STBY STBY_CTRL 0 PULSE(0 1 0.2 1m 1m 2 4)
+V_STBY STBY_CTRL 0 PULSE(0 1 0.2 1m 1m 10 20)
 S_STANDBY BRAW A STBY_CTRL 0 SW_STBY
 .model SW_STBY SW(Ron=0.1 Roff=1e9 Vt=0.5 Vh=0.05)
 * Factory 2 x 70 uF / 350 V series reservoir with 220 k / 1 W balancers.
@@ -241,7 +241,7 @@ R_LAMP_STATE LAMP_TARGET LAMP_STATE 10k
 C_LAMP_STATE LAMP_STATE 0 1u
 R_LAMP_STATE_BLEED LAMP_STATE 0 1meg
 * Smooth lamp I-V: dark leakage plus illuminated current above the 58 V holding knee.
-B_NEON LAMP_FEED V5BP I=V(LAMP_FEED,V5BP)/10meg+V(LAMP_STATE)*(150u/(1+exp(-(V(LAMP_FEED,V5BP)-58)/1))+uramp(V(LAMP_FEED,V5BP)-58)/100k)
+B_NEON LAMP_FEED V5BP I=V(LAMP_FEED,V5BP)/10meg+V(LAMP_STATE)*(150u/(1+exp(-(V(LAMP_FEED,V5BP)-58)/1))+0.5*((V(LAMP_FEED,V5BP)-58)+sqrt((V(LAMP_FEED,V5BP)-58)*(V(LAMP_FEED,V5BP)-58)+0.01))/100k)
 * 10 MΩ bleeder is across the complete 100 kΩ + neon path (B to V5B plate).
 R_LAMP_BLEED B V5BP 10meg
 * LDR target: ~4 MΩ dark, ~500 Ω illuminated; 25 ms first-order response.
@@ -461,7 +461,7 @@ meas tran TREM_V5B_GRID_AVG AVG v(TOSC3) from=2.8 to=3.0
 meas tran TREM_V5B_CATH_AVG AVG v(V5BK) from=2.8 to=3.0
 meas tran TREM_V5B_PLATE_AVG AVG v(V5BP) from=2.8 to=3.0
 let NEON_VOLTAGE = v(LAMP_FEED)-v(V5BP)
-let NEON_CURRENT_VEC = NEON_VOLTAGE/10meg+v(LAMP_STATE)*(150u/(1+exp(-(NEON_VOLTAGE-58)/1))+uramp(NEON_VOLTAGE-58)/100k)
+let NEON_CURRENT_VEC = NEON_VOLTAGE/10meg+v(LAMP_STATE)*(150u/(1+exp(-(NEON_VOLTAGE-58)/1))+0.5*((NEON_VOLTAGE-58)+sqrt((NEON_VOLTAGE-58)*(NEON_VOLTAGE-58)+0.01))/100k)
 meas tran NEON_VOLT_AVG AVG NEON_VOLTAGE from=2.8 to=3.0
 meas tran NEON_CURRENT_RMS RMS NEON_CURRENT_VEC from=2.8 to=3.0
 meas tran LAMP_STATE_AVG AVG v(LAMP_STATE) from=2.8 to=3.0
