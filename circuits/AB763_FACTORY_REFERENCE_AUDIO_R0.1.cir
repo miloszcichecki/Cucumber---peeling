@@ -145,7 +145,7 @@ R_TANK_MODE3 TANK_OUT TM3A 90k
 L_TANK_MODE3 TM3A TM3B 0.047H
 C_TANK_MODE3 TM3B 0 0.47u
 * Reverb pedal CLOSED-to-ground mutes the tank return; OPEN leaves it active.
-V_REVERB_PEDAL REV_PEDAL 0 DC 0
+V_REVERB_PEDAL REV_PEDAL 0 DC 1
 S_REVERB_MUTE TANK_OUT 0 REV_PEDAL 0 SWPED
 
 * ------------------------- V4 7025 recovery and dry/wet mix ------------------
@@ -182,7 +182,7 @@ C_TREM_3 TOSC3 V5AG 0.01u
 R_TREM_MID_LEAK TOSC3 TFOOT 1meg
 R_TREM_GRID_LEAK V5AG TFOOT 1meg
 R_TREM_JUMPSTART TFOOT NBIAS 2.2meg
-V_VIBRATO_PEDAL VIB_PEDAL 0 DC 1
+V_VIBRATO_PEDAL VIB_PEDAL 0 DC 0
 S_VIBRATO_ENABLE TFOOT 0 VIB_PEDAL 0 SWPED
 
 * V5B neon lamp driver. The neon model is a behavioral switching approximation.
