@@ -12,7 +12,7 @@
 - [x] First-pass factory-source block/node map recorded, including known shared-node and omitted-effects interactions.
 - [x] Initial component transcription register created with explicit confidence/status and unresolved endpoints.
 - [x] Factory C-FD schematic visually reviewed: two 70 µF / 350 V series reservoir sections with two 220 kΩ / 1 W balancing resistors; three downstream 20 µF / 525 V sections at B/C/D; six silicon rectifier diodes in two three-diode strings. Earlier three-70-µF OCR reading corrected.
-- [x] Generic physical basing and provisional Twin socket/stage cross-reference recorded for V1–V10; a nomenclature mismatch in the first-pass Vibrato map/register (V1 versus V2) is being corrected so V1 remains Normal and V2 is Vibrato. Stage-to-pin electrode net endpoints and PI/output-pair assignments remain OPEN.
+- [x] Generic physical basing and provisional Twin socket/stage cross-reference recorded for V1–V10; the first-pass V1/V2 nomenclature mismatch has been corrected: V1 remains Normal and V2 is Vibrato; the dry mix-driver is V4B. Stage-to-pin electrode net endpoints and PI/output-pair assignments remain OPEN.
 - [x] Shared cathode nodes [A]/[E] analysis note added: documents the 2.0 V factory anchor, 2.439 mA combined-current arithmetic, naive-deletion risk and scope-preserving companion-triode test variants. No variant is yet approved or validated.
 - [x] Legacy deck R1.8I identified as out-of-scope for direct reuse because it includes reverb and optical-tremolo circuitry.
 - [ ] Pin-to-pin transcription of the complete in-scope tube reference reviewed and frozen.
