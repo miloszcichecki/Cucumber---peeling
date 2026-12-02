@@ -86,10 +86,10 @@ R1.38 identified that the R0.4 TR3 surrogate used an incorrect 4.2 kΩ:4 Ω / 10
 
 ## NFB stability — R0.4 margins withdrawn
 
-R0.4 series-injection return ratio used the correct measured injection voltage:
+R0.4 series-injection return ratio also used an incorrect extraction (`-V(OUT_HOT)/V_TEST`) and is withdrawn independently of the transformer correction. R0.6 uses the correct Middlebrook two-node voltage-injection ratio:
 `T = -V(OUT_HOT)/V_TEST`, where `V_TEST = V(OUT_HOT)-V(NFB_SRC)`.
 
-With the old R0.4 TR3 ratio, the tests produced high-frequency negative phase margins. Those numerical margins are now **withdrawn**, because the transformer ratio and magnetizing inductance were wrong. The factory polarity is still the negative-feedback sign; the reversed-secondary test gives the opposite sign. Do not mark NFB stability PASS or FAIL until the corrected R0.5 transformer-only model and return-ratio tests are complete. R0.5 must use the 2 kΩ:4 Ω replacement-derived TR3 model and verify its turns ratio, primary inductance, leakage and winding DCR first.
+With the old R0.4 TR3 ratio, the tests produced high-frequency negative phase margins. Those numerical margins are now **withdrawn**, because the transformer ratio and magnetizing inductance were wrong. The factory polarity is still the negative-feedback sign; the reversed-secondary test gives the opposite sign. Do not mark NFB stability PASS or FAIL until the corrected R0.5 transformer-only model and R0.6 Middlebrook return-ratio tests are complete. R0.5 must use the 2 kΩ:4 Ω replacement-derived TR3 model and verify its turns ratio, primary inductance, leakage and winding DCR first.
 
 ## Remaining work
 
