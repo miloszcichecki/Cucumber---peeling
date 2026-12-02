@@ -57,6 +57,7 @@ R_NORM_TREBLE_TOP NTREBLE NTRW 200k
 R_NORM_TREBLE_BOTTOM NTRW 0 50k
 R_NORM_VOL_TOP NTRW NVOLW 900k
 R_NORM_VOL_BOTTOM NVOLW 0 100k
+R_NORM_VOL_TO_GRID NVOLW GN2 1
 C_NORM_BRIGHT NTRW NVOLW 120p
 
 * Second triode: factory socket pins 1/2/3; shared cathode node [A] with V2B.
@@ -84,6 +85,7 @@ R_VIB_TREBLE_TOP VTREBLE VTRW 200k
 R_VIB_TREBLE_BOTTOM VTRW 0 50k
 R_VIB_VOL_TOP VTRW VVOLW 900k
 R_VIB_VOL_BOTTOM VVOLW 0 100k
+R_VIB_VOL_TO_GRID VVOLW GV2 1
 C_VIB_BRIGHT VTRW VVOLW 120p
 
 * Second triode: factory socket pins 1/2/3; shared cathode node [A] with V1B.
@@ -269,6 +271,7 @@ print v(KN1) v(KV1) v(KA) v(KE) v(KPI) v(JPI)
 print v(P_HOT) v(P_COLD) v(S7) v(S8) v(S9) v(S10)
 echo === AC RESPONSE: 10 Hz TO 100 kHz ===
 ac dec 60 10 100k
+print mag(v(JV1)) mag(v(GV1)) mag(v(PV1)) mag(v(VVOLW)) mag(v(GV2)) mag(v(PV2)) mag(v(PPI_G7)) mag(v(PPI_HOT)) mag(v(OUT_HOT))
 let gain_db = 20*log10(mag(v(OUT_HOT)))
 wrdata artifacts/AB763_FACTORY_REFERENCE_AC_R0.1.dat frequency gain_db phase(v(OUT_HOT))
 echo === TRANSIENT: 1 kHz, 10 mV INPUT ===
