@@ -726,3 +726,19 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - Full socket pin-to-net transcription: **INCOMPLETE**.
 - Complete connected factory netlist: **NOT ASSEMBLED**.
 - Full-reference ngspice validation: **NOT RUN**.
+
+
+---
+
+## R1.29 — physical triode-half pin assignment discrepancy (2026-12-02)
+
+**Trace note:** [AB763_CFD_TUBE_HALF_PIN_ASSIGNMENT_DISCREPANCY_R1.29.md](../sources/AB763_CFD_TUBE_HALF_PIN_ASSIGNMENT_DISCREPANCY_R1.29.md)  
+**Commit:** 917997ebc887d1807f0918b22e63b4907223db2e
+
+- Found a material conflict: R1.18 assigns the first channel stage to 7025 pins 1/2/3 and the second to 6/7/8; an independent terminal-level reading of the C-FD physical layout assigns the first channel stage to pins 6/7/8 and the second to 1/2/3.
+- R1.18's stage topology/values remain useful, but its A/B half assignment is now **DISPUTED / NOT FROZEN**.
+- Candidate pin assignments for V1–V6 are documented, explicitly not promoted to canonical nets until every socket wire is checked against the numbered factory layout.
+- Heater data from the independent redraw remains excluded because its noval heater chain contains a known pin-9 error.
+- Complete tube pin-to-net transcription: **INCOMPLETE**.
+- Complete connected factory netlist: **NOT ASSEMBLED**.
+- Full-reference ngspice validation: **NOT RUN**.
