@@ -80,3 +80,12 @@
 5. SPICE models as computational approximations, never as authority over the source circuit.
 
 When sources disagree, preserve the conflict in the source register and resolve it before schematic freeze. Never silently import values from a Deluxe Reverb, Vibroverb or another AB763-family amplifier.
+
+
+### M-004 — Tube socket basing reference
+
+- 7025/12AX7 and 12AT7: RCA basing 9A / B9A, with pins 1–3 and 6–8 as the two triode sections and pins 4/5/9 for the heater.
+- 6L6GC: RCA basing 7AC, with pin 3 plate, pin 4 screen, pin 5 control grid, pins 2/7 heater and pin 8 cathode/beam structure.
+- Sources: RCA 12AT7 data sheet (1954), RCA 12AX7 basing cross-check, and RCA 6L6-GC data sheet (1960); URLs are listed in `circuits/reference/AB763_TUBE_SOCKET_PINOUTS_R0.1.md`.
+- Use: physical pin numbering only. Does not determine which tube socket or triode section performs each stage in the Twin; those assignments must be correlated to C-FD layout and schematic.
+- Status: generic basing cross-checked; per-socket circuit assignment remains OPEN.
