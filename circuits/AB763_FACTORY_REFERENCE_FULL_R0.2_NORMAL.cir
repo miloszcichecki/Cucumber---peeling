@@ -430,21 +430,40 @@ meas tran OT_SUPPLY_AVG AVG i(V_HT_A) from=1.5 to=1.6
 meas tran HEATER_H1_RMS RMS i(V_HEATER_H1) from=1.5 to=1.6
 meas tran NORM_INPUT_RMS RMS v(JN1) from=1.5 to=1.6
 meas tran VIB_INPUT_RMS RMS v(JV1) from=1.5 to=1.6
-meas tran NORM_STAGE1_RMS RMS v(PN1) from=1.5 to=1.6
-meas tran VIB_STAGE1_RMS RMS v(PV1) from=1.5 to=1.6
-meas tran NORM_MIX_RMS RMS v(NORM_DRY) from=1.5 to=1.6
-meas tran VIB_DRY_RMS RMS v(VIB_DRY) from=1.5 to=1.6
-meas tran MIX_RMS RMS v(MIX) from=1.5 to=1.6
-meas tran PI_HOT_RMS RMS v(PPI_HOT) from=1.5 to=1.6
-meas tran PI_COLD_RMS RMS v(PPI_COLD) from=1.5 to=1.6
-meas tran TANK_PORT_RMS RMS v(TANK_DRV,TANK_RETURN) from=1.5 to=1.6
+meas tran NORM_STAGE1_AVG AVG v(PN1) from=1.5 to=1.6
+meas tran VIB_STAGE1_AVG AVG v(PV1) from=1.5 to=1.6
+let NORM_STAGE1_AC = v(PN1)-NORM_STAGE1_AVG
+let VIB_STAGE1_AC = v(PV1)-VIB_STAGE1_AVG
+meas tran NORM_STAGE1_AC_RMS RMS NORM_STAGE1_AC from=1.5 to=1.6
+meas tran VIB_STAGE1_AC_RMS RMS VIB_STAGE1_AC from=1.5 to=1.6
+meas tran NORM_MIX_AVG AVG v(NORM_DRY) from=1.5 to=1.6
+meas tran VIB_DRY_AVG AVG v(VIB_DRY) from=1.5 to=1.6
+meas tran MIX_AVG AVG v(MIX) from=1.5 to=1.6
+let NORM_MIX_AC = v(NORM_DRY)-NORM_MIX_AVG
+let VIB_DRY_AC = v(VIB_DRY)-VIB_DRY_AVG
+let MIX_AC = v(MIX)-MIX_AVG
+meas tran NORM_MIX_AC_RMS RMS NORM_MIX_AC from=1.5 to=1.6
+meas tran VIB_DRY_AC_RMS RMS VIB_DRY_AC from=1.5 to=1.6
+meas tran MIX_AC_RMS RMS MIX_AC from=1.5 to=1.6
+meas tran PI_HOT_AVG AVG v(PPI_HOT) from=1.5 to=1.6
+meas tran PI_COLD_AVG AVG v(PPI_COLD) from=1.5 to=1.6
+let PI_HOT_AC = v(PPI_HOT)-PI_HOT_AVG
+let PI_COLD_AC = v(PPI_COLD)-PI_COLD_AVG
+meas tran PI_HOT_AC_RMS RMS PI_HOT_AC from=1.5 to=1.6
+meas tran PI_COLD_AC_RMS RMS PI_COLD_AC from=1.5 to=1.6
+let TANK_PORT = v(TANK_DRV)-v(TANK_RETURN)
+meas tran TANK_PORT_RMS RMS TANK_PORT from=1.5 to=1.6
 meas tran TANK_PORT_I_RMS RMS i(V_TANK_SENSE) from=1.5 to=1.6
 meas tran TANK_OUT_RMS RMS v(TANK_OUT) from=1.5 to=1.6
 meas tran V4A_GRID_RMS RMS v(V4AG) from=1.5 to=1.6
-meas tran V4A_PLATE_RMS RMS v(V4AP) from=1.5 to=1.6
+meas tran V4A_PLATE_AVG AVG v(V4AP) from=1.5 to=1.6
+let V4A_PLATE_AC = v(V4AP)-V4A_PLATE_AVG
+meas tran V4A_PLATE_AC_RMS RMS V4A_PLATE_AC from=1.5 to=1.6
 meas tran V4B_GRID_RMS RMS v(V4BG) from=1.5 to=1.6
-meas tran BIAS_HOT_BRANCH_I AVG i(R_BIAS_HOT) from=1.5 to=1.6
-meas tran BIAS_COLD_BRANCH_I AVG i(R_BIAS_COLD) from=1.5 to=1.6
+let I_BIAS_HOT_VEC = (v(NBIAS)-v(GHB))/220k
+let I_BIAS_COLD_VEC = (v(NBIAS)-v(GCB))/220k
+meas tran BIAS_HOT_BRANCH_I AVG I_BIAS_HOT_VEC from=1.5 to=1.6
+meas tran BIAS_COLD_BRANCH_I AVG I_BIAS_COLD_VEC from=1.5 to=1.6
 wrdata artifacts/AB763_FULL_REFERENCE_TRAN_R0.1.dat time v(A) v(B) v(C) v(D) v(BIAS_RAW) v(NBIAS) v(H1,H2) v(OUT_HOT)
 wrdata artifacts/AB763_FULL_REFERENCE_TREM_R0.1.dat time v(V5AG) v(TOSC1) v(TOSC2) v(TOSC3) v(LAMP_FEED) v(V5BP) v(INT_WIPER)
 wrdata artifacts/AB763_FULL_REFERENCE_REVERB_R0.1.dat time v(V3G) v(V3P) v(TANK_DRV) v(TANK_OUT) v(V4AG) v(V4AP) v(REV_WIPER) v(V4BG) v(V4BP)
