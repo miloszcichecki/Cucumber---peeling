@@ -1,4 +1,4 @@
-* Fender Twin Reverb AB763 C-FD — complete factory-reference integrated deck R0.3 NORMAL
+* Fender Twin Reverb AB763 C-FD — complete factory-reference integrated deck R0.5 NORMAL
 * Authority: factory C-FD schematic + matching C-FD layout.
 * Supplemental: CC0 tube models in ../models, RCA tube basing, bounded tank/OT/speaker surrogates.
 * Canonical R0.5 Normal deck paired with the R0.5 Vibrato deck in CI.
@@ -275,11 +275,11 @@ C_NFB_GRID NFB PPI_G2 0.1u
 
 * ------------------------- Output quartet and OT TR3 -------------------------
 * TR3 replacement proxy electrical model:
-* Hammond 1760W: 2000-ohm CT primary / 4-ohm secondary, 100 W.
-* Primary L=4.55H full winding => 1.1375H per half; primary DCR 14.44/13.24ohm.
-* Nominal N=sqrt(2000/4)=22.36; Lsec=4.55H/500=9.11mH.
-* Primary leakage 1.28mH => first-order k=sqrt(1-1.28mH/4.55H)=0.999859.
-* Secondary DCR 0.11ohm. Replacement proxy only; C-FD does not specify these
+* Hammond 1750W: 2000-ohm CT primary / 4-ohm secondary, 100 W.
+* Primary L=2.50H full winding => 0.625H per half; primary DCR 22.8ohm total (11.4ohm/half proxy).
+* Nominal N=sqrt(2000/4)=22.36; Lsec=2.50H/500=5.00mH.
+* Primary leakage 1.31mH => first-order k=sqrt(1-1.31mH/2.50H)=0.999738.
+* Secondary DCR 0.410ohm. Replacement proxy only; C-FD does not specify these
 * winding measurements for the original 125A29A. See source note R1.37.
 
 * Each phase has one 220k grid return, two 1.5k grid stoppers and two 470R
