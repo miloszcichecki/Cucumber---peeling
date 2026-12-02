@@ -89,3 +89,5 @@ When sources disagree, preserve the conflict in the source register and resolve 
 - Sources: RCA 12AT7 data sheet (1954), RCA 12AX7 basing cross-check, and RCA 6L6-GC data sheet (1960); URLs are listed in `circuits/reference/AB763_TUBE_SOCKET_PINOUTS_R0.1.md`.
 - Use: physical pin numbering only. Does not determine which tube socket or triode section performs each stage in the Twin; those assignments must be correlated to C-FD layout and schematic.
 - Status: generic basing cross-checked; per-socket circuit assignment remains OPEN.
+
+- Independent Twin AB763 input-network and stage transcription cross-check (secondary, not governing): https://bench.swellamps.com/preamp-reverb-twin-1963/ — used to cross-check the two 68 kΩ input paths, Input 1 1 MΩ jack-side leak, and the 34 kΩ / 136 kΩ jack-loading behaviour. Factory C-FD remains authoritative for exact wiring and lug mapping.
