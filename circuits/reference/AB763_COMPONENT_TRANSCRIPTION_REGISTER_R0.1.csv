@@ -51,6 +51,6 @@ PSU-RECT,Power supply,Rectifier network,6 silicon diodes,full-wave rectification
 PSU-RES,Power supply,Reservoir capacitors,2 x 70 uF / 350 V,HT reservoir capacitor stack,rectifier/standby,reservoir node A and ground,high,count visually confirmed; exact midpoint node to trace,"Two series sections with one 220 kOhm / 1 W balancing resistor across each; factory image shows two, not three"
 PSU-BAL,Power supply,Balancing resistors,2 x 220 kOhm / 1 W,capacitor balancing,across reservoir capacitors,ground/reference,medium,endpoints open,Trace exact placement from image
 PSU-CHOKE,Power supply,Choke TR2,125C1A factory part number,HT filtering,PSU node A,PSU node B,high,identity transcribed,Electrical inductance/resistance data still required
-PSU-DROP,Power supply,Dropper resistors,1 kOhm and 4.7 kOhm,downstream B+/C/D filtering,B node,C/D rail nodes,medium,values cross-checked,Confirm exact order, nodes and power ratings
+PSU-DROP,Power supply,Dropper resistors,1 kOhm and 4.7 kOhm,downstream B+/C/D filtering,B node,C/D rail nodes,medium,values cross-checked,"Confirm exact order, nodes and power ratings"
 PSU-FILT,Power supply,Downstream filter capacitors,3 x 20 uF / 525 V,HT decoupling,B/C/D nodes,ground,high,count and ratings visually confirmed,One capacitor at each of B/C/D; exact wiring endpoints still to transcribe
 PSU-HEAT,Heater supply,Heater winding,6.3 VAC,heater/pilot supply,TR1 heater winding,tube heater pins,high,value transcribed,Heater phase/centre reference and wiring to verify
