@@ -35,7 +35,7 @@ L_s=2.50/500=5.00\,\mathrm{mH}
 
 The model uses two equal 0.625 H primary halves (series-aiding full-primary 2.50 H), 11.4 Ω per half as an equal split of the published 22.8 Ω total primary DCR, and 0.410 Ω secondary DCR. Primary-to-secondary coupling magnitude is calculated from the published primary short-circuit leakage:
 \[
-k=\sqrt{1-1.31\,\mathrm{mH}/2.50\,\mathrm{H}}=0.999738
+k=0.9997981 (calibrated from the 1 kHz short-secondary network with 0.410 Ω secondary DCR)
 \]
 
 The equal split of primary DCR is a modelling convenience; Hammond publishes the full Brown–Blue resistance, not separate half-winding values. The primary-to-secondary coupling coefficient is calibrated as k=0.9997981 in the 1 kHz short-secondary AC network to reproduce the published 1.31 mH primary leakage while retaining the 0.410 Ω secondary DCR and the −0.9999 primary-half mutual coupling. The simpler expression sqrt(1−Lleak/Lprimary) is not sufficient here because the shorted secondary has finite DCR and the split-primary mutual coupling is explicit. This remains a first-order coupled-inductor approximation and does not model winding geometry, core loss, frequency-dependent permeability or distributed capacitance.
