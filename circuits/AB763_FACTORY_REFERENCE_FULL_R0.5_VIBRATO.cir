@@ -280,7 +280,7 @@ C_NFB_GRID NFB PPI_G2 0.1u
 * Hammond 1750W: 2000-ohm CT primary / 4-ohm secondary, 100 W.
 * Primary L=2.50H full winding => 0.625H per half; primary DCR 22.8ohm total (11.4ohm/half proxy).
 * Nominal N=sqrt(2000/4)=22.36; Lsec=2.50H/500=5.00mH.
-* Primary leakage 1.31mH => first-order k=sqrt(1-1.31mH/2.50H)=0.999738.
+* Primary leakage 1.31mH => first-order k=sqrt(1-1.31mH/2.50H)=0.9997981.
 * Secondary DCR 0.410ohm. Replacement proxy only; C-FD does not specify these
 * winding measurements for the original 125A29A. See source note R1.37.
 
@@ -318,8 +318,8 @@ R_OT_SECONDARY OUT_HOT OUT_HOT_L 0.410
 L_OT_SECONDARY OUT_HOT_L OUT_RETURN 5mH
 R_OT_RETURN_GROUND OUT_RETURN 0 0.01
 * Dot convention: positive current in V9/V10-side primary creates positive OUT_HOT.
-K_OT_HOT L_OT_HOT L_OT_SECONDARY 0.999859726
-K_OT_COLD L_OT_COLD L_OT_SECONDARY -0.999859726
+K_OT_HOT L_OT_HOT L_OT_SECONDARY 0.9997981
+K_OT_COLD L_OT_COLD L_OT_SECONDARY -0.9997981
 
 * Global NFB: speaker hot -> 820R -> NFB node; 100R to ground.
 R_NFB_820 OUT_HOT NFB 820
