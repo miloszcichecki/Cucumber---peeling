@@ -275,6 +275,14 @@ C_PI_INPUT MIX PPI_G7 0.001u
 C_NFB_GRID NFB PPI_G2 0.1u
 
 * ------------------------- Output quartet and OT TR3 -------------------------
+* TR3 replacement proxy electrical model:
+* Hammond 1760W: 2000-ohm CT primary / 4-ohm secondary, 100 W.
+* Primary L=4.55H full winding => 1.1375H per half; primary DCR 14.44/13.24ohm.
+* Nominal N=sqrt(2000/4)=22.36; Lsec=4.55H/500=9.11mH.
+* Primary leakage 1.28mH => first-order k=sqrt(1-1.28mH/4.55H)=0.999859.
+* Secondary DCR 0.11ohm. Replacement proxy only; C-FD does not specify these
+* winding measurements for the original 125A29A. See source note R1.37.
+
 * Each phase has one 220k grid return, two 1.5k grid stoppers and two 470R
 * screen resistors. Tube model pin order is P G2 G1 K.
 R_BIAS_HOT NBIAS GHB 220k
@@ -304,13 +312,13 @@ R_OT_HOT_DCR P_HOT OT_HOT 11.4
 L_OT_HOT OT_HOT A 0.625H
 R_OT_COLD_DCR P_COLD OT_COLD 11.4
 L_OT_COLD OT_COLD A 0.625H
-K_OT_PRIMARY L_OT_HOT L_OT_COLD -0.9999
+K_OT_PRIMARY L_OT_HOT L_OT_COLD -0.9998599
 R_OT_SECONDARY OUT_HOT OUT_HOT_L 0.410
 L_OT_SECONDARY OUT_HOT_L OUT_RETURN 5mH
 R_OT_RETURN_GROUND OUT_RETURN 0 0.01
 * Dot convention: positive current in V9/V10-side primary creates positive OUT_HOT.
-K_OT_HOT L_OT_HOT L_OT_SECONDARY 0.999726
-K_OT_COLD L_OT_COLD L_OT_SECONDARY -0.999726
+K_OT_HOT L_OT_HOT L_OT_SECONDARY 0.999859726
+K_OT_COLD L_OT_COLD L_OT_SECONDARY -0.999859726
 
 * Global NFB: speaker hot -> 820R -> NFB node; 100R to ground.
 R_NFB_820 OUT_HOT NFB 820
