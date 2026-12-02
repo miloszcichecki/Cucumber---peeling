@@ -1,7 +1,7 @@
 # Project status
 
 **Last updated:** 2026-12-02  
-**Current baseline:** `4514232ec87697a58f158e2b471433aba8533971`
+**Status snapshot origin:** `4514232ec87697a58f158e2b471433aba8533971` (subsequent commits add register links and metadata)
 
 ## Current verified state
 
