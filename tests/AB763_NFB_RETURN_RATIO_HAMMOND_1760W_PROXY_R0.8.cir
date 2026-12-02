@@ -274,7 +274,7 @@ C_SPK2_MOT SPK2B OUT_RETURN 273.28u
 * k=sqrt(1-1.28mH/4.55H)=0.999859, used for both half-to-secondary
 * coupling and the opposing half-primary mutual coupling.
 
-* Ratio-consistent translation: nominal 2000:4 impedance ratio gives N=sqrt(500)=22.3607.
+* Ratio-consistent translation: nominal 2000:4 impedance ratio gives N=sqrt(500)=22.3607. (R0.8 rerun after workflow registration.)
 * With Lp(full)=4.55H, ideal Ls=Lp/N^2=9.10mH (9.11mH rounded).
 * Manufacturer's separately tabulated 11.46mH secondary OC inductance is not
 * mutually consistent with 4.55H and 2000:4; it is not forced into this model.
