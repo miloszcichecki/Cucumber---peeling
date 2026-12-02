@@ -1,6 +1,7 @@
 * Fender Twin Reverb AB763 C-FD — complete factory-reference integrated deck R0.3 VIBRATO
 * Authority: factory C-FD schematic + matching C-FD layout.
 * Supplemental: CC0 tube models in ../models, RCA tube basing, bounded tank/OT/speaker surrogates.
+* Canonical R0.4 integration deck; paired Normal deck is run separately by CI.
 * This deck integrates the full C-FD audio path, HT rectifier/filter, bias rectifier,
 * heater buses, tremolo, reverb, PI, output quartet, OT and speaker load. 50 Hz
 * mains/export operation is used; factory secondary winding DCR and transformer
