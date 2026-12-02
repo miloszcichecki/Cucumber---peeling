@@ -1,40 +1,44 @@
 # Project status
 
 **Last updated:** 2026-12-02  
-**Repository baseline:** `575d1e5ffcae3527660a0f19fcc1fafe459c2207` (initial repository commit)
+**Current baseline before this update:** `0bde5d7e466593eaf161f99b90db1555e29d7acf`
 
 ## Current verified state
 
-- [x] New public repository created.
-- [x] GitHub App installation now includes this repository with push permission.
-- [x] Project scope and workflow documented in this commit.
-- [ ] Original AB763 complete schematic transcription reviewed and frozen.
-- [ ] Complete connected tube-reference netlist assembled.
-- [ ] DC operating point validated.
+- [x] New public repository created and write access verified.
+- [x] Project scope, decisions and validation protocol committed.
+- [x] Legacy tube-head branch inspected; useful source-derived work and explicit validation blockers identified.
+- [x] Primary Fender C-FD AB763 schematic/layout and '65 Twin manual registered as governing sources.
+- [x] First-pass factory-source block/node map recorded, including known shared-node and omitted-effects interactions.
+- [x] Legacy deck R1.8I identified as out-of-scope for direct reuse because it includes reverb and optical-tremolo circuitry.
+- [ ] Pin-to-pin transcription of the complete in-scope tube reference reviewed and frozen.
+- [ ] All shared-node loading consequences of excluding Normal/reverb/tremolo resolved.
+- [ ] Scope-correct complete connected tube-reference netlist assembled.
+- [ ] Model validity and provenance approved for every included tube, diode and transformer element.
+- [ ] DC operating point validated for the complete circuit.
 - [ ] AC response validated.
 - [ ] Transient/nonlinear behaviour validated.
-- [ ] Output transformer and speaker-load model validated to stated fidelity.
+- [ ] Output transformer and 4-ohm load model validated to stated fidelity.
 - [ ] NFB loop polarity, gain/phase margins and stability validated.
 - [ ] Tolerance/sensitivity study completed.
 - [ ] Tube reference frozen.
 - [ ] Any solid-state block substitutions started.
 
-## Important execution limitation
+## Important engineering findings from legacy audit
 
-At this checkpoint, no ngspice execution has been performed from this repository. Historical decks or results from other workspaces are not automatically validated by being mentioned here. The first technical checkpoint must import/reconstruct the source-backed full circuit and execute the protocol in [VALIDATION_PROTOCOL.md](VALIDATION_PROTOCOL.md).
-
-## Known provenance risks to resolve before redistribution
-
-- A historical 6L6GC model attributed to Adrian Immler/diyaudio was previously identified as lacking a clear redistribution license. Do not copy it into this public repository unless permission/licensing is established.
-- A historical BC550C Cordell Audio model also requires license/provenance verification before redistribution.
-- Models marked CC0 still require preservation of source attribution and verification of the associated license/source record.
-- A Hammond 290FEX model previously discussed contains estimated parameters; it must not be presented as a fully verified electromagnetic transformer model.
-- No complete audit of old repository history or secrets is claimed here. Do not copy the old repository wholesale.
+1. The old branch contains meaningful AB763 source studies, block decks and a complete-ish integration deck, but the latest R1.8I deck is not the agreed project reference: it includes reverb driver/recovery/mix and the live optical tremolo/roach-LDR chain.
+2. The latest R1.8K checkpoint records unresolved NFB stability. Its historical R1.8f direct open-loop test failed a 10 Hz polarity gate; R1.8g showed multiple -180-degree crossings and negative gain-margin candidates for both transformer orientations. The R1.8c Middlebrook fixture remained open.
+3. The R1.8b output-stage result was only a small-signal integration smoke test: approximately 0.512 mW into 4 ohms, not rated output power or clipping qualification.
+4. The old 6L6GC model is a CC0 Koren-form fit to one RCA Class-A1 anchor point, but has no grid-current or heater model. It is not automatically qualified for high-drive Twin operation.
+5. The old Hammond 1750W / 125A29A replacement-equivalent OT model is linear and does not establish equivalence to an original Fender transformer. The Hammond 290FEX supply model is also a replacement implementation, not the factory TR1 model.
+6. The original factory Vibrato second-stage cathode node [A] is shared with the Normal-channel second stage; the dry mix-driver cathode node [E] is shared with the reverb recovery triode. These shared DC/dynamic loads must be explicitly resolved before claiming an original-equivalent Vibrato path with Normal/reverb omitted.
+7. No ngspice run has been executed from this new repository. Legacy results are recorded as historical evidence with their original narrow test scope; they are not new validation passes.
 
 ## Next actions
 
-1. Identify and record authoritative AB763 schematic/source revisions.
-2. Transcribe the full in-scope circuit with node naming and cross-checks.
-3. Select tube/device models with clear provenance and known limitations.
-4. Build and run the complete tube reference in staged, reproducible test decks.
-5. Save raw logs and a restore checkpoint before any design change.
+1. Complete the factory C-FD node/component transcription for the agreed Vibrato dry reference and annotate every ambiguity.
+2. Resolve the [A] and [E] shared-cathode consequences without accidentally adding the excluded Normal signal path or reverb module.
+3. Build the scope-correct full netlist: original supply, Vibrato dry tube path, 12AT7 PI, four 6L6GC output tubes, OT, 4-ohm load, fixed bias, heaters and closed NFB.
+4. Reconcile NFB measurement convention and stability using a verified Middlebrook fixture before closing the integrated loop.
+5. Run the complete-circuit DC/AC/transient sequence only after the schematic/netlist transcription is complete.
+6. Preserve each source revision, raw log and restore checkpoint in this repository.

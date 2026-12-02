@@ -34,9 +34,15 @@ This repository is the working record for a staged reconstruction of the **origi
 - `docs/STATUS.md` — current verified status and blockers
 - `circuits/`, `models/`, `tests/`, `reports/`, `sources/` — implementation and evidence areas
 
+## Reconstruction records
+
+- [Factory-source register](sources/AB763_CFD_SOURCE_REGISTER.md)
+- [First-pass Vibrato dry-path reconstruction map](circuits/reference/AB763_VIBRATO_DRY_RECONSTRUCTION_MAP_R0.1.md)
+- [Legacy engineering-material audit](docs/LEGACY_REPOSITORY_AUDIT_R0.1.md)
+
 ## Status
 
-Documentation scaffold only. No complete AB763 netlist has been validated in this repository yet. See [docs/STATUS.md](docs/STATUS.md).
+The factory-source audit and first-pass reconstruction map are in progress. No complete, scope-correct AB763 netlist has yet been assembled or validated in this repository. See [docs/STATUS.md](docs/STATUS.md).
 
 ## Safety
 
