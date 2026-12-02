@@ -17,6 +17,8 @@
 - [x] Corrected the Vibrato preamp tube identifiers to V2A/V2B (V1 remains Normal) and the dry mix-driver to V4B; corrected the component register and shared-node analysis accordingly.
 - [x] Expanded the Vibrato input register to both HIGH/LOW jacks and both 68 kΩ input paths; recorded the Input 1 1 MΩ jack-side leak and normalled-contact loading behaviour as cross-checked, with physical jack lug numbers still OPEN.
 - [x] Recorded functional TMB/Volume control roles: treble wiper is stack output, bass control is a variable inter-cap resistor, middle control varies the lower stack return, Volume wiper feeds V2B, and Bright cap bridges Volume top/wiper. Physical pot lug numbering and exact factory junctions remain OPEN.
+- [x] Added the previously omitted V4B grid's 470 kΩ reverb-return feed to the component register and dry-path map; it is distinct from the 500 pF reverb-send branch. Dry-only loading consequences remain OPEN.
+- [x] Added `AB763_PI_OUTPUT_PIN_TRACE_WORKSHEET_R0.1.md`: cross-checks V6 driven/feedback PI functions, 82 kΩ/100 kΩ plate-load roles, coupling/NFB topology and four 6L6 phase-bus loading. Physical V6 pin assignment, V7–V10 primary pairing and exact factory endpoints remain OPEN.
 - [x] Legacy deck R1.8I identified as out-of-scope for direct reuse because it includes reverb and optical-tremolo circuitry.
 - [ ] Pin-to-pin transcription of the complete in-scope tube reference reviewed and frozen.
 - [ ] All shared-node loading consequences of excluding Normal/reverb/tremolo resolved.
@@ -44,8 +46,9 @@
 ## Next actions
 
 1. Trace the C-FD input-jack physical lug/switch contacts and V2A pins 1/2/3 directly; then resolve exact tone-stack junctions and physical pot lugs before tracing V2B pins 6/7/8. Keep V1 = Normal, V2 = Vibrato, V4A = reverb recovery, V4B = dry mix driver, V6 = PI, V7–V10 = output tubes.
-2. Trace the exact V1B/V2B and V4A/V4B pin-level endpoints, then compare the factory two-triode baseline against a companion-triode dry-only variant at [A]/[E]. Separately quantify omitted 500 pF reverb-send and optical-LDR loading.
-3. Build the scope-correct full netlist: original supply, Vibrato dry tube path, 12AT7 PI, four 6L6GC output tubes, OT, 4-ohm load, fixed bias, heaters and closed NFB.
-4. Reconcile NFB measurement convention and stability using a verified Middlebrook fixture before closing the integrated loop.
-5. Run the complete-circuit DC/AC/transient sequence only after the schematic/netlist transcription is complete.
-6. Preserve each source revision, raw log and restore checkpoint in this repository.
+2. Trace the exact V1B/V2B and V4A/V4B pin-level endpoints, then compare the factory two-triode baseline against a companion-triode dry-only variant at [A]/[E]. Quantify both the 500 pF reverb-send branch at V2B and the 470 kΩ reverb-return branch at the V4B grid, plus optical-LDR loading.
+3. Trace V6 PI physical pins and exact coupling/NFB junctions; trace the two 6L6 phase buses and physical V7–V10/OT primary pairing using the new pin-trace worksheet.
+4. Build the scope-correct full netlist: original supply, Vibrato dry tube path, 12AT7 PI, four 6L6GC output tubes, OT, 4-ohm load, fixed bias, heaters and closed NFB.
+5. Reconcile NFB measurement convention and stability using a verified Middlebrook fixture before closing the integrated loop.
+6. Run the complete-circuit DC/AC/transient sequence only after the schematic/netlist transcription is complete.
+7. Preserve each source revision, raw log and restore checkpoint in this repository.
