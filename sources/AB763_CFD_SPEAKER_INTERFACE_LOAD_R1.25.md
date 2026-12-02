@@ -80,7 +80,8 @@ Until sourced or measured, parameterize these as explicit ranges and mark the or
 | Jensen C12N 8 Ω impedance model | Datasheet-derived Re/Le and parallel motional RLC | IMPLEMENTED R0.4 CANDIDATE |
 | Other Oxford/JBL driver variants | Not yet parameterized | OPEN MODEL DATA |
 | EXT SPKR normalled-contact truth table | Functional terminal roles traced; exact contact switching still to close | PARTIAL / OPEN |
-| TR3 winding DCR/leakage/capacitance | Not supplied by factory drawing | OPEN MODEL DATA |
+| TR3 125A29A primary impedance | 2 kΩ:4 Ω replacement cross-check (Hammond 1750W / TAD); original factory value not printed | R0.5 MODEL DEFINED; VALIDATION PENDING |
+| TR3 winding DCR/leakage/capacitance | Replacement data available as a surrogate; original factory values not supplied | R0.5 MODEL DEFINED; ORIGINAL OPEN |
 | TR3 winding polarity | Factory dots and PI phase assignment traced; ngspice sign comparison run | CLOSED SIGN / OPEN PARASITICS |
 | Frequency-dependent two-driver cabinet load | Two C12N proxies in parallel, nominal 4 Ω | IMPLEMENTED R0.4 CANDIDATE |
 
