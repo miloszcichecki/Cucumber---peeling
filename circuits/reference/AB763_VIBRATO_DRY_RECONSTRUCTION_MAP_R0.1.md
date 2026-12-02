@@ -99,18 +99,18 @@ Original transformer identity on the C-FD drawing is TR3 125A29A. A Hammond 1750
 
 ## 8. High-voltage, bias and heater supplies
 
-Factory C-FD source transcription in the legacy PSU audit records:
+Direct visual review of the factory C-FD schematic (PDF page 1) confirms:
 - original HT secondary: 340-0-340 VAC;
-- two rectifier legs, each with three series silicon diodes;
-- standby switching after rectification;
-- two 70 µF / 350 V reservoir capacitors in series, each with 220 kΩ balancing resistor;
-- reservoir node A feeding the OT primary centre tap / output-stage plates;
-- choke from A to B;
-- B/C/D filter branches with 20 µF capacitors;
-- 1 kΩ B-to-C and 4.7 kΩ C-to-D dropping resistors;
-- fixed-bias supply and 6.3 V heater/pilot-light winding.
+- two rectifier legs, each with three series silicon diodes (six diodes total);
+- standby switching in the HT path after rectification;
+- two 70 µF / 350 V reservoir sections in series, with two 220 kΩ / 1 W balancing resistors, one across each section;
+- reservoir node A feeding the OT primary centre tap / output-stage plate supply;
+- factory choke TR2 (125C1A) from node A toward node B;
+- three downstream 20 µF / 525 V filter capacitors at nodes B, C and D;
+- 4.7 kΩ and 1 kΩ dropping resistors in the B/C/D decoupling chain (exact endpoint order to be transcribed into the connection table);
+- separate fixed-bias supply and 6.3 V heater/pilot-light winding.
 
-These are source-transcription anchors, not proof that the legacy Hammond 290FEX replacement model exactly reproduces the factory transformer. Recheck all values and connections against the high-resolution C-FD schematic before netlist freeze.
+**Correction to the earlier OCR note:** the three 70-350 labels were an extraction/reading error. The factory schematic image shows two 70 µF / 350 V reservoir sections; the three downstream filter sections are 20 µF / 525 V. The matching layout is used for physical wiring context, not to override the schematic. These observations do not yet constitute a complete pin-to-pin PSU netlist. The Hammond 290FEX remains a separately labelled replacement candidate, not the factory TR1 model.
 
 ## 9. Required transcription table before netlist freeze
 
