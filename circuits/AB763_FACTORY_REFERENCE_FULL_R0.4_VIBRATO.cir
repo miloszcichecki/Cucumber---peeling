@@ -403,6 +403,12 @@ meas tran HT_A_AVG AVG v(HT_A) from=2.8 to=3.0
 meas tran HT_B_AVG AVG v(HT_B) from=2.8 to=3.0
 meas tran I_HT_A_AVG AVG i(V_HT_A) from=2.8 to=3.0
 meas tran I_HT_B_AVG AVG i(V_HT_B) from=2.8 to=3.0
+meas tran STBY_CTRL_AVG AVG v(STBY_CTRL) from=2.8 to=3.0
+meas tran BRAW_AVG AVG v(BRAW) from=2.8 to=3.0
+meas tran HT_A_AVG AVG v(HT_A) from=2.8 to=3.0
+meas tran HT_B_AVG AVG v(HT_B) from=2.8 to=3.0
+meas tran I_HT_A_AVG AVG i(V_HT_A) from=2.8 to=3.0
+meas tran I_HT_B_AVG AVG i(V_HT_B) from=2.8 to=3.0
 meas tran D_MIN MIN v(D) from=2.8 to=3.0
 meas tran D_MAX MAX v(D) from=2.8 to=3.0
 let I_DDROP = (v(C)-v(D))/4700
@@ -566,7 +572,7 @@ meas tran V9_SCREEN AVG v(S9) from=2.8 to=3.0
 meas tran V10_SCREEN AVG v(S10) from=2.8 to=3.0
 wrdata artifacts/AB763_FULL_REFERENCE_TRAN_R0.4_VIBRATO.dat time v(A) v(B) v(C) v(D) v(BIAS_RAW) v(NBIAS) v(H1,H2) v(OUT_HOT)
 wrdata artifacts/AB763_FULL_REFERENCE_SUPPLY_R0.4_VIBRATO.dat time v(STBY_CTRL) v(BRAW) v(A) v(B) v(C) v(D) v(HT_A) v(HT_B) i(V_HT_A) i(V_HT_B)
-wrdata artifacts/AB763_FULL_REFERENCE_TREM_R0.4_VIBRATO.dat time v(V5AG) v(TOSC1) v(TOSC2) v(TOSC3) v(LAMP_FEED) v(V5BP) v(INT_WIPER)
+wrdata artifacts/AB763_FULL_REFERENCE_TREM_R0.4_VIBRATO.dat time v(V5AG) v(TOSC1) v(TOSC2) v(TOSC3) v(LAMP_FEED) v(V5BP) v(LAMP_STATE) v(LDR_STATE) v(INT_WIPER)
 wrdata artifacts/AB763_FULL_REFERENCE_REVERB_R0.4_VIBRATO.dat time v(V3G) v(V3P) v(TANK_DRV) v(TANK_OUT) v(V4AG) v(V4AP) v(REV_WIPER) v(V4BG) v(V4BP)
 quit
 .endc
