@@ -11,7 +11,7 @@
 - [x] Primary Fender C-FD AB763 schematic/layout and '65 Twin manual registered as governing sources.
 - [x] First-pass factory-source block/node map recorded, including known shared-node and omitted-effects interactions.
 - [x] Initial component transcription register created with explicit confidence/status and unresolved endpoints.
-- [x] PSU transcription discrepancy flagged: source text extraction shows three 70-350 capacitor labels; exact reservoir/rectifier wiring is not frozen.
+- [x] Factory C-FD schematic visually reviewed: two 70 µF / 350 V series reservoir sections with two 220 kΩ / 1 W balancing resistors; three downstream 20 µF / 525 V sections at B/C/D; six silicon rectifier diodes in two three-diode strings. Earlier three-70-µF OCR reading corrected.
 - [x] Legacy deck R1.8I identified as out-of-scope for direct reuse because it includes reverb and optical-tremolo circuitry.
 - [ ] Pin-to-pin transcription of the complete in-scope tube reference reviewed and frozen.
 - [ ] All shared-node loading consequences of excluding Normal/reverb/tremolo resolved.
@@ -38,8 +38,8 @@
 
 ## Next actions
 
-1. Complete the pin-to-pin C-FD transcription; use the component register as a controlled checklist and resolve every OPEN endpoint.
-2. Resolve the [A] and [E] shared-cathode consequences without accidentally adding the excluded Normal signal path or reverb module.
+1. Continue pin-to-pin C-FD transcription, beginning with the Vibrato dry path and tube socket pin mapping; use the component register as a controlled checklist and resolve every OPEN endpoint.
+2. Resolve the [A] and [E] shared-cathode consequences without accidentally adding the excluded Normal signal path or reverb module; separately quantify omitted 500 pF reverb-send and optical-LDR loading.
 3. Build the scope-correct full netlist: original supply, Vibrato dry tube path, 12AT7 PI, four 6L6GC output tubes, OT, 4-ohm load, fixed bias, heaters and closed NFB.
 4. Reconcile NFB measurement convention and stability using a verified Middlebrook fixture before closing the integrated loop.
 5. Run the complete-circuit DC/AC/transient sequence only after the schematic/netlist transcription is complete.
