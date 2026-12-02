@@ -1,0 +1,62 @@
+# AB763 TR3 125A29A impedance and winding-model correction — R1.38
+
+**Date:** 2026-12-03  
+**Primary authority:** Fender AB763 C-FD schematic identifies TR3 as 125A29A and the speaker system as 4 Ω. It does not print the complete primary impedance, DCR, leakage inductance or winding capacitance.  
+**Supplementary replacement evidence:** Hammond 1750W is documented as a 100 W, 2 kΩ plate-to-plate / 4 Ω secondary replacement for Fender 125A29A; published replacement data give 2.50 H primary inductance, 1.31 mH primary leakage at 1 kHz short-circuit, 22.8 Ω primary DCR and 0.410 Ω secondary DCR. Tube Amp Doctor's 125A29A replacement listing independently states approximately 2 kΩ primary impedance. These are replacement specifications, not measurements of an original Fender transformer.
+
+## 1. Correction to R0.1–R0.4
+
+The earlier R0.1–R0.4 model used:
+- 4.2 kΩ:4 Ω nominal plate-to-plate ratio;
+- 10 H per primary half (≈40 H full primary);
+- 38 mH secondary;
+- 30 Ω per primary half;
+- 0.2 Ω secondary.
+
+This parameter set is **withdrawn as the canonical 125A29A reference**. It represents an approximately 4.2 kΩ:4 Ω transformer and does not agree with the documented 2 kΩ:4 Ω replacement cross-check for the four-6L6 Twin output stage.
+
+Consequences:
+- R0.4 output voltage/gain and power-transfer results are not final and must be re-run.
+- R0.3/R0.4 NFB phase/gain margins are historical results only; the wrong transformer ratio and inductance invalidate them as final stability evidence.
+- R0.4 oscillator frequency, lamp state and LDR behaviour are local V5 results and remain useful; they do not depend materially on TR3 ratio.
+- R0.4 heater, HT and bias operating-point measurements remain useful baseline checks, but the output-stage AC operating point and signal power must be rechecked with the corrected OT.
+
+## 2. R0.5 replacement-derived TR3 surrogate
+
+Use the following initial model, clearly labelled as a replacement-derived proxy:
+- primary plate-to-plate impedance: **2.0 kΩ**;
+- secondary load: **4 Ω**;
+- turns ratio: `sqrt(2000/4) = 22.3607`;
+- full-primary open-circuit inductance: **2.50 H**;
+- each primary half inductance in the coupled-inductor representation: **0.625 H** (with the two halves series-aiding);
+- secondary inductance: **5.00 mH**, selected to preserve the 22.36:1 ratio with 2.50 H full primary;
+- primary DCR: **22.8 Ω total**, represented as **11.4 Ω per half**;
+- secondary DCR: **0.410 Ω total**;
+- primary-referred short-circuit leakage: **1.31 mH** at 1 kHz;
+- equivalent primary-secondary coupling coefficient from `Lleak = Lp(1-k²)`: `k = sqrt(1 - 1.31m/2.50) ≈ 0.999738`.
+
+The mutual coupling sign must retain the factory TR3 dot convention and centre-tapped primary phase. For the two primary halves, the SPICE mutual sign is negative because the inductor references are opposite; primary-to-secondary signs follow the factory dots and the output-polarity trace in R1.34.
+
+The 0.625 H / 5 mH split is an equivalent lumped coupled-inductor representation. It is not a claim about the original winding geometry. Validate the complete three-winding inductance matrix and short-circuit leakage in a transformer-only deck before integrating it.
+
+## 3. Required R0.5 validation
+
+1. Transformer-only open-circuit ratio test: primary plate-to-plate voltage vs 4 Ω secondary, verify 22.36:1.
+2. Transformer-only short-circuit test at 1 kHz: verify primary-referred leakage ≈1.31 mH and DCR≈22.8 Ω / 0.410 Ω.
+3. Verify winding dots and polarity against the factory schematic.
+4. Re-run the NFB return-ratio deck with the corrected 2 kΩ:4 Ω TR3 and the C12N-derived 4 Ω cabinet load.
+5. Sweep bounded leakage/capacitance around the replacement data; do not infer original Fender winding capacitance from the replacement part.
+6. Re-run the complete Normal and Vibrato integrated decks and remeasure output stage current, output voltage, clipping and load power.
+
+## 4. Sources
+
+- Factory C-FD schematic, TR3 identity 125A29A: https://el34world.com/charts/Schematics/Files/Fender/Fender_twin_reverb_ab763.pdf
+- Hammond 1750W replacement specifications and compatibility with Fender 125A29A: https://www.hammfg.com/electronics/transformers/guitar/twin-reverb
+- Hammond 1750W detailed replacement parameters: https://btb-elektronik.de/en/1750w-hammond-100w-uebertrager-fender-twinrev.-125a29a-022889/Hamm1750W
+- Tube Amp Doctor 125A29A replacement listing, approx. 2 kΩ primary: https://www.tubeampdoctor.com/en/output-transf.-for-fender-twin-rev-showman-rev
+
+## Status
+
+**R0.4 TR3 model: WITHDRAWN for final reference.**  
+**R0.5 corrected TR3 surrogate: DEFINED, NOT YET SIMULATED/VALIDATED.**  
+Do not mark output-stage transfer, full output power or NFB stability complete until the R0.5 transformer-only and integrated runs pass.
