@@ -63,3 +63,13 @@ The R0.7 raw published-inductance proxy completed in workflow run 76 (ngspice 45
 - phase −180° crossing ≈46.56 kHz, gain margin ≈−0.293 dB.
 
 Thus the raw 11.46 mH secondary-inductance interpretation does **not** pass the small-signal NFB margin test. R0.8 is the ratio-consistent follow-up and must be evaluated separately. These negative margins are properties of the current reduced-order loop model, not proof that the real 125A29A-equipped amplifier oscillates; model fidelity and the exact load remain open.
+
+
+## 6. R0.8 ratio-consistent ngspice result
+
+The R0.8 ratio-consistent deck completed in workflow run 77 (ngspice 45.2; run id `46998235586`; artifact id `15669345041`). It retains the nominal 2,000:4 ratio and 4.55 H primary inductance, deriving 9.11 mH secondary inductance. With the same C12N-derived load and factory-dot polarity:
+- unity crossing ≈119.255 kHz, phase ≈−185.57°, phase margin ≈−5.57°;
+- second unity crossing ≈611.306 kHz, phase ≈−255.17°, phase margin ≈−75.17°;
+- phase −180° crossing ≈41.652 kHz, gain margin ≈−0.276 dB.
+
+R0.8 therefore also does **not** pass the current small-signal NFB margin test. The negative high-frequency margins persist after enforcing the nominal 2k:4 ratio. The R0.5 Hammond 1750W model and the integrated R0.5 output stage remain the next comparison, and no physical instability claim is made from these reduced-order models.
