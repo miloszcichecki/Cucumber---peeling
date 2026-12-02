@@ -232,14 +232,19 @@ X_V5B V5BP TOSC3 V5BK 12AX7
 R_V5B_CATH V5BK 0 100k
 C_V5B_BYP V5BK 0 25u
 R_LAMP_FEED B LAMP_FEED 100k
-* NE-2 surrogate: strike at ~76 V, extinguish/hold at ~58 V.
-V_NEON_SENSE LAMP_FEED NEON_A 0
-B_LAMP_CTRL LAMP_CTRL 0 V=V(NEON_A,V5BP)
-S_NEON NEON_A NEON_B LAMP_CTRL 0 SW_NEON
-V_NEON_HOLD NEON_B V5BP DC 58
+* Smooth dynamic NE-2 surrogate: strike threshold 76 V, holding threshold 58 V.
+* LAMP_STATE is a 0..1 state with a 10 ms response; state-dependent threshold
+* supplies hysteresis without a hard switch that collapses the transient timestep.
+B_LAMP_TARGET LAMP_TARGET 0 V=0.5*(1+tanh((V(LAMP_FEED,V5BP)-(76-18*V(LAMP_STATE)))/2))
+R_LAMP_STATE LAMP_TARGET LAMP_STATE 10k
+C_LAMP_STATE LAMP_STATE 0 1u
+R_LAMP_STATE_BLEED LAMP_STATE 0 1meg
+* Smooth lamp I-V: dark leakage plus illuminated current above the 58 V holding knee.
+B_NEON LAMP_FEED V5BP I=V(LAMP_FEED,V5BP)/10meg+V(LAMP_STATE)*(150u/(1+exp(-(V(LAMP_FEED,V5BP)-58)/1))+uramp(V(LAMP_FEED,V5BP)-58)/100k)
+* 10 MΩ bleeder is across the complete 100 kΩ + neon path (B to V5B plate).
 R_LAMP_BLEED B V5BP 10meg
 * LDR target: ~4 MΩ dark, ~500 Ω illuminated; 25 ms first-order response.
-B_LDR_TARGET LDR_TARGET 0 V=500+4meg/(1+exp((V(NEON_A,V5BP)-48)/0.63))
+B_LDR_TARGET LDR_TARGET 0 V=500+4meg*(1-V(LAMP_STATE))
 R_LDR_TAU LDR_TARGET LDR_STATE 25k
 C_LDR_TAU LDR_STATE 0 1u
 R_LDR_BLEED LDR_STATE 0 4meg
@@ -372,12 +377,11 @@ R_PILOT_LAMP H1 H2 42
 
 * ------------------------- Device models -------------------------------------
 .model SWPED SW(Ron=0.1 Roff=1e9 Vt=0.5 Vh=0.05)
-.model SW_NEON SW(Ron=1k Roff=10meg Vt=67 Vh=9)
 
 
 * ------------------------- Analyses ------------------------------------------
 .options method=gear reltol=0.003 abstol=1n vntol=1u gmin=1e-10
-.ic V(TOSC1)=0.1 V(TOSC3)=0 V(LDR_STATE)=4meg
+.ic V(TOSC1)=0.1 V(TOSC3)=0 V(LDR_STATE)=4meg V(LAMP_STATE)=0
 .control
 set noaskquit
 set filetype=ascii
@@ -452,9 +456,13 @@ meas tran TREM_V5A_PLATE_AVG AVG v(V5AP) from=2.8 to=3.0
 meas tran TREM_V5B_GRID_AVG AVG v(TOSC3) from=2.8 to=3.0
 meas tran TREM_V5B_CATH_AVG AVG v(V5BK) from=2.8 to=3.0
 meas tran TREM_V5B_PLATE_AVG AVG v(V5BP) from=2.8 to=3.0
-let NEON_VOLTAGE = v(NEON_A)-v(V5BP)
+let NEON_VOLTAGE = v(LAMP_FEED)-v(V5BP)
+let NEON_CURRENT_VEC = NEON_VOLTAGE/10meg+v(LAMP_STATE)*(150u/(1+exp(-(NEON_VOLTAGE-58)/1))+uramp(NEON_VOLTAGE-58)/100k)
 meas tran NEON_VOLT_AVG AVG NEON_VOLTAGE from=2.8 to=3.0
-meas tran NEON_CURRENT_RMS RMS i(V_NEON_SENSE) from=2.8 to=3.0
+meas tran NEON_CURRENT_RMS RMS NEON_CURRENT_VEC from=2.8 to=3.0
+meas tran LAMP_STATE_AVG AVG v(LAMP_STATE) from=2.8 to=3.0
+meas tran LAMP_STATE_MIN MIN v(LAMP_STATE) from=2.8 to=3.0
+meas tran LAMP_STATE_MAX MAX v(LAMP_STATE) from=2.8 to=3.0
 meas tran LDR_RES_AVG AVG v(LDR_STATE) from=2.8 to=3.0
 meas tran LDR_RES_MIN MIN v(LDR_STATE) from=2.8 to=3.0
 meas tran LDR_RES_MAX MAX v(LDR_STATE) from=2.8 to=3.0
