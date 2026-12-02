@@ -49,7 +49,7 @@ Factory layout/source audit records:
 - middle capacitor: 47 nF;
 - switched Bright capacitor: 120 pF across the Volume control.
 
-The electrical pot endpoints, wiper connections and physical lug numbering must be separately transcribed. The layout does not authorize guessing a modern pot's physical pin numbering. Preserve the actual source/load impedance and control taper; do not substitute an ideal-source textbook tone stack.
+The electrical functions can be cross-checked as follows: the 250 kΩ treble control's wiper is the tone-stack output; the 250 kΩ bass control is used as a variable resistor between the bass-cap and mid-cap branches; the 10 kΩ middle control varies the lower stack return to ground. The treble-wiper output feeds the top of the 1 MΩ Volume control, whose wiper drives the V2B grid. The switched 120 pF Bright capacitor bridges the Volume control's top and wiper when enabled. These functional endpoints are cross-checked against an independent Twin AB763 transcription; exact C-FD junctions and physical pot lug numbers remain OPEN until directly traced. Do not infer physical lugs from a modern pot datasheet without fixing the viewing orientation.
 
 ## 4. Vibrato second gain stage and dry coupling
 
