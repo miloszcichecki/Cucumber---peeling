@@ -2,6 +2,7 @@
 * Authority: factory C-FD schematic + matching C-FD layout.
 * Supplemental: CC0 tube models in ../models, RCA tube basing, bounded tank/OT/speaker surrogates.
 * Canonical R0.5 integration deck; paired Normal deck is run separately by CI.
+* Canonical R0.5 full-reference deck using the corrected 2k:4 TR3 surrogate from R1.38.
 * This deck integrates the full C-FD audio path, HT rectifier/filter, bias rectifier,
 * heater buses, tremolo, reverb, PI, output quartet, OT and speaker load. 50 Hz
 * mains/export operation is used; factory secondary winding DCR and transformer
