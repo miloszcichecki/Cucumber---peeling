@@ -217,7 +217,7 @@ C_V5A_BYP V5AK 0 25u
 C_TREM_1 V5AP TOSC1 0.02u
 R_SPEED_CONTROL TOSC1 TOSC2 1.5meg
 R_SPEED_MAX TOSC2 0 100k
-C_TREM_2 TOSC2 TOSC3 0.01u
+C_TREM_2 TOSC1 TOSC3 0.01u
 C_TREM_3 TOSC3 V5AG 0.01u
 R_TREM_MID_LEAK TOSC3 TFOOT 1meg
 R_TREM_GRID_LEAK V5AG TFOOT 1meg
@@ -233,7 +233,7 @@ R_V5B_CATH V5BK 0 100k
 C_V5B_BYP V5BK 0 25u
 R_LAMP_FEED B LAMP_FEED 100k
 B_NEON LAMP_FEED V5BP I=V(LAMP_FEED,V5BP)/(1k+10meg/(1+exp((V(LAMP_FEED,V5BP)-65)/2)))
-R_LAMP_BLEED V5BP 0 10meg
+R_LAMP_BLEED LAMP_FEED V5BP 10meg
 B_LDR INT_WIPER 0 I=V(INT_WIPER)/(20k+980k/(1+exp((V(LAMP_FEED,V5BP)-65)/5)))
 
 * Intensity control and LDR shunt on the Vibrato branch only.
@@ -464,6 +464,32 @@ let I_BIAS_HOT_VEC = (v(NBIAS)-v(GHB))/220k
 let I_BIAS_COLD_VEC = (v(NBIAS)-v(GCB))/220k
 meas tran BIAS_HOT_BRANCH_I AVG I_BIAS_HOT_VEC from=1.5 to=1.6
 meas tran BIAS_COLD_BRANCH_I AVG I_BIAS_COLD_VEC from=1.5 to=1.6
+let I_OT_HOT_VEC = (v(P_HOT)-v(OT_HOT))/30
+let I_OT_COLD_VEC = (v(P_COLD)-v(OT_COLD))/30
+let I_V7_PLATE_VEC = I_OT_HOT_VEC/2
+let I_V8_PLATE_VEC = I_OT_HOT_VEC/2
+let I_V9_PLATE_VEC = I_OT_COLD_VEC/2
+let I_V10_PLATE_VEC = I_OT_COLD_VEC/2
+let I_V7_SCREEN_VEC = (v(B)-v(S7))/470
+let I_V8_SCREEN_VEC = (v(B)-v(S8))/470
+let I_V9_SCREEN_VEC = (v(B)-v(S9))/470
+let I_V10_SCREEN_VEC = (v(B)-v(S10))/470
+meas tran I_V7_PLATE AVG I_V7_PLATE_VEC from=1.5 to=1.6
+meas tran I_V8_PLATE AVG I_V8_PLATE_VEC from=1.5 to=1.6
+meas tran I_V9_PLATE AVG I_V9_PLATE_VEC from=1.5 to=1.6
+meas tran I_V10_PLATE AVG I_V10_PLATE_VEC from=1.5 to=1.6
+meas tran I_V7_SCREEN AVG I_V7_SCREEN_VEC from=1.5 to=1.6
+meas tran I_V8_SCREEN AVG I_V8_SCREEN_VEC from=1.5 to=1.6
+meas tran I_V9_SCREEN AVG I_V9_SCREEN_VEC from=1.5 to=1.6
+meas tran I_V10_SCREEN AVG I_V10_SCREEN_VEC from=1.5 to=1.6
+meas tran V7_GRID AVG v(G7) from=1.5 to=1.6
+meas tran V8_GRID AVG v(G8) from=1.5 to=1.6
+meas tran V9_GRID AVG v(G9) from=1.5 to=1.6
+meas tran V10_GRID AVG v(G10) from=1.5 to=1.6
+meas tran V7_PLATE AVG v(P_HOT) from=1.5 to=1.6
+meas tran V9_PLATE AVG v(P_COLD) from=1.5 to=1.6
+meas tran V7_SCREEN AVG v(S7) from=1.5 to=1.6
+meas tran V9_SCREEN AVG v(S9) from=1.5 to=1.6
 wrdata artifacts/AB763_FULL_REFERENCE_TRAN_R0.1.dat time v(A) v(B) v(C) v(D) v(BIAS_RAW) v(NBIAS) v(H1,H2) v(OUT_HOT)
 wrdata artifacts/AB763_FULL_REFERENCE_TREM_R0.1.dat time v(V5AG) v(TOSC1) v(TOSC2) v(TOSC3) v(LAMP_FEED) v(V5BP) v(INT_WIPER)
 wrdata artifacts/AB763_FULL_REFERENCE_REVERB_R0.1.dat time v(V3G) v(V3P) v(TANK_DRV) v(TANK_OUT) v(V4AG) v(V4AP) v(REV_WIPER) v(V4BG) v(V4BP)
