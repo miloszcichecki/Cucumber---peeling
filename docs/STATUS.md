@@ -1,4 +1,39 @@
 
+# R1.26 continuation checkpoint — 2026-12-02
+
+**Reverb tank / jack interface audit:** [AB763_CFD_REVERB_TANK_JACK_AUDIT_R1.26.md](../sources/AB763_CFD_REVERB_TANK_JACK_AUDIT_R1.26.md)  
+**Commit:** `d088f7e5dca79581ebee84fc249294faedbd442f`
+
+## R1.26 findings
+
+- Consolidated the complete external signal-interface inventory: four guitar inputs, reverb input/output, reverb footswitch, vibrato/tremolo footswitch, speaker and external-speaker jacks.
+- Recorded Accutronics 4AB3C1B as the standard Twin Reverb tank candidate from an independent AB763 schematic transcription. The factory C-FD drawing itself does not print this tank part number.
+- Recorded tank nominal 8 Ω input / 2.25 kΩ output as secondary specification, not factory measured winding data.
+- Confirmed factory TR4 identity 125A20B; replacement cross-reference Hammond 1750A and illustrative transformer parameters are not accepted as original factory winding measurements.
+- Retained dynamic tank model requirements: input/output coil R/L, mechanical spring transfer/decay, grounding/cable loading and actual recovery-stage loading.
+- Kept every jack/footswitch normalled-contact truth table OPEN until directly traced.
+
+## Current acceptance state
+
+- Factory jack inventory: SOURCE-TRACE PASS.
+- 4AB3C1B tank: CROSS-SOURCE CANDIDATE.
+- Tank nominal impedances: SECONDARY SPECIFICATION.
+- TR4 identity 125A20B: SOURCE-TRACE PASS.
+- TR4 winding model/polarity: OPEN.
+- Jack and footswitch contact maps: OPEN.
+- Complete reverb dynamic model: NOT BUILT.
+- Complete connected factory netlist: NOT ASSEMBLED.
+- Complete-reference SPICE validation: NOT RUN.
+
+## Immediate next work
+
+1. Close the footswitch and reverb jack contact truth tables against the factory C-FD symbols/layout.
+2. Close input HIGH/LOW jack normalled-contact networks for both channels.
+3. Reconcile bias can marking and heater reference/per-socket endpoints.
+4. Finish the speaker EXT SPKR switching map and transformer polarity.
+5. Assemble full netlist only after all interface endpoints and model blockers are explicit.
+
+
 # R1.25 continuation checkpoint — 2026-12-02
 
 **Speaker interface / cabinet-load trace:** [AB763_CFD_SPEAKER_INTERFACE_LOAD_R1.25.md](../sources/AB763_CFD_SPEAKER_INTERFACE_LOAD_R1.25.md)  
