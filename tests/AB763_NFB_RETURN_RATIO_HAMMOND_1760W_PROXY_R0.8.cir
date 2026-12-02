@@ -290,10 +290,13 @@ set noaskquit
 set filetype=ascii
 op
 ac dec 60 1 10meg
-* Series-injection return ratio: T = -Vreturn / Vtest; Vtest is the voltage
-* across the injection source, i.e. V(OUT_HOT)-V(NFB_SRC), not V(NFB_SRC) alone.
-let V_TEST = v(OUT_HOT)-v(NFB_SRC)
-let T_RETURN = -v(OUT_HOT)/V_TEST
+* Middlebrook voltage-injection ratio. Source polarity is + at OUT_HOT, - at
+* NFB_SRC, so Vz=Vx+Vy with Vx=V(OUT_HOT), Vy=-V(NFB_SRC).
+* T' = Vy/Vx = -V(NFB_SRC)/V(OUT_HOT). Output impedance is low vs the 920-ohm
+* feedback input, satisfying the voltage-injection impedance condition.
+let V_X = v(OUT_HOT)
+let V_Y = -v(NFB_SRC)
+let T_RETURN = V_Y/V_X
 let T_RETURN_REAL = real(T_RETURN)
 let T_RETURN_IMAG = imag(T_RETURN)
 let T_RETURN_MAG = mag(T_RETURN)
