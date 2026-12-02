@@ -48,11 +48,9 @@ The TR3 dot convention is chosen to produce the negative-feedback sign required 
 ## 4. Speaker cabinet surrogate
 
 The C-FD drawing establishes a two-driver 4 Ω cabinet interface but does not identify a unique factory-fitted speaker model. R0.1 uses two identical 8 Ω nominal driver proxies in parallel:
-- voice-coil resistance 6.05 Ω each;
-- voice-coil inductance 0.9 mH each;
-- motional branch R=90 Ω, L=126 mH, C=15.7 µF each.
+- R0.1 used a rough 90 Ω / 126 mH / 15.7 µF branch. R0.4 replaces that with the C12N-derived 42.5 Ω / 7.221 mH / 273.28 µF parallel motional branch.
 
-This is a frequency-dependent electrical load, not a measured Jensen/Oxford/JBL impedance curve and not a complete electro-acoustic cabinet model. Final reference work should select a documented speaker production variant or use measured impedance data.
+This was the R0.1 rough frequency-dependent proxy. R0.4 supersedes it with two Jensen C12N 8 Ω datasheet-derived electrical models in parallel: Re=6.05 Ω, Le=0.9 mH, and a parallel motional RLC using R=42.5 Ω, L=7.221 mH, C=273.28 µF. The RLC values are derived from published 8 Ω Thiele-Small data (Fs=113 Hz, Mms=29.9 g, Cms=66 µm/N, Bl=10.46 Tm); the published R_ES=42.5 Ω is used nominally and the Qms/Qes cross-check gives 38.8 Ω. This is a documented reference-speaker candidate, not an identification of the original C-FD factory drivers. It remains an electrical model, not a complete electro-acoustic cabinet model.
 
 ## 5. Reverb tank surrogate
 
