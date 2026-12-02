@@ -67,7 +67,7 @@ The C-FD electrical schematic copy specifies 50 µF / 75 V; the matching factory
 
 ### Bias tap boundary
 
-The C-FD layout identifies the bias supply connection and the adjusted approximately −52 V line but does not unambiguously state the transformer tap's RMS voltage. R0.1 uses 48 VAC as a provisional cross-checked tap candidate, not as a factory-measured TR1 specification. The 10 kΩ-L control is modelled as a common bias adjust: its wiper feeds both 220 kΩ grid-return branches, with the 27 kΩ leg returning the lower end to ground. The pot setting is represented as two resistors (4.3 kΩ + 5.7 kΩ) selected to reproduce approximately −52 V under the modelled load; this is a simulation setting, not a claim about the physical pot's exact shaft position.
+The C-FD layout identifies the bias supply connection and the adjusted approximately −52 V line but does not unambiguously state the transformer tap's RMS voltage. R0.1 uses 48 VAC as a provisional cross-checked tap candidate, not as a factory-measured TR1 specification. The 10 kΩ-L control is modelled as a common bias adjust: its wiper feeds both 220 kΩ grid-return branches, with the 27 kΩ leg returning the lower end to ground. The pot setting is represented as two resistors (4.7 kΩ + 5.3 kΩ) selected to reproduce approximately −52 V under the modelled load; this is a simulation setting, not a claim about the physical pot's exact shaft position.
 
 ## 5. R0.1 integrated-run observations
 
