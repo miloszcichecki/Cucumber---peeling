@@ -311,18 +311,21 @@ K_OT_COLD L_OT_COLD L_OT_SECONDARY -0.999
 R_NFB_820 OUT_HOT NFB 820
 R_NFB_100 NFB 0 100
 
-* Two 8-ohm 12-inch drivers in parallel; each has Re, Le and a motional RLC
-* branch. C12N-class proxy values are provisional, not vintage factory data.
+* Two Jensen C12N 8-ohm reference proxies in parallel (4-ohm nominal cabinet).
+* Re=6.05 ohm, Le=0.9mH, Fs=113Hz, Mms=29.9g, Cms=66um/N, Bl=10.46Tm.
+* Parallel motional RLC: R=42.5 ohm (published R_ES), L=7.221mH, C=273.28uF.
+* Qms/Qes cross-check gives Rmot≈38.8 ohm; sweep 38.8–42.5 ohm. Not a claim
+* that the exact original C-FD production cabinet used Jensen C12N drivers.
 R_SPK1_VOICE OUT_HOT SPK1A 6.05
 L_SPK1_VOICE SPK1A SPK1B 0.9mH
-R_SPK1_MOT SPK1B OUT_RETURN 90
-L_SPK1_MOT SPK1B OUT_RETURN 126mH
-C_SPK1_MOT SPK1B OUT_RETURN 15.7u
+R_SPK1_MOT SPK1B OUT_RETURN 42.5
+L_SPK1_MOT SPK1B OUT_RETURN 7.221mH
+C_SPK1_MOT SPK1B OUT_RETURN 273.28u
 R_SPK2_VOICE OUT_HOT SPK2A 6.05
 L_SPK2_VOICE SPK2A SPK2B 0.9mH
-R_SPK2_MOT SPK2B OUT_RETURN 90
-L_SPK2_MOT SPK2B OUT_RETURN 126mH
-C_SPK2_MOT SPK2B OUT_RETURN 15.7u
+R_SPK2_MOT SPK2B OUT_RETURN 42.5
+L_SPK2_MOT SPK2B OUT_RETURN 7.221mH
+C_SPK2_MOT SPK2B OUT_RETURN 273.28u
 
  
 * ------------------------- 6.3 VAC heater bus and per-socket wiring ------------
