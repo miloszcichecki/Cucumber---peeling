@@ -1,3 +1,45 @@
+# R1.11 continuation checkpoint — 2026-12-02
+
+**Current branch:** `main`  
+**R1.11 source-trace addendum commit:** `1d6bdbc6024b24a9d0fbddef7e53cfc0c9684629`  
+**Addendum:** [AB763_CFD_VISUAL_TRACE_ADDENDUM_R1.11.md](../sources/AB763_CFD_VISUAL_TRACE_ADDENDUM_R1.11.md)
+
+This is the active continuation point. The separate public repository `miloszcichecki/Fender-Twin-Reverb-simulator-` is not the working repository for this task and must not be modified.
+
+## Current scope — binding
+
+Reconstruct the complete factory Fender Twin Reverb AB763: Normal + Vibrato channels, complete reverb/tank path, optical tremolo, original power supply including fixed bias and heaters, shared tube stages, PI, four 6L6GC output tubes, factory TR3 125A29A OT, global NFB and frequency-dependent two-speaker cabinet load. No 9 V circuit and no block substitution before the complete tube reference is validated.
+
+## R1.11 work completed in this continuation
+
+- Re-inspected the actual C-FD schematic image and matching C-FD layout image.
+- Confirmed the factory HT/reservoir visual topology: two 70 µF / 350 V reservoir capacitors in series, two 220 kΩ / 1 W balancing resistors, six rectifier diode symbols in two three-diode strings, standby switching, and three downstream 20 µF / 525 V filter sections.
+- Recorded the physical left-to-right socket-type order from the layout: four 6L6GC, then 12AT7, 12AX7, 7025, 12AT7, 7025, 7025.
+- Reaffirmed factory TR3 identity 125A29A and the 4 Ω total speaker interface.
+- Added a source-backed trace addendum. It explicitly does not claim a completed pin-to-pin netlist or any SPICE pass.
+
+## Current state
+
+- Factory source image review for the items above: **PASS**.
+- Complete tube socket pin-to-net transcription: **INCOMPLETE**.
+- Complete connected factory netlist: **NOT ASSEMBLED**.
+- Complete-reference SPICE validation: **NOT RUN**.
+- Speaker: provisional frequency-dependent C12N-class proxy recorded; not claimed as an exact historical driver model.
+- Legacy partial worksheets remain evidence only; they are not the complete canonical circuit.
+
+## Immediate next work
+
+1. Finish PSU pin-to-net tracing: both HT rectifier strings and diode polarities, standby contacts, each reservoir capacitor/balancer endpoint, A/B/C/D rail, choke and all filter/dropper branches.
+2. Trace the complete fixed-bias supply and its actual connections to both 220 kΩ output-grid return branches; then all four individual 6L6GC grid stoppers and screen resistors.
+3. Trace the heater winding, pilot lamp, heater pin assignments and grounding/reference arrangement for every tube.
+4. Trace V6 PI pins and both phase outputs, then map V7–V10 to the two OT primary ends from the factory drawing/layout. Do not infer the output-tube pairing from socket order.
+5. Complete both channels, reverb send/driver/TR4/tank/recovery/return/mix, and optical tremolo/LDR loading, retaining shared-node interactions.
+6. Assemble the full connected reference netlist; only then run DC, AC, transient, output/load, NFB stability and vintage-tolerance validation.
+
+The older status text below is retained as historical audit material. Where it describes the earlier dry/Vibrato-only scope or exclusion of Normal/reverb/tremolo, it is superseded by this R1.11 checkpoint and the binding complete-reference scope in `docs/PROJECT_BRIEF.md`, `docs/DECISIONS.md` and `docs/VALIDATION_PROTOCOL.md`.
+
+---
+
 # Scope and current checkpoint — 2026-12-02
 
 **Governing scope:** complete original Fender Twin Reverb AB763 factory reference: both Normal and Vibrato channels, full spring reverb/tank path, optical tremolo, original PSU, shared tube stages, PI, four 6L6GC output stage, OT, global NFB and frequency-dependent two-speaker cabinet load.
