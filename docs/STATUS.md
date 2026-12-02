@@ -742,3 +742,19 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - Complete tube pin-to-net transcription: **INCOMPLETE**.
 - Complete connected factory netlist: **NOT ASSEMBLED**.
 - Full-reference ngspice validation: **NOT RUN**.
+
+
+---
+
+## R1.30 — V1/V2 channel socket pin reconciliation (2026-12-02)
+
+**Trace note:** [AB763_CFD_CHANNEL_PIN_MAP_RECONCILIATION_R1.30.md](../sources/AB763_CFD_CHANNEL_PIN_MAP_RECONCILIATION_R1.30.md)  
+**Commit:** 84bbec6d41fc96c234d1ee17724067ca18bb1c1f
+
+- Re-inspection of the numbered V1/V2 sockets on the factory C-FD layout supports the R1.18 allocation: first/input stage on pins 1/2/3; second stage on pins 6/7/8.
+- R1.29's provisional alternate assignment came from Circuit Codex layout.yaml and is rejected for V1/V2 in this project; do not copy its pin runs blindly.
+- V1/V2 pin assignment is now closed to the factory layout reading. V3–V6 still require individual primary-layout terminal tracing.
+- The Circuit Codex noval heater error remains a separate reason not to use its heater run as canonical.
+- Complete tube pin-to-net transcription: **INCOMPLETE**.
+- Complete connected factory netlist: **NOT ASSEMBLED**.
+- Full-reference ngspice validation: **NOT RUN**.
