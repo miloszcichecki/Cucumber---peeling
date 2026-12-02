@@ -1,4 +1,38 @@
 
+# R1.23 continuation checkpoint — 2026-12-02
+
+**PI terminal reconciliation / R1.22 erratum:** [AB763_CFD_PI_TERMINAL_RECONCILIATION_R1.23.md](../sources/AB763_CFD_PI_TERMINAL_RECONCILIATION_R1.23.md)  
+**Commit:** `e83895002686f2752097dafee2f5f43c98a814a5`
+
+## R1.23 findings
+
+- Withdrawn R1.22's unsupported left-to-right V10/V9/V8/V7 physical designator order. The factory layout prints four 6L6GC positions without V7–V10 designators; exact physical numbering remains OPEN.
+- Preserved the cross-source-corroborated phase pairs V7/V8 and V9/V10.
+- Found a more detailed independent terminal reconstruction: V6 pin 6 is the 82 kΩ hot plate branch; V6 pin 1 is the 100 kΩ cold plate branch; main 0.001 µF mixer input reaches pin 7; pin 2 is the cold grid with a 1 MΩ return and an additional 0.1 µF feedback-coupling branch.
+- The independent PI map also gives joined pins 3/8, 470 Ω to JPI, both 1 MΩ returns to JPI, 22 kΩ from JPI to NFB, 820 Ω from speaker secondary to NFB and 100 Ω from NFB to ground.
+- Identified that earlier project traces listed only the two PI plate-output 0.1 µF couplers and did not separately list the additional NFB-node-to-cold-grid 0.1 µF branch. This is now an explicit factory-recheck item, not yet promoted to final netlist.
+- Retained heater mapping as OPEN: the independent reconstruction's heater claims do not establish the full 6.3 V noval pin-4/pin-5/pin-9 routing, and its own verification reports heater supply-leg connectivity unestablished.
+
+## Current acceptance state
+
+- V7/V8 and V9/V10 phase-group membership: CROSS-SOURCE CORROBORATED.
+- Physical left-to-right V7–V10 socket numbering: OPEN.
+- V6 pin-6 hot/82 kΩ and pin-1 cold/100 kΩ assignment: CROSS-SOURCE CORROBORATED; factory recheck required.
+- V6 pin-7 main mixer input and pin-2 cold-grid/feedback branch: CROSS-SOURCE CORROBORATED; factory recheck required.
+- Additional 0.1 µF NFB-node-to-cold-grid branch: CROSS-SOURCE CORROBORATED; factory recheck required.
+- NFB absolute secondary terminal/polarity: OPEN.
+- Heater and fixed-bias terminal maps: OPEN.
+- Complete connected factory netlist: NOT ASSEMBLED.
+- Complete-reference SPICE validation: NOT RUN.
+
+## Immediate next work
+
+1. Directly reconcile V6 pin-1/pin-2 and pin-6/pin-7 wiring, including the third 0.1 µF PI/NFB capacitor, against the factory C-FD schematic.
+2. Close the output-transformer secondary terminal and NFB polarity.
+3. Close the heater pin map and fixed-bias winding/rectifier/control endpoints from factory evidence.
+4. Continue remaining external interfaces and only then assemble the full canonical netlist.
+
+
 
 # R1.22 continuation checkpoint — 2026-12-02
 
