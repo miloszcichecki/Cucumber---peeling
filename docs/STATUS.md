@@ -39,6 +39,18 @@
 
 ---
 
+## R1.21 automation execution result
+
+- GitHub Actions run: [#1 — AB763 ngspice validation](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/46985443116).
+- Runner: GitHub-hosted Ubuntu 26.04.
+- Installed simulator: ngspice 45.2; installation/version check completed successfully.
+- Workflow job conclusion: SUCCESS.
+- Simulation result: **BLOCKED / NOT RUN** — the repository contains no `.cir` deck yet, and the runner correctly emitted “no .cir decks exist; no simulation was run”.
+- Raw status artifact: `ab763-ngspice-logs` (artifact ID `15661483423`).
+- This validates the automation path only. It is not an electrical simulation pass.
+
+---
+
 # R1.20 continuation checkpoint — 2026-12-02
 
 **Current branch:** `main`  
