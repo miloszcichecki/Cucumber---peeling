@@ -6,7 +6,7 @@
 
 The factory AB763 Twin drawing uses two cathode networks shared by two triode sections:
 
-- **[A]:** Normal-channel second gain stage and Vibrato-channel second gain stage share one 820 Ω resistor with a 25 µF bypass capacitor.
+- **[A]:** Normal-channel second gain stage and V2B Vibrato-channel second gain stage share one 820 Ω resistor with a 25 µF bypass capacitor.
 - **[E]:** reverb-recovery triode and dry mix-driver triode share one 820 Ω resistor with a 25 µF bypass capacitor.
 
 The project intentionally excludes the Normal audio channel and the reverb module, but cannot simply delete the associated triode half if doing so changes the retained stage's DC operating point or the shared cathode node.
@@ -35,7 +35,7 @@ If one half is removed while the original 820 Ω / 25 µF network is left unchan
 - its plate current, plate voltage, gain, headroom and distortion change;
 - the shared bypass capacitor still provides AC bypass, but it does not restore the missing DC current.
 
-Therefore, deleting V1B from [A] or V4A from [E] and leaving only the retained triode on the original 820 Ω resistor is **not** an electrically neutral way to exclude the associated channel/module.
+Therefore, deleting V1B (Normal companion) or V2B (Vibrato stage) from [A] or V4A from [E] and leaving only the retained triode on the original 820 Ω resistor is **not** an electrically neutral way to exclude the associated channel/module.
 
 ## 4. Scope-preserving modelling options
 
@@ -72,7 +72,7 @@ For [E], additionally test the effect of disconnecting the recovery plate's reve
 
 Before any of the variants can be built, trace directly from the factory C-FD drawing:
 
-- exact 7025 socket identity and triode half for V1B, V2B, V4A and V4B;
+- exact 7025 socket identity and triode half for V1B (Normal), V2B (Vibrato), V4A (reverb recovery) and V4B (dry mix driver);
 - exact grid-return path and source impedance for V1B and V4A;
 - exact plate-load rail and plate coupling network for each companion triode;
 - exact [A]/[E] resistor and bypass-capacitor endpoints;
