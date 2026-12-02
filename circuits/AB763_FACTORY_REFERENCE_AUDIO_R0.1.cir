@@ -12,9 +12,9 @@
 * external tank and two-speaker cabinet are engineering surrogates, not
 * manufacturer winding measurements. See docs/AB763_MODEL_LIMITATIONS_R0.1.md.
 
-.include ../models/12ax7.inc
-.include ../models/12at7.inc
-.include ../models/6l6gc.inc
+.include models/12ax7.inc
+.include models/12at7.inc
+.include models/6l6gc.inc
 
 * ------------------------- Factory DC supply rails --------------------------
 V_A A 0 DC 460
@@ -226,6 +226,7 @@ R_OT_HOT_DCR P_HOT OT_HOT 30
 L_OT_HOT OT_HOT A 10H
 R_OT_COLD_DCR P_COLD OT_COLD 30
 L_OT_COLD OT_COLD A 10H
+K_OT_PRIMARY L_OT_HOT L_OT_COLD 0.999
 R_OT_SECONDARY OUT_HOT OUT_HOT_L 0.2
 L_OT_SECONDARY OUT_HOT_L OUT_RETURN 38mH
 * Dot convention: positive current in V9/V10-side primary creates positive OUT_HOT.
@@ -267,10 +268,10 @@ print v(P_HOT) v(P_COLD) v(S7) v(S8) v(S9) v(S10)
 echo === AC RESPONSE: 10 Hz TO 100 kHz ===
 ac dec 60 10 100k
 let gain_db = 20*log10(mag(v(OUT_HOT)))
-wrdata ../artifacts/AB763_FACTORY_REFERENCE_AC_R0.1.dat frequency gain_db phase(v(OUT_HOT))
+wrdata artifacts/AB763_FACTORY_REFERENCE_AC_R0.1.dat frequency gain_db phase(v(OUT_HOT))
 echo === TRANSIENT: 1 kHz, 10 mV INPUT ===
 tran 10u 100m 0 10u
-wrdata ../artifacts/AB763_FACTORY_REFERENCE_TRAN_R0.1.dat time v(JV1) v(OUT_HOT)
+wrdata artifacts/AB763_FACTORY_REFERENCE_TRAN_R0.1.dat time v(JV1) v(OUT_HOT)
 quit
 .endc
 .end
