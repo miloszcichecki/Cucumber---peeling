@@ -115,7 +115,7 @@ Define the transformer dots so that a positive increase in the V9/V10-side prima
 3. The output stage and OT polarity are assigned consistently with the factory speaker-hot feedback connection; a positive speaker-hot change is returned through 820 Ω to the NFB node.
 4. The 0.1 µF path drives V6 pin 2 positive. A positive change at pin 2 increases the pin-1 triode current and pulls its plate down, opposing the original pin-1 rise.
 
-TR3's factory schematic symbol includes polarity dots: the speaker-hot secondary terminal is dotted with the corresponding outer primary end; the opposite half of the centre-tapped primary has the opposite effective polarity when referenced plate-to-centre-tap. The C-FD PI wiring and the pin-6/82 kΩ versus pin-1/100 kΩ phase assignment place the hot branch on the dotted half. The R0.1 ngspice polarity comparison has been run: this factory-dot convention produces lower closed-loop gain than the reversed-secondary case at the midband test point, confirming negative feedback. The numerical return-ratio curve, phase margin and gain margin are still pending; no stability PASS is claimed from the polarity comparison alone.
+TR3's factory schematic symbol includes polarity dots: the speaker-hot secondary terminal is dotted with the corresponding outer primary end; the opposite half of the centre-tapped primary has the opposite effective polarity when referenced plate-to-centre-tap. The C-FD PI wiring and the pin-6/82 kΩ versus pin-1/100 kΩ phase assignment place the hot branch on the dotted half. The R0.1 ngspice polarity comparison has been run: this factory-dot convention produces lower closed-loop gain than the reversed-secondary case at the midband test point, confirming negative feedback. The series-injection return-ratio deck has now run from 1 Hz to 10 MHz. With the factory-dot convention, the minimum phase margin across the measured unity-gain crossings is approximately **46.9°** (first crossing near 28.0 Hz); the minimum gain margin is approximately **26.2 dB** (phase-180° crossing near 8.3 Hz). Additional unity crossings occur near 110 Hz, 98 kHz and 453 kHz, with larger calculated phase margins. The reversed-secondary injection deck changes the low-frequency return sign and raises midband gain, as expected for positive feedback. These are provisional model results because TR3 leakage/capacitance and the exact speaker impedance curve remain surrogates; this is not a hardware stability guarantee.
 
 ## 4. Corrected pinout naming convention
 
@@ -152,5 +152,8 @@ Secondary cross-checks, not authority over the factory drawing:
 - NFB topology and signed loop convention: **CLOSED** as negative feedback under the stated dot convention.
 - TR3 factory polarity dots and pin-6/82 kΩ / pin-1/100 kΩ phase assignment: **TRACED**.
 - NFB polarity comparison in ngspice: **RUN; factory-dot convention is negative feedback**.
-- NFB return-ratio / phase-margin / gain-margin simulation: **PENDING**.
+- NFB series-injection return-ratio simulation: **RUN** (1 Hz–10 MHz).
+- Minimum model phase margin: **46.9°** at approximately 28 Hz.
+- Minimum model gain margin: **26.2 dB** at approximately 8.3 Hz.
+- Multiple unity-gain crossings: approximately 28 Hz, 110 Hz, 98 kHz and 453 kHz; results remain model-dependent.
 - Complete connected amplifier netlist: **NOT CLAIMED** by this document.
