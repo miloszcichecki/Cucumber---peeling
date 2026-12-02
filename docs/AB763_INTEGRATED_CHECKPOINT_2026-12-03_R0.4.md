@@ -80,16 +80,16 @@ R0.4 uses two Jensen C12N 8 Ω reference proxies in parallel, nominal 4 Ω:
 
 This is a documented reference-speaker candidate, not an assertion that the factory C-FD cabinet always contained C12N drivers. Oxford/JBL variants and the exact factory speaker part remain open.
 
-## NFB stability — still not a PASS
+## Critical later correction: TR3 ratio
 
-R0.4 series-injection return ratio uses the correct measured injection voltage:
+R1.38 identified that the R0.4 TR3 surrogate used an incorrect 4.2 kΩ:4 Ω / 10 H-per-half transformer. Replacement cross-checks for Fender 125A29A point to approximately 2 kΩ:4 Ω. Therefore R0.4 output voltage/gain/power transfer and its quantitative NFB margins are historical only and **must not be used as final results**. The heater, HT, bias and V5 oscillator/LDR local behaviour remain useful baseline checks. R0.5 uses the corrected replacement-derived TR3 model defined in `sources/AB763_CFD_TR3_125A29A_IMPEDANCE_AND_MODEL_CORRECTION_R1.38.md`.
+
+## NFB stability — R0.4 margins withdrawn
+
+R0.4 series-injection return ratio used the correct measured injection voltage:
 `T = -V(OUT_HOT)/V_TEST`, where `V_TEST = V(OUT_HOT)-V(NFB_SRC)`.
 
-With the factory-dot TR3 convention and the C12N-derived load:
-- unity crossings ≈98.322 kHz (PM −7.95°) and 453.041 kHz (PM −90.78°);
-- −180° crossings ≈129.57 Hz (GM 2.024 dB), 199.81 Hz (GM 5.190 dB), 26.397 kHz (GM 0.241 dB).
-
-The factory polarity is the negative-feedback sign; the reversed-secondary test gives the opposite sign. However, the R0.4 ideal-coupled-inductor TR3 model (k=0.999) has poor/negative high-frequency margins. Do not mark NFB stability PASS. K=0.995 and K=0.990 coupling/leakage sensitivity decks are in the canonical workflow and their results are pending. Winding leakage, winding capacitance and the exact output-transformer frequency response are not supplied by the factory C-FD drawing.
+With the old R0.4 TR3 ratio, the tests produced high-frequency negative phase margins. Those numerical margins are now **withdrawn**, because the transformer ratio and magnetizing inductance were wrong. The factory polarity is still the negative-feedback sign; the reversed-secondary test gives the opposite sign. Do not mark NFB stability PASS or FAIL until the corrected R0.5 transformer-only model and return-ratio tests are complete. R0.5 must use the 2 kΩ:4 Ω replacement-derived TR3 model and verify its turns ratio, primary inductance, leakage and winding DCR first.
 
 ## Remaining work
 
@@ -103,4 +103,4 @@ The factory polarity is the negative-feedback sign; the reversed-secondary test 
 
 ## Status
 
-R0.4 is the first successful full-path integrated transient reference with both channels, reverb send/return, self-running tremolo, heater, HT, bias, PI, 4×6L6GC output stage, TR3 and a frequency-dependent two-driver load. It is **functionally integrated but not yet a final validated Twin Reverb model** because NFB stability, transformer/tank fidelity, speed/load corners and clipping/full-power behavior remain open.
+R0.4 is the first successful full-path integrated transient reference with both channels, reverb send/return, self-running tremolo, heater, HT, bias, PI, 4×6L6GC output stage, a provisional TR3 model and a frequency-dependent two-driver load. It is **functionally integrated but not yet a final validated Twin Reverb model**. The R0.4 TR3 ratio was later corrected in R1.38; output transfer, NFB margins and full-power results must be regenerated in R0.5.
