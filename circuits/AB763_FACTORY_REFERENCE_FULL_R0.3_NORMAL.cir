@@ -238,7 +238,7 @@ B_LAMP_CTRL LAMP_CTRL 0 V=V(NEON_A,V5BP)
 S_NEON NEON_A V5BP LAMP_CTRL 0 SW_NEON
 R_LAMP_BLEED B V5BP 10meg
 * LDR target: ~4 MΩ dark, ~500 Ω illuminated; 25 ms first-order response.
-B_LDR_TARGET LDR_TARGET 0 V=500+4meg/(1+exp((V(NEON_A,V5BP)-44.5)/1.5))
+B_LDR_TARGET LDR_TARGET 0 V=500+4meg/(1+exp((V(NEON_A,V5BP)-48)/0.63))
 R_LDR_TAU LDR_TARGET LDR_STATE 25k
 C_LDR_TAU LDR_STATE 0 1u
 R_LDR_BLEED LDR_STATE 0 4meg
@@ -447,7 +447,8 @@ meas tran TREM_V5A_PLATE_AVG AVG v(V5AP) from=2.8 to=3.0
 meas tran TREM_V5B_GRID_AVG AVG v(TOSC3) from=2.8 to=3.0
 meas tran TREM_V5B_CATH_AVG AVG v(V5BK) from=2.8 to=3.0
 meas tran TREM_V5B_PLATE_AVG AVG v(V5BP) from=2.8 to=3.0
-meas tran NEON_VOLT_AVG AVG v(NEON_A,V5BP) from=2.8 to=3.0
+let NEON_VOLTAGE = v(NEON_A)-v(V5BP)
+meas tran NEON_VOLT_AVG AVG NEON_VOLTAGE from=2.8 to=3.0
 meas tran NEON_CURRENT_RMS RMS i(V_NEON_SENSE) from=2.8 to=3.0
 meas tran LDR_RES_AVG AVG v(LDR_STATE) from=2.8 to=3.0
 meas tran LDR_RES_MIN MIN v(LDR_STATE) from=2.8 to=3.0
