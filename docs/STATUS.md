@@ -1,4 +1,38 @@
 
+# R1.25 continuation checkpoint — 2026-12-02
+
+**Speaker interface / cabinet-load trace:** [AB763_CFD_SPEAKER_INTERFACE_LOAD_R1.25.md](../sources/AB763_CFD_SPEAKER_INTERFACE_LOAD_R1.25.md)  
+**Commit:** `a40c18f3d76624bd1e518458f880ea772510874e`
+
+## R1.25 findings
+
+- Confirmed the factory TR3 identity 125A29A and the nominal 4 Ω Twin Reverb output interface; secondary transformer cross-references corroborate the 4 Ω rating.
+- Recorded the factory two-speaker cabinet representation and both SPKR and EXT SPKR jacks.
+- Set the required model boundary: two individual 12-inch frequency-dependent speaker impedances, not a single 4 Ω resistor.
+- Period production references identify multiple speaker configurations (Jensen C12N / Oxford 12T6 common, JBL D120F optional); the C-FD drawing does not identify a unique fitted driver. Keep speaker model as a production variant.
+- For two identical parallel drivers at 4 Ω combined nominal, each driver is nominally 8 Ω; this is explicitly marked as an inference, not a factory part-number fact.
+- Kept EXT SPKR normalled-contact truth table, exact jack endpoints, original TR3 winding data and polarity OPEN.
+- Replacement-transformer specifications are not accepted as original 125A29A measurements.
+
+## Current acceptance state
+
+- Factory two-speaker / EXT SPKR interface: SOURCE-TRACE PASS.
+- Nominal 4 Ω output: CORROBORATED.
+- Speaker driver identity and impedance curves: OPEN.
+- Speaker and EXT SPKR switched contacts: OPEN.
+- Original TR3 winding model and polarity: OPEN.
+- Frequency-dependent two-speaker cabinet load: NOT BUILT.
+- Complete connected factory netlist: NOT ASSEMBLED.
+- Complete-reference SPICE validation: NOT RUN.
+
+## Immediate next work
+
+1. Close the speaker and EXT SPKR jack normalled-contact truth table from the factory symbols/layout.
+2. Continue exact reverb tank jack and footswitch endpoint tracing.
+3. Reconcile bias can marking and heater wiring against the highest-resolution C-FD source available.
+4. Finish all external interfaces, then build the full connected netlist and its speaker/transformer models.
+
+
 # R1.24 continuation checkpoint — 2026-12-02
 
 **Heater/bias/PI audit:** [AB763_CFD_HEATER_BIAS_PI_AUDIT_R1.24.md](../sources/AB763_CFD_HEATER_BIAS_PI_AUDIT_R1.24.md)  
