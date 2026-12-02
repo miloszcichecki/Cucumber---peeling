@@ -1,3 +1,44 @@
+# R1.21 continuation checkpoint — 2026-12-02
+
+**Current branch:** `main`  
+**R1.21 pin-to-net closure:** [AB763_CFD_PIN_TO_NET_CLOSURE_R1.21.md](../sources/AB763_CFD_PIN_TO_NET_CLOSURE_R1.21.md)  
+**Automated ngspice workflow:** [ngspice.yml](../.github/workflows/ngspice.yml)  
+**R1.21 pin-trace commit:** `42e597f5d51f38073e0347a06d54e26311a2d943`  
+**Workflow commit:** `033ae328a9e4e3cbd2ce366a6f5685b783c171de`
+
+## R1.21 work completed
+
+- Added a V1–V6 socket pin-function and known-net ledger using standard dual-triode basing and the factory-source stage assignments.
+- Added a four-output-socket placeholder matrix for 6L6GC pins 2/3/4/5/6/7/8 without inventing V7–V10 primary-half membership.
+- Consolidated PI/output closure gaps: 82k/100k side assignment, V6 tail and 1M grid returns, coupling-capacitor phase mapping, 6L6 socket pairing and NFB secondary polarity.
+- Consolidated heater and fixed-bias terminal blockers.
+- Flagged stale “excluded” labels in the older component register: they do not override the complete factory-reference scope in PROJECT_BRIEF and VALIDATION_PROTOCOL.
+- Added a GitHub Actions ngspice runner. It installs ngspice, runs discovered `.cir` decks, and uploads raw logs. With no deck present it reports BLOCKED rather than claiming a simulation pass.
+
+## Current acceptance state
+
+- Factory source traces through R1.20: unchanged.
+- Socket pin basing and functional stage assignments: SOURCE-REFERENCE / SOURCE-TRACE PASS at role level.
+- Physical V7–V10 primary-half pairing: OPEN.
+- V6 exact plate/cathode/grid terminal map and NFB polarity: OPEN.
+- Complete heater socket/winding map: OPEN.
+- Complete fixed-bias terminal map: OPEN.
+- Complete connected factory netlist: NOT ASSEMBLED.
+- Complete-reference SPICE validation: NOT RUN.
+- ngspice automation: ADDED; execution status must be checked from the Actions run associated with the workflow commit.
+
+## Immediate next work
+
+1. Trace the C-FD layout socket-by-socket to close V7–V10 pin-3 leads to TR3 primary ends and assign two-tube phase groups.
+2. Resolve V6 pin 1/6 plate-load assignment and both 0.1uF output branches from the C-FD schematic.
+3. Close V6 pins 3/8, 470R/22k tail, both 1M grid returns and the exact 820R/100R NFB junction/polarity.
+4. Trace all V1–V10 heater pins to the TR1 heater winding and reference.
+5. Close the complete bias winding/rectifier/filter/10k-L control and two 220k branch terminal map.
+6. Continue the complete jack/control/switch/tank/speaker endpoint ledger; then assemble the canonical complete netlist.
+7. Run the full-reference deck through the Actions runner only after netlist and model dependencies are complete; preserve raw logs and exact commit.
+
+---
+
 # R1.20 continuation checkpoint — 2026-12-02
 
 **Current branch:** `main`  
