@@ -1,3 +1,38 @@
+# R1.15 continuation checkpoint — 2026-12-02
+
+**Current branch:** `main`  
+**R1.15 supply/transformer trace commit:** `8913a60ab3a0da6fe58ca51f7a1a18c4123f4f43`  
+**Supply/transformer trace:** [AB763_CFD_SUPPLY_TRANSFORMER_TRACE_R1.15.md](../sources/AB763_CFD_SUPPLY_TRANSFORMER_TRACE_R1.15.md)  
+**Previous PI/NFB trace:** [AB763_CFD_PI_NFB_TRACE_R1.14.md](../sources/AB763_CFD_PI_NFB_TRACE_R1.14.md)
+
+## R1.15 work completed
+
+- Captured the transformer part-number box from the C-FD sheet and, critically, preserved its explicit **ON EXPORT MODEL** qualifier: TR1 125P34X/125P34A, TR2 125C1A, TR3 125A29A, TR4 125A20B. Do not generalize those identifiers to every domestic production version without a matching source.
+- Recorded the main HT rectifier layout annotation as six 1N4007 devices (layout evidence; not a claim about exact diode lot/model).
+- Captured the visible 4.7 kΩ and 1 kΩ downstream supply resistors, three 20 µF / 525 V filter sections, TR2 supply-path placement and +460 V / +458 V / +410 V annotations.
+- Kept exact A/B/C/D rail-to-filter-to-tube endpoints OPEN rather than assigning them by guess.
+
+## Current acceptance state
+
+- HT topology and major values: **SOURCE-TRACE PASS** at block/value level; exact diode terminals, standby contacts and filter rail endpoints remain open.
+- Transformer part numbers: **SOURCE-TRACE PASS** with export-model qualifier; domestic variants and winding parameters remain open.
+- Fixed bias: **PARTIAL PASS**; −52 V annotation, 10 kΩ-L adjustment and two 220 kΩ grid-return branches identified; winding and terminal endpoints open.
+- Heater supply: **PARTIAL PASS**; 6.3 V distribution and pilot-light feed identified; socket pin/reference mapping open.
+- Output stage: **SOURCE-TRACE PASS** for four-tube push-pull topology and per-tube resistor values; physical socket mapping and OT polarity open.
+- PI/NFB: **SOURCE-TRACE PASS** for main component values and topology; exact endpoints and stability open.
+- Complete connected factory netlist: **NOT ASSEMBLED**.
+- Complete-reference SPICE validation: **NOT RUN**.
+
+## Immediate next work
+
+1. Close TR2 and A/B/C/D rail endpoints against the actual 20 µF sections and 4.7 kΩ / 1 kΩ dropper resistors.
+2. Finish the bias-supply terminal map and heater pin map.
+3. Close V6 PI and output-stage pin-to-net mapping, including secondary NFB polarity.
+4. Continue both preamp channels, reverb/tank and optical tremolo; resolve all shared nodes.
+5. Assemble the full connected reference only after terminal-level closure, then run DC/AC/transient/load/NFB/tolerance tests with raw logs.
+
+---
+
 # R1.14 continuation checkpoint — 2026-12-02
 
 **Current branch:** `main`  
