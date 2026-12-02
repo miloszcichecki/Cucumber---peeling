@@ -1,3 +1,5 @@
+> **Scope/status notice (2026-12-02): PARTIAL SUBSYSTEM WORKSHEET — NOT THE CANONICAL AB763 REFERENCE.** This dry-path map predates the governing full-factory-reference decision. It covers selected Vibrato-channel dry-path elements only; it omits the complete Normal channel, full reverb/tank path, full optical tremolo, and other factory interactions. Retain it as source-tracing evidence, not as a complete or independently approved circuit.
+
 # AB763 Vibrato dry reference — first-pass reconstruction map R0.1
 
 **Status:** source-derived transcription map; not yet a complete pin-to-pin schematic or SPICE netlist.  
