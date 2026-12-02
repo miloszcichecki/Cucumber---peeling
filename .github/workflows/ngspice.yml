@@ -11,6 +11,11 @@ on:
       - "tests/AB763_NFB_RETURN_RATIO_HAMMOND_1760W_PROXY_R0.7.cir"
       - "tests/AB763_NFB_RETURN_RATIO_HAMMOND_1760W_PROXY_R0.8.cir"
   workflow_dispatch:
+
+concurrency:
+  group: ab763-ngspice-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
