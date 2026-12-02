@@ -59,10 +59,10 @@ The optocoupler LDR is external to the V5 socket and shunts the Vibrato intensit
 
 | Socket pin | Electrode | Factory circuit connection | Evidence |
 |---|---|---|---|
-| 6 | Section B plate | 82 kΩ plate-load branch; hot phase output through 0.1 µF coupling capacitor to the V7/V8 output-grid phase bus | Factory schematic topology + standard 12AT7 basing; phase-group designators cross-checked |
-| 1 | Section A plate | 100 kΩ plate-load branch; cold phase output through 0.1 µF coupling capacitor to the V9/V10 output-grid phase bus | Factory schematic topology + standard basing; phase-group designators cross-checked |
-| 7 | Section B grid | Main channel-mixer input through 0.001 µF; 1 MΩ return to PI tail junction | Factory schematic topology + standard basing |
-| 2 | Section A grid | 1 MΩ return to PI tail junction; additional 0.1 µF coupling from NFB node shown in the detailed source-derived trace | Factory schematic/layout cross-trace + standard basing |
+| 6 | Triode unit 1 plate | 82 kΩ plate-load branch; hot phase output through 0.1 µF coupling capacitor to the V7/V8 output-grid phase bus | Factory schematic topology + standard 12AT7 basing; phase-group designators cross-checked |
+| 1 | Triode unit 2 plate | 100 kΩ plate-load branch; cold phase output through 0.1 µF coupling capacitor to the V9/V10 output-grid phase bus | Factory schematic topology + standard basing; phase-group designators cross-checked |
+| 7 | Triode unit 1 grid | Main channel-mixer input through 0.001 µF; 1 MΩ return to PI tail junction | Factory schematic topology + standard basing |
+| 2 | Triode unit 2 grid | 1 MΩ return to PI tail junction; additional 0.1 µF coupling from NFB node shown in the detailed source-derived trace | Factory schematic/layout cross-trace + standard basing |
 | 3 and 8 | Both cathodes | Joined cathode node; 470 Ω to PI tail junction | Factory schematic topology + standard basing |
 | — | Tail/NFB network | Both 1 MΩ grid returns meet at tail junction; 22 kΩ from tail junction to NFB node; 820 Ω from speaker-secondary hot node to NFB node; 100 Ω from NFB node to ground | Factory schematic topology; absolute OT winding polarity still requires phase verification |
 | 4 and 5 | Heater | Strapped together to one 6.3 VAC heater leg | Standard basing |
