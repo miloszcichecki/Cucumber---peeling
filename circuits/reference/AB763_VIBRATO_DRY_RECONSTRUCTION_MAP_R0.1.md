@@ -23,15 +23,18 @@ The global NFB path returns from the transformer secondary through the factory f
 ## 2. Vibrato input and first gain stage
 
 Legacy source transcription records:
-- Input 1 jack with normalled contact;
-- 68 kΩ input grid stopper;
-- 1 MΩ input leak connected at the jack tip side of the stopper;
+- Input 1 (HIGH) and Input 2 (LOW) jacks, each with a normalled contact;
+- separate 68 kΩ series/grid resistors from each jack tip to the common V2A grid node;
+- 1 MΩ input leak connected from Input 1 tip to ground, on the jack side of its 68 kΩ resistor;
+- with Input 2 empty, its normalled contact grounds that jack tip and the two 68 kΩ paths load the active Input 1 path in parallel; with Input 1 empty, its normalled contact grounds that tip and Input 2 is attenuated by the two 68 kΩ paths (nominally 6 dB, 136 kΩ input impedance).
 - 7025 / 12AX7-family first triode;
 - 100 kΩ plate load;
 - 1.5 kΩ cathode resistor;
 - 25 µF cathode bypass.
 
-The '65 Twin manual specifies Input 1 impedance of 1 MΩ and Input 2 impedance of 136 kΩ, with Input 1 providing 6 dB more gain. The precise jack switching/contact net must be read from the factory drawing; do not replace the two-jack network with a guessed simplified resistor.
+The '65 Twin manual specifies Input 1 impedance of 1 MΩ and Input 2 impedance of 136 kΩ, with Input 1 providing 6 dB more gain. The normalled-contact function and 68 kΩ/68 kΩ input behaviour are cross-checked against an independent Twin AB763 circuit transcription. The physical jack lug numbers and exact switch-contact wiring still must be traced from the C-FD drawing/layout; do not replace the two-jack network with a guessed simplified resistor.
+
+**Input topology cross-check:** the independent Twin AB763 reference describes the two 68 kΩ paths as the familiar 34 kΩ effective path for Input 1 with Input 2 unoccupied, and the 6 dB / 136 kΩ low-input behaviour for Input 2 with Input 1 unoccupied. Treat these as a cross-check of the jack network, not as a substitute for tracing the exact C-FD switch lugs.
 
 ## 3. Twin-specific Vibrato TMB, Bright and Volume
 
