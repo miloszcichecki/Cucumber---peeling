@@ -1,3 +1,40 @@
+# R1.19 continuation checkpoint — 2026-12-02
+
+**Current branch:** `main`  
+**R1.19 reverb trace commit:** `5f0c0280ec4a6557dd483fa022df98ffe2401a0a`  
+**Reverb trace:** [AB763_CFD_REVERB_TRACE_R1.19.md](../sources/AB763_CFD_REVERB_TRACE_R1.19.md)  
+**Previous channel trace:** [AB763_CFD_NORMAL_VIBRATO_PREAMP_TRACE_R1.18.md](../sources/AB763_CFD_NORMAL_VIBRATO_PREAMP_TRACE_R1.18.md)
+
+## R1.19 work completed
+
+- Traced V3 12AT7 reverb driver with both triodes paralleled, 500 pF send coupling, 1 MΩ grid reference and 2.2 kΩ / 25 µF shared cathode network.
+- Recorded TR4 125A20B and separate tank INPUT/OUTPUT interfaces.
+- Traced V4A recovery: 220 kΩ tank-return feed, 100 kΩ plate load, shared cathode node E and 0.003 µF output coupling.
+- Traced V4B mix-driver: 3.3 MΩ dry feed with 10 pF in parallel, 220 kΩ grid reference, 100 kΩ plate load and 0.1 µF output coupling.
+- Preserved the 100 kΩ-L Reverb control and distinct 470 kΩ return feed to V4B; it is not the 500 pF send branch.
+- Explicitly retained the external spring tank as a subsystem with unresolved tank/transformer model data.
+
+## Current acceptance state
+
+- Normal/Vibrato channel preamp: **SOURCE-TRACE PASS** at component/value/function level.
+- Reverb send/driver/transformer/tank/recovery/mix topology: **SOURCE-TRACE PASS** at block/value level.
+- Shared cathode nodes A and E: **SOURCE-TRACE PASS**.
+- Exact tank model and TR4 winding model: **OPEN**.
+- Pot/jack physical lug mapping and individual triode terminal closure: **INCOMPLETE**.
+- Tremolo/LDR network: **NOT YET FULLY TRACED**.
+- Complete connected factory netlist: **NOT ASSEMBLED**.
+- Complete-reference SPICE validation: **NOT RUN**.
+
+## Immediate next work
+
+1. Trace V5 12AX7 oscillator and optocoupler/LDR driver, including Speed and Intensity controls, footswitch and loading of the Vibrato mix output.
+2. Finish the PI tail/NFB exact junction and V7–V10 phase mapping.
+3. Close all socket heater pins and bias/HT supply terminal maps.
+4. Assemble a full endpoint ledger across all ten sockets and external jacks before the canonical connected netlist.
+5. Run the complete reference in ngspice and preserve raw logs only after the circuit is connected and model provenance is reviewed.
+
+---
+
 # R1.18 continuation checkpoint — 2026-12-02
 
 **Current branch:** `main`  
