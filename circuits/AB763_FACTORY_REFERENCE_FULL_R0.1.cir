@@ -58,8 +58,8 @@ D_BIAS BIAS_RAW BIAS_AC_SER DRECT
 C_BIAS 0 BIAS_RAW 50u
 * 10 k-L control represented at the setting that reproduces the -52 V grid bus;
 * 27 k return leg to ground. Wiper node is NBIAS.
-R_BIAS_POT_TOP BIAS_RAW NBIAS 4.3k
-R_BIAS_POT_BOTTOM NBIAS BIAS_LOW 5.7k
+R_BIAS_POT_TOP BIAS_RAW NBIAS 4.7k
+R_BIAS_POT_BOTTOM NBIAS BIAS_LOW 5.3k
 R_BIAS_27K BIAS_LOW 0 27k
 
 * ------------------------- Input jacks: NORMAL -------------------------------
