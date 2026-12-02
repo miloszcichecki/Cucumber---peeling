@@ -58,8 +58,8 @@ D_BIAS BIAS_RAW BIAS_AC_SER DRECT
 C_BIAS 0 BIAS_RAW 50u
 * 10 k-L control represented at the setting that reproduces the -52 V grid bus;
 * 27 k return leg to ground. Wiper node is NBIAS.
-R_BIAS_POT_TOP BIAS_RAW NBIAS 8.3k
-R_BIAS_POT_BOTTOM NBIAS BIAS_LOW 1.7k
+R_BIAS_POT_TOP BIAS_RAW NBIAS 4.3k
+R_BIAS_POT_BOTTOM NBIAS BIAS_LOW 5.7k
 R_BIAS_27K BIAS_LOW 0 27k
 
 * ------------------------- Input jacks: NORMAL -------------------------------
@@ -86,8 +86,9 @@ R_V1A_CATH KN1 0 1.5k
 C_V1A_BYP KN1 0 25u
 
 * Factory Normal three-knob tone stack and switched Bright/Volume.
-R_NORM_SLOPE PN1 NSLOPE 100k
-C_NORM_TREBLE PN1 NTREBLE 250p
+C_NORM_TONE_IN PN1 NTONE_IN 0.047u
+R_NORM_SLOPE NTONE_IN NSLOPE 100k
+C_NORM_TREBLE NTONE_IN NTREBLE 250p
 C_NORM_BASS NSLOPE NBASS 0.1u
 C_NORM_MID NSLOPE NMID 0.047u
 R_NORM_BASS_POT NBASS 0 125k
@@ -114,8 +115,9 @@ R_V2A_CATH KV1 0 1.5k
 C_V2A_BYP KV1 0 25u
 
 * Factory Vibrato three-knob tone stack and switched Bright/Volume.
-R_VIB_SLOPE PV1 VSLOPE 100k
-C_VIB_TREBLE PV1 VTREBLE 250p
+C_VIB_TONE_IN PV1 VTONE_IN 0.047u
+R_VIB_SLOPE VTONE_IN VSLOPE 100k
+C_VIB_TREBLE VTONE_IN VTREBLE 250p
 C_VIB_BASS VSLOPE VBASS 0.1u
 C_VIB_MID VSLOPE VMID 0.047u
 R_VIB_BASS_POT VBASS 0 125k
@@ -300,8 +302,8 @@ C_SPK2_MOT SPK2B OUT_RETURN 15.7u
 * The tube models omit heaters, so hot-resistance equivalents load the bus.
 V_HEATER_H1 H1_SRC 0 SIN(0 4.455 50)
 V_HEATER_H2 H2_SRC 0 SIN(0 4.455 50 0 0 180)
-R_HEATER_H1_SOURCE H1_SRC H1 0.02
-R_HEATER_H2_SOURCE H2_SRC H2 0.02
+R_HEATER_H1_SOURCE H1_SRC H1 0.001
+R_HEATER_H2_SOURCE H2_SRC H2 0.001
 * Four 6L6GC: pin 2 to H1, pin 7 to H2; 6.3 V / 0.90 A = 7 ohm.
 R_V7_H1 H1 V7_PIN2 0.01
 R_V7_H2 H2 V7_PIN7 0.01
@@ -361,7 +363,12 @@ meas tran C_AVG AVG v(C) from=0.5 to=0.6
 meas tran D_AVG AVG v(D) from=0.5 to=0.6
 meas tran BIAS_RAW_AVG AVG v(BIAS_RAW) from=0.5 to=0.6
 meas tran BIAS_GRID_AVG AVG v(NBIAS) from=0.5 to=0.6
-meas tran HEATER_RMS RMS v(H1,H2) from=0.5 to=0.6
+let VHEATER = v(H1)-v(H2)
+meas tran HEATER_RMS RMS VHEATER from=0.5 to=0.6
+meas tran A_MIN MIN v(A) from=0.5 to=0.6
+meas tran A_MAX MAX v(A) from=0.5 to=0.6
+meas tran B_MIN MIN v(B) from=0.5 to=0.6
+meas tran B_MAX MAX v(B) from=0.5 to=0.6
 meas tran OUT_RMS RMS v(OUT_HOT) from=0.5 to=0.6
 meas tran OT_SUPPLY_AVG AVG i(V_HT_A) from=0.5 to=0.6
 meas tran HEATER_H1_RMS RMS i(V_HEATER_H1) from=0.5 to=0.6
