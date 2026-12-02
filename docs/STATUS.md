@@ -1,3 +1,40 @@
+
+
+# R1.22 continuation checkpoint — 2026-12-02
+
+**Output-pair / PI cross-reference:** [AB763_CFD_OUTPUT_PAIR_PI_CROSSCHECK_R1.22.md](../sources/AB763_CFD_OUTPUT_PAIR_PI_CROSSCHECK_R1.22.md)  
+**Commit:** `bf693cd60d444652037a3e488dabd3fbf55b49f3`
+
+## R1.22 work completed
+
+- Recorded physical C-FD output socket order left-to-right: V10, V9, V8, V7, then V6 PI.
+- Closed the two 6L6GC primary-half pair memberships at cross-source corroboration level: V7/V8 and V9/V10.
+- Cross-checked the functional PI hot/cold branch candidate: 82 kΩ/hot to V7/V8 and 100 kΩ/cold to V9/V10.
+- Kept the absolute TR3 primary dot/polarity, exact V6 pin-1/pin-6 factory endpoints, NFB secondary polarity, heater wiring and bias terminal map explicitly OPEN.
+- Confirmed that an independent AB763 verification also leaves heater supply-leg connectivity unestablished; no artificial centre tap was imported into the factory model.
+
+## Current acceptance state
+
+- Factory four-tube push-pull topology: SOURCE-TRACE PASS.
+- Physical output socket order: SOURCE-TRACE PASS.
+- V7/V8 and V9/V10 primary-half membership: CROSS-SOURCE CORROBORATED.
+- PI 82 kΩ/100 kΩ hot/cold phase mapping: CROSS-SOURCE CORROBORATED; exact factory socket pin endpoints provisional.
+- TR3 primary absolute polarity and NFB secondary terminal/polarity: OPEN.
+- Exact V6 pin-to-component/tail/NFB junction map: OPEN.
+- Complete heater socket/winding map: OPEN.
+- Complete fixed-bias terminal map: OPEN.
+- Complete connected factory netlist: NOT ASSEMBLED.
+- Complete-reference SPICE validation: NOT RUN.
+- ngspice automation: ADDED; last verified runner installation was ngspice 45.2, but no deck existed at that checkpoint.
+
+## Immediate next work
+
+1. Reconcile V6 pin labels against the factory 82 kΩ/100 kΩ branches and two 0.1 µF coupling capacitors.
+2. Trace the full PI tail and NFB junction, including both 1 MΩ grid returns, 470 Ω, 22 kΩ, 820 Ω and 100 Ω.
+3. Close TR3 secondary terminal/polarity from the factory drawing and transformer evidence.
+4. Close heater and bias endpoints from the factory C-FD schematic/layout.
+5. Finish external speaker, jack, control, pedal and tank terminal ledger; then assemble the canonical complete netlist and run it through Actions.
+
 # R1.21 continuation checkpoint — 2026-12-02
 
 **Current branch:** `main`  
