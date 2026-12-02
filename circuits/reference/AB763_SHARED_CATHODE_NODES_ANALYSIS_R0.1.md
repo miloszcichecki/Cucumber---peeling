@@ -35,7 +35,7 @@ If one half is removed while the original 820 Ω / 25 µF network is left unchan
 - its plate current, plate voltage, gain, headroom and distortion change;
 - the shared bypass capacitor still provides AC bypass, but it does not restore the missing DC current.
 
-Therefore, deleting V1B (Normal companion) or V2B (Vibrato stage) from [A] or V4A from [E] and leaving only the retained triode on the original 820 Ω resistor is **not** an electrically neutral way to exclude the associated channel/module.
+Therefore, removing the V1B Normal-channel companion while retaining V2B as the Vibrato signal stage on the original 820 Ω / 25 µF network changes the retained stage's bias. Likewise, removing V4A reverb recovery while retaining V4B as the dry mix-driver changes its bias. Neither deletion is electrically neutral.
 
 ## 4. Scope-preserving modelling options
 
@@ -83,6 +83,7 @@ The generic pin basing and provisional V1–V10 stage map are recorded in `AB763
 ## 7. Decision status
 
 - [x] Shared-node topology identified from the factory drawing and independent cross-check.
+- [x] Tube designators normalized: V1B = Normal-channel companion at [A], V2B = retained Vibrato second stage, V4A = reverb-recovery companion at [E], V4B = retained dry mix-driver.
 - [x] Nominal combined current arithmetic recorded for an 820 Ω node at 2.0 V.
 - [x] Risk of naive triode deletion documented.
 - [ ] Factory grid/plate endpoints traced for all four companion/retained triodes.
