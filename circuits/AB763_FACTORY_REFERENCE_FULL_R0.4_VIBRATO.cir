@@ -567,10 +567,14 @@ meas tran P_V7_SCREEN AVG P_V7_SCREEN_VEC from=2.8 to=3.0
 meas tran P_V8_SCREEN AVG P_V8_SCREEN_VEC from=2.8 to=3.0
 meas tran P_V9_SCREEN AVG P_V9_SCREEN_VEC from=2.8 to=3.0
 meas tran P_V10_SCREEN AVG P_V10_SCREEN_VEC from=2.8 to=3.0
-meas tran I_V7_CATH AVG (I_V7_PLATE_VEC+I_V7_SCREEN_VEC) from=2.8 to=3.0
-meas tran I_V8_CATH AVG (I_V8_PLATE_VEC+I_V8_SCREEN_VEC) from=2.8 to=3.0
-meas tran I_V9_CATH AVG (I_V9_PLATE_VEC+I_V9_SCREEN_VEC) from=2.8 to=3.0
-meas tran I_V10_CATH AVG (I_V10_PLATE_VEC+I_V10_SCREEN_VEC) from=2.8 to=3.0
+let I_V7_CATH_VEC = I_V7_PLATE_VEC+I_V7_SCREEN_VEC
+let I_V8_CATH_VEC = I_V8_PLATE_VEC+I_V8_SCREEN_VEC
+let I_V9_CATH_VEC = I_V9_PLATE_VEC+I_V9_SCREEN_VEC
+let I_V10_CATH_VEC = I_V10_PLATE_VEC+I_V10_SCREEN_VEC
+meas tran I_V7_CATH AVG I_V7_CATH_VEC from=2.8 to=3.0
+meas tran I_V8_CATH AVG I_V8_CATH_VEC from=2.8 to=3.0
+meas tran I_V9_CATH AVG I_V9_CATH_VEC from=2.8 to=3.0
+meas tran I_V10_CATH AVG I_V10_CATH_VEC from=2.8 to=3.0
 meas tran V7_SCREEN AVG v(S7) from=2.8 to=3.0
 meas tran V9_SCREEN AVG v(S9) from=2.8 to=3.0
 wrdata artifacts/AB763_FULL_REFERENCE_TRAN_R0.3_VIBRATO.dat time v(A) v(B) v(C) v(D) v(BIAS_RAW) v(NBIAS) v(H1,H2) v(OUT_HOT)
