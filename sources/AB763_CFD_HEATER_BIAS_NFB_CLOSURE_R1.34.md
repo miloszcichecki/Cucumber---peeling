@@ -68,7 +68,7 @@ The factory C-FD layout shows the bias subassembly beside the power transformer 
 7. negative bias output marked approximately `−52 V`;
 8. two 220 kΩ output-grid return branches, one per push-pull phase pair.
 
-The C-FD electrical schematic shows a **50 µF** bias-filter value. The matching chassis layout's small bias-board marking is less clear (transcribed as `80 / 50` in the layout reading), and a period AB763 Twin schematic transcription identifies 50 µF / 75 V. The earlier 25 µF / 50 V interpretation is withdrawn. For the first SPICE baseline use 50 µF and sweep 50–80 µF; keep the exact original can marking/revision as a narrowly scoped documentation discrepancy. Use at least a 75 V-rated modern replacement until the original cap marking is conclusively resolved.
+The C-FD electrical schematic copy specifies **50 µF / 75 V**; the matching factory-layout reproduction labels the bias filter **50 µF / 50 V**. The capacitance value is therefore closed at 50 µF, while the printed voltage rating differs by drawing/revision. The earlier 25 µF / 50 V and 80 µF interpretations are withdrawn. R0.1 uses 50 µF nominal. For a modern replacement use at least 75 V (preferably 100 V) until the exact production revision is identified.
 
 ### Electrical node map
 
@@ -147,7 +147,7 @@ Secondary cross-checks, not authority over the factory drawing:
 - Heater current arithmetic: **CLOSED** for the six tubes; pilot-lamp current remains dependent on the fitted lamp.
 - Heater-transformer continuous-current rating: **NOT PRINTED** on C-FD; require transformer data or measurement.
 - Bias topology: **CLOSED** at factory drawing level (470 Ω/1 W, rectifier, 10 kΩ-L, 27 kΩ, two 220 kΩ grid-return branches).
-- Bias filter capacitance: **50 µF schematic value; 50–80 µF layout/revision discrepancy retained for corner sweep**.
+- Bias filter capacitance: **50 µF**; voltage marking discrepancy **50 V layout vs 75 V schematic**.
 - Bias diode manufacturer/type and exact bias-tap RMS voltage: **NOT PRINTED** unambiguously on C-FD; use a generic silicon diode and 48 VAC as a provisional, cross-checked source value until the exact TR1 tap is confirmed.
 - NFB topology and signed loop convention: **CLOSED** as negative feedback under the stated dot convention.
 - TR3 factory polarity dots and pin-6/82 kΩ / pin-1/100 kΩ phase assignment: **TRACED**.
