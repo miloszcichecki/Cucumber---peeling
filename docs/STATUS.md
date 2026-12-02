@@ -1,4 +1,41 @@
 
+# R1.24 continuation checkpoint — 2026-12-02
+
+**Heater/bias/PI audit:** [AB763_CFD_HEATER_BIAS_PI_AUDIT_R1.24.md](../sources/AB763_CFD_HEATER_BIAS_PI_AUDIT_R1.24.md)  
+**Commit:** `c66b8b9a733679b484cebb1e6ae02de3d0cc0626`
+
+## R1.24 findings
+
+- Reconciled the PI/NFB terminal candidate with the detailed independent layout reconstruction: V6 pin 6/82 kΩ hot, pin 1/100 kΩ cold, pin 7 main mixer input, pin 2 cold-grid/feedback branch, pins 3/8 joined cathodes, 470 Ω tail, two 1 MΩ grid returns, 22 kΩ tail-to-NFB, 820 Ω speaker-output feedback feed, 100 Ω ground leg and the additional 0.1 µF feedback-to-pin-2 capacitor.
+- Recorded the speaker-output hot node / speaker jack tip as the candidate TR3 secondary hot and NFB 820 Ω source. Transformer winding polarity and loop sign remain OPEN.
+- Audited the independent reconstruction's heater map and found a material omission: its noval daisy-chain uses pins 4→5 and omits pin 9. This is not a valid complete 6.3 V heater map for 12AT7/12AX7/7025 and is rejected for canonical use.
+- Added the hard basing constraint for 6.3 V noval heaters: pins 4+5 strapped on one heater leg; pin 9 on the other. 6L6GC heaters use pins 2/7. Factory per-socket routing and heater reference remain OPEN.
+- Identified a bias-filter source discrepancy: the physical layout reproduction appears to show a dual “50|50” can, while the independent schematic reconstruction reports 25 µF/50 V. Bias filter value/rating is now CONFLICT/OPEN rather than guessed.
+- Retained 470 Ω/1 W, bias rectifier, 10 kΩ-L balance control, raw −52 V annotation, 27 kΩ candidate leg and two 220 kΩ phase-group branches with appropriate evidence grading.
+
+## Current acceptance state
+
+- PI/NFB component and terminal topology: CROSS-SOURCE CORROBORATED; factory terminal recheck pending.
+- TR3 secondary hot / speaker-tip and NFB feed: CROSS-SOURCE CORROBORATED; winding polarity OPEN.
+- NFB absolute polarity and loop stability: OPEN / NOT RUN.
+- Heater 6.3 VAC supply and pilot lamp: FACTORY SOURCE-TRACE.
+- Correct 6.3 V tube heater basing: CONFIRMED.
+- Factory per-socket heater connections and winding reference: OPEN.
+- Fixed-bias network: PARTIAL SOURCE-TRACE.
+- Bias filter capacitor value/rating: CONFLICT / OPEN.
+- Complete connected factory netlist: NOT ASSEMBLED.
+- Complete-reference SPICE validation: NOT RUN.
+- ngspice Actions runner: previously verified installed at 45.2; actual full-reference deck remains absent.
+
+## Immediate next work
+
+1. Reconcile bias can marking and rectifier/pot terminal orientation directly against a higher-resolution factory C-FD source.
+2. Trace the 6.3 V heater pair and each 12AT7/12AX7/7025 pin-4/pin-5 strap and pin-9 endpoint; resolve the transformer heater reference.
+3. Reconcile the speaker-secondary connection and OT winding polarity against the factory layout and transformer data.
+4. Continue remaining jack/control/reverb-tank/speaker-load endpoints and close the complete connectivity ledger.
+5. Assemble the full factory netlist only after all hard blockers are resolved, then trigger and inspect the Actions ngspice run.
+
+
 # R1.23 continuation checkpoint — 2026-12-02
 
 **PI terminal reconciliation / R1.22 erratum:** [AB763_CFD_PI_TERMINAL_RECONCILIATION_R1.23.md](../sources/AB763_CFD_PI_TERMINAL_RECONCILIATION_R1.23.md)  
