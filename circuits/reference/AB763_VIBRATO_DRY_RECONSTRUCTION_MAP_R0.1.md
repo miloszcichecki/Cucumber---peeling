@@ -63,13 +63,16 @@ Legacy source transcription records:
 
 ## 5. Dry mix-driver stage and excluded branches
 
-The factory dry path reaches the V4B mix-driver grid through the 3.3 MΩ path (with 10 pF across it) and a 220 kΩ grid-leak reference. The V4B dry mix-driver triode is a required dry-signal gain stage even though the spring-reverb module is excluded. Its plate is coupled through 100 nF toward the Vibrato output/mixer network.
+The factory dry path reaches the V4B mix-driver grid through 3.3 MΩ with 10 pF in parallel. The grid also has a 220 kΩ ground leak and a separate 470 kΩ feed from the reverb-recovery output. That 470 kΩ branch is part of the factory grid-node loading even though the reverb signal source is excluded from the dry-only project. The V4B dry mix-driver triode is a required dry-signal gain stage. Its plate is coupled through 100 nF toward the Vibrato output/mixer network. The output node also sees the factory Intensity/LDR loading branch before the Vibrato 220 kΩ mixer resistor.
 
 **Shared-node issue [E]:** the V4B mix-driver cathode network is shown as 820 Ω / 25 µF at boxed node [E], shared in the factory circuit with the reverb-recovery triode. The reverb module is excluded. The effect of removing that triode on the retained dry mix-driver bias/current must be resolved from the original schematic and device operating point; do not assume the shared 820 Ω value remains an equivalent standalone bias network.
 
-**Omitted loading branches:**
-- factory 500 pF reverb-send branch at the dry node;
-- optical Intensity/LDR loading at the mix-driver output.
+**Omitted loading branches requiring explicit comparison:**
+- factory 500 pF reverb-send branch at the V2B dry node;
+- 470 kΩ reverb-return feed into the V4B grid node (with its source-side coupling network);
+- optical Intensity/LDR loading at the V4B output node.
+
+Do not silently remove these branches and call the result factory-equivalent. Compare the full factory-connected loading against the dry-only boundary and document the resulting gain/phase and operating-point changes.
 
 The agreed dry-only boundary excludes the actual reverb and optical modulation circuits. Any retained passive loading or omitted-branch correction must be source-backed and explicitly recorded; do not insert an arbitrary dummy photocell or compensation network.
 
@@ -77,13 +80,16 @@ The agreed dry-only boundary excludes the actual reverb and optical modulation c
 
 The Vibrato output/mixer interface uses a 220 kΩ mixing branch and a 1 nF coupling interface toward the PI input in the legacy factory transcription. The original Normal-channel mixer branch is excluded. Reconstruct the exact dry-route node and loading directly from C-FD before freezing the endpoint.
 
-Factory PI source facts:
-- 12AT7 long-tailed-pair;
-- plate loads 82 kΩ and 100 kΩ;
-- 470 Ω cathode link;
-- 22 kΩ tail resistor;
-- 1 MΩ grid-return resistors to the tail junction;
-- two 100 nF output coupling capacitors.
+Factory PI source facts, with stage-side details currently cross-checked against an independent Twin AB763 transcription but not yet signed off pin-by-pin against C-FD:
+- 12AT7 long-tailed-pair; driven half uses the 82 kΩ plate load, feedback half uses the 100 kΩ plate load;
+- 470 Ω cathode link and 22 kΩ tail resistor;
+- both 1 MΩ grid returns reference the tail junction;
+- 1 nF input coupling into the driven half;
+- 100 nF coupling from the feedback network to the other PI grid;
+- two 100 nF output coupling capacitors to the two 6L6 phase buses;
+- global NFB divider uses 820 Ω from OT secondary and 100 Ω to ground, with the feedback signal returned to the PI tail network.
+
+The functional driven/feedback halves are cross-checked; the assignment to V6 physical pins 1/2/3 versus 6/7/8 and the exact factory junctions still require direct C-FD tracing.
 
 The PI must be connected to the real output-stage grid-return/bias networks, not terminated in an arbitrary ideal load.
 
@@ -129,6 +135,8 @@ For every component and connection, record:
 ## 10. Explicit unresolved items
 
 1. Complete factory pin-to-pin transcription, including every Vibrato dry path component and tube pin.
+2. V4B grid-node loading from the 470 kΩ reverb-return branch and its source coupling; quantify before excluding it.
+3. PI driven/feedback physical pin assignment and exact coupling/NFB junctions; cross-checked topology is not yet a primary-source pin trace.
 2. Exact input jack normalled-contact topology for the selected Input 1 reference.
 3. [A] shared cathode loading after excluding Normal-channel audio.
 4. [E] shared cathode loading after excluding reverb recovery.
