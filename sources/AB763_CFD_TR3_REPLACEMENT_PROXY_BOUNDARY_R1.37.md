@@ -14,8 +14,9 @@ Hammond's official Twin Reverb replacement listing identifies 1760W as an output
 - 4 Ω secondary DCR: 0.110 Ω.
 
 Sources:
+- Hammond official 1760W specification sheet: https://www.hammfg.com/files/parts/pdf/1760W.pdf
+- Hammond official 1760W product page: https://www.hammfg.com/part/1760W
 - Hammond official Twin Reverb replacement listing: https://www.hammfg.com/electronics/transformers/guitar/twin-reverb
-- Hammond 1760W published electrical data: https://hammond-store.com/products/hammond-manufacturing-1760w/1760W
 
 The replacement's measured parameters are useful bounds for a plausible paper-wound Fender-compatible OT. They are not original Fender factory test data for the C-FD 125A29A.
 
@@ -31,10 +32,21 @@ k=\sqrt{1-\frac{1.28\,\mathrm{mH}}{4.55\,\mathrm{H}}}=0.999859
 
 The model applies this coupling magnitude to each primary-half/secondary pair and the corresponding opposing sign to the centre-tapped primary mutual coupling. The calculation is a simplified coupled-inductor equivalent; it does not reconstruct winding geometry, distributed capacitance, interleaving, core loss, or frequency-dependent permeability.
 
-Canonical test:
-- `tests/AB763_NFB_RETURN_RATIO_HAMMOND_1760W_PROXY_R0.7.cir`
+Canonical tests:
+- `tests/AB763_NFB_RETURN_RATIO_HAMMOND_1760W_PROXY_R0.7.cir` — published 11.46 mH secondary L
+- `tests/AB763_NFB_RETURN_RATIO_HAMMOND_1760W_PROXY_R0.8.cir` — nominal-ratio-consistent derived secondary L
 
-## 3. Interpretation boundary
+## 3. Published-data consistency issue and second proxy
+
+The Hammond specification sheet labels the primary as 2,000 Ω CT and the 4 Ω secondary, which implies a nominal turns ratio of \(\sqrt{2000/4}=22.36:1\). Yet its separately tabulated open-circuit inductances, 4.55 H primary and 11.46 mH secondary, imply only \(\sqrt{4.55/0.01146}=19.93:1\). The published inductance and nominal impedance ratio are therefore not mutually consistent if interpreted as one ideal coupled-inductor pair.
+
+Two explicit test decks preserve rather than conceal this discrepancy:
+- R0.7 uses the published 11.46 mH secondary inductance literally. It is a raw published-inductance sensitivity point, not ratio-consistent.
+- R0.8 retains the 2,000:4 nominal impedance ratio and measured 4.55 H primary inductance, deriving \(L_s=4.55/22.36^2=9.11\,\mathrm{mH}\). It keeps the published primary leakage and DCR values.
+
+The R0.8 model is the more appropriate first-order transformer ratio model for the Twin's nominal 2 kΩ:4 Ω interface; R0.7 remains as a documented alternate sensitivity test.
+
+## 4. Interpretation boundary
 
 - Factory TR3 identity, primary/secondary connection and NFB polarity remain governed by the Fender C-FD schematic/layout.
 - Hammond 1760W is a compatible replacement proxy only.
