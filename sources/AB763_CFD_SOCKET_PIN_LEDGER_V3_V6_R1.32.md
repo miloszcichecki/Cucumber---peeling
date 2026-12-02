@@ -29,12 +29,12 @@ For all noval dual triodes used here: section A = plate 1, grid 2, cathode 3; se
 
 | Socket pin | Electrode | Factory circuit connection | Evidence |
 |---|---|---|---|
-| 1 | Section A plate | Recovery-stage plate node with 100 kΩ plate load to D (+410 V); output through 0.003 µF to Reverb control | Factory schematic stage topology + standard 7025 basing |
-| 2 | Section A grid | Reverb tank return through 220 kΩ grid-feed resistor | Factory schematic stage topology + standard basing |
-| 3 | Section A cathode | Shared cathode node E with 820 Ω / 25 µF network | Factory schematic/layout node marking + standard basing |
-| 6 | Section B plate | Wet/dry mix-driver plate node with 100 kΩ plate load to D (+410 V); output through 0.1 µF to tremolo/intensity/mixer path | Factory schematic stage topology + standard basing |
-| 7 | Section B grid | Mix node: dry Vibrato feed via 3.3 MΩ in parallel with 10 pF, and wet Reverb-control return via 470 kΩ; 220 kΩ grid reference | Factory schematic stage topology + standard basing |
-| 8 | Section B cathode | Same shared cathode node E as pin 3; 820 Ω / 25 µF network | Factory schematic/layout node marking + standard basing |
+| 1 | Triode unit 2 plate | Recovery-stage plate node with 100 kΩ plate load to D (+410 V); output through 0.003 µF to Reverb control | Factory schematic stage topology + standard 7025 basing |
+| 2 | Triode unit 2 grid | Reverb tank return through 220 kΩ grid-feed resistor | Factory schematic stage topology + standard basing |
+| 3 | Triode unit 2 cathode | Shared cathode node E with 820 Ω / 25 µF network | Factory schematic/layout node marking + standard basing |
+| 6 | Triode unit 1 plate | Wet/dry mix-driver plate node with 100 kΩ plate load to D (+410 V); output through 0.1 µF to tremolo/intensity/mixer path | Factory schematic stage topology + standard basing |
+| 7 | Triode unit 1 grid | Mix node: dry Vibrato feed via 3.3 MΩ in parallel with 10 pF, and wet Reverb-control return via 470 kΩ; 220 kΩ grid reference | Factory schematic stage topology + standard basing |
+| 8 | Triode unit 1 cathode | Same shared cathode node E as pin 3; 820 Ω / 25 µF network | Factory schematic/layout node marking + standard basing |
 | 4 and 5 | Heater | Strapped together to one 6.3 VAC heater leg | Standard basing |
 | 9 | Heater | Other 6.3 VAC heater leg | Standard basing |
 
@@ -44,12 +44,12 @@ Pins 3 and 8 share node E; they are not independent cathode-bias networks. The 4
 
 | Socket pin | Electrode | Factory circuit connection | Evidence |
 |---|---|---|---|
-| 1 | Section A plate | Oscillator plate node; 220 kΩ plate-load branch from B (+458 V) | Factory schematic oscillator topology + standard 12AX7 basing |
-| 2 | Section A grid | Phase-shift oscillator feedback node; connected into the factory 0.02 µF / 0.01 µF timing network and 1 MΩ reference network | Factory schematic oscillator topology + standard basing |
-| 3 | Section A cathode | Oscillator cathode network including 2.7 kΩ and bypass/timing components shown on C-FD sheet | Factory schematic oscillator topology + standard basing |
-| 6 | Section B plate | Optocoupler lamp-driver plate/output node; 100 kΩ feed from B (+458 V) | Factory schematic lamp-driver topology + standard basing |
-| 7 | Section B grid | Oscillator-derived lamp-driver control node | Factory schematic topology + standard basing |
-| 8 | Section B cathode | Lamp-driver cathode network; 10 MΩ bleeder path shown in factory circuit | Factory schematic topology + standard basing |
+| 1 | Triode unit 2 plate | Oscillator plate node; 220 kΩ plate-load branch from B (+458 V) | Factory schematic oscillator topology + standard 12AX7 basing |
+| 2 | Triode unit 2 grid | Phase-shift oscillator feedback node; connected into the factory 0.02 µF / 0.01 µF timing network and 1 MΩ reference network | Factory schematic oscillator topology + standard basing |
+| 3 | Triode unit 2 cathode | Oscillator cathode network including 2.7 kΩ and bypass/timing components shown on C-FD sheet | Factory schematic oscillator topology + standard basing |
+| 6 | Triode unit 1 plate | Optocoupler lamp-driver plate/output node; 100 kΩ feed from B (+458 V) | Factory schematic lamp-driver topology + standard basing |
+| 7 | Triode unit 1 grid | Oscillator-derived lamp-driver control node | Factory schematic topology + standard basing |
+| 8 | Triode unit 1 cathode | Lamp-driver cathode network; 10 MΩ bleeder path shown in factory circuit | Factory schematic topology + standard basing |
 | 4 and 5 | Heater | Strapped together to one 6.3 VAC heater leg | Standard basing |
 | 9 | Heater | Other 6.3 VAC heater leg | Standard basing |
 
@@ -91,3 +91,11 @@ A jack with only tip and sleeve and no drawn switched contact is represented wit
 
 - Factory AB763 C-FD schematic: https://el34world.com/charts/Schematics/Files/Fender/Fender_twin_reverb_ab763.pdf
 - Matching factory AB763 C-FD layout: https://el34world.com/charts/Schematics/Files/Fender/Fender_twin_reverb_ab763_layout.pdf
+
+
+## 9. Manufacturer basing references
+
+- RCA 12AT7 data sheet (manufacturer basing: pins 1–3 = unit 2; pins 6–8 = unit 1; heater 4/5/9): https://frank.pocnet.net/sheets/049/1/12AT7.pdf
+- 12AX7/7025 ECC83S data sheet (NOVAL pin configuration and heater centre tap): https://audio.parts/wp-content/uploads/2025/11/ecc83s.pdf
+
+The two manufacturer pin diagrams agree on the numbered electrode arrangement used above. The factory C-FD drawings remain authoritative for which socket electrode is connected to which circuit node.
