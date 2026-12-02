@@ -682,3 +682,23 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 5. Reconcile NFB measurement convention and stability using a verified Middlebrook fixture before closing the integrated loop.
 6. Run the complete-circuit DC/AC/transient sequence only after the schematic/netlist transcription is complete.
 7. Preserve each source revision, raw log and restore checkpoint in this repository.
+
+
+---
+
+## R1.27 — external jack and footswitch interface checkpoint (2026-12-02)
+
+**Trace note:** [AB763_CFD_JACK_CONTACT_CLOSURE_R1.27.md](../sources/AB763_CFD_JACK_CONTACT_CLOSURE_R1.27.md)  
+**Commit:** 37a223a4af3bd2bb54c2efb06828aa66eb9e70d3
+
+- Re-inspected the factory C-FD electrical schematic and matching chassis layout as source images.
+- Closed the signal-level functions of all four instrument inputs, Vibrato pedal, Reverb pedal, tank send/return and main/external speaker connectors.
+- Preserved the two HIGH/LOW input networks and the 1 MΩ Input 1 leaks at the jack-side nodes before the 68 kΩ resistors.
+- Recorded the footswitch functions as external switch states, not as omitted effect blocks.
+- Recorded SPKR and EXT SPKR as separate connectors on the shared output-secondary network; total speaker loading must be solved as a combined load.
+- Not claimed closed: physical jack lug numbers, manufacturer jack part numbers, and any internal normalled-contact truth table not explicitly specified by the factory drawings. Those remain OPEN rather than being guessed.
+- Complete tube pin-to-net transcription: INCOMPLETE.
+- Complete connected factory netlist: NOT ASSEMBLED.
+- Full-reference ngspice validation: NOT RUN.
+
+**Next work order:** continue primary-source terminal closure beyond the jack functions: exact tube socket and control-pot terminals, transformer winding terminals/polarities, and supply endpoints. Do not start a complete SPICE deck while those unresolved connections would require invented nodes.
