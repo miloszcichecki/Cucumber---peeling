@@ -12,11 +12,11 @@ TMB-RS,Vibrato tone stack,Slope resistor,100 kOhm,TMB source impedance,first tri
 TMB-CT,Vibrato tone stack,Treble capacitor,250 pF,treble branch,plate-side TMB node,treble pot network,high,value transcribed,Exact pot endpoint and wiring pending
 TMB-CB,Vibrato tone stack,Bass capacitor,100 nF,bass branch,TMB network,bass pot network,high,value transcribed,Exact pot endpoint and wiring pending
 TMB-CM,Vibrato tone stack,Middle capacitor,47 nF,middle branch,TMB network,middle pot network,high,value transcribed,Exact pot endpoint and wiring pending
-TMB-PB,Vibrato tone stack,Bass potentiometer,250 kOhm-A,bass control,bass branch,ground/wiper output,high,value transcribed,Electrical CW/wiper/CCW endpoints pending
-TMB-PM,Vibrato tone stack,Middle potentiometer,10 kOhm-A,middle control,middle branch,ground/wiper output,high,value transcribed,Electrical CW/wiper/CCW endpoints pending
-TMB-PT,Vibrato tone stack,Treble potentiometer,250 kOhm-A,treble control,treble branch,ground/wiper output,high,value transcribed,Electrical CW/wiper/CCW endpoints pending
-VOL-P,Vibrato volume,Volume potentiometer,1 MOhm-A,volume control,TMB output,second-stage grid network,high,value transcribed,Electrical CW/wiper/CCW endpoints pending
-VOL-CBR,Vibrato volume,Bright capacitor,120 pF,switched high-frequency bypass,volume pot terminal,volume pot wiper,high,value transcribed,Verify exact switched contact and terminal endpoints
+TMB-PB,Vibrato tone stack,Bass potentiometer,250 kOhm-A,bass control as variable resistor,bass-cap branch,mid-cap branch,high,value transcribed; functional role cross-checked,Electrical CW/CCW physical lug assignment and C-FD exact junction still OPEN
+TMB-PM,Vibrato tone stack,Middle potentiometer,10 kOhm-A,middle control as variable lower-stack return,lower tone-stack node,signal ground,high,value transcribed; functional role cross-checked,Physical wiper/end-lug assignment and C-FD exact junction still OPEN
+TMB-PT,Vibrato tone stack,Treble potentiometer,250 kOhm-A,treble control; wiper is tone-stack output,treble capacitor branch,volume-control top via wiper,high,value transcribed; functional role cross-checked,Physical lug numbering and exact C-FD junction still OPEN
+VOL-P,Vibrato volume,Volume potentiometer,1 MOhm-A,volume control,treble-pot wiper to volume top,volume wiper to V2B grid,high,value transcribed; functional role cross-checked,Physical lug numbering and exact C-FD junction still OPEN
+VOL-CBR,Vibrato volume,Bright capacitor,120 pF,switched high-frequency bypass,volume pot top,volume pot wiper,high,value transcribed; functional role cross-checked,Verify exact switch contact and physical lug endpoints from C-FD
 V2B,Vibrato preamp,7025 / 12AX7 triode,Tube section,second gain stage,grid,plate and cathode,high,topology transcribed,Factory boxed cathode node [A] is shared with Normal second stage
 V2B-RP,Vibrato preamp,Plate load,100 kOhm,plate load,B+ D rail,second triode plate,high,value transcribed,Exact rail node label pending pin-level trace
 NODE-A,Vibrato preamp,Shared cathode node [A],820 Ohm parallel 25 uF,cathode bias and bypass,Normal second-stage cathode,Vibrato second-stage cathode,high,value transcribed,Electrical contribution of excluded Normal triode remains an explicit scope issue
