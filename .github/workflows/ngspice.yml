@@ -1,4 +1,4 @@
-name: AB763 ngspice validation
+name: AB763 R0.5 canonical ngspice validation
 
 on:
   push:
@@ -35,8 +35,8 @@ jobs:
           set -uo pipefail
           mkdir -p artifacts/ngspice-logs
           decks=(
-            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.4_NORMAL.cir"
-            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.4_VIBRATO.cir"
+            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.5_NORMAL.cir"
+            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.5_VIBRATO.cir"
             "tests/AB763_NFB_RETURN_RATIO_R0.5.cir"
             "tests/AB763_NFB_RETURN_RATIO_REVERSED_R0.5.cir"
             "tests/AB763_TR3_125A29A_OPEN_RATIO_R0.5.cir"
