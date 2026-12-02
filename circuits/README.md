@@ -3,9 +3,8 @@
 Store source-backed schematic transcriptions and complete SPICE decks here.
 
 Suggested structure:
-- `reference/` — original AB763 Vibrato-channel complete tube reference
-  - `AB763_PI_OUTPUT_PIN_TRACE_WORKSHEET_R0.1.md` — V4B reverb-return loading and PI/output-stage trace checklist
-- `candidates/` — separately versioned transformer/load or component alternatives
-- `replacements/` — post-reference-freeze block replacement studies
+- `reference/` — complete original Fender Twin Reverb AB763 factory reference: both channels, reverb/tank, tremolo/optical modulation, shared stages, PSU, PI, four-tube output stage, OT, speaker/cabinet load and NFB.
+- `candidates/` — separately versioned transformer, speaker/tank model or component alternatives.
+- `replacements/` — post-reference-freeze block removal and semiconductor replacement studies.
 
-Do not put unvalidated fragments in the reference folder without clearly marking them. Preserve the original topology and keep baseline decks immutable after a validation checkpoint.
+Do not put unvalidated fragments in the canonical reference folder without clearly marking them. Diagnostic fixtures, reduced models and product-scope variants must remain separate from the complete factory reference. Preserve validated baseline decks immutably.
