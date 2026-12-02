@@ -22,9 +22,10 @@ V2B-RP,Vibrato preamp,Plate load,100 kOhm,plate load,B+ D rail,second triode pla
 NODE-A,Vibrato preamp,Shared cathode node [A],820 Ohm parallel 25 uF,cathode bias and bypass,Normal second-stage cathode,Vibrato second-stage cathode,high,value transcribed,Electrical contribution of excluded Normal triode remains an explicit scope issue
 V2B-CC,Vibrato preamp,Dry coupling capacitor,20 nF,AC coupling,second triode plate,dry signal node,high,value transcribed,Exact endpoints to verify
 DRY-RSEND,Excluded reverb branch,Reverb send capacitor,500 pF,branch loading from dry node,dry signal node,reverb driver input,high,value transcribed,Branch omitted by project scope; quantify whether its removal materially changes dry-node load
-DRY-RSER,Dry mix-driver input,Series path resistor,3.3 MOhm,dry signal feed,dry signal node,mix-driver grid node,high,value transcribed,10 pF capacitor is in parallel with this resistor
-DRY-CSER,Dry mix-driver input,Parallel compensation capacitor,10 pF,high-frequency bypass,dry signal node,mix-driver grid node,high,value transcribed,Parallel with 3.3M resistor
-DRY-RGL,Dry mix-driver input,Grid leak,220 kOhm,grid DC return,mix-driver grid node,ground,high,value transcribed,Confirm exact ground reference in C-FD drawing
+DRY-RSER,Dry mix-driver input,Series path resistor,3.3 MOhm,dry signal feed,dry signal node,V4B grid node,high,value cross-checked,10 pF capacitor is in parallel with this resistor
+DRY-CSER,Dry mix-driver input,Parallel compensation capacitor,10 pF,high-frequency bypass,dry signal node,V4B grid node,high,value cross-checked,Parallel with 3.3 MOhm dry-feed resistor
+DRY-RREV,Dry mix-driver input,Reverb-return feed resistor,470 kOhm,excluded reverb signal feed and retained grid-node loading,reverb-recovery output coupling network,V4B grid node,medium,value cross-checked; exact source-side coupling endpoint OPEN,Do not forget this branch when comparing factory full-circuit loading with dry-only scope
+DRY-RGL,Dry mix-driver input,Grid leak,220 kOhm,grid DC return,V4B grid node,ground,high,value cross-checked,Confirm exact C-FD ground symbol/junction and retain as grid-node loading
 MIX-V4B,Dry mix-driver,V4B half-7025 / 12AX7 triode,Tube section,dry-path gain/mix driver,grid,plate and cathode,high,topology transcribed,Retained because it carries dry signal; not the reverb module itself
 NODE-E,Dry mix-driver,Shared cathode node [E],820 Ohm parallel 25 uF,cathode bias and bypass,reverb recovery cathode,mix-driver cathode,high,value transcribed,Reverb recovery triode is excluded; retained stage bias/current must be resolved
 MIX-RP,Dry mix-driver,Plate load,100 kOhm,plate load,B+ D rail,mix-driver plate,medium,value cross-check,Confirm exact endpoint and supply node on C-FD drawing
