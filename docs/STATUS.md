@@ -1,3 +1,24 @@
+# Scope correction — 2026-12-02
+
+**Current governing scope:** the complete original Fender Twin Reverb AB763 factory reference, including both Normal and Vibrato channels, complete spring reverb/tank interface, tremolo/optical modulation, original PSU, shared tube stages, PI, four 6L6GC output stage, OT, global NFB and frequency-dependent factory speaker/cabinet load.
+
+This supersedes all earlier status bullets and next-action items below that describe a Vibrato-only/dry-only reference or list Normal, reverb or tremolo as exclusions. Those records remain historical evidence of the earlier, now superseded scope and must not be used as current acceptance criteria.
+
+**Current repository checkpoint:** `1cdac69e4e03c5fac57ab37feeb6dc2cd6c09a50` on `main`. The complete-reference scope is documented in `docs/FULL_FACTORY_REFERENCE_SCOPE_DECISION_R0.1.md`, `docs/PROJECT_BRIEF.md`, `docs/DECISIONS.md` and the root README.
+
+**Current engineering state:** scope/documentation corrected; circuit transcription and complete connected netlist are NOT COMPLETE; full-reference SPICE validation is NOT RUN. The existing first-pass Vibrato dry-path, shared-node and PI/output worksheets are partial source-tracing artifacts only, not a complete factory reference.
+
+**Immediate work order:**
+1. Reconcile all existing maps/registers with the complete scope and mark prior dry-only documents as partial/historical.
+2. Trace the Normal channel and both input systems pin-to-pin from factory C-FD schematic/layout.
+3. Trace full reverb send/driver/TR4/tank/recovery/return/mix circuit and all interactions with V4 and shared cathode node [E].
+4. Trace complete tremolo oscillator, roach/LDR, intensity control and signal-path loading.
+5. Complete exact socket pin-to-net transcription for all tube stages, power stage, heaters, fixed bias, transformers, grounding and switching.
+6. Establish factory speaker model/configuration from primary/credible sources; build frequency-dependent driver/cabinet model and keep 4-ohm resistor only as a diagnostic fixture.
+7. Assemble complete connected netlist, validate model provenance, then run DC/AC/transient/NFB/load and tolerance test matrix.
+
+---
+
 # Project status
 
 **Last updated:** 2026-12-02  
