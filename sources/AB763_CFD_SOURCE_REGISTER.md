@@ -11,6 +11,7 @@
 - Confirmed identity: Twin Reverb-Amp AB763; four 6L6GC output tubes; 12AT7/12AX7/7025 tube stages; output transformer and speaker system; factory reverb and optical vibrato branches.
 - Printed drawing notes: voltages measured to ground with electronic voltmeter; values ±20%; resistors 1/2 W, 10% unless noted; capacitors at least 400 V unless noted.
 - Use: governing authority for circuit topology, component values and factory connection endpoints.
+- Detailed extracted factory page identifies the HT winding as 340 VAC + 340 VAC, rails around +460 V / +458 V / +410 V and a −52 V bias reference. It visibly labels three 70-350 capacitor values and two 220 kΩ / 1 W resistors in the supply section; exact topology and diode count remain subject to visual node tracing.
 - Status: registered; detailed pin-to-pin transcription remains in progress.
 
 ### S-002 — Matching Fender factory Twin Reverb AB763 layout
@@ -79,3 +80,11 @@
 5. SPICE models as computational approximations, never as authority over the source circuit.
 
 When sources disagree, preserve the conflict in the source register and resolve it before schematic freeze. Never silently import values from a Deluxe Reverb, Vibroverb or another AB763-family amplifier.
+
+
+### S-004 — Independent searchable copy of the Fender C-FD drawing
+
+- URL: https://www.opweb.de/pdf/fender--165-schematics--schematics--ID16065.pdf#page=151
+- Relevant PDF page: 151, section headed “FENDER TWIN REVERB AB763” and C-FD.
+- Use: searchable text cross-check of the factory schematic page, including the 340 VAC + 340 VAC HT secondary, +460 V/+458 V/+410 V rails, −52 V bias reference, 70-350 capacitor labels, two 220 kΩ / 1 W resistors, four 6L6GC tubes, 12AT7 PI and 4 Ω total speaker load.
+- Status: secondary hosted scan/transcription aid; the Fender C-FD drawing remains governing. Text extraction is not sufficient to resolve every connection; verify node endpoints from the schematic image.
