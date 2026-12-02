@@ -277,7 +277,7 @@ C_SPK2_MOT SPK2B OUT_RETURN 15.7u
 set noaskquit
 set filetype=ascii
 op
-ac dec 60 10 10meg
+ac dec 60 1 10meg
 let RETURN_MAG = mag(v(OUT_HOT))
 let RETURN_PHASE = phase(v(OUT_HOT))
 wrdata artifacts/AB763_NFB_RETURN_RATIO_R0.1.dat frequency RETURN_MAG RETURN_PHASE
