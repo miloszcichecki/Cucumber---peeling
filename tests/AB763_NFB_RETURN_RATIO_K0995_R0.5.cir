@@ -1,4 +1,4 @@
-* Fender Twin Reverb AB763 C-FD — AB763 NFB Middlebrook return-ratio injection test R0.5 K=0.995
+* Fender Twin Reverb AB763 C-FD — AB763 NFB Middlebrook return-ratio injection test R0.5 coupling 0.995
 * Authority: factory C-FD schematic + matching C-FD layout.
 * Supplemental: CC0 tube models in ../models, RCA tube basing, bounded tank/OT/speaker surrogates.
 * This deck is the complete small-signal/audio topology. DC supply rails are held
