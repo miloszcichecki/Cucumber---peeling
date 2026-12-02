@@ -4,8 +4,8 @@ on:
   push:
     paths:
       - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.4_*.cir"
-      - "tests/AB763_NFB_RETURN_RATIO_R0.3.cir"
-      - "tests/AB763_NFB_RETURN_RATIO_REVERSED_R0.3.cir"
+      - "tests/AB763_NFB_RETURN_RATIO_R0.4.cir"
+      - "tests/AB763_NFB_RETURN_RATIO_REVERSED_R0.4.cir"
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,8 +33,8 @@ jobs:
           decks=(
             "circuits/AB763_FACTORY_REFERENCE_FULL_R0.4_NORMAL.cir"
             "circuits/AB763_FACTORY_REFERENCE_FULL_R0.4_VIBRATO.cir"
-            "tests/AB763_NFB_RETURN_RATIO_R0.3.cir"
-            "tests/AB763_NFB_RETURN_RATIO_REVERSED_R0.3.cir"
+            "tests/AB763_NFB_RETURN_RATIO_R0.4.cir"
+            "tests/AB763_NFB_RETURN_RATIO_REVERSED_R0.4.cir"
           )
           missing=0
           for deck in "${decks[@]}"; do
