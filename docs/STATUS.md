@@ -4,8 +4,7 @@
 
 Earlier Vibrato-only/dry-only maps and their associated action lists are historical partial-work records. They are not the current project scope or acceptance criteria.
 
-**Latest verified scope baseline before this status update:** `320a8194b05dd93907d8316d49f11250529fd2dc`.  
-**Speaker-load decision/model note:** `circuits/reference/AB763_SPEAKER_SYSTEM_SOURCE_REVIEW_R0.1.md`, updated in commit `4989e4704351bc4cd41255894d4a61d912282139`. The branch head will advance again with this status update.
+**Recent verified commits:** scope baseline `320a8194b05dd93907d8316d49f11250529fd2dc`; speaker-load model `4989e4704351bc4cd41255894d4a61d912282139`; partial-worksheet scope labels `13ffc3679ee451fbe14a68b32d3df2dacfc1700d`, `7b87cfa2a5a655c0fbbb66506d33693d4ffce861`, `4a1c00040ed6f16ab1c276d812e97e9aace2ef2c`.
 
 **Current engineering state:** the complete connected netlist is NOT COMPLETE and full-reference SPICE validation is NOT RUN. The speaker subsystem now has an accepted provisional baseline: two 12-inch nominal 8-ohm drivers in parallel, nominal 4-ohm system load, with a frequency-dependent C12N-class proxy. This is a practical reference surrogate, not a claim of exact vintage Jensen/Oxford/JBL equivalence.
 
