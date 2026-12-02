@@ -702,3 +702,11 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - Full-reference ngspice validation: NOT RUN.
 
 **Next work order:** continue primary-source terminal closure beyond the jack functions: exact tube socket and control-pot terminals, transformer winding terminals/polarities, and supply endpoints. Do not start a complete SPICE deck while those unresolved connections would require invented nodes.
+
+
+### R1.27 source-check correction
+
+- Corrected the Vibrato pedal switch polarity: **closed to ground = oscillator enabled; open = oscillator stopped** (the 2.2 MΩ path pulls the oscillator grid negative when the pedal circuit is open).
+- Expanded the four input-jack contact states: an unplugged jack's normal contact grounds its own tip; plugging in opens that short. This preserves the distinct HIGH/LOW loading and −6 dB Input 2 behavior.
+- The explicit state interpretation is cross-checked against the independent AB763 analysis: https://bench.swellamps.com/preamp-reverb-twin/ (input-jack explanation and footswitch-line explanation). The factory C-FD drawing remains the governing source for the circuit.
+- Correction commit: ed72a6df077b4dd941be150e6e3bed30869e5d2d.
