@@ -710,3 +710,19 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - Expanded the four input-jack contact states: an unplugged jack's normal contact grounds its own tip; plugging in opens that short. This preserves the distinct HIGH/LOW loading and −6 dB Input 2 behavior.
 - The explicit state interpretation is cross-checked against the independent AB763 analysis: https://bench.swellamps.com/preamp-reverb-twin/ (input-jack explanation and footswitch-line explanation). The factory C-FD drawing remains the governing source for the circuit.
 - Correction commit: ed72a6df077b4dd941be150e6e3bed30869e5d2d.
+
+
+---
+
+## R1.28 — control potentiometer terminal ledger (2026-12-02)
+
+**Trace note:** [AB763_CFD_CONTROL_POT_TERMINAL_LEDGER_R1.28.md](../sources/AB763_CFD_CONTROL_POT_TERMINAL_LEDGER_R1.28.md)  
+**Commit:** 74b1db0294c66b5a65919f531c411dc524e917df
+
+- Recorded functional lug assignments for both channels' Bass, Middle, Treble and Volume pots, plus Reverb, Intensity and Speed.
+- Captured Bass and Middle wiper-to-high-end straps, Treble-wiper stack output, Volume-wiper grid feed, switched 120 pF Bright capacitor, Reverb wiper-to-470 kΩ feed, Intensity/LDR shunt and Speed rheostat strap.
+- Bias balance function recorded separately; physical lug orientation and bias polarity remain open under the bias audit.
+- This is terminal-function closure, not a physical PCB footprint release: manufacturer-specific pot orientation and Bright-switch lug numbering still require selected-part drawings.
+- Full socket pin-to-net transcription: **INCOMPLETE**.
+- Complete connected factory netlist: **NOT ASSEMBLED**.
+- Full-reference ngspice validation: **NOT RUN**.
