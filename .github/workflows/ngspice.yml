@@ -1,0 +1,69 @@
+name: AB763 ngspice validation
+
+on:
+  push:
+    paths:
+      - "circuits/**/*.cir"
+      - "tests/**/*.cir"
+      - "models/**/*.lib"
+      - ".github/workflows/ngspice.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ngspice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+
+      - name: Discover and execute SPICE decks
+        id: run-decks
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p artifacts/ngspice-logs
+          mapfile -d '' decks < <(find circuits tests -type f -name '*.cir' -print0 2>/dev/null || true)
+          if [ "${#decks[@]}" -eq 0 ]; then
+            echo "result=blocked" >> "$GITHUB_OUTPUT"
+            echo "BLOCKED: no .cir decks exist yet. The full factory netlist has not been assembled."
+            printf '%s\n' "BLOCKED: no .cir decks exist; no simulation was run." > artifacts/ngspice-logs/STATUS.txt
+            exit 0
+          fi
+
+          failures=0
+          for deck in "${decks[@]}"; do
+            name=$(basename "$deck" .cir)
+            log="artifacts/ngspice-logs/${name}.log"
+            echo "=== Running $deck ==="
+            if ngspice -b "$deck" >"$log" 2>&1; then
+              echo "PASS: ngspice process completed for $deck"
+            else
+              rc=$?
+              echo "FAIL: ngspice returned $rc for $deck"
+              failures=$((failures + 1))
+            fi
+          done
+
+          if [ "$failures" -gt 0 ]; then
+            echo "result=fail" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+          echo "result=executed" >> "$GITHUB_OUTPUT"
+
+      - name: Upload raw ngspice logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-ngspice-logs
+          path: artifacts/ngspice-logs/
+          if-no-files-found: warn
