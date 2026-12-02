@@ -1,3 +1,42 @@
+# R1.20 continuation checkpoint — 2026-12-02
+
+**Current branch:** `main`  
+**R1.20 tremolo/mixer trace commit:** `2cefa90b6b0b2619f73c547a21698d1974512b60`  
+**Tremolo/mixer trace:** [AB763_CFD_TREMOLO_MIX_TRACE_R1.20.md](../sources/AB763_CFD_TREMOLO_MIX_TRACE_R1.20.md)  
+**Previous reverb trace:** [AB763_CFD_REVERB_TRACE_R1.19.md](../sources/AB763_CFD_REVERB_TRACE_R1.19.md)
+
+## R1.20 work completed
+
+- Traced V5A 12AX7 phase-shift oscillator and V5B optocoupler lamp driver.
+- Recorded the 3 MΩ-RA Speed and 50 kΩ-RA Intensity controls, oscillator 220 kΩ / 2.7 kΩ / 0.02 µF / 0.01 µF / 1 MΩ / 2.2 MΩ network and 100 kΩ / 10 MΩ lamp-driver elements.
+- Allocated V5 supply to node B (+458 V), not preamp node D.
+- Located the optocoupler LDR as a shunt from the Intensity wiper to ground.
+- Confirmed the tremolo modulates the Vibrato mix branch only; Normal enters the common mixer independently.
+- Recorded the final channel mixer: two 220 kΩ branches meet and feed V6 through 0.001 µF.
+- Marked roach lamp/LDR dynamic parameters and footswitch terminal mapping as open; no nonlinear SPICE result claimed.
+
+## Current acceptance state
+
+- Normal/Vibrato preamp: **SOURCE-TRACE PASS** at component/value/function level.
+- Reverb send/driver/tank/recovery/mix: **SOURCE-TRACE PASS** at block/value level.
+- Tremolo oscillator/LDR/Intensity/mixer topology: **SOURCE-TRACE PASS** at block/value level.
+- B+ rails: **SOURCE-TRACE PASS** at node level (+460 V, B +458 V, C +450 V, D +410 V).
+- PI/NFB and output-stage topology: **SOURCE-TRACE PASS** at block/value level; physical socket/transformer terminal mapping remains open.
+- Heater and fixed-bias terminal maps: **INCOMPLETE**.
+- Complete connected factory netlist: **NOT ASSEMBLED**.
+- Complete-reference SPICE validation: **NOT RUN**.
+
+## Immediate next work
+
+1. Build the ten-socket pin-to-net matrix for V1–V10, including each heater pin, plate, grid, cathode, screen and unused socket lug.
+2. Close physical V7–V10 plate-to-TR3 primary-half pairing and V6 output coupling phase assignments.
+3. Close the exact V6 PI tail/NFB junction and secondary polarity.
+4. Close fixed-bias and heater winding/pin connectivity.
+5. Assemble the full factory connected netlist and resolve all external interfaces (jacks, reverb tank, pedals, speakers).
+6. Run DC, AC, transient, output/load, NFB stability and vintage tolerance tests in ngspice; preserve netlists and raw logs. Do not mark any test PASS before a reproducible run.
+
+---
+
 # R1.19 continuation checkpoint — 2026-12-02
 
 **Current branch:** `main`  
