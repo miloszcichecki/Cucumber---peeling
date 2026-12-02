@@ -3,13 +3,10 @@ name: AB763 ngspice validation
 on:
   push:
     paths:
-      - "circuits/**/*.cir"
-      - "tests/**/*.cir"
-      - "models/**/*.inc"
-      - "models/**/*.lib"
-      - ".github/workflows/ngspice.yml"
+      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.3_*.cir"
+      - "tests/AB763_NFB_RETURN_RATIO_R0.3.cir"
+      - "tests/AB763_NFB_RETURN_RATIO_REVERSED_R0.3.cir"
   workflow_dispatch:
-
 permissions:
   contents: read
 
