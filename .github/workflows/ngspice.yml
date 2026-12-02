@@ -6,6 +6,8 @@ on:
       - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.4_*.cir"
       - "tests/AB763_NFB_RETURN_RATIO_R0.4.cir"
       - "tests/AB763_NFB_RETURN_RATIO_REVERSED_R0.4.cir"
+      - "tests/AB763_NFB_RETURN_RATIO_K0995_R0.5.cir"
+      - "tests/AB763_NFB_RETURN_RATIO_K0990_R0.6.cir"
   workflow_dispatch:
 permissions:
   contents: read
@@ -35,6 +37,8 @@ jobs:
             "circuits/AB763_FACTORY_REFERENCE_FULL_R0.4_VIBRATO.cir"
             "tests/AB763_NFB_RETURN_RATIO_R0.4.cir"
             "tests/AB763_NFB_RETURN_RATIO_REVERSED_R0.4.cir"
+            "tests/AB763_NFB_RETURN_RATIO_K0995_R0.5.cir"
+            "tests/AB763_NFB_RETURN_RATIO_K0990_R0.6.cir"
           )
           missing=0
           for deck in "${decks[@]}"; do
