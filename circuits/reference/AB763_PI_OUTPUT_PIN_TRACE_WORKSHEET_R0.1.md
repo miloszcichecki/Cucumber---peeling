@@ -1,3 +1,5 @@
+> **Scope/status notice (2026-12-02): PARTIAL PI/OUTPUT PIN-TRACE WORKSHEET — NOT A FROZEN NETLIST.** This document records provisional functional topology and unresolved physical endpoints. It does not replace complete pin-to-net tracing of the factory PI, bias, four output tubes, OT, NFB, heater and speaker systems.
+
 # AB763 PI and output-stage pin-trace worksheet R0.1
 
 **Status:** source cross-check worksheet; not a frozen primary-source netlist. Factory C-FD remains authoritative. Independent Twin transcriptions are used only to detect omissions and suggest what must be verified.
