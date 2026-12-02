@@ -28,13 +28,13 @@ The canonical amplifier reference must include the factory two-speaker cabinet l
 
 The C-FD drawing establishes a two-speaker interface but does not identify the fitted speaker manufacturer/model or provide impedance-vs-frequency curves. Period Twin Reverb examples are reported with different speaker families: Jensen C12N and Oxford 12T6 as common configurations, with JBL D120F as a factory option. Therefore no single driver model is claimed as universal for every AB763 C-FD production unit.
 
-Engineering representation:
-- model two individual 12-inch drivers;
-- use a documented impedance-vs-frequency model for each driver, including resonance peak and inductive rise;
-- connect them in the factory cabinet topology;
-- retain nominal combined load of 4 Ω as the reference check;
-- retain the EXT SPKR jack and its switching/parallel behaviour in the interface model;
-- keep driver make/model as a selectable production configuration until the target cabinet's original speaker labels/part numbers are established.
+Engineering representation implemented in R0.4:
+- two individual 8 Ω Jensen C12N reference proxies in parallel, nominal 4 Ω combined;
+- each driver uses Re=6.05 Ω and Le=0.9 mH;
+- published 8 Ω C12N parameters: Fs=113 Hz, Mms=29.9 g, Cms=66 µm/N, Bl=10.46 Tm, Qms=7.52, Qes=1.18, Qts=1.02 and R_ES=42.5 Ω;
+- equivalent electrical motional branch is a parallel RLC after Re+Le: Rmot=42.5 Ω (published R_ES), Lmot=Bl²·Cms=7.221 mH, Cmot=Mms/Bl²=273.28 µF;
+- Qms/Qes cross-check gives Rmot≈38.8 Ω; retain 38.8–42.5 Ω as a model corner;
+- this is a documented candidate speaker proxy, not a claim that every C-FD Twin left the factory with Jensen C12N drivers. Oxford/JBL variants remain production options.
 
 For a nominal 4 Ω pair of identical drivers in parallel, each individual driver is nominally 8 Ω. This is a load-model inference from the combined 4 Ω interface, not a factory speaker part-number claim.
 
@@ -48,7 +48,7 @@ The schematic/layout establish the presence and function of SPKR and EXT SPKR. T
 
 must be traced from the jack symbols and layout contacts before freezing the complete SPICE interface. Do not model the external jack as a permanently parallel third speaker without checking its normalled contact arrangement.
 
-The TR3 secondary hot → speaker output hot/tip and secondary common → return/chassis remain the working cross-source candidate. The NFB 820 Ω source is tied to the speaker-output hot candidate. The transformer winding dot/polarity remains OPEN.
+The TR3 secondary hot → speaker output hot/tip and secondary common → return/chassis are the functional model connections. Factory TR3 polarity dots and the PI phase assignment are traced in R1.34; R0.3 return-ratio comparison confirms the factory-dot convention has the negative-feedback sign. Quantitative stability remains model-dependent and currently fails the conservative margin criterion.
 
 ## 4. Transformer-model boundary
 
@@ -76,18 +76,22 @@ Until sourced or measured, parameterize these as explicit ranges and mark the or
 | Internal and EXT SPKR jacks | Both shown in layout and schematic | FACTORY SOURCE-TRACE |
 | Individual driver impedance | Nominal 8 Ω each if equal parallel pair | INFERRED FROM 4 Ω TOTAL; confirm driver configuration |
 | Original speaker manufacturer/model | Not identified on C-FD drawing | OPEN / PRODUCTION VARIANT |
-| Driver impedance curves | Not supplied by factory schematic/layout | OPEN MODEL DATA |
-| EXT SPKR normalled-contact truth table | Not yet terminal-traced | OPEN |
-| TR3 winding data and polarity | Not available from factory drawing | OPEN |
-| Frequency-dependent two-driver cabinet model | Not yet implemented | NOT BUILT |
+| Original factory driver identity | Not identified on C-FD drawing | OPEN / PRODUCTION VARIANT |
+| Jensen C12N 8 Ω impedance model | Datasheet-derived Re/Le and parallel motional RLC | IMPLEMENTED R0.4 CANDIDATE |
+| Other Oxford/JBL driver variants | Not yet parameterized | OPEN MODEL DATA |
+| EXT SPKR normalled-contact truth table | Functional terminal roles traced; exact contact switching still to close | PARTIAL / OPEN |
+| TR3 winding DCR/leakage/capacitance | Not supplied by factory drawing | OPEN MODEL DATA |
+| TR3 winding polarity | Factory dots and PI phase assignment traced; ngspice sign comparison run | CLOSED SIGN / OPEN PARASITICS |
+| Frequency-dependent two-driver cabinet load | Two C12N proxies in parallel, nominal 4 Ω | IMPLEMENTED R0.4 CANDIDATE |
 
 ## 6. Acceptance state
 
 - Factory speaker interface and two-driver load representation: **SOURCE-TRACE PASS**.
 - Nominal 4 Ω output: **CORROBORATED**.
-- Individual speaker identity and impedance curves: **OPEN**.
-- Speaker/EXT SPKR jack switched-contact map: **OPEN**.
-- Original TR3 electrical model and absolute winding polarity: **OPEN**.
-- Complete frequency-dependent cabinet load: **NOT BUILT**.
+- Original factory speaker identity: **OPEN / PRODUCTION VARIANT**; Jensen C12N 8 Ω is the documented R0.4 reference proxy.
+- Candidate frequency-dependent two-driver cabinet load: **IMPLEMENTED R0.4**; other production variants remain OPEN.
+- Speaker/EXT SPKR jack switched-contact truth table: **PARTIAL / OPEN**.
+- TR3 winding polarity: **CLOSED SIGN** from factory dots and PI phase trace; winding parasitics remain OPEN.
+- Complete frequency-dependent cabinet load: **R0.4 C12N proxy built; original speaker variant still OPEN**.
 - Complete connected factory netlist: **NOT ASSEMBLED**.
 - Full-reference SPICE validation: **NOT RUN**.
