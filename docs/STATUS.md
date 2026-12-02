@@ -1,3 +1,29 @@
+# R1.32 continuation checkpoint — 2026-12-02
+
+**Factory-grounded socket-pin ledger:** [AB763_CFD_SOCKET_PIN_LEDGER_V3_V6_R1.32.md](../sources/AB763_CFD_SOCKET_PIN_LEDGER_V3_V6_R1.32.md)  
+**Ledger commit:** `0a96684b098090ef86e10d47298789c344d5f3b9`
+
+## R1.32 concrete work completed
+
+- Added electrode-to-socket-pin maps for V3 reverb driver, V4 recovery/mix, V5 tremolo/lamp driver and V6 phase inverter.
+- Used the factory C-FD schematic for circuit topology and the matching C-FD layout for physical socket sequence; used standard 12AT7/12AX7/7025 basing data only to assign numbered electrode pins.
+- Explicitly closed the V3 parallel-triode electrode groups: plates 1+6, grids 2+7, cathodes 3+8.
+- Recorded V4 shared cathode node E (pins 3+8), separate recovery and mix triodes, and the distinct 500 pF send versus 470 kΩ wet-return paths.
+- Recorded V5 oscillator and optocoupler-driver sections by triode half, with the LDR remaining an external shunt element.
+- Recast V6 as numbered pin map: pin 6/82 kΩ hot plate, pin 1/100 kΩ cold plate, pin 7 mixer input, pin 2 cold-grid/NFB branch, pins 3+8 joined cathodes.
+- Standardized jack terminal vocabulary as TIP, SLEEVE and NORMAL only where a factory switched contact is drawn; manufacturer lug numbering is not a blocker.
+
+## R1.32 evidence boundaries
+
+- Electrode-to-function pin assignments: FACTORY TOPOLOGY + STANDARD TUBE BASING.
+- Per-socket heater strap and winding-reference endpoints: STILL TO BE TRACED INDIVIDUALLY.
+- Jack terminal truth tables: functional terminal convention fixed; each normal contact still requires direct symbol/layout trace.
+- Absolute OT winding phase and NFB loop sign: topology traced; phase verification remains.
+- Complete connected netlist: NOT ASSEMBLED.
+- Complete-reference SPICE validation: NOT RUN.
+
+---
+
 
 # R1.26 continuation checkpoint — 2026-12-02
 
