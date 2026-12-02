@@ -1,3 +1,38 @@
+# R1.14 continuation checkpoint — 2026-12-02
+
+**Current branch:** `main`  
+**R1.14 PI/NFB trace commit:** `8d73fe63eb15115aa93d71823d5eb18cb18c9280`  
+**PI/NFB trace:** [AB763_CFD_PI_NFB_TRACE_R1.14.md](../sources/AB763_CFD_PI_NFB_TRACE_R1.14.md)  
+**Output stage:** [AB763_CFD_OUTPUT_STAGE_TRACE_R1.13.md](../sources/AB763_CFD_OUTPUT_STAGE_TRACE_R1.13.md)
+
+## R1.14 work completed
+
+- Added V6 12AT7 pin convention and phase-inverter source trace.
+- Captured factory 82 kΩ / 100 kΩ asymmetric plate loads, 470 Ω / 22 kΩ cathode-tail network, 0.001 µF PI input coupling and two 0.1 µF output coupling paths.
+- Captured global NFB path with 820 Ω feedback element and 100 Ω return leg into the PI tail/reference network.
+- Kept exact V6 socket lug endpoints, NFB secondary tap/polarity and V7–V10 phase assignment OPEN pending full pin-to-net tracing.
+- No closed-loop stability or SPICE pass claimed.
+
+## Current acceptance state
+
+- HT, bias and heater: **PARTIAL PASS**; endpoint-level mapping remains open.
+- Four-6L6GC output stage: **SOURCE-TRACE PASS** for core topology and per-tube resistor values; physical socket mapping remains open.
+- V6 PI: **SOURCE-TRACE PASS** for tube identity, pin convention and principal values; exact endpoints remain open.
+- NFB topology: **SOURCE-TRACE PASS** for 820 Ω / 100 Ω return path into PI reference; polarity and stability remain open.
+- Complete tube pin-to-net transcription: **INCOMPLETE**.
+- Complete connected factory netlist: **NOT ASSEMBLED**.
+- Complete-reference SPICE validation: **NOT RUN**.
+
+## Immediate next work
+
+1. Close the exact V6 pin-to-component endpoints and trace the 820 Ω/100 Ω feedback junction to the actual TR3 secondary terminal and speaker ground.
+2. Finish the A/B/C/D supply rail and TR2 choke/filter/dropper connectivity to every tube stage.
+3. Close the fixed-bias winding, diode, filter, adjustment-pot and two phase-group grid-return endpoints.
+4. Map all four physical output sockets to the two PI phases and two TR3 primary halves.
+5. Continue full channel/reverb/tremolo pin-to-net transcription and shared-node closure before producing the full connected netlist.
+
+---
+
 # R1.13 continuation checkpoint — 2026-12-02
 
 **Current branch:** `main`  
