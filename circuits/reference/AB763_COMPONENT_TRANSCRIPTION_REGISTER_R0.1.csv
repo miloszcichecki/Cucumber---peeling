@@ -1,7 +1,9 @@
 record_id,section,source_component_or_node,value_or_type,function,endpoint_a,endpoint_b,confidence,status,notes
-VIN-J1,Vibrato input,Input 1 jack,Factory jack with normalled contact,guitar input,Input tip,signal ground,high,transcribed,Exact switching contacts and pin mapping still to trace
-VIN-R1,Vibrato input,Grid stopper,68 kOhm,input isolation/RF damping,Input tip,first triode grid,high,value transcribed,Exact node placement cross-check against drawing image
-VIN-R2,Vibrato input,Input leak,1 MOhm,input loading,Input 1 tip,ground,high,value transcribed,Factory source transcription places it on jack side of 68k stopper
+VIN-J1,Vibrato input,Input 1 jack,Factory high-input jack with normalled contact,guitar input,Input 1 tip and switch contact,68 kOhm input resistor / normalled ground,high,function cross-checked; physical lug numbers OPEN,Input 1 tip has 1 MOhm leak to ground on jack side of its 68 kOhm resistor
+VIN-R1,Vibrato input,Input 1 grid resistor,68 kOhm,series input/grid resistor,Input 1 tip,V2A grid node,high,value transcribed,Input 1 normalled contact and physical lug numbers still to trace
+VIN-J2,Vibrato input,Input 2 jack,Factory low-input jack with normalled contact,secondary input,Input 2 tip and switch contact,68 kOhm input resistor / normalled ground,high,function cross-checked; physical lug numbers OPEN,Empty-jack contact grounds the tip; exact lug-level net must be traced from C-FD
+VIN-R3,Vibrato input,Input 2 grid resistor,68 kOhm,series input/grid resistor,Input 2 tip,V2A grid node,high,value cross-checked,Forms the second 68 kOhm path in parallel/divider behaviour with Input 1 path depending on jack insertion state
+VIN-R2,Vibrato input,Input leak,1 MOhm,input loading,Input 1 tip,ground,high,value transcribed,Factory source transcription places it on jack side of 68k resistor; Input 1 jack normalling grounds tip when empty
 V2A,Vibrato preamp,7025 / 12AX7 triode,Tube section,first gain stage,grid,plate and cathode,high,topology transcribed,Pin numbers to verify from socket/layout drawing
 V2A-RP,Vibrato preamp,Plate load,100 kOhm,plate load,B+ D rail,first triode plate,high,value transcribed,Exact rail node label pending pin-level trace
 V2A-RK,Vibrato preamp,Cathode resistor,1.5 kOhm,cathode bias,first triode cathode,ground,high,value transcribed,Exact endpoint verify
