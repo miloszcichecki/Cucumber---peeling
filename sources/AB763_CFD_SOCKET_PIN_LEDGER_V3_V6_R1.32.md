@@ -11,7 +11,7 @@ The factory schematic is authoritative for electrical topology and component con
 
 The C-FD layout's physical sequence, read left-to-right after the four 6L6GC output sockets, is: 12AT7, 12AX7, 7025, 12AT7, 7025, 7025. The circuit-function assignment is V6 PI (12AT7), V5 tremolo (12AX7), V4 reverb recovery/mix (7025), V3 reverb driver (12AT7), V2 Vibrato preamp (7025), V1 Normal preamp (7025), consistent with the factory schematic's stage order and matching layout wiring. The physical socket sequence is not used to invent output-tube V7–V10 designators.
 
-For all noval dual triodes used here: section A = plate 1, grid 2, cathode 3; section B = plate 6, grid 7, cathode 8; heater = pins 4, 5 and 9. On 6.3 V heater wiring, pins 4 and 5 are strapped together and pin 9 is the other heater leg. This basing rule is not a claim that every physical heater jumper has already been individually followed in the layout.
+For all noval dual triodes used here, manufacturer basing designates pins 1/2/3 as triode unit 2 (plate/grid/cathode) and pins 6/7/8 as triode unit 1 (plate/grid/cathode); heater = pins 4, 5 and 9. On 6.3 V heater wiring, pins 4 and 5 are strapped together and pin 9 is the other heater leg. This basing rule is not a claim that every physical heater jumper has already been individually followed in the layout.
 
 ## 2. V3 — 12AT7 reverb driver, both sections paralleled
 
