@@ -503,46 +503,14 @@ let I_BIAS_HOT_VEC = (v(NBIAS)-v(GHB))/220k
 let I_BIAS_COLD_VEC = (v(NBIAS)-v(GCB))/220k
 meas tran BIAS_HOT_BRANCH_I AVG I_BIAS_HOT_VEC from=2.8 to=3.0
 meas tran BIAS_COLD_BRANCH_I AVG I_BIAS_COLD_VEC from=2.8 to=3.0
-let I_OT_HOT_VEC = (v(OT_HOT)-v(P_HOT))/30
-let I_OT_COLD_VEC = (v(OT_COLD)-v(P_COLD))/30
-let I_V7_PLATE_VEC = I_OT_HOT_VEC/2
-let I_V8_PLATE_VEC = I_OT_HOT_VEC/2
-let I_V9_PLATE_VEC = I_OT_COLD_VEC/2
-let I_V10_PLATE_VEC = I_OT_COLD_VEC/2
-let I_V7_SCREEN_VEC = (v(B)-v(S7))/470
-let I_V8_SCREEN_VEC = (v(B)-v(S8))/470
-let I_V9_SCREEN_VEC = (v(B)-v(S9))/470
-let I_V10_SCREEN_VEC = (v(B)-v(S10))/470
-meas tran I_V7_PLATE AVG I_V7_PLATE_VEC from=2.8 to=3.0
-meas tran I_V8_PLATE AVG I_V8_PLATE_VEC from=2.8 to=3.0
-meas tran I_V9_PLATE AVG I_V9_PLATE_VEC from=2.8 to=3.0
-meas tran I_V10_PLATE AVG I_V10_PLATE_VEC from=2.8 to=3.0
-meas tran I_V7_SCREEN AVG I_V7_SCREEN_VEC from=2.8 to=3.0
-meas tran I_V8_SCREEN AVG I_V8_SCREEN_VEC from=2.8 to=3.0
-meas tran I_V9_SCREEN AVG I_V9_SCREEN_VEC from=2.8 to=3.0
-meas tran I_V10_SCREEN AVG I_V10_SCREEN_VEC from=2.8 to=3.0
-let P_V7_PLATE_VEC = v(P_HOT)*I_V7_PLATE_VEC
-let P_V8_PLATE_VEC = v(P_HOT)*I_V8_PLATE_VEC
-let P_V9_PLATE_VEC = v(P_COLD)*I_V9_PLATE_VEC
-let P_V10_PLATE_VEC = v(P_COLD)*I_V10_PLATE_VEC
-let P_V7_SCREEN_VEC = v(S7)*I_V7_SCREEN_VEC
-let P_V8_SCREEN_VEC = v(S8)*I_V8_SCREEN_VEC
-let P_V9_SCREEN_VEC = v(S9)*I_V9_SCREEN_VEC
-let P_V10_SCREEN_VEC = v(S10)*I_V10_SCREEN_VEC
-meas tran P_V7_PLATE AVG P_V7_PLATE_VEC from=2.8 to=3.0
-meas tran P_V8_PLATE AVG P_V8_PLATE_VEC from=2.8 to=3.0
-meas tran P_V9_PLATE AVG P_V9_PLATE_VEC from=2.8 to=3.0
-meas tran P_V10_PLATE AVG P_V10_PLATE_VEC from=2.8 to=3.0
-meas tran P_V7_SCREEN AVG P_V7_SCREEN_VEC from=2.8 to=3.0
-meas tran P_V8_SCREEN AVG P_V8_SCREEN_VEC from=2.8 to=3.0
-meas tran P_V9_SCREEN AVG P_V9_SCREEN_VEC from=2.8 to=3.0
-meas tran P_V10_SCREEN AVG P_V10_SCREEN_VEC from=2.8 to=3.0
 meas tran V7_GRID AVG v(G7) from=2.8 to=3.0
 meas tran V8_GRID AVG v(G8) from=2.8 to=3.0
 meas tran V9_GRID AVG v(G9) from=2.8 to=3.0
 meas tran V10_GRID AVG v(G10) from=2.8 to=3.0
-meas tran V7_PLATE AVG v(P_HOT) from=2.8 to=3.0
-meas tran V9_PLATE AVG v(P_COLD) from=2.8 to=3.0
+meas tran V7_PLATE AVG v(P7) from=2.8 to=3.0
+meas tran V8_PLATE AVG v(P8) from=2.8 to=3.0
+meas tran V9_PLATE AVG v(P9) from=2.8 to=3.0
+meas tran V10_PLATE AVG v(P10) from=2.8 to=3.0
 let I_V7_PLATE_VEC = (v(P_HOT)-v(P7))/1
 let I_V8_PLATE_VEC = (v(P_HOT)-v(P8))/1
 let I_V9_PLATE_VEC = (v(P_COLD)-v(P9))/1
@@ -584,10 +552,12 @@ meas tran I_V8_CATH AVG I_V8_CATH_VEC from=2.8 to=3.0
 meas tran I_V9_CATH AVG I_V9_CATH_VEC from=2.8 to=3.0
 meas tran I_V10_CATH AVG I_V10_CATH_VEC from=2.8 to=3.0
 meas tran V7_SCREEN AVG v(S7) from=2.8 to=3.0
+meas tran V8_SCREEN AVG v(S8) from=2.8 to=3.0
 meas tran V9_SCREEN AVG v(S9) from=2.8 to=3.0
-wrdata artifacts/AB763_FULL_REFERENCE_TRAN_R0.3_VIBRATO.dat time v(A) v(B) v(C) v(D) v(BIAS_RAW) v(NBIAS) v(H1,H2) v(OUT_HOT)
-wrdata artifacts/AB763_FULL_REFERENCE_TREM_R0.3_VIBRATO.dat time v(V5AG) v(TOSC1) v(TOSC2) v(TOSC3) v(LAMP_FEED) v(V5BP) v(INT_WIPER)
-wrdata artifacts/AB763_FULL_REFERENCE_REVERB_R0.3_VIBRATO.dat time v(V3G) v(V3P) v(TANK_DRV) v(TANK_OUT) v(V4AG) v(V4AP) v(REV_WIPER) v(V4BG) v(V4BP)
+meas tran V10_SCREEN AVG v(S10) from=2.8 to=3.0
+wrdata artifacts/AB763_FULL_REFERENCE_TRAN_R0.4_VIBRATO.dat time v(A) v(B) v(C) v(D) v(BIAS_RAW) v(NBIAS) v(H1,H2) v(OUT_HOT)
+wrdata artifacts/AB763_FULL_REFERENCE_TREM_R0.4_VIBRATO.dat time v(V5AG) v(TOSC1) v(TOSC2) v(TOSC3) v(LAMP_FEED) v(V5BP) v(INT_WIPER)
+wrdata artifacts/AB763_FULL_REFERENCE_REVERB_R0.4_VIBRATO.dat time v(V3G) v(V3P) v(TANK_DRV) v(TANK_OUT) v(V4AG) v(V4AP) v(REV_WIPER) v(V4BG) v(V4BP)
 quit
 .endc
 .end
