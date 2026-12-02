@@ -81,7 +81,7 @@ The bias-filter value is recorded as **50 µF**. A period AB763 Twin schematic t
 | `C_BIAS` | 50 µF electrolytic from BIAS_RAW to ground, **positive terminal to ground, negative terminal to BIAS_RAW** |
 | `R_BIAS_TOP` | upper end of 10 kΩ-L bias pot connected to BIAS_RAW |
 | `R_BIAS_WIPER` | 10 kΩ-L wiper; feeds both 220 kΩ phase grid-return branches |
-| `R_27K` | 27 kΩ leg from the low end of the balance pot to ground |
+| `R_27K` | 27 kΩ leg from the low end of the bias pot to ground |
 | `R_GL_PHASE_1` | 220 kΩ from bias wiper to first phase grid bus |
 | `R_GL_PHASE_2` | 220 kΩ from bias wiper to second phase grid bus |
 
@@ -115,7 +115,7 @@ Define the transformer dots so that a positive increase in the V9/V10-side prima
 3. The output stage and OT polarity are assigned consistently with the factory speaker-hot feedback connection; a positive speaker-hot change is returned through 820 Ω to the NFB node.
 4. The 0.1 µF path drives V6 pin 2 positive. A positive change at pin 2 increases the pin-1 triode current and pulls its plate down, opposing the original pin-1 rise.
 
-Therefore the chosen transformer dot convention gives **negative feedback**. The factory drawing does not print winding dots on TR3; the sign is established by the complete PI/output-stage phase chain and must still be confirmed in SPICE by opening the loop and measuring the signed return ratio. Do not claim a numerical phase margin, gain margin or stability result from this topology trace alone.
+Therefore the chosen transformer dot convention gives **negative feedback**. The factory drawing does not print winding dots on TR3. The R0.1 ngspice polarity comparison has now been run: the selected winding convention produces lower closed-loop gain than the reversed-secondary case and the open-feedback case at the midband test point, confirming the negative-feedback sign. A numerical return-ratio curve, phase margin and gain margin are still pending; no stability PASS is claimed from the polarity comparison alone.
 
 ## 4. Corrected pinout naming convention
 
@@ -149,5 +149,6 @@ Secondary cross-checks, not authority over the factory drawing:
 - Bias topology and capacitor value: **CLOSED** at factory drawing level (470 Ω/1 W, rectifier, 50 µF filter, 10 kΩ-L, 27 kΩ, two 220 kΩ grid-return branches).
 - Bias diode manufacturer/type and exact bias-tap RMS voltage: **NOT PRINTED** unambiguously on C-FD; use a generic silicon diode and 48 VAC as a provisional, cross-checked source value until the exact TR1 tap is confirmed.
 - NFB topology and signed loop convention: **CLOSED** as negative feedback under the stated dot convention.
-- NFB return-ratio / phase-margin / gain-margin simulation: **NOT YET RUN**.
+- NFB polarity comparison in ngspice: **RUN; selected convention is negative feedback**.
+- NFB return-ratio / phase-margin / gain-margin simulation: **PENDING**.
 - Complete connected amplifier netlist: **NOT CLAIMED** by this document.
