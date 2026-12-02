@@ -151,8 +151,10 @@ Secondary cross-checks, not authority over the factory drawing:
 - Bias diode manufacturer/type and exact bias-tap RMS voltage: **NOT PRINTED** unambiguously on C-FD; use a generic silicon diode and 48 VAC as a provisional, cross-checked source value until the exact TR1 tap is confirmed.
 - NFB topology and signed loop convention: **CLOSED** as negative feedback under the stated dot convention.
 - TR3 factory polarity dots and pin-6/82 kΩ / pin-1/100 kΩ phase assignment: **TRACED**.
-- NFB polarity comparison in ngspice: **RUN; factory-dot convention is negative feedback**.
-- NFB series-injection deck R0.1: **EXECUTED, BUT RETURN-RATIO CALCULATION INVALID/INCOMPLETE** (only output-node response was exported).
-- Previously reported phase/gain margins are **WITHDRAWN** pending a correct complex return-ratio extraction.
-- Factory polarity dots remain the schematic-derived sign reference; quantitative stability status **OPEN**.
+- NFB polarity comparison in ngspice: **RUN; factory-dot convention gives the negative-feedback return sign; reversed secondary gives the opposite sign**.
+- Correct series-injection return ratio R0.3: **RUN**, 1 Hz–10 MHz. The test uses `T = -V(OUT_HOT)/V_TEST`, with `V_TEST = V(OUT_HOT)-V(NFB_SRC)` measured across the injected series source.
+- Factory-dot unity-gain crossings: **27.99 Hz (PM 133.1°), 110.48 Hz (PM 8.9°), 98.33 kHz (PM −7.95°), 453.04 kHz (PM −90.8°)**.
+- Factory-dot −180° crossings: **222.1 Hz (GM 0.716 dB), 1.316 kHz (GM 5.322 dB), 26.424 kHz (GM 0.241 dB)**.
+- The minimum model margins are **not a stability PASS**: the model has negative phase margin at two unity crossings and only 0.24 dB minimum gain margin. Factory polarity is the correct sign, but quantitative stability is **FAIL / OPEN FOR MODEL REFINEMENT**.
+- These values use the R0.3 ideal-coupled-inductor TR3 surrogate (k=0.999), no measured winding leakage/capacitance, and the provisional C12N-class speaker load. They are model diagnostics, not a claim that the physical Fender chassis is unstable. Run OT-parasitic and speaker-load corners before final judgement.
 - Complete connected amplifier netlist: **NOT CLAIMED** by this document.
