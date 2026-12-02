@@ -63,11 +63,11 @@ The 2.2 MΩ tremolo oscillator stop/jump-start path is referenced to the raw neg
 
 ### Bias filter value boundary
 
-The C-FD electrical schematic indicates 50 µF. The matching layout marking is less clear (read as "80 / 50" in the bias area), so retain a 50–80 µF production/revision range until the physical cap marking is resolved. The R0.1 simulation uses 50 µF nominal. A 75 V or higher modern capacitor is the safe modelling/procurement baseline.
+The C-FD electrical schematic copy specifies 50 µF / 75 V; the matching factory-layout reproduction specifies 50 µF / 50 V. Capacitance is closed at 50 µF, while the printed voltage rating differs by drawing/revision. The R0.1 simulation uses 50 µF nominal. Use at least 75 V (preferably 100 V) for a modern replacement.
 
 ### Bias tap boundary
 
-The C-FD layout identifies the bias supply connection and the adjusted approximately −52 V line but does not unambiguously state the transformer tap's RMS voltage. R0.1 uses 48 VAC as a provisional cross-checked tap candidate, not as a factory-measured TR1 specification. The 10 kΩ-L/27 kΩ setting is represented as two resistors (4.3 kΩ + 5.7 kΩ) selected to reproduce approximately −52 V under the modelled load; this is a simulation setting, not a claim about the physical pot's exact shaft position.
+The C-FD layout identifies the bias supply connection and the adjusted approximately −52 V line but does not unambiguously state the transformer tap's RMS voltage. R0.1 uses 48 VAC as a provisional cross-checked tap candidate, not as a factory-measured TR1 specification. The 10 kΩ-L control is modelled as a common bias adjust: its wiper feeds both 220 kΩ grid-return branches, with the 27 kΩ leg returning the lower end to ground. The pot setting is represented as two resistors (4.3 kΩ + 5.7 kΩ) selected to reproduce approximately −52 V under the modelled load; this is a simulation setting, not a claim about the physical pot's exact shaft position.
 
 ## 5. R0.1 integrated-run observations
 
@@ -83,7 +83,7 @@ These are ngspice model results, not physical measurements of a surviving Fender
 - Individual noval heater pin assignments and 6L6GC heater pin assignments: standard manufacturer basing, applied to the socket identities in the factory C-FD layout.
 - Heater bus distribution, pilot lamp and internal-ground reference: factory C-FD layout/schematic.
 - Bias topology and resistor values: factory C-FD layout/schematic.
-- Bias capacitor exact production marking: 50 µF schematic value with 50–80 µF layout/revision discrepancy.
+- Bias capacitor: 50 µF; voltage rating discrepancy 50 V layout vs 75 V schematic.
 - Bias tap RMS voltage: not unambiguously printed; 48 VAC is a provisional model input.
 - Bias diode manufacturer/type: not printed; generic silicon diode used.
 - Heater filament warm-up, transformer regulation and winding DCR: not part of R0.1.
