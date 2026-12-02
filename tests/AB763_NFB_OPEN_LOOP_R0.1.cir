@@ -40,7 +40,7 @@ R_VIB_1M JV1 0 1meg
 R_VIB_J2_NORMAL JV2 0 0.1
 
 * ------------------------- V1 NORMAL 7025 ------------------------------------
-* First triode: factory socket pins 6/7/8.
+* First triode: factory socket pins 1/2/3.
 R_V1A_PLATE D PN1 100k
 X_V1A PN1 GN1 KN1 12AX7
 R_V1A_CATH KN1 0 1.5k
@@ -61,7 +61,7 @@ R_NORM_VOL_BOTTOM NVOLW 0 100k
 R_NORM_VOL_TO_GRID NVOLW GN2 1
 C_NORM_BRIGHT NTRW NVOLW 120p
 
-* Second triode: factory socket pins 1/2/3; shared cathode node [A] with V2B.
+* Second triode: factory socket pins 6/7/8; shared cathode node [A] with V2B.
 R_V1B_PLATE D PN2 100k
 X_V1B PN2 GN2 KA 12AX7
 R_V1B_GRID GN2 0 1meg
@@ -69,7 +69,7 @@ C_NORM_TO_MIX PN2 NORM_DRY 0.047u
 R_NORM_MIX NORM_DRY MIX 220k
 
 * ------------------------- V2 VIBRATO 7025 ----------------------------------
-* First triode: factory socket pins 6/7/8.
+* First triode: factory socket pins 1/2/3.
 R_V2A_PLATE D PV1 100k
 X_V2A PV1 GV1 KV1 12AX7
 R_V2A_CATH KV1 0 1.5k
@@ -90,7 +90,7 @@ R_VIB_VOL_BOTTOM VVOLW 0 100k
 R_VIB_VOL_TO_GRID VVOLW GV2 1
 C_VIB_BRIGHT VTRW VVOLW 120p
 
-* Second triode: factory socket pins 1/2/3; shared cathode node [A] with V1B.
+* Second triode: factory socket pins 6/7/8; shared cathode node [A] with V1B.
 R_V2B_PLATE D PV2 100k
 X_V2B PV2 GV2 KA 12AX7
 R_V2B_GRID GV2 0 1meg
@@ -171,7 +171,7 @@ C_TREM_2 TOSC2 TOSC3 0.01u
 C_TREM_3 TOSC3 V5AG 0.01u
 R_TREM_MID_LEAK TOSC3 TFOOT 1meg
 R_TREM_GRID_LEAK V5AG TFOOT 1meg
-R_TREM_JUMPSTART TFOOT NBIAS 2.2meg
+R_TREM_JUMPSTART TFOOT BIAS_RAW 2.2meg
 V_VIBRATO_PEDAL VIB_PEDAL 0 DC 1
 S_VIBRATO_ENABLE TFOOT 0 VIB_PEDAL 0 SWPED
 
