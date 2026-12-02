@@ -59,8 +59,11 @@ The neon is represented by a hysteretic switch plus a 58 V holding-voltage sourc
 - R0.1/R0.2 Speed pot was placed in series between N1 and N2: **INCORRECT**.
 - R0.1/R0.2 V5B grid was driven through an extra 100 kΩ and had an extra 1 MΩ to ground: **NOT SUPPORTED BY THE FACTORY FUNCTIONAL TRACE**.
 - R0.1/R0.2 10 MΩ bleeder was returned to ground: **INCORRECT**.
-- R0.3 new decks apply the corrected N1 shunt, direct V5B grid, B-to-plate bleeder, hysteretic neon and dynamic LDR surrogate.
-- Full transient validation remains pending; do not mark the oscillator PASS until it starts, sustains a periodic 4–12 Hz output across the intended Speed range, flashes the lamp model and modulates only the Vibrato channel.
+- R0.3 hard-switch neon attempt reached a timestep-convergence failure and is retained as a failed checkpoint, not a PASS.
+- R0.4 full integrated Normal and Vibrato decks run successfully with the corrected N1 shunt, direct V5B grid and B-to-plate 10 MΩ bleeder. The hard switch was replaced by a smooth dynamic lamp-state surrogate with 76 V strike / 58 V hold thresholds to avoid solver discontinuity; the CdS LDR has 5 ms light attack and 100 ms dark recovery.
+- R0.4 measured oscillator frequency at the 50% Speed test point: **4.371 Hz**; V5A grid range approximately **−13.7 V to +10.0 V**; lamp-state range approximately **0.000 to 0.987**; neon current approximately **0.392 mA RMS**.
+- With the asymmetric LDR model, LDR resistance ranged approximately **66 kΩ to 3.18 MΩ** over the settled window. The measured 4.5 Hz envelope component at the speaker output is approximately **9.2% p-p** for Vibrato input and **0.57% p-p** for Normal input, showing modulation is confined to the Vibrato path to within the residual supply/cross-coupling floor.
+- This is a working behavioral integration result, not a validated production roach model. Speed-endpoint sweep, LDR response corners and lamp-production variation remain open.
 
 ## 7. Source evidence
 
