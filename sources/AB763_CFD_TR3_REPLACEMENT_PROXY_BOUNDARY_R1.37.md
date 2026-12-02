@@ -53,3 +53,13 @@ The R0.8 model is the more appropriate first-order transformer ratio model for t
 - R0.4's ideal-coupled model and K=0.995/K=0.990 tests are sensitivity points, not credible assertions about the factory OT's measured coupling coefficient.
 - A PASS requires the return-ratio response to meet stability margins over a justified OT/load envelope, not merely one replacement proxy.
 - No undocumented winding capacitance is inserted. Any capacitance sweep must be explicitly labelled an engineering sensitivity range until a primary measurement or manufacturer specification is available.
+
+
+## 5. R0.7 ngspice result
+
+The R0.7 raw published-inductance proxy completed in workflow run 76 (ngspice 45.2; run id `46997837234`; artifact id `15668522571`). Using the C12N-derived two-driver load and factory-dot polarity, the return-ratio data gives:
+- unity crossing ≈130.896 kHz, phase ≈−185.45°, phase margin ≈−5.45°;
+- second unity crossing ≈654.700 kHz, phase ≈−254.30°, phase margin ≈−74.30°;
+- phase −180° crossing ≈46.56 kHz, gain margin ≈−0.293 dB.
+
+Thus the raw 11.46 mH secondary-inductance interpretation does **not** pass the small-signal NFB margin test. R0.8 is the ratio-consistent follow-up and must be evaluated separately. These negative margins are properties of the current reduced-order loop model, not proof that the real 125A29A-equipped amplifier oscillates; model fidelity and the exact load remain open.
