@@ -1,3 +1,5 @@
+> **Scope/status notice (2026-12-02): PARTIAL SHARED-NODE ANALYSIS — NOT A COMPLETE FACTORY MODEL.** The [A]/[E] calculations are local loading/bias observations. They do not authorize deleting Normal-channel or reverb triodes from the canonical reference. The complete reference must retain the original connected stages; companion-triode or deletion variants belong only in later, explicitly reduced product studies.
+
 # Shared cathode nodes [A] and [E] — scope-preserving analysis note R0.1
 
 **Status:** engineering analysis / modelling decision proposal. Not a frozen schematic decision and not a SPICE validation result.
