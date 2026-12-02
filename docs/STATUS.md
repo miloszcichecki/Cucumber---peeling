@@ -1,3 +1,45 @@
+# R1.12 continuation checkpoint — 2026-12-02
+
+**Current branch:** `main`  
+**R1.12 trace commit:** `00f6d6bbbca5629df6a1d2ae7e7da06739fede38`  
+**Trace addendum:** [AB763_CFD_PSU_OUTPUT_HEATER_TRACE_R1.12.md](../sources/AB763_CFD_PSU_OUTPUT_HEATER_TRACE_R1.12.md)
+
+R1.12 continues directly from R1.11 in `miloszcichecki/Cucumber---peeling`. The separate public repository `miloszcichecki/Fender-Twin-Reverb-simulator-` remains untouched.
+
+## Binding scope
+
+Complete factory Fender Twin Reverb AB763: Normal + Vibrato, full spring reverb/tank path, optical tremolo, original HT/bias/heater supplies, shared stages, PI, four 6L6GC, factory TR3 125A29A, global NFB and frequency-dependent two-speaker load. No 9 V circuit; no block replacement before complete tube-reference validation.
+
+## R1.12 work completed
+
+- Added a source-image trace increment for HT, negative bias, heaters, output stage and transformer.
+- Reconfirmed 340-0-340 VAC HT annotation, two three-diode rectifier strings, standby location, series 70 µF / 350 V reservoir pair with 220 kΩ / 1 W balancing resistors, and three downstream 20 µF / 525 V filter sections.
+- Recorded the negative-bias annotation (approximately −52 V), 10 kΩ-L adjustment control and two 220 kΩ output-grid return branches as visible schematic features; exact endpoints and loaded voltage remain open.
+- Recorded 6.3 V heater/pilot-light distribution and paired green heater wiring shown in the layout; socket pin and heater-reference mapping remain open.
+- Reaffirmed four 6L6GC output tubes and factory TR3 125A29A. Individual output tube pairing to primary halves is deliberately not inferred from physical order.
+- The addendum labels all incomplete terminal mappings explicitly and makes no SPICE or operating-point claim.
+
+## Current acceptance state
+
+- HT topology and major values: **PARTIAL PASS**; diode terminal mapping, standby poles and filter/dropper endpoints remain open.
+- Fixed-bias topology: **PARTIAL PASS**; exact winding, rectifier, pot-lug and four grid-branch endpoints remain open.
+- Heater supply: **PARTIAL PASS**; exact winding reference, pilot-lamp terminals and each socket's heater pins remain open.
+- Output stage/TR3: **PARTIAL PASS**; exact V7–V10 pin and primary-half mapping remains open.
+- Complete tube pin-to-net transcription: **INCOMPLETE**.
+- Complete connected factory netlist: **NOT ASSEMBLED**.
+- Complete-reference SPICE validation: **NOT RUN**.
+
+## Immediate next work
+
+1. Resolve exact TR1 HT/bias/heater winding terminals and all diode polarities from a sufficiently legible primary drawing.
+2. Transcribe each 6L6GC socket pins 3, 4, 5, 6, 8 and heater pins, all individual resistors/coupling capacitors, and both OT primary halves.
+3. Trace TR2 choke and every B/C/D supply branch to each tube plate/screen/preamp node.
+4. Finish V6 PI pin mapping and NFB return/output tap polarity.
+5. Continue full Normal/Vibrato/reverb/tremolo socket pin maps and shared-node junctions.
+6. Assemble the connected canonical netlist only after all endpoint gaps are closed; then run the defined validation sequence and preserve raw logs.
+
+---
+
 # R1.11 continuation checkpoint — 2026-12-02
 
 **Current branch:** `main`  
