@@ -11,7 +11,8 @@
 - Confirmed identity: Twin Reverb-Amp AB763; four 6L6GC output tubes; 12AT7/12AX7/7025 tube stages; output transformer and speaker system; factory reverb and optical vibrato branches.
 - Printed drawing notes: voltages measured to ground with electronic voltmeter; values ±20%; resistors 1/2 W, 10% unless noted; capacitors at least 400 V unless noted.
 - Use: governing authority for circuit topology, component values and factory connection endpoints.
-- Status: registered; detailed pin-to-pin transcription remains in progress.
+- Visual inspection completed against the full-page schematic image (PDF page 1): two 70 µF / 350 V reservoir sections, two 220 kΩ / 1 W balancing resistors, three 20 µF / 525 V downstream filter sections at B/C/D, and six silicon rectifier diodes in two three-diode strings.
+- Status: registered and visually cross-checked; detailed pin-to-pin transcription remains in progress.
 
 ### S-002 — Matching Fender factory Twin Reverb AB763 layout
 
