@@ -1,3 +1,41 @@
+# R1.18 continuation checkpoint — 2026-12-02
+
+**Current branch:** `main`  
+**R1.18 Normal/Vibrato trace commit:** `8cee76574c350abda54438b013b0a22d3bab0dae`  
+**Channel trace:** [AB763_CFD_NORMAL_VIBRATO_PREAMP_TRACE_R1.18.md](../sources/AB763_CFD_NORMAL_VIBRATO_PREAMP_TRACE_R1.18.md)  
+**Previous B+/bias map:** [AB763_CFD_BPLUS_BIAS_NODE_MAP_R1.17.md](../sources/AB763_CFD_BPLUS_BIAS_NODE_MAP_R1.17.md)
+
+## R1.18 work completed
+
+- Traced both Normal V1 and Vibrato V2 channel input/preamp stages, including both 68 kΩ input paths and the 1 MΩ input-1 jack-side leak.
+- Recorded the first-stage 100 kΩ plate, 1.5 kΩ cathode and 25 µF bypass values.
+- Transcribed both three-knob tone stacks: 250 pF treble, 100 kΩ slope, 0.1 µF bass leg, 0.047 µF middle leg, 250 kΩ treble/bass, 10 kΩ middle, 1 MΩ volume and switched 120 pF bright capacitor.
+- Recorded second-stage 100 kΩ plate loads and separate output couplers: 0.047 µF Normal, 0.02 µF Vibrato.
+- Confirmed factory shared cathode node A: one 820 Ω / 25 µF network shared by V1B and V2B.
+- Preserved the Vibrato dry node's distinct reverb-send and mix-driver branches.
+
+## Current acceptance state
+
+- B+ supply rails: **SOURCE-TRACE PASS** at node level (+460 V, B +458 V, C +450 V, D +410 V).
+- Normal/Vibrato preamp component/value topology: **SOURCE-TRACE PASS**.
+- Shared cathode node A: **SOURCE-TRACE PASS**.
+- Physical jack and pot lug numbers: **OPEN**.
+- Full channel pin-to-net terminal closure: **INCOMPLETE**.
+- Reverb, tremolo, PI and output stage: partial source trace as documented in R1.13–R1.17.
+- Complete connected factory netlist: **NOT ASSEMBLED**.
+- Complete-reference SPICE validation: **NOT RUN**.
+
+## Immediate next work
+
+1. Trace V3 12AT7 reverb driver with both triodes paralleled, its grid network, 2.2 kΩ / 25 µF shared cathode, TR4 primary and tank input.
+2. Trace the tank output, V4A recovery stage, 220 kΩ return loading, 0.003 µF coupling, 100 kΩ Reverb control, 470 kΩ return feed and shared cathode node E.
+3. Trace V4B dry mix-driver input (3.3 MΩ + 10 pF), plate load, output coupling, Intensity-control placement and channel mixer junctions.
+4. Trace V5 oscillator and optocoupler/LDR network, Speed/Intensity controls and footswitch.
+5. Close physical jack/pot lug and heater connections; finish output socket and transformer endpoint mapping.
+6. Assemble the full connected reference only after all endpoint gaps are closed; then run the complete validation sequence and retain raw logs.
+
+---
+
 # R1.17 continuation checkpoint — 2026-12-02
 
 **Current branch:** `main`  
