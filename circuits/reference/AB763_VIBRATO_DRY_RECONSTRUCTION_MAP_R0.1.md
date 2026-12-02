@@ -16,7 +16,7 @@ This is not permission to erase electrical interactions from the factory drawing
 
 ## 1. Signal-path skeleton
 
-`Guitar input → Vibrato V1A/7025 → TMB + Bright/Volume → Vibrato V1B/7025 → dry coupling/node → dry mix-driver stage → Vibrato mix/output coupling → 12AT7 LTP PI → 4 × 6L6GC push-pull → output transformer → 4 Ω load`
+`Guitar input → V2A/7025 → TMB + Bright/Volume → V2B/7025 → dry coupling/node → V4B dry mix-driver stage → Vibrato mix/output coupling → 12AT7 LTP PI → 4 × 6L6GC push-pull → output transformer → 4 Ω load`
 
 The global NFB path returns from the transformer secondary through the factory feedback divider to the PI tail network. The exact winding polarity and loop sign must be proven from the drawing and verified with a correctly signed return-ratio test.
 
@@ -51,18 +51,18 @@ The electrical pot endpoints, wiper connections and physical lug numbering must 
 ## 4. Vibrato second gain stage and dry coupling
 
 Legacy source transcription records:
-- second 7025 / 12AX7-family triode;
+- V2B (7025 / 12AX7-family) triode;
 - 100 kΩ plate load;
 - 820 Ω / 25 µF cathode network at factory boxed node [A];
 - 20 nF coupling to the Vibrato dry node.
 
-**Shared-node issue [A]:** the factory node [A] cathode network is shared by the Normal-channel second stage and the Vibrato-channel second stage. The Normal signal path is excluded, but the electrical loading contribution of the second triode must be assessed before deciding how to represent the original Vibrato operating point. No virtual Normal audio channel is to be added by assumption.
+**Shared-node issue [A]:** the factory node [A] cathode network is shared by the Normal-channel second stage and the V2B Vibrato-channel second stage. The Normal signal path is excluded, but the electrical loading contribution of the second triode must be assessed before deciding how to represent the original Vibrato operating point. No virtual Normal audio channel is to be added by assumption.
 
 ## 5. Dry mix-driver stage and excluded branches
 
-The factory dry path reaches the mix-driver grid through the 3.3 MΩ path (with 10 pF across it) and a 220 kΩ grid-leak reference. The mix-driver triode is a required dry-signal gain stage even though the spring-reverb module is excluded. Its plate is coupled through 100 nF toward the Vibrato output/mixer network.
+The factory dry path reaches the V4B mix-driver grid through the 3.3 MΩ path (with 10 pF across it) and a 220 kΩ grid-leak reference. The V4B dry mix-driver triode is a required dry-signal gain stage even though the spring-reverb module is excluded. Its plate is coupled through 100 nF toward the Vibrato output/mixer network.
 
-**Shared-node issue [E]:** the mix-driver cathode network is shown as 820 Ω / 25 µF at boxed node [E], shared in the factory circuit with the reverb-recovery triode. The reverb module is excluded. The effect of removing that triode on the retained dry mix-driver bias/current must be resolved from the original schematic and device operating point; do not assume the shared 820 Ω value remains an equivalent standalone bias network.
+**Shared-node issue [E]:** the V4B mix-driver cathode network is shown as 820 Ω / 25 µF at boxed node [E], shared in the factory circuit with the reverb-recovery triode. The reverb module is excluded. The effect of removing that triode on the retained dry mix-driver bias/current must be resolved from the original schematic and device operating point; do not assume the shared 820 Ω value remains an equivalent standalone bias network.
 
 **Omitted loading branches:**
 - factory 500 pF reverb-send branch at the dry node;
