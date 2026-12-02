@@ -1,3 +1,41 @@
+# R1.16 continuation checkpoint — 2026-12-02
+
+**Current branch:** `main`  
+**R1.16 source reconciliation commit:** `36170cf73887b7562d7aaa8328b6ceb3ce3ab266`  
+**Corrective trace:** [AB763_CFD_LAYOUT_RECONCILIATION_R1.16.md](../sources/AB763_CFD_LAYOUT_RECONCILIATION_R1.16.md)  
+**Previous supply trace:** [AB763_CFD_SUPPLY_TRANSFORMER_TRACE_R1.15.md](../sources/AB763_CFD_SUPPLY_TRANSFORMER_TRACE_R1.15.md)
+
+## R1.16 work completed — source-image reconciliation
+
+- Corrected the transformer box: domestic TR1 = **125P34A**; export TR1 = **125P34AX**; TR2 = **125C1A**; TR3 = **125A29A**; TR4 = **125A20B**.
+- Corrected R1.15's unsupported assertion that 1N4007 was printed on the factory layout. The C-FD drawings show six rectifier symbols in two three-device strings but do not confirm the fitted diode part number.
+- Clarified the factory node letters: A and E are shared cathode nodes; B/C/D are downstream supply filter nodes. Do not import later DIY A/B/C/D = B+1/B+2/B+3/B+4 labels into the factory C-FD netlist.
+- Reconciled the ten-socket layout order to stage functions: four 6L6GC, V6 12AT7 PI, V5 12AX7 tremolo, V4 7025 recovery/mix, V3 12AT7 reverb driver, V2 7025 Vibrato, V1 7025 Normal.
+- Reconfirmed the layout's 10K-L bias control, −52 V bias bus, 470 Ω / 1 W bias supply resistor, paired green 6.3 V heater wiring and separate standby control.
+
+## Current acceptance state
+
+- Factory tube order and V1–V6 functional socket map: **SOURCE-TRACE PASS** at socket/function level.
+- Domestic/export transformer identities: **SOURCE-TRACE PASS**.
+- HT rectifier topology: **SOURCE-TRACE PASS**; exact diode part type remains **NOT CONFIRMED**.
+- HT reservoir and B/C/D downstream filter structure: **SOURCE-TRACE PASS** at topology/value level; terminal mapping open.
+- Fixed bias: **PARTIAL PASS**; −52 V bus, 10K-L control and 470 Ω / 1 W element identified; winding/diode/filter/pot terminal map open.
+- Heater supply: **PARTIAL PASS**; 6.3 V paired wiring identified; exact winding reference and socket pins open.
+- Output stage: **SOURCE-TRACE PASS** for four-tube push-pull topology and per-tube resistor values; physical V7–V10 phase mapping open.
+- Complete connected factory netlist: **NOT ASSEMBLED**.
+- Complete-reference SPICE validation: **NOT RUN**.
+
+## Immediate next work
+
+1. Trace the C-FD B/C/D supply branches and TR2 choke terminals to each tube plate/screen supply node; keep factory node A/E labels separate.
+2. Trace the negative-bias rectifier/filter from the actual TR1 winding feed through the 470 Ω / 1 W resistor, diode, filter capacitor and 10K-L pot to both 220 kΩ grid-return groups.
+3. Trace heater conductors to each V1–V10 socket pin and confirm the heater reference/ground arrangement.
+4. Close physical V7–V10 pin-3 plate leads to the two TR3 primary ends and identify the two PI phase groups.
+5. Continue full V1/V2 Normal/Vibrato input and tone-stack pin-to-net maps, then V3/V4 reverb and V5 tremolo.
+6. Assemble the connected canonical reference only after endpoint closure; then run DC, AC, transient, output/load, NFB stability and tolerance tests with captured raw logs.
+
+---
+
 # R1.15 continuation checkpoint — 2026-12-02
 
 **Current branch:** `main`  
