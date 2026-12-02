@@ -439,7 +439,8 @@ meas tran TREM_V5A_PLATE_AVG AVG v(V5AP) from=2.8 to=3.0
 meas tran TREM_V5B_GRID_AVG AVG v(TOSC3) from=2.8 to=3.0
 meas tran TREM_V5B_CATH_AVG AVG v(V5BK) from=2.8 to=3.0
 meas tran TREM_V5B_PLATE_AVG AVG v(V5BP) from=2.8 to=3.0
-meas tran NEON_VOLT_AVG AVG v(NEON_A,V5BP) from=2.8 to=3.0
+let NEON_VOLTAGE = v(NEON_A)-v(V5BP)
+meas tran NEON_VOLT_AVG AVG NEON_VOLTAGE from=2.8 to=3.0
 meas tran NEON_CURRENT_RMS RMS i(V_NEON_SENSE) from=2.8 to=3.0
 meas tran LDR_RES_AVG AVG v(LDR_STATE) from=2.8 to=3.0
 meas tran LDR_RES_MIN MIN v(LDR_STATE) from=2.8 to=3.0
