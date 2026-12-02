@@ -1,3 +1,41 @@
+# R1.17 continuation checkpoint — 2026-12-02
+
+**Current branch:** `main`  
+**R1.17 B+/bias node-map commit:** `54d28787f306d061996df102897c35c3bc1c5b8d`  
+**B+/bias map:** [AB763_CFD_BPLUS_BIAS_NODE_MAP_R1.17.md](../sources/AB763_CFD_BPLUS_BIAS_NODE_MAP_R1.17.md)  
+**R1.16 source reconciliation:** [AB763_CFD_LAYOUT_RECONCILIATION_R1.16.md](../sources/AB763_CFD_LAYOUT_RECONCILIATION_R1.16.md)
+
+## R1.17 work completed
+
+- Closed the principal B+ chain at node level: +460 V reservoir/OT centre tap → TR2 choke → B (+458 V) → 1 kΩ / 1 W → C (+450 V) → 4.7 kΩ / 1 W → D (+410 V).
+- Allocated the three 20 µF / 525 V filter sections to factory nodes B/C/D.
+- Allocated the stage supply regions: output plates from +460 V, screens and V3/V5 high-voltage loads from B, V6 PI plate loads from C, and six preamp plate loads from D.
+- Traced the bias supply as a circuit, not an ideal −52 V source: factory layout shows 470 Ω / 1 W, rectifier, filter, 10K-L control and −52 V output; exact diode/pot endpoints remain open.
+- Corrected the output grid-bias topology to two 220 kΩ phase-group grid-return branches, each feeding two grids through their individual 1.5 kΩ stoppers.
+- Cross-checked the node-voltage sequence and rail allocation against an independent AB763 reference. Its DC run is not treated as this project's SPICE validation.
+
+## Current acceptance state
+
+- B+ reservoir/OT-CT rail +460 V: **SOURCE-TRACE PASS**.
+- TR2 choke → B +458 V → 1 kΩ → C +450 V → 4.7 kΩ → D +410 V: **SOURCE-TRACE PASS** at node/topology level.
+- B/C/D filter capacitor allocation: **SOURCE-TRACE PASS** at node level.
+- Fixed bias: **PARTIAL PASS**; component topology visible, terminal/polarity/lug mapping open.
+- Heater: **PARTIAL PASS**; 6.3 V distribution visible, socket pin/reference mapping open.
+- Output stage: **SOURCE-TRACE PASS** for two parallel push-pull groups and individual screen/grid stoppers; physical socket-to-phase assignment open.
+- Complete connected factory netlist: **NOT ASSEMBLED**.
+- Complete-reference SPICE validation: **NOT RUN**.
+
+## Immediate next work
+
+1. Trace the V6 PI pin and tail network fully, including the two 1 MΩ grid leaks returning to the 470 Ω/22 kΩ tail junction and the NFB 820 Ω / 100 Ω network.
+2. Trace the complete V1/V2 channel inputs and tone stacks pin-to-pin, preserving jack normalled contacts and the two distinct 68 kΩ input paths.
+3. Trace V3 paralleled reverb-driver triodes and TR4/tank interface; then V4 recovery/mix-driver shared cathode node E.
+4. Trace V5 oscillator and LDR/Intensity loading, including the footswitch and supply node B.
+5. Close the physical V7–V10 primary-half pairing and heater socket pin map.
+6. Build a full netlist from the resolved terminal ledger, then run real ngspice validation and capture raw logs.
+
+---
+
 # R1.16 continuation checkpoint — 2026-12-02
 
 **Current branch:** `main`  
