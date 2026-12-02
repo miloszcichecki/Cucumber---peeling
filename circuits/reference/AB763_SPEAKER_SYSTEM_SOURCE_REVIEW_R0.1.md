@@ -1,41 +1,66 @@
-# Twin Reverb speaker-system source review R0.1
+# Twin Reverb speaker-system source review R0.2
 
-**Status: PARTIAL / NOT MODEL-READY.** This note records grounded configuration evidence and prevents an unsupported single-driver assumption. It does not claim that a vintage loudspeaker model has been parameterized or validated.
+**Status: REPRESENTATIVE MODEL DEFINED / PROVISIONAL PARAMETERS.** This revision adopts a practical historical reference load so the complete amplifier reconstruction can proceed. It does not claim that every original AB763 shipped with one exact speaker model, nor that modern published C12N data are identical to a 1960s production sample.
 
-## Electrical configuration baseline
+## Binding project decision
 
-- The Twin Reverb cabinet uses two 12-inch loudspeakers.
-- The documented '65 Twin Reverb specification gives two 12-inch, 8-ohm Jensen speakers and a 4-ohm output impedance. Two nominal 8-ohm drivers in parallel give 4 ohms nominal.
-- Keep the 4-ohm resistor only as a diagnostic baseline. The canonical loudspeaker load must be frequency-dependent and include the two drivers in parallel; the cabinet/acoustic response is a distinct layer from the electrical impedance seen by the output transformer.
-- The AB763 factory layout shows the internal and extension speaker connections, but the OCR text does not establish a unique vintage driver model or its T/S parameters.
+Use a **two-driver, 12-inch, nominal 8-ohm-per-driver pair in parallel**, connected to the factory 4-ohm speaker output. This is the canonical electrical load topology for the reference model.
 
-## Candidate driver configurations — not interchangeable
+The baseline driver shall be a **period-class ceramic guitar-speaker surrogate**, anchored initially to the published 8-ohm Jensen C12N data because C12N is a well-supported standard-reference candidate for blackface Twin Reverb. The surrogate represents the common electrical behaviour of a pair of classic 12-inch guitar speakers; it is not a claim that the vintage Jensen, Oxford and JBL units were acoustically identical.
 
-1. **Jensen C12N pair — primary standard-reference candidate.** Jensen's own vintage-replacement/application table lists the black Twin Reverb (1963–1967) with C12N, alongside Oxford 12T6. Fender's '65 reissue manual says its reissue speakers are duplicates of the original Jensen 12-inch "Specially Designed for Fender" speakers used during the 1960s. This supports Jensen as a credible baseline family, but does not prove that every original AB763 shipped with identical C12N drivers.
-2. **Oxford 12T6 pair — alternate historical configuration.** Jensen's application table lists Oxford 12T6 as another Twin Reverb black-era speaker. Keep this as a separate model/configuration pending stronger original-production sourcing and vintage driver parameters.
-3. **JBL D120F pair — premium/optional configuration.** Multiple historical/secondary sources identify JBL D120F as a Twin Reverb factory option. Treat as a separate option model, not as the default Jensen baseline. Verify exact option availability and era before freezing a particular reference variant.
+This is deliberately a useful engineering abstraction:
+- Preserve nominal 4-ohm system impedance and the non-resistive, frequency-dependent loudspeaker impedance.
+- Use one shared baseline for the first complete-reference simulation and all block-level comparisons.
+- Treat Jensen/Oxford/JBL differences as a bounded sensitivity envelope and optional variants, not as three separate mandatory amplifier projects.
+- Do not let unavailable archival T/S data block completion of the reference netlist.
+- Keep speaker acoustic frequency response and cabinet radiation outside the electrical OT load model unless explicitly coupled in a later electro-acoustic model.
 
-## Evidence and limits
+## Historical configuration basis
 
-- Fender '65 Twin Reverb owner's manual: output 4 ohms; speaker complement two 12-inch, 8-ohm Jensen drivers. This is a Fender reissue specification, not a complete bill of materials for every 1963–1967 vintage production unit.
-- Fender '65 Twin Reverb manual introduction: the reissue speakers are described as duplicates of the original Jensen 12-inch "Specially Designed for Fender" speakers used for many years during the 1960s. This is useful manufacturer context but not an exact vintage Jensen model number.
-- Jensen Loudspeakers' vintage amp replacement/application table: Twin Rev Black '63–'67, 80W, C12N / Oxford 12T6 / JBL D120F. This is supplier replacement guidance, not a factory serial-number-level production register.
-- AB763 factory layout: confirms speaker and extension-speaker connections; does not provide speaker impedance curve or electro-mechanical parameters.
+- Fender's '65 Twin Reverb specification gives two 12-inch, 8-ohm Jensen speakers and a 4-ohm output. Two nominal 8-ohm drivers in parallel give 4 ohms nominal. This is a Fender reissue specification, not a serial-number-level BOM for every 1963–1967 amp.
+- Jensen's vintage amp replacement/application table lists Twin Reverb Black '63–'67 with C12N, Oxford 12T6 and JBL D120F. This supports a family of historically plausible drivers, not exact equivalence.
+- JBL's period D120F brochure lists an 8-ohm version and 100 W power capacity. JBL is therefore retained as an optional sensitivity case, not the baseline.
+- The factory layout confirms the speaker/extension-speaker connection arrangement; it does not define the individual driver's impedance curve.
 
-## Model plan
+## Provisional baseline parameters — 8-ohm C12N-class proxy
 
-For each candidate pair:
-- Model each driver's small-signal electrical impedance from its own measured/documented parameters: DC voice-coil resistance, voice-coil inductance, free-air resonance, Q parameters and electromechanical coupling.
-- Connect the two driver impedances in parallel at the factory output connection.
-- Add a cabinet/acoustic model only as a separate, explicitly defined subsystem. Do not mix acoustic response into the electrical load unless the acoustic/mechanical feedback is represented consistently.
-- Validate impedance magnitude and phase versus frequency against measurement or reliable manufacturer data. Vintage driver age, recone state and production spread require ranges.
-- Until vintage T/S data or impedance measurements are obtained, mark candidate models BLOCKED / PARAMETER DATA INCOMPLETE. Do not fill missing values with modern replacement-speaker data and label it vintage.
+The following published current C12N 8-ohm specification is used as a **provisional proxy**, not vintage-original measurement:
+
+| Parameter | Per driver | Pair, identical drivers in parallel |
+|---|---:|---:|
+| Nominal impedance | 8 ohm | 4 ohm nominal |
+| Voice-coil DC resistance Re | 6.05 ohm | 3.025 ohm DC |
+| Voice-coil inductance Le (1 kHz) | 0.90 mH | approx. 0.45 mH |
+| Free-air resonance Fs | 113 Hz | same resonance |
+| Qms | 7.52 | Not directly halved |
+| Qts | 1.02 | Driver Q parameters remain per-driver model inputs |
+| Derived Qes | approx. 1.18 | Derived per driver |
+| Mms | 29.9 g | Two separate mechanical systems |
+| Cms | 66 um/N | Two separate mechanical systems |
+| BL | 10.46 Tm | Two separate electromechanical systems |
+| Vas | 22.6 L | Two drivers; cabinet coupling treated separately |
+
+The pair must be represented as **two individual driver models connected in parallel**, not as a single fictitious driver with casually averaged mechanical parameters. The pair's DC resistance is about 3.0 ohms while its nominal impedance is 4 ohms; this is normal and must not be “corrected” to a 4-ohm resistor.
+
+## SPICE implementation strategy
+
+1. First integration baseline: two identical C12N-class small-signal electromechanical impedance models in parallel, using the provisional parameters above.
+2. Keep the 4-ohm resistor as a separate diagnostic fixture only.
+3. Add a low/nominal/high historical envelope for resonance, Re, Le and Q/electromechanical damping. Until primary vintage measurements are available, label these as **engineering sensitivity bounds**, not measured historical production tolerances.
+4. Add optional Oxford 12T6 and JBL D120F variants only when defensible data or impedance measurements are available. For now, they are qualitative historical variants; do not fabricate numeric parameter sets.
+5. The speaker impedance model is a small-signal load. Large-signal cone compression, heating, excursion limits and power compression are outside the first-pass electrical reference and can be added as nonlinear refinements.
+6. Validate magnitude and phase of Z(f), including the low-frequency resonance peak and rising high-frequency inductive impedance. Confirm the reflected primary load through the output transformer model.
+
+## What this unlocks — and what remains open
+
+**Unlocked:** complete-reference schematic/netlist work may proceed using the defined two-speaker, 4-ohm nominal, frequency-dependent surrogate. Exact vintage speaker serial/model is no longer a blocker.
+
+**Still open:** cabinet internal volume/geometry and acoustic response; vintage-specific Jensen/Oxford/JBL parameter spread; exact original speaker model for any particular amp; OT-to-speaker reflected-load validation.
 
 ## Sources
 
-- Fender '65 Twin Reverb owner's manual, specification: https://manuzoid.com/manuals/DMjjY-Fender%20%2765%20Twin%20Reverb%C2%AE%20Owner%27s%20manual
-- Fender '65 Twin Reverb manual, introduction: https://wiki.newadelphi.uk/wiki/images/5/5b/Fender65TwinReverbManual.pdf
-- Jensen Loudspeakers, Vintage Amp Replacements: https://www.jensentone.com/index.php/vintage-amp-replacements
+- Fender '65 Twin Reverb owner's manual, speaker and output specification: https://manuzoid.com/manuals/DMjjY-Fender%20%2765%20Twin%20Reverb%C2%AE%20Owner%27s%20manual
+- Jensen C12N current published specification sheet (used only as provisional proxy): https://www.jensentone.com/specification-sheet/16
+- Jensen vintage amp replacement/application table: https://www.jensentone.com/index.php/vintage-amp-replacements
+- JBL Musical Instrument Loudspeakers brochure (D120F specifications): https://www.cieri.net/Documenti/JBL/Documenti%20tecnici/Cataloghi/JBL%20-%20Musical%20Instrument%20Loudspeakers%20-%20D110F%2C%20D120F%2C%20D130F%2C%20D140F%20-%20Brochure%20%281970%29%20%28English%29.pdf
 - Fender AB763 Twin Reverb factory layout: https://el34world.com/charts/Schematics/Files/Fender/Fender_twin_reverb_ab763_layout.pdf
-- Secondary historical cross-check for the Jensen/Oxford/JBL alternatives: https://tcguitar.com/fender-twin-reverb-guide/
-
