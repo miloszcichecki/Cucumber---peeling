@@ -115,7 +115,7 @@ Define the transformer dots so that a positive increase in the V9/V10-side prima
 3. The output stage and OT polarity are assigned consistently with the factory speaker-hot feedback connection; a positive speaker-hot change is returned through 820 Ω to the NFB node.
 4. The 0.1 µF path drives V6 pin 2 positive. A positive change at pin 2 increases the pin-1 triode current and pulls its plate down, opposing the original pin-1 rise.
 
-Therefore the chosen transformer dot convention gives **negative feedback**. The factory drawing does not print winding dots on TR3. The R0.1 ngspice polarity comparison has now been run: the selected winding convention produces lower closed-loop gain than the reversed-secondary case and the open-feedback case at the midband test point, confirming the negative-feedback sign. A numerical return-ratio curve, phase margin and gain margin are still pending; no stability PASS is claimed from the polarity comparison alone.
+TR3's factory schematic symbol includes polarity dots: the speaker-hot secondary terminal is dotted with the corresponding outer primary end; the opposite half of the centre-tapped primary has the opposite effective polarity when referenced plate-to-centre-tap. The C-FD PI wiring and the pin-6/82 kΩ versus pin-1/100 kΩ phase assignment place the hot branch on the dotted half. The R0.1 ngspice polarity comparison has been run: this factory-dot convention produces lower closed-loop gain than the reversed-secondary case at the midband test point, confirming negative feedback. The numerical return-ratio curve, phase margin and gain margin are still pending; no stability PASS is claimed from the polarity comparison alone.
 
 ## 4. Corrected pinout naming convention
 
@@ -150,6 +150,7 @@ Secondary cross-checks, not authority over the factory drawing:
 - Bias filter capacitance: **50 µF schematic value; 50–80 µF layout/revision discrepancy retained for corner sweep**.
 - Bias diode manufacturer/type and exact bias-tap RMS voltage: **NOT PRINTED** unambiguously on C-FD; use a generic silicon diode and 48 VAC as a provisional, cross-checked source value until the exact TR1 tap is confirmed.
 - NFB topology and signed loop convention: **CLOSED** as negative feedback under the stated dot convention.
-- NFB polarity comparison in ngspice: **RUN; selected convention is negative feedback**.
+- TR3 factory polarity dots and pin-6/82 kΩ / pin-1/100 kΩ phase assignment: **TRACED**.
+- NFB polarity comparison in ngspice: **RUN; factory-dot convention is negative feedback**.
 - NFB return-ratio / phase-margin / gain-margin simulation: **PENDING**.
 - Complete connected amplifier netlist: **NOT CLAIMED** by this document.
