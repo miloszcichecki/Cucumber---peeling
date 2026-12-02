@@ -1,0 +1,28 @@
+* Fender Twin Reverb AB763 TR3 125A29A R0.5 replacement-derived transformer test
+* Target: 2k:4 ohm ratio, 2.50H full-primary open inductance, 1.31mH leakage.
+R_A_GND A 0 1G
+R_OT_HOT_DCR P_HOT OT_HOT 11.4
+L_OT_HOT OT_HOT A 0.625H
+R_OT_COLD_DCR P_COLD OT_COLD 11.4
+L_OT_COLD OT_COLD A 0.625H
+K_OT_PRIMARY L_OT_HOT L_OT_COLD -0.9999
+R_OT_SECONDARY OUT_HOT OUT_HOT_L 0.410
+L_OT_SECONDARY OUT_HOT_L OUT_RETURN 5mH
+R_OT_RETURN_GROUND OUT_RETURN 0 0.01
+K_OT_HOT L_OT_HOT L_OT_SECONDARY 0.999726
+K_OT_COLD L_OT_COLD L_OT_SECONDARY -0.999726
+V_TEST P_HOT P_COLD DC 0 AC 1
+V_SHORT OUT_HOT OUT_RETURN DC 0 AC 0
+* Secondary is short-circuit; verify primary-referred leakage inductance.
+.control
+set noaskquit
+set filetype=ascii
+ac lin 1 1k 1k
+let VPRI = v(P_HOT)-v(P_COLD)
+let ZPRI = VPRI/(-i(V_TEST))
+let LLEAK = imag(ZPRI)/(2*pi*frequency)
+print VPRI i(V_TEST) ZPRI LLEAK
+wrdata artifacts/AB763_TR3_SHORT_LEAKAGE_R0.5.dat frequency VPRI ZPRI LLEAK
+quit
+.endc
+.end
