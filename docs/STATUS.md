@@ -1,12 +1,12 @@
 # R1.32 continuation checkpoint — 2026-12-02
 
 **Factory-grounded socket-pin ledger:** [AB763_CFD_SOCKET_PIN_LEDGER_V3_V6_R1.32.md](../sources/AB763_CFD_SOCKET_PIN_LEDGER_V3_V6_R1.32.md)  
-**Ledger commit:** `0a96684b098090ef86e10d47298789c344d5f3b9`
+**Ledger commit:** `b4b72e8053a6e6c8ef847eeb378c0f7afcbe3d38`
 
 ## R1.32 concrete work completed
 
 - Added electrode-to-socket-pin maps for V3 reverb driver, V4 recovery/mix, V5 tremolo/lamp driver and V6 phase inverter.
-- Used the factory C-FD schematic for circuit topology and the matching C-FD layout for physical socket sequence; used standard 12AT7/12AX7/7025 basing data only to assign numbered electrode pins.
+- Used the factory C-FD schematic for circuit topology and the matching C-FD layout for physical socket sequence; checked numbered electrode pins against RCA 12AT7 and 12AX7/7025 manufacturer basing diagrams (pins 1–3 = unit 2; pins 6–8 = unit 1).
 - Explicitly closed the V3 parallel-triode electrode groups: plates 1+6, grids 2+7, cathodes 3+8.
 - Recorded V4 shared cathode node E (pins 3+8), separate recovery and mix triodes, and the distinct 500 pF send versus 470 kΩ wet-return paths.
 - Recorded V5 oscillator and optocoupler-driver sections by triode half, with the LDR remaining an external shunt element.
