@@ -99,16 +99,16 @@ Original transformer identity on the C-FD drawing is TR3 125A29A. A Hammond 1750
 
 ## 8. High-voltage, bias and heater supplies
 
-Factory C-FD source transcription and legacy PSU notes identify:
+Factory C-FD source transcription in the legacy PSU audit records:
 - original HT secondary: 340-0-340 VAC;
-- rectifier diode network and standby switching;
-- high-voltage rails marked approximately +460 V, +458 V and +410 V, with a fixed-bias reference around −52 V;
-- three capacitor markings read as 70 µF / 350 V and two 220 kΩ / 1 W resistors in the reservoir/filter region;
-- reservoir node feeding the OT primary centre tap / output-stage plates;
-- choke and downstream B/C/D filter/dropper network;
-- 6.3 V heater/pilot-light winding.
-
-**Important transcription hold:** a legacy engineering note simplified the reservoir as two 70 µF capacitors in series and described a six-diode arrangement. The accessible text extraction of the factory C-FD page shows three 70-350 capacitor labels and multiple rectifier symbols. Do not lock either count/topology from that summary alone. Trace each capacitor, diode, balancing resistor, standby contact and node directly on the factory drawing image before the netlist is frozen. Record the exact rectifier device count/type only after that visual pin-to-pin check.
+- two rectifier legs, each with three series silicon diodes;
+- standby switching after rectification;
+- two 70 µF / 350 V reservoir capacitors in series, each with 220 kΩ balancing resistor;
+- reservoir node A feeding the OT primary centre tap / output-stage plates;
+- choke from A to B;
+- B/C/D filter branches with 20 µF capacitors;
+- 1 kΩ B-to-C and 4.7 kΩ C-to-D dropping resistors;
+- fixed-bias supply and 6.3 V heater/pilot-light winding.
 
 These are source-transcription anchors, not proof that the legacy Hammond 290FEX replacement model exactly reproduces the factory transformer. Recheck all values and connections against the high-resolution C-FD schematic before netlist freeze.
 

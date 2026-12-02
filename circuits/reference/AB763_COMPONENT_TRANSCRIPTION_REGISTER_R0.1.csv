@@ -1,0 +1,56 @@
+record_id,section,source_component_or_node,value_or_type,function,endpoint_a,endpoint_b,confidence,status,notes
+VIN-J1,Vibrato input,Input 1 jack,Factory jack with normalled contact,guitar input,Input tip,signal ground,high,transcribed,Exact switching contacts and pin mapping still to trace
+VIN-R1,Vibrato input,Grid stopper,68 kOhm,input isolation/RF damping,Input tip,first triode grid,high,value transcribed,Exact node placement cross-check against drawing image
+VIN-R2,Vibrato input,Input leak,1 MOhm,input loading,Input 1 tip,ground,high,value transcribed,Factory source transcription places it on jack side of 68k stopper
+V1A,Vibrato preamp,7025 / 12AX7 triode,Tube section,first gain stage,grid,plate and cathode,high,topology transcribed,Pin numbers to verify from socket/layout drawing
+V1A-RP,Vibrato preamp,Plate load,100 kOhm,plate load,B+ D rail,first triode plate,high,value transcribed,Exact rail node label pending pin-level trace
+V1A-RK,Vibrato preamp,Cathode resistor,1.5 kOhm,cathode bias,first triode cathode,ground,high,value transcribed,Exact endpoint verify
+V1A-CK,Vibrato preamp,Cathode bypass,25 uF,cathode AC bypass,first triode cathode,ground,high,value transcribed,Polarity/rating from factory drawing and operating voltage
+TMB-RS,Vibrato tone stack,Slope resistor,100 kOhm,TMB source impedance,first triode plate,TMB network,high,value transcribed,Exact junction to treble capacitor to verify
+TMB-CT,Vibrato tone stack,Treble capacitor,250 pF,treble branch,plate-side TMB node,treble pot network,high,value transcribed,Exact pot endpoint and wiring pending
+TMB-CB,Vibrato tone stack,Bass capacitor,100 nF,bass branch,TMB network,bass pot network,high,value transcribed,Exact pot endpoint and wiring pending
+TMB-CM,Vibrato tone stack,Middle capacitor,47 nF,middle branch,TMB network,middle pot network,high,value transcribed,Exact pot endpoint and wiring pending
+TMB-PB,Vibrato tone stack,Bass potentiometer,250 kOhm-A,bass control,bass branch,ground/wiper output,high,value transcribed,Electrical CW/wiper/CCW endpoints pending
+TMB-PM,Vibrato tone stack,Middle potentiometer,10 kOhm-A,middle control,middle branch,ground/wiper output,high,value transcribed,Electrical CW/wiper/CCW endpoints pending
+TMB-PT,Vibrato tone stack,Treble potentiometer,250 kOhm-A,treble control,treble branch,ground/wiper output,high,value transcribed,Electrical CW/wiper/CCW endpoints pending
+VOL-P,Vibrato volume,Volume potentiometer,1 MOhm-A,volume control,TMB output,second-stage grid network,high,value transcribed,Electrical CW/wiper/CCW endpoints pending
+VOL-CBR,Vibrato volume,Bright capacitor,120 pF,switched high-frequency bypass,volume pot terminal,volume pot wiper,high,value transcribed,Verify exact switched contact and terminal endpoints
+V1B,Vibrato preamp,7025 / 12AX7 triode,Tube section,second gain stage,grid,plate and cathode,high,topology transcribed,Factory boxed cathode node [A] is shared with Normal second stage
+V1B-RP,Vibrato preamp,Plate load,100 kOhm,plate load,B+ D rail,second triode plate,high,value transcribed,Exact rail node label pending pin-level trace
+NODE-A,Vibrato preamp,Shared cathode node [A],820 Ohm parallel 25 uF,cathode bias and bypass,Normal second-stage cathode,Vibrato second-stage cathode,high,value transcribed,Electrical contribution of excluded Normal triode remains an explicit scope issue
+V1B-CC,Vibrato preamp,Dry coupling capacitor,20 nF,AC coupling,second triode plate,dry signal node,high,value transcribed,Exact endpoints to verify
+DRY-RSEND,Excluded reverb branch,Reverb send capacitor,500 pF,branch loading from dry node,dry signal node,reverb driver input,high,value transcribed,Branch omitted by project scope; quantify whether its removal materially changes dry-node load
+DRY-RSER,Dry mix-driver input,Series path resistor,3.3 MOhm,dry signal feed,dry signal node,mix-driver grid node,high,value transcribed,10 pF capacitor is in parallel with this resistor
+DRY-CSER,Dry mix-driver input,Parallel compensation capacitor,10 pF,high-frequency bypass,dry signal node,mix-driver grid node,high,value transcribed,Parallel with 3.3M resistor
+DRY-RGL,Dry mix-driver input,Grid leak,220 kOhm,grid DC return,mix-driver grid node,ground,high,value transcribed,Confirm exact ground reference in C-FD drawing
+MIX-V1,Dry mix-driver,Half-7025 / 12AX7 triode,Tube section,dry-path gain/mix driver,grid,plate and cathode,high,topology transcribed,Retained because it carries dry signal; not the reverb module itself
+NODE-E,Dry mix-driver,Shared cathode node [E],820 Ohm parallel 25 uF,cathode bias and bypass,reverb recovery cathode,mix-driver cathode,high,value transcribed,Reverb recovery triode is excluded; retained stage bias/current must be resolved
+MIX-RP,Dry mix-driver,Plate load,100 kOhm,plate load,B+ D rail,mix-driver plate,medium,value cross-check,Confirm exact endpoint and supply node on C-FD drawing
+MIX-CC,Dry mix-driver,Output coupling capacitor,100 nF,AC coupling,mix-driver plate,Vibrato output network,high,value transcribed,Exact output node and Intensity branch interaction to verify
+INTENSITY,Excluded optical tremolo,Intensity/LDR network,50 kOhm-RA plus optocoupler/LDR,variable signal loading/modulation,mix-driver output,PI input route,high,function transcribed,Optical modulation excluded; define dry-only output loading without inventing dummy LDR
+VIB-MIX,Vibrato output,Channel mixing resistor,220 kOhm,Vibrato route to common PI feed,Vibrato output node,PI summing node,high,value transcribed,Normal mixer branch excluded; exact summing node termination to trace
+PI-CC,PI input,PI coupling capacitor,1 nF,AC coupling,Vibrato summing node,12AT7 PI grid,high,value transcribed,Exact node and grid leak loading to verify
+PI,Phase inverter,12AT7 long-tailed pair,Tube section,balanced phase splitting,grid pair,plate pair and cathode tail,high,topology transcribed,Tube section pinout and exact grid assignments to verify
+PI-RPA,Phase inverter,Plate load A,82 kOhm,PI plate load,B+ C rail,PI plate A,high,value cross-check,Confirm which phase uses 82k versus 100k
+PI-RPB,Phase inverter,Plate load B,100 kOhm,PI plate load,B+ C rail,PI plate B,high,value cross-check,Confirm which phase uses 82k versus 100k
+PI-RK,Phase inverter,Cathode link,470 Ohm,shared cathode connection,PI cathodes,PI tail junction,high,value transcribed,Exact node topology to verify
+PI-RT,Phase inverter,Tail resistor,22 kOhm,tail bias and NFB summing,PI tail junction,NFB/ground reference,high,value transcribed,Exact NFB junction from C-FD
+PI-RGL,Phase inverter,Grid return resistors,2 x 1 MOhm,grid DC return,each PI grid,PI tail junction,high,value transcribed,Exact grid-to-tail wiring
+PI-CC1,Phase inverter,Output coupling capacitors,2 x 100 nF,phase outputs to output-stage grids,PI plate A/B,6L6 grid buses,high,value transcribed,Exact polarity/orientation not applicable; voltage ratings matter
+PWR-6L6,Power stage,6L6GC output tubes,4 devices,push-pull output stage,PI drive,OT primary/ground,high,topology transcribed,Tube model range and grid current limitations remain open
+PWR-RGL,Power stage,Grid leak resistors,2 x 220 kOhm,fixed-bias grid return,each phase grid bus,bias rail,high,value transcribed,Check exact resistor tolerance/rating
+PWR-RGS,Power stage,Grid stopper resistors,4 x 1.5 kOhm,grid stopper,each grid bus,each 6L6 grid pin,high,value transcribed,One per output tube
+PWR-RSCR,Power stage,Screen resistors,4 x 470 Ohm,screen current limiting,B+ screen rail,each 6L6 screen pin,high,value transcribed,Factory layout indicates 1W rating; verify against C-FD
+PWR-BIAS,Power stage,Fixed bias supply,approximately -52 V factory chart reference,negative grid bias,negative bias rail,grid-leak branches,high,reference only,Actual loaded bias operating point and original bias topology to be transcribed
+OT,Output transformer,TR3,125A29A factory part number,plate-to-speaker impedance conversion,6L6 plate pair,4 Ohm speaker output,high,identity transcribed,Do not replace factory identity with Hammond 1750W model
+LOAD,Output,Total speaker load,4 Ohm,output load,OT secondary,ground/return,high,value transcribed,Factory label states total load 4 ohms
+NFB-R1,Global feedback,Feedback resistor,820 Ohm,secondary feedback pickup,OT secondary hot,NFB return node,high,value transcribed,Exact polarity and winding orientation remain open
+NFB-R2,Global feedback,Feedback shunt resistor,100 Ohm,feedback divider,NFB return node,ground,high,value transcribed,Loop return to PI tail to be confirmed
+PSU-HT,Power supply,HT secondary,340-0-340 VAC,high-voltage source,TR1 HT winding,rectifier network,high,value transcribed,TR1 factory part 125P34A
+PSU-RECT,Power supply,Rectifier network,multiple diode symbols,full-wave rectification,HT secondary,standby/reservoir,medium,topology open,Exact diode count/type/polarity to be traced from image
+PSU-RES,Power supply,Reservoir capacitors,70 uF / 350 V markings x3,HT reservoir/filter,rectifier/standby,B+ nodes,medium,count/topology open,Legacy note simplified to two series capacitors; factory text extraction shows three labels
+PSU-BAL,Power supply,Balancing resistors,2 x 220 kOhm / 1 W,capacitor balancing,across reservoir capacitors,ground/reference,medium,endpoints open,Trace exact placement from image
+PSU-CHOKE,Power supply,Choke TR2,125C1A factory part number,HT filtering,PSU node A,PSU node B,high,identity transcribed,Electrical inductance/resistance data still required
+PSU-DROP,Power supply,Dropper resistors,1 kOhm and 4.7 kOhm,downstream B+/C/D filtering,PSU B to C and C to D,medium,values cross-checked,Confirm exact nodes and power ratings
+PSU-FILT,Power supply,Downstream filter capacitors,20 uF values reported in legacy transcription,HT decoupling,B/C/D nodes,ground,medium,values cross-checked,Confirm count/rating and endpoints
+PSU-HEAT,Heater supply,Heater winding,6.3 VAC,heater/pilot supply,TR1 heater winding,tube heater pins,high,value transcribed,Heater phase/centre reference and wiring to verify
