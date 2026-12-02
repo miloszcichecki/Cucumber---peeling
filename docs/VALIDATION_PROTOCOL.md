@@ -8,6 +8,17 @@ No result is a PASS until the exact deck, simulator/version, model set, conditio
 - Verify tube pin numbering, device models, supply rails, grounds and transformer winding polarity.
 - Check coupling/bypass capacitor polarity where applicable.
 - Record assumptions and unresolved ambiguities before simulation.
+- The canonical reference is the complete, factory-connected AB763 system defined in the current project scope. Do not silently downgrade it to a dry-path, channel-only, preamp-only, PI-only or output-stage-only model.
+
+## 0A. Whole-reference-first rule — mandatory
+
+- The first electrical validation target is the complete connected factory reference: both channels, all shared triodes/nodes, reverb send/driver/transformer/tank interface/recovery/return/mix, optical tremolo and its LDR loading, original PSU and bias/heater networks, PI, all four 6L6GC tubes, factory OT, global NFB and the frequency-dependent two-speaker load.
+- Do not disconnect, bypass, delete, mute by arbitrary dummy termination, or replace any factory block to make the first full-reference simulation converge or to obtain a cleaner measurement.
+- A required block that cannot yet be modelled is a named BLOCKER. Resolve its model or source data, or explicitly mark the complete-reference run BLOCKED; do not silently omit it and call the reduced circuit complete.
+- Measure internal stages in situ by observing node voltages/currents while the entire circuit remains connected. Voltage probes must not materially load the node. If current sensing requires an inserted element, document its value and demonstrate that it does not materially change the operating point or transfer.
+- Do not infer a block's independent performance from an in-situ node measurement; report the actual loaded transfer under the complete amplifier conditions.
+- Use only the defined external stimulus, controls and real system interfaces. No artificial interstage sources, arbitrary substitute loads or test-only terminations in the canonical reference deck.
+- Keep any diagnostic/reduced fixture in a separate file and label it DIAGNOSTIC ONLY. It cannot provide acceptance evidence for the complete reference.
 
 ## 1. DC operating point
 
@@ -21,6 +32,7 @@ No result is a PASS until the exact deck, simulator/version, model set, conditio
 - Measure channel gain and frequency response at documented input, control settings and load.
 - Include coupling networks, tone network, output stage, transformer/load and NFB.
 - Record low-, mid- and high-frequency response, not only a single midband gain.
+- Retain all blocks connected and measure both channel routes under the same complete-system conditions.
 
 ## 3. Transient and nonlinear behaviour
 
@@ -49,12 +61,13 @@ No result is a PASS until the exact deck, simulator/version, model set, conditio
 - Include tube/device spread, passive tolerances, supply variation and transformer parameters.
 - Do not tune the nominal circuit to hide a corner-case failure.
 
-## 7. Replacement studies (only after reference freeze)
+## 7. Replacement studies (only after complete-reference freeze)
 
-- Replace one functional block at a time.
-- Keep the rest of the circuit and its real loading connected.
-- Compare gain, frequency response, headroom, clipping character, noise-relevant impedances, supply interaction and stability.
-- Preserve baseline decks and results unchanged.
+- No semiconductor substitution or factory-block removal begins until the complete tube reference has passed its declared validation gates and its decks/logs/models are frozen.
+- Replace exactly one functional block at a time; all other original blocks remain connected and retain their real loading.
+- Preserve the replaced block's actual input and output interfaces. Do not use ideal sources or dummy loads in place of neighbouring blocks.
+- Compare gain, frequency response, headroom, clipping character, impedances, supply interaction and stability against the frozen complete-reference result.
+- Preserve baseline decks and results unchanged. Every replacement variant receives its own version and evidence record.
 
 ## Result labels
 
