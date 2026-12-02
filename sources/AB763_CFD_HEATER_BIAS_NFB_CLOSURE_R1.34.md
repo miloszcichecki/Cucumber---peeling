@@ -68,7 +68,7 @@ The factory C-FD layout shows the bias subassembly beside the power transformer 
 7. negative bias output marked approximately `−52 V`;
 8. two 220 kΩ output-grid return branches, one per push-pull phase pair.
 
-The bias-filter value is recorded as **50 µF**. A period AB763 Twin schematic transcription identifies the bias capacitor as 50 µF / 75 V; this is consistent with the visible 50 marking on the C-FD layout. The earlier 25 µF / 50 V interpretation is withdrawn. Use at least a 75 V-rated capacitor in the model/procurement baseline; do not infer a 50 V rating from the ambiguous layout print.
+The C-FD electrical schematic shows a **50 µF** bias-filter value. The matching chassis layout's small bias-board marking is less clear (transcribed as `80 / 50` in the layout reading), and a period AB763 Twin schematic transcription identifies 50 µF / 75 V. The earlier 25 µF / 50 V interpretation is withdrawn. For the first SPICE baseline use 50 µF and sweep 50–80 µF; keep the exact original can marking/revision as a narrowly scoped documentation discrepancy. Use at least a 75 V-rated modern replacement until the original cap marking is conclusively resolved.
 
 ### Electrical node map
 
@@ -78,7 +78,7 @@ The bias-filter value is recorded as **50 µF**. A period AB763 Twin schematic t
 | `R_BIAS_470` | 470 Ω / 1 W in series from the bias AC lead to the rectifier input |
 | `D_BIAS` | single half-wave rectifier oriented to generate a negative DC rail |
 | `BIAS_RAW` | diode/filter junction; negative reservoir node |
-| `C_BIAS` | 50 µF electrolytic from BIAS_RAW to ground, **positive terminal to ground, negative terminal to BIAS_RAW** |
+| `C_BIAS` | 50 µF nominal (50–80 µF layout/revision range) from BIAS_RAW to ground, **positive terminal to ground, negative terminal to BIAS_RAW** |
 | `R_BIAS_TOP` | upper end of 10 kΩ-L bias pot connected to BIAS_RAW |
 | `R_BIAS_WIPER` | 10 kΩ-L wiper; feeds both 220 kΩ phase grid-return branches |
 | `R_27K` | 27 kΩ leg from the low end of the bias pot to ground |
@@ -146,7 +146,8 @@ Secondary cross-checks, not authority over the factory drawing:
 - Heater electrical topology and per-socket electrode map: **CLOSED** (parallel 6.3 V bus; 6L6 pins 2/7; noval pins 4+5 / 9; pilot lamp parallel).
 - Heater current arithmetic: **CLOSED** for the six tubes; pilot-lamp current remains dependent on the fitted lamp.
 - Heater-transformer continuous-current rating: **NOT PRINTED** on C-FD; require transformer data or measurement.
-- Bias topology and capacitor value: **CLOSED** at factory drawing level (470 Ω/1 W, rectifier, 50 µF filter, 10 kΩ-L, 27 kΩ, two 220 kΩ grid-return branches).
+- Bias topology: **CLOSED** at factory drawing level (470 Ω/1 W, rectifier, 10 kΩ-L, 27 kΩ, two 220 kΩ grid-return branches).
+- Bias filter capacitance: **50 µF schematic value; 50–80 µF layout/revision discrepancy retained for corner sweep**.
 - Bias diode manufacturer/type and exact bias-tap RMS voltage: **NOT PRINTED** unambiguously on C-FD; use a generic silicon diode and 48 VAC as a provisional, cross-checked source value until the exact TR1 tap is confirmed.
 - NFB topology and signed loop convention: **CLOSED** as negative feedback under the stated dot convention.
 - NFB polarity comparison in ngspice: **RUN; selected convention is negative feedback**.
