@@ -280,6 +280,7 @@ set noaskquit
 set filetype=ascii
 op
 ac dec 60 1 10meg
+* Canonical R0.6 return-ratio deck; uses Middlebrook's two-node voltage-injection ratio.
 * Middlebrook voltage-injection ratio. Source polarity is + at OUT_HOT, - at
 * NFB_SRC, so Vz=Vx+Vy with Vx=V(OUT_HOT), Vy=-V(NFB_SRC).
 * T' = Vy/Vx = -V(NFB_SRC)/V(OUT_HOT). Output impedance is low vs the 920-ohm
