@@ -152,8 +152,7 @@ Secondary cross-checks, not authority over the factory drawing:
 - NFB topology and signed loop convention: **CLOSED** as negative feedback under the stated dot convention.
 - TR3 factory polarity dots and pin-6/82 kΩ / pin-1/100 kΩ phase assignment: **TRACED**.
 - NFB polarity comparison in ngspice: **RUN; factory-dot convention is negative feedback**.
-- NFB series-injection return-ratio simulation: **RUN** (1 Hz–10 MHz).
-- Minimum model phase margin: **46.9°** at approximately 28 Hz.
-- Minimum model gain margin: **26.2 dB** at approximately 8.3 Hz.
-- Multiple unity-gain crossings: approximately 28 Hz, 110 Hz, 98 kHz and 453 kHz; results remain model-dependent.
+- NFB series-injection deck R0.1: **EXECUTED, BUT RETURN-RATIO CALCULATION INVALID/INCOMPLETE** (only output-node response was exported).
+- Previously reported phase/gain margins are **WITHDRAWN** pending a correct complex return-ratio extraction.
+- Factory polarity dots remain the schematic-derived sign reference; quantitative stability status **OPEN**.
 - Complete connected amplifier netlist: **NOT CLAIMED** by this document.
