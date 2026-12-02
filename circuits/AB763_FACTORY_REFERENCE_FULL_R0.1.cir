@@ -375,9 +375,12 @@ meas tran BIAS_RAW_AVG AVG v(BIAS_RAW) from=0.5 to=0.6
 meas tran BIAS_GRID_AVG AVG v(NBIAS) from=0.5 to=0.6
 meas tran D_MIN MIN v(D) from=0.5 to=0.6
 meas tran D_MAX MAX v(D) from=0.5 to=0.6
-meas tran I_D_DROP AVG i(R_FILTER_CD) from=0.5 to=0.6
-meas tran I_BC_DROP AVG i(R_FILTER_BC) from=0.5 to=0.6
-meas tran I_CHOKE AVG i(R_CHOKE_DCR) from=0.5 to=0.6
+let I_DDROP = (v(C)-v(D))/4700
+let I_BCDROP = (v(B)-v(C))/1000
+let I_CHOKE = (v(A)-v(CHOKE_IN))/40
+meas tran I_D_DROP AVG I_DDROP from=0.5 to=0.6
+meas tran I_BC_DROP AVG I_BCDROP from=0.5 to=0.6
+meas tran I_CHOKE AVG I_CHOKE from=0.5 to=0.6
 meas tran V_NORM_1ST AVG v(PN1) from=0.5 to=0.6
 meas tran V_VIB_1ST AVG v(PV1) from=0.5 to=0.6
 meas tran V_NORM_2ND AVG v(PN2) from=0.5 to=0.6
@@ -391,15 +394,29 @@ meas tran V_PI_HOT AVG v(PPI_HOT) from=0.5 to=0.6
 meas tran V_PI_COLD AVG v(PPI_COLD) from=0.5 to=0.6
 meas tran V_PI_K AVG v(KPI) from=0.5 to=0.6
 meas tran V_PI_TAIL AVG v(JPI) from=0.5 to=0.6
-meas tran I_V1A AVG i(R_V1A_PLATE) from=0.5 to=0.6
-meas tran I_V1B AVG i(R_V1B_PLATE) from=0.5 to=0.6
-meas tran I_V2A AVG i(R_V2A_PLATE) from=0.5 to=0.6
-meas tran I_V2B AVG i(R_V2B_PLATE) from=0.5 to=0.6
-meas tran I_V4A AVG i(R_V4A_PLATE) from=0.5 to=0.6
-meas tran I_V4B AVG i(R_V4B_PLATE) from=0.5 to=0.6
-meas tran I_V3 AVG i(R_TR4_DCR) from=0.5 to=0.6
-meas tran I_PI_HOT AVG i(R_V6A_PLATE) from=0.5 to=0.6
-meas tran I_PI_COLD AVG i(R_V6B_PLATE) from=0.5 to=0.6
+meas tran V_PI_G7 AVG v(PPI_G7) from=0.5 to=0.6
+meas tran V_PI_G2 AVG v(PPI_G2) from=0.5 to=0.6
+meas tran V_NFB AVG v(NFB) from=0.5 to=0.6
+meas tran V_GHB AVG v(GHB) from=0.5 to=0.6
+meas tran V_GCB AVG v(GCB) from=0.5 to=0.6
+let I_V1A_VEC = (v(D)-v(PN1))/100k
+let I_V1B_VEC = (v(D)-v(PN2))/100k
+let I_V2A_VEC = (v(D)-v(PV1))/100k
+let I_V2B_VEC = (v(D)-v(PV2))/100k
+let I_V4A_VEC = (v(D)-v(V4AP))/100k
+let I_V4B_VEC = (v(D)-v(V4BP))/100k
+let I_V3_VEC = (v(B)-v(TR4P0))/4.7k
+let I_PI_HOT_VEC = (v(C)-v(PPI_HOT))/82k
+let I_PI_COLD_VEC = (v(C)-v(PPI_COLD))/100k
+meas tran I_V1A AVG I_V1A_VEC from=0.5 to=0.6
+meas tran I_V1B AVG I_V1B_VEC from=0.5 to=0.6
+meas tran I_V2A AVG I_V2A_VEC from=0.5 to=0.6
+meas tran I_V2B AVG I_V2B_VEC from=0.5 to=0.6
+meas tran I_V4A AVG I_V4A_VEC from=0.5 to=0.6
+meas tran I_V4B AVG I_V4B_VEC from=0.5 to=0.6
+meas tran I_V3 AVG I_V3_VEC from=0.5 to=0.6
+meas tran I_PI_HOT AVG I_PI_HOT_VEC from=0.5 to=0.6
+meas tran I_PI_COLD AVG I_PI_COLD_VEC from=0.5 to=0.6
 let VHEATER = v(H1)-v(H2)
 meas tran HEATER_RMS RMS VHEATER from=0.5 to=0.6
 meas tran A_MIN MIN v(A) from=0.5 to=0.6
