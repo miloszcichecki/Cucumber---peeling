@@ -46,7 +46,7 @@ The 0.625 H / 5 mH split is an equivalent lumped coupled-inductor representation
 2. Transformer-only short-circuit test at 1 kHz: verify primary-referred leakage ≈1.31 mH and DCR≈22.8 Ω / 0.410 Ω.
 3. Verify winding dots and polarity against the factory schematic.
 4. Calibrate mutual coupling with secondary DCR included so the short-circuit test reports 1.31 mH at 1 kHz; the current model uses k≈0.999823.
-4. Re-run the NFB return-ratio deck with the corrected 2 kΩ:4 Ω TR3 and the C12N-derived 4 Ω cabinet load.
+4. Re-run the NFB return-ratio deck with the corrected 2 kΩ:4 Ω TR3 and the C12N-derived 4 Ω cabinet load, using the R0.6 Middlebrook two-node voltage-injection ratio `T=-V(NFB_SRC)/V(OUT_HOT)`.
 5. Sweep bounded leakage/capacitance around the replacement data; do not infer original Fender winding capacitance from the replacement part.
 6. Re-run the complete Normal and Vibrato integrated decks and remeasure output stage current, output voltage, clipping and load power.
 
