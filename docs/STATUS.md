@@ -1,7 +1,7 @@
 # Project status
 
 **Last updated:** 2026-12-02  
-**Current baseline before this update:** `0bde5d7e466593eaf161f99b90db1555e29d7acf`
+**Current baseline:** `4514232ec87697a58f158e2b471433aba8533971`
 
 ## Current verified state
 
@@ -10,6 +10,8 @@
 - [x] Legacy tube-head branch inspected; useful source-derived work and explicit validation blockers identified.
 - [x] Primary Fender C-FD AB763 schematic/layout and '65 Twin manual registered as governing sources.
 - [x] First-pass factory-source block/node map recorded, including known shared-node and omitted-effects interactions.
+- [x] Initial component transcription register created with explicit confidence/status and unresolved endpoints.
+- [x] PSU transcription discrepancy flagged: source text extraction shows three 70-350 capacitor labels; exact reservoir/rectifier wiring is not frozen.
 - [x] Legacy deck R1.8I identified as out-of-scope for direct reuse because it includes reverb and optical-tremolo circuitry.
 - [ ] Pin-to-pin transcription of the complete in-scope tube reference reviewed and frozen.
 - [ ] All shared-node loading consequences of excluding Normal/reverb/tremolo resolved.
@@ -36,7 +38,7 @@
 
 ## Next actions
 
-1. Complete the factory C-FD node/component transcription for the agreed Vibrato dry reference and annotate every ambiguity.
+1. Complete the pin-to-pin C-FD transcription; use the component register as a controlled checklist and resolve every OPEN endpoint.
 2. Resolve the [A] and [E] shared-cathode consequences without accidentally adding the excluded Normal signal path or reverb module.
 3. Build the scope-correct full netlist: original supply, Vibrato dry tube path, 12AT7 PI, four 6L6GC output tubes, OT, 4-ohm load, fixed bias, heaters and closed NFB.
 4. Reconcile NFB measurement convention and stability using a verified Middlebrook fixture before closing the integrated loop.

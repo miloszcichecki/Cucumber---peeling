@@ -38,6 +38,7 @@ This repository is the working record for a staged reconstruction of the **origi
 
 - [Factory-source register](sources/AB763_CFD_SOURCE_REGISTER.md)
 - [First-pass Vibrato dry-path reconstruction map](circuits/reference/AB763_VIBRATO_DRY_RECONSTRUCTION_MAP_R0.1.md)
+- [Component transcription register (CSV)](circuits/reference/AB763_COMPONENT_TRANSCRIPTION_REGISTER_R0.1.csv)
 - [Legacy engineering-material audit](docs/LEGACY_REPOSITORY_AUDIT_R0.1.md)
 
 ## Status
