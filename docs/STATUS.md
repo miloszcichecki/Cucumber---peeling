@@ -758,3 +758,19 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - Complete tube pin-to-net transcription: **INCOMPLETE**.
 - Complete connected factory netlist: **NOT ASSEMBLED**.
 - Full-reference ngspice validation: **NOT RUN**.
+
+
+---
+
+## R1.31 — correction of over-broad OPEN classifications (2026-12-02)
+
+**Trace note:** [AB763_CFD_PRIMARY_DRAWING_EVIDENCE_CORRECTION_R1.31.md](../sources/AB763_CFD_PRIMARY_DRAWING_EVIDENCE_CORRECTION_R1.31.md)  
+**Commit:** 3f00812a14d1c1e06da6cbdecdfc8123a12923e5
+
+- Corrected the audit rule: the factory C-FD schematic and matching layout must be read together. Missing manufacturer-specific jack lug numbering is not missing electrical terminal information.
+- Jack tip/sleeve/normal/switch functions are to be traced from the factory terminal paths; they must not be left OPEN merely pending a jack manufacturer's mechanical drawing.
+- V3 and V6 socket pin maps are directly traceable from the numbered factory socket layout plus schematic electrode connections; Circuit Codex is secondary corroboration only.
+- Heater distribution, pilot-lamp connection and socket endpoints are present in the factory layout. The invalid Circuit Codex noval heater chain remains rejected; factory per-socket connections must be transcribed directly.
+- Bias topology is present across the factory schematic/layout. Only the exact filter-can marking/revision conflict and any truly illegible lug endpoint remain unresolved, not the entire bias block.
+- Global NFB topology is explicitly drawn. Remaining polarity work is a complete loop-phase verification and consistent OT polarity convention, not discovery of an absent feedback path.
+- This is a correction to evidence grading and does not claim that the complete terminal transcription, connected netlist or full ngspice validation is finished.
