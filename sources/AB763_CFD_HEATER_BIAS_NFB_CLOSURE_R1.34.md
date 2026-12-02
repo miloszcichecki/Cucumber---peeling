@@ -79,13 +79,13 @@ The bias-filter value is recorded as **50 µF**. A period AB763 Twin schematic t
 | `D_BIAS` | single half-wave rectifier oriented to generate a negative DC rail |
 | `BIAS_RAW` | diode/filter junction; negative reservoir node |
 | `C_BIAS` | 50 µF electrolytic from BIAS_RAW to ground, **positive terminal to ground, negative terminal to BIAS_RAW** |
-| `R_BAL_TOP` | upper end of 10 kΩ-L balance pot connected to BIAS_RAW |
-| `R_BAL_WIPER` | 10 kΩ-L wiper; feeds both 220 kΩ phase grid-return branches |
+| `R_BIAS_TOP` | upper end of 10 kΩ-L bias pot connected to BIAS_RAW |
+| `R_BIAS_WIPER` | 10 kΩ-L wiper; feeds both 220 kΩ phase grid-return branches |
 | `R_27K` | 27 kΩ leg from the low end of the balance pot to ground |
 | `R_GL_PHASE_1` | 220 kΩ from bias wiper to first phase grid bus |
 | `R_GL_PHASE_2` | 220 kΩ from bias wiper to second phase grid bus |
 
-The factory C-FD layout shows the 27 kΩ resistor associated with the 10 kΩ-L balance control, not as a third 220 kΩ grid-leak branch. The balance pot wiper is the common adjustable negative-bias feed for both phase buses. The four 1.5 kΩ grid stoppers remain individual, one at each 6L6GC control grid.
+The factory C-FD layout shows the 27 kΩ resistor associated with the 10 kΩ-L bias control, not as a third 220 kΩ grid-leak branch. The bias-pot wiper is the common adjustable negative-bias feed for both phase buses. The four 1.5 kΩ grid stoppers remain individual, one at each 6L6GC control grid.
 
 The diode polarity is defined by the required negative output: the filter-capacitor negative terminal is the negative rail and its positive terminal is grounded. In a SPICE half-wave model with the transformer bias lead as the AC node, the diode anode is at BIAS_RAW and its cathode is toward the AC lead through the 470 Ω series resistor, so the negative half-cycle charges the capacitor negative. A generic silicon rectifier model is used unless a factory diode part number is found; C-FD does not specify a manufacturer/type.
 
