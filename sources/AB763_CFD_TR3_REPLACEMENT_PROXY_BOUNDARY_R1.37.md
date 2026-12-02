@@ -1,0 +1,43 @@
+# AB763 TR3 replacement-transformer parameter proxy — R1.37
+
+**Date:** 2026-12-03  
+**Factory authority:** Fender AB763 C-FD drawing identifies TR3 as 125A29A and the speaker output as nominal 4 Ω. It does not publish winding inductance, leakage inductance, winding capacitance, or DCR.  
+**Purpose:** establish a defensible comparison proxy for NFB sensitivity testing; this is not a claim that the original 125A29A has Hammond 1760W measurements.
+
+## 1. Published replacement data used
+
+Hammond's official Twin Reverb replacement listing identifies 1760W as an output-transformer replacement for AB763 Twin Reverb and associates it with Fender 125A29A. The published 1760W 4 Ω data listing gives:
+- primary inductance: 4.55 H (Brown–Blue, 1 kHz, 1 V open circuit);
+- primary leakage inductance: 1.28 mH (Brown–Blue, 1 kHz, 1 V with secondary shorted);
+- primary DCR: 14.44 Ω + 13.24 Ω for the two centre-tapped halves;
+- 4 Ω secondary inductance: 11.46 mH;
+- 4 Ω secondary DCR: 0.110 Ω.
+
+Sources:
+- Hammond official Twin Reverb replacement listing: https://www.hammfg.com/electronics/transformers/guitar/twin-reverb
+- Hammond 1760W published electrical data: https://hammond-store.com/products/hammond-manufacturing-1760w/1760W
+
+The replacement's measured parameters are useful bounds for a plausible paper-wound Fender-compatible OT. They are not original Fender factory test data for the C-FD 125A29A.
+
+## 2. R0.7 proxy translation
+
+The NFB test deck uses two equal primary-half inductors, each 1.1375 H, so their series-aiding full-primary inductance is 4.55 H. The half-winding DCRs are kept distinct at 14.44 Ω and 13.24 Ω. The 4 Ω secondary is 11.46 mH with 0.110 Ω DCR.
+
+The short-circuit leakage ratio is translated into a first-order coupling estimate:
+
+\[
+k=\sqrt{1-\frac{1.28\,\mathrm{mH}}{4.55\,\mathrm{H}}}=0.999859
+\]
+
+The model applies this coupling magnitude to each primary-half/secondary pair and the corresponding opposing sign to the centre-tapped primary mutual coupling. The calculation is a simplified coupled-inductor equivalent; it does not reconstruct winding geometry, distributed capacitance, interleaving, core loss, or frequency-dependent permeability.
+
+Canonical test:
+- `tests/AB763_NFB_RETURN_RATIO_HAMMOND_1760W_PROXY_R0.7.cir`
+
+## 3. Interpretation boundary
+
+- Factory TR3 identity, primary/secondary connection and NFB polarity remain governed by the Fender C-FD schematic/layout.
+- Hammond 1760W is a compatible replacement proxy only.
+- R0.4's ideal-coupled model and K=0.995/K=0.990 tests are sensitivity points, not credible assertions about the factory OT's measured coupling coefficient.
+- A PASS requires the return-ratio response to meet stability margins over a justified OT/load envelope, not merely one replacement proxy.
+- No undocumented winding capacitance is inserted. Any capacitance sweep must be explicitly labelled an engineering sensitivity range until a primary measurement or manufacturer specification is available.
