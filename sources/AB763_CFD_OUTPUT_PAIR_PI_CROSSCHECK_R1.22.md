@@ -10,13 +10,9 @@ https://el34world.com/charts/Schematics/Files/Fender/Fender_twin_reverb_ab763_la
 https://circuitcodex.com/amps/ab763-twin/  
 https://el34world.com/Hoffman/files/Hoffman_AB763_2.pdf
 
-## 1. Physical output-socket order
+## 1. Physical output-socket order — WITHDRAWN BY R1.23
 
-The matching factory C-FD layout places the four 6L6GC sockets at the left of the chassis. Reading the layout from left to right, the physical order is:
-
-`V10, V9, V8, V7, V6 (12AT7 PI), ...`
-
-This is the physical order, not the schematic's top-to-bottom order.
+R1.22 originally stated `V10, V9, V8, V7` from left to right. That statement is withdrawn. The factory C-FD layout labels these four positions by tube type (6L6GC), not by V7–V10 designators. An independent redraw assigns V7, V8, V9, V10 from left to right, while other later conventions number the row in the opposite direction. The factory physical-position-to-designator mapping therefore remains OPEN. See [R1.23](AB763_CFD_PI_TERMINAL_RECONCILIATION_R1.23.md).
 
 ## 2. Two output-transformer primary groups
 
@@ -25,9 +21,9 @@ The factory schematic establishes two parallel push-pull plate groups, with two 
 - **V7 pin 3 + V8 pin 3** → one TR3 primary end;
 - **V9 pin 3 + V10 pin 3** → the other TR3 primary end.
 
-This resolves the socket membership of the two physical phase groups. It is also consistent with the physical left-to-right layout: V10/V9 form one adjacent pair and V8/V7 the other.
+This resolves the two electrical phase-group memberships at cross-source corroboration level. It does not resolve which designator occupies each left-to-right physical socket position.
 
-**Evidence grade:** factory schematic confirms two tubes per primary half; physical V7/V8 and V9/V10 membership is corroborated by the independent layout-derived Hoffman notes and the Circuit Codex reconstruction. The matching C-FD layout itself does not print V7–V10 designators beside the sockets, so this is not represented as a direct factory silkscreen/designator observation.
+**Evidence grade:** factory schematic confirms two tubes per primary half; physical V7/V8 and V9/V10 membership is corroborated by the independent layout-derived Hoffman notes and the Circuit Codex reconstruction. The matching C-FD layout itself does not print V7–V10 designators beside the sockets, so this is not represented as a direct factory designator observation.
 
 Do not infer which pair is the dotted/positive primary end from this pairing alone.
 
