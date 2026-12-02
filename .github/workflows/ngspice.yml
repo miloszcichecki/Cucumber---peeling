@@ -3,7 +3,7 @@ name: AB763 ngspice validation
 on:
   push:
     paths:
-      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.3_*.cir"
+      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.4_*.cir"
       - "tests/AB763_NFB_RETURN_RATIO_R0.3.cir"
       - "tests/AB763_NFB_RETURN_RATIO_REVERSED_R0.3.cir"
   workflow_dispatch:
@@ -30,11 +30,22 @@ jobs:
         run: |
           set -uo pipefail
           mkdir -p artifacts/ngspice-logs
-          mapfile -d '' decks < <(find circuits tests -type f -name '*.cir' -print0 2>/dev/null || true)
-          if [ "${#decks[@]}" -eq 0 ]; then
+          decks=(
+            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.4_NORMAL.cir"
+            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.4_VIBRATO.cir"
+            "tests/AB763_NFB_RETURN_RATIO_R0.3.cir"
+            "tests/AB763_NFB_RETURN_RATIO_REVERSED_R0.3.cir"
+          )
+          missing=0
+          for deck in "${decks[@]}"; do
+            if [ ! -f "$deck" ]; then
+              echo "MISSING: required validation deck $deck"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
             echo "result=blocked" >> "$GITHUB_OUTPUT"
-            echo "BLOCKED: no .cir decks exist; no electrical simulation was run."
-            printf '%s\\n' "BLOCKED: no .cir decks exist; no simulation was run." > artifacts/ngspice-logs/STATUS.txt
+            printf '%s\\n' "BLOCKED: one or more required canonical decks are missing." > artifacts/ngspice-logs/STATUS.txt
             exit 1
           fi
 
