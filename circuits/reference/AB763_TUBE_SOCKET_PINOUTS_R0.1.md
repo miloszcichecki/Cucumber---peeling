@@ -61,8 +61,8 @@ The factory C-FD layout identifies the physical tube complement and shows four 6
 - Trace the complete V2B → V4B dry route, including the 500 pF reverb-send branch and the 3.3 MΩ / 10 pF feed.
 - Establish the actual [A] shared cathode network and quantify the omitted V1B triode's DC and AC contribution.
 - Establish the actual [E] shared cathode network and quantify the omitted V4A triode's DC and AC contribution.
-- Trace V6 PI grid/plate side assignments and both coupling capacitors to the four 6L6GC control-grid buses.
-- Trace V7–V10 socket identity, screen/plate connections and output-transformer primary pairing.
+- Trace V6 PI grid/plate side assignments and both coupling capacitors to the four 6L6GC control-grid buses. A new worksheet records the cross-checked functional topology while keeping physical V6 pin assignment OPEN.
+- Trace V7–V10 socket identity, screen/plate connections and output-transformer primary pairing. Keep two phase buses distinct; each has one 220 kΩ grid return, with four individual 1.5 kΩ grid stoppers and four individual 470 Ω screen resistors.
 - Trace heater winding routing, centre reference and polarity/phase convention.
 
 ## 5. Sources
