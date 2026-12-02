@@ -47,10 +47,10 @@ LOAD,Output,Total speaker load,4 Ohm,output load,OT secondary,ground/return,high
 NFB-R1,Global feedback,Feedback resistor,820 Ohm,secondary feedback pickup,OT secondary hot,NFB return node,high,value transcribed,Exact polarity and winding orientation remain open
 NFB-R2,Global feedback,Feedback shunt resistor,100 Ohm,feedback divider,NFB return node,ground,high,value transcribed,Loop return to PI tail to be confirmed
 PSU-HT,Power supply,HT secondary,340-0-340 VAC,high-voltage source,TR1 HT winding,rectifier network,high,value transcribed,TR1 factory part 125P34A
-PSU-RECT,Power supply,Rectifier network,multiple diode symbols,full-wave rectification,HT secondary,standby/reservoir,medium,topology open,Exact diode count/type/polarity to be traced from image
-PSU-RES,Power supply,Reservoir capacitors,70 uF / 350 V markings x3,HT reservoir/filter,rectifier/standby,B+ nodes,medium,count/topology open,Legacy note simplified to two series capacitors; factory text extraction shows three labels
+PSU-RECT,Power supply,Rectifier network,6 silicon diodes,full-wave rectification,340-0-340 VAC secondary,standby/reservoir,high,count and branch topology visually confirmed,Two legs with three series diodes each; exact diode part/type and junction node names remain open
+PSU-RES,Power supply,Reservoir capacitors,2 x 70 uF / 350 V,HT reservoir capacitor stack,rectifier/standby,reservoir node A and ground,high,count visually confirmed; exact midpoint node to trace,Two series sections with one 220 kOhm / 1 W balancing resistor across each; factory image shows two, not three
 PSU-BAL,Power supply,Balancing resistors,2 x 220 kOhm / 1 W,capacitor balancing,across reservoir capacitors,ground/reference,medium,endpoints open,Trace exact placement from image
 PSU-CHOKE,Power supply,Choke TR2,125C1A factory part number,HT filtering,PSU node A,PSU node B,high,identity transcribed,Electrical inductance/resistance data still required
 PSU-DROP,Power supply,Dropper resistors,1 kOhm and 4.7 kOhm,downstream B+/C/D filtering,PSU B to C and C to D,medium,values cross-checked,Confirm exact nodes and power ratings
-PSU-FILT,Power supply,Downstream filter capacitors,20 uF values reported in legacy transcription,HT decoupling,B/C/D nodes,ground,medium,values cross-checked,Confirm count/rating and endpoints
+PSU-FILT,Power supply,Downstream filter capacitors,3 x 20 uF / 525 V,HT decoupling,B/C/D nodes,ground,high,count and ratings visually confirmed,One capacitor at each of B/C/D; exact wiring endpoints still to transcribe
 PSU-HEAT,Heater supply,Heater winding,6.3 VAC,heater/pilot supply,TR1 heater winding,tube heater pins,high,value transcribed,Heater phase/centre reference and wiring to verify
