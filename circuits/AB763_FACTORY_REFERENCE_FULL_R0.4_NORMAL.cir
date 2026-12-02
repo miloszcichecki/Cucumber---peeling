@@ -402,6 +402,12 @@ meas tran HT_A_AVG AVG v(HT_A) from=2.8 to=3.0
 meas tran HT_B_AVG AVG v(HT_B) from=2.8 to=3.0
 meas tran I_HT_A_AVG AVG i(V_HT_A) from=2.8 to=3.0
 meas tran I_HT_B_AVG AVG i(V_HT_B) from=2.8 to=3.0
+meas tran STBY_CTRL_AVG AVG v(STBY_CTRL) from=2.8 to=3.0
+meas tran BRAW_AVG AVG v(BRAW) from=2.8 to=3.0
+meas tran HT_A_AVG AVG v(HT_A) from=2.8 to=3.0
+meas tran HT_B_AVG AVG v(HT_B) from=2.8 to=3.0
+meas tran I_HT_A_AVG AVG i(V_HT_A) from=2.8 to=3.0
+meas tran I_HT_B_AVG AVG i(V_HT_B) from=2.8 to=3.0
 meas tran D_MIN MIN v(D) from=2.8 to=3.0
 meas tran D_MAX MAX v(D) from=2.8 to=3.0
 let I_DDROP = (v(C)-v(D))/4700
