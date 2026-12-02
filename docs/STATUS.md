@@ -1,3 +1,38 @@
+# R1.13 continuation checkpoint — 2026-12-02
+
+**Current branch:** `main`  
+**R1.13 output-stage trace commit:** `b5351f3c735187a82bab0b15ac65a0f639754698`  
+**Output-stage trace:** [AB763_CFD_OUTPUT_STAGE_TRACE_R1.13.md](../sources/AB763_CFD_OUTPUT_STAGE_TRACE_R1.13.md)  
+**Previous PSU/bias/heater trace:** [AB763_CFD_PSU_OUTPUT_HEATER_TRACE_R1.12.md](../sources/AB763_CFD_PSU_OUTPUT_HEATER_TRACE_R1.12.md)
+
+## R1.13 work completed
+
+- Transcribed the factory four-6L6GC output topology as two parallel push-pull groups: two plates per TR3 primary half, with the primary centre tap on the main B+ rail.
+- Recorded the four individual 470 Ω / 1 W screen resistors, four 1.5 kΩ control-grid stoppers, two 220 kΩ negative-bias grid-return branches and two 0.1 µF PI coupling branches shown in the C-FD drawings.
+- Recorded the standard 6L6GC socket electrode pin map as the pin-level reference, while keeping physical socket-to-primary-half mapping OPEN.
+- Preserved factory TR3 identity 125A29A and the 4 Ω speaker-system interface.
+- Explicitly prohibited inferring V7–V10 phase grouping from physical left-to-right socket order.
+
+## Current acceptance state
+
+- HT topology/major values: **PARTIAL PASS**; diode terminals, standby poles and exact filter/dropper endpoints open.
+- Fixed bias: **PARTIAL PASS**; negative supply/control and two 220 kΩ group returns identified; exact winding and control-lug endpoints open.
+- Heater supply: **PARTIAL PASS**; 6.3 V/pilot distribution identified; individual socket heater pin and reference map open.
+- Output stage: **SOURCE-TRACE PASS** for four-tube push-pull topology, two tubes per primary half, individual screen/grid resistors and TR3 identity; physical socket mapping, primary polarity and exact lugs open.
+- Complete tube pin-to-net transcription: **INCOMPLETE**.
+- Complete connected factory netlist: **NOT ASSEMBLED**.
+- Complete-reference SPICE validation: **NOT RUN**.
+
+## Immediate next work
+
+1. Close the physical V7–V10 socket mapping by following each pin-3 plate lead to one of the two TR3 primary ends; then record pin-4 screen, pin-5 grid, pin-8 cathode and pin-2/7 heater endpoints per socket.
+2. Resolve the factory bias winding/rectifier/filter/pot wiring and the two 220 kΩ branch junctions at the pin-5 grids.
+3. Trace TR2 choke and all A/B/C/D supply filter/dropper endpoints to output screens, PI and every preamp stage.
+4. Complete V6 PI physical pins, coupling-capacitor polarity/junctions and NFB return/output-secondary polarity.
+5. Continue full channel, reverb/tank and optical-tremolo connectivity before assembling the canonical complete netlist.
+
+---
+
 # R1.12 continuation checkpoint — 2026-12-02
 
 **Current branch:** `main`  
