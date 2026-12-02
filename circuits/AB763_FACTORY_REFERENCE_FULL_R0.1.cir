@@ -377,10 +377,10 @@ meas tran D_MIN MIN v(D) from=0.5 to=0.6
 meas tran D_MAX MAX v(D) from=0.5 to=0.6
 let I_DDROP = (v(C)-v(D))/4700
 let I_BCDROP = (v(B)-v(C))/1000
-let I_CHOKE = (v(A)-v(CHOKE_IN))/40
+let ICHOKE_VEC = (v(A)-v(CHOKE_IN))/40
 meas tran I_D_DROP AVG I_DDROP from=0.5 to=0.6
 meas tran I_BC_DROP AVG I_BCDROP from=0.5 to=0.6
-meas tran I_CHOKE AVG I_CHOKE from=0.5 to=0.6
+meas tran I_CHOKE AVG ICHOKE_VEC from=0.5 to=0.6
 meas tran V_NORM_1ST AVG v(PN1) from=0.5 to=0.6
 meas tran V_VIB_1ST AVG v(PV1) from=0.5 to=0.6
 meas tran V_NORM_2ND AVG v(PN2) from=0.5 to=0.6
