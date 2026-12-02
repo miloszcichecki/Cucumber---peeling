@@ -91,7 +91,7 @@ Until sourced or measured, parameterize these as explicit ranges and mark the or
 - Original factory speaker identity: **OPEN / PRODUCTION VARIANT**; Jensen C12N 8 Ω is the documented R0.4 reference proxy.
 - Candidate frequency-dependent two-driver cabinet load: **IMPLEMENTED R0.4**; other production variants remain OPEN.
 - Speaker/EXT SPKR jack switched-contact truth table: **PARTIAL / OPEN**.
-- TR3 winding polarity: **CLOSED SIGN** from factory dots and PI phase trace; winding parasitics remain OPEN.
+- TR3 winding polarity: **CLOSED SIGN** from factory dots and PI phase trace; replacement-derived 2 kΩ:4 Ω winding model is now defined in R1.38, but original Fender winding parasitics remain OPEN.
 - Complete frequency-dependent cabinet load: **R0.4 C12N proxy built; original speaker variant still OPEN**.
 - Complete connected factory netlist: **NOT ASSEMBLED**.
 - Full-reference SPICE validation: **NOT RUN**.
