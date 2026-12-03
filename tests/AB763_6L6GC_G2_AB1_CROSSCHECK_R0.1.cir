@@ -1,0 +1,30 @@
+* RCA 6L6-GC DATA 1/2 AB1 independent screen-current cross-check R0.1
+* DATA 2/3 fixed-bias Class AB1 typical operation; currents are specified for two tubes.
+* Normalize published zero-signal G2 current to one tube by dividing by 2.
+* P1: Va=360V, Vg2=270V, Vg1=-22.5V, pair Ig2=5.0mA -> 2.5mA/tube
+* P2: Va=450V, Vg2=350V, Vg1=-30V, pair Ig2=3.4mA -> 1.7mA/tube
+* P3: Va=450V, Vg2=400V, Vg1=-37V, pair Ig2=5.6mA -> 2.8mA/tube
+.include "models/6l6gc.inc"
+VP1 P1 0 DC 360
+VG21 G21 0 DC 270
+VG11 G11 0 DC -22.5
+X1 P1 G21 G11 0 6L6GC
+VP2 P2 0 DC 450
+VG22 G22 0 DC 350
+VG12 G12 0 DC -30
+X2 P2 G22 G12 0 6L6GC
+VP3 P3 0 DC 450
+VG23 G23 0 DC 400
+VG13 G13 0 DC -37
+X3 P3 G23 G13 0 6L6GC
+.control
+set noaskquit
+set numdgt=10
+op
+let ig21_ma = -i(VG21)*1000
+let ig22_ma = -i(VG22)*1000
+let ig23_ma = -i(VG23)*1000
+print ig21_ma ig22_ma ig23_ma
+quit
+.endc
+.end
