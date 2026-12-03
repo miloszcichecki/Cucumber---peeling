@@ -1267,3 +1267,11 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - M-010 paired-port measurements and M-011 transfer-factorization check remain valid within their stated limitations. Canonical R0.7 reference and tube models remain unchanged.
 - Next: complete M-012 execution and validate the loaded ABCD cascade against direct complex H(f); only then proceed to B02/B03.
 
+
+
+## 2026-12-03 — M-012 independent B00/B01 Y-matrix reconstruction
+
+- M-012 report: [AB763_R0.7_VIBRATO_B00_B01_Y_MATRIX_RECONSTRUCTION_M-012_R0.1.md](../reports/AB763_R0.7_VIBRATO_B00_B01_Y_MATRIX_RECONSTRUCTION_M-012_R0.1.md).
+- First corrected-fixture CI attempt completed all six ngspice decks but stopped at the validator's grid check: inherited AC command produced 121 points (10 Hz–100 kHz) while M-012 requires 361 points (1 Hz–1 MHz). No ABCD reconstruction or physical/model acceptance was produced.
+- Generator fix: explicitly set `.ac dec 60 1 1Meg` in every generated deck; commit `3fb7feb4efa0897112a5f33b47bee81dbdc65ec9`. Raw 121-point diagnostic data/logs from the failed validation attempt remain available in artifact [15699077098](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47065130844/artifacts/15699077098).
+- **M-012 remains OPEN** until the new 361-point CI run validates the six datasets, matrix conditioning and connected ABCD reconstruction against direct H(f). Canonical R0.7 circuits and models are unchanged.
