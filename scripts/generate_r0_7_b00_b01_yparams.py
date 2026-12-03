@@ -11,6 +11,11 @@ def once(s,old,new,label):
     n=s.count(old)
     if n!=1: raise ValueError(f"{label}: expected exactly one occurrence, got {n}")
     return s.replace(old,new,1)
+
+# The source diagnostic fixture is a 121-point 10 Hz–100 kHz sweep.
+# M-012 requires a common 361-point 1 Hz–1 MHz grid for all six datasets.
+BASE=once(BASE, ".ac dec 30 10 100k", ".ac dec 60 1 1Meg", "set M-012 361-point 1 Hz–1 MHz sweep")
+
 def controls(s, body, label):
     s=once(s,"meas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100",body+"\nmeas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100",label+" AC body")
     for line in ("meas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100\n","meas ac OUT_1KHZ FIND vdb(OUT_HOT) AT=1k\n","meas ac OUT_10KHZ FIND vdb(OUT_HOT) AT=10k\n","meas ac PHASE_1KHZ FIND vp(OUT_HOT) AT=1k\n","print OUT_100HZ OUT_1KHZ OUT_10KHZ PHASE_1KHZ\n"):
