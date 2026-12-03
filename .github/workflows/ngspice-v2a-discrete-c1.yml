@@ -1,0 +1,73 @@
+name: AB763 V2A discrete candidate C1 — official OPA1655 + 2N5088
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tests/AB763_V2A_DISCRETE_C1_2N5088_OPA1655.cir"
+      - "scripts/generate_v2a_discrete_c1.py"
+      - "scripts/analyze_v2a_discrete_c1.py"
+      - ".github/workflows/ngspice-v2a-discrete-c1.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ngspice-v2a-discrete-c1
+  cancel-in-progress: false
+
+jobs:
+  c1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ngspice and tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice python3-numpy curl unzip
+
+      - name: Download official vendor models
+        run: |
+          mkdir -p models vendor_tmp artifacts build/v2a_c1
+          curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5088_CSM.LIB" -o models/2N5088_CSM.LIB
+          curl -fL "https://www.ti.com/lit/zip/SBOMC44" -o vendor_tmp/OPA1655.zip
+          unzip -q vendor_tmp/OPA1655.zip -d vendor_tmp/opa1655
+          OPA_LIB="$(find vendor_tmp/opa1655 -type f \( -iname 'OPA1655.LIB' -o -iname 'OPA1655.lib' \) | head -n 1)"
+          test -n "$OPA_LIB"
+          cp "$OPA_LIB" models/OPA1655.LIB
+          grep -Eiq '^[[:space:]]*\.model[[:space:]]+[^[:space:]]+[[:space:]]+npn' models/2N5088_CSM.LIB
+          grep -Eiq '^[[:space:]]*\.subckt[[:space:]]+OPA1655([[:space:]]|$)' models/OPA1655.LIB
+          sha256sum models/2N5088_CSM.LIB models/OPA1655.LIB > artifacts/models.sha256
+          echo "Official model files downloaded; hashes recorded. Model files will not be uploaded."
+
+      - name: Configure ngspice PSpice compatibility
+        run: |
+          printf "set ngbehavior=ps\nset numdgt=12\n" > .spiceinit
+
+      - name: Generate physical candidate decks
+        run: |
+          python3 scripts/generate_v2a_discrete_c1.py models build/v2a_c1
+          mkdir -p artifacts
+
+      - name: Run C1 nominal and large-signal cases
+        run: |
+          ngspice -b build/v2a_c1/C1_100mV.cir -o artifacts/C1_100mV.log
+          ngspice -b build/v2a_c1/C1_250mV.cir -o artifacts/C1_250mV.log
+          ngspice -b build/v2a_c1/C1_ZOUT.cir -o artifacts/C1_ZOUT.log
+
+      - name: Analyze gain, impedance and distortion
+        run: |
+          python3 scripts/analyze_v2a_discrete_c1.py artifacts
+          grep -Ei 'gain_1k|gain_db_1k|gain_phase_1k|zin_mag_1k|zin_phase_1k|zout_mag_1k|zout_phase_1k' artifacts/*.log
+
+      - name: Upload C1 evidence (vendor model files excluded)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-v2a-discrete-c1-official-models
+          path: |
+            artifacts/
+            build/v2a_c1/
+          if-no-files-found: error
