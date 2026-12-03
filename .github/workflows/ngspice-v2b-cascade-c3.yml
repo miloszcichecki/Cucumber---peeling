@@ -8,17 +8,17 @@ on:
       - "tests/AB763_V2B_CASCADE_C3_2N5088.cir"
       - "scripts/generate_v2b_cascade_c3.py"
       - "scripts/analyze_v2b_cascade_c3.py"
-      - ".github/workflows/ngspice-v2b-cascade-c2.yml"
+      - ".github/workflows/ngspice-v2b-cascade-c3.yml"
 
 permissions:
   contents: read
 
 concurrency:
-  group: ngspice-v2b-cascade-c2
+  group: ngspice-v2b-cascade-c3
   cancel-in-progress: false
 
 jobs:
-  v2b-c2:
+  v2b-c3:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -62,7 +62,7 @@ jobs:
       - name: Upload evidence
         uses: actions/upload-artifact@v4
         with:
-          name: ab763-v2b-cascade-c2-evidence
+          name: ab763-v2b-cascade-c3-evidence
           path: |
             artifacts/
             build/v2b_cascade_c3/
