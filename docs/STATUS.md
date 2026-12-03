@@ -3,7 +3,7 @@
 **Latest G2 report:** [GE_ETT1515A_PAGE6_G2_RESIDUAL_SCREEN_R0.2.md](../reports/GE_ETT1515A_PAGE6_G2_RESIDUAL_SCREEN_R0.2.md)  
 **Input grid:** [GE page-6 48-point digitization R0.1](../sources/AB763_6L6GC_GE_ETT1515A_PAGE6_G2_DIGITIZATION_R0.1.csv)  
 **Validator:** [validate_6l6gc_ge_page6_digitization.py](../scripts/validate_6l6gc_ge_page6_digitization.py)  
-**Latest G2 report commit:** `f4d775a96fcd9782b9f292cacbd12d053afac7e7)  
+**Latest G2 report commit:** `f4d775a96fcd9782b9f292cacbd12d053afac7e7`  
 **Validator CI:** [47061596962 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47061596962)
 
 - GE ET-T1515A page 6 lower **AVERAGE SCREEN CHARACTERISTICS** graph is identified and the 48-point provisional manual grid is preserved; page-specific page-4 (Ec2=250 V) and page-7 (Ec2=400 V) plots were inspected as potential independent source checks, but have not yet been digitized numerically.
