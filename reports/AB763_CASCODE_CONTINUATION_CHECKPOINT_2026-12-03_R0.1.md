@@ -89,3 +89,14 @@ Next action: derive a bounded low-current DN2540 model from the official transfe
 After inspecting the official datasheet Figure 2-8 (page 5), the typical transfer plot is too coarse at 1.3–1.4 mA to establish useful production corners. The specified VGS(OFF) range is measured at 10 µA and cannot be substituted for an ID/VGS limit at the required operating current.
 
 The two-device bias/equalization study now records this as a blocking evidence gap. Do not fit a narrow or falsely precise model from the plot. Next gate is written Microchip clarification and/or multi-sample physical characterization at the intended current, VDS and temperature, followed by a bounded provisional SPICE model and separate fixture.
+
+
+## DN2540 evidence refinement and next action
+
+Inspected the official Microchip datasheet PDF page image and application note AN-D18. Figure 2-3 maximum-rated SOA has a 1 mA lower current-axis limit; the target 1.3–1.4 mA is therefore within the displayed axis range, and the plotted TO-220 DC boundary appears above the target around the proposed 180–220 V/device region. This is encouraging but not a guaranteed margin: the datasheet explicitly says the typical curves are statistical, not tested or guaranteed. Figure 2-8 transfer curves still do not resolve 1.3–1.4 mA.
+
+Added:
+- `docs/AB763_DN2540_VENDOR_CLARIFICATION_AND_CHARACTERIZATION_PLAN_R0.1.md` — prepared Microchip support questions, staged laboratory characterization, and model acceptance requirements.
+- Updated `docs/AB763_DN2540_TWO_DEVICE_LOCAL_BIAS_EQUALIZATION_STUDY_R0.1.md` with the SOA interpretation refinement.
+
+No vendor request was submitted and no physical measurement was performed. The next actionable gate is to submit the prepared questions to Microchip or obtain qualified multi-sample characterization. Do not claim DN2540 low-current transfer, SOA, thermal, startup, stack sharing, or safety PASS. Keep production selection and connected Normal/Vibrato integration blocked.
