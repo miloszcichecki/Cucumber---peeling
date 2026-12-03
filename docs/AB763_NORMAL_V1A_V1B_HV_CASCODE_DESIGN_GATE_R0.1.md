@@ -1,5 +1,7 @@
 # AB763 Normal V1A/V1B high-voltage cascode design gate — R0.1
 
+> **Architecture supersession (2026-12-03):** The high-voltage cascode path described in this historical checkpoint/gate is no longer the semiconductor product direction. The final product is tube-free and uses one common symmetric low-voltage supply pair, with nominal voltage selected by full-connected comparison. Do not continue HV-cascode work to connect 2N5088 cells to factory PN1/PN2. Preserve the isolated ±15 V load-cell measurements as local port-characterization evidence only. See [common power architecture decision](AB763_SEMICONDUCTOR_POWER_ARCHITECTURE_DECISION_R0.1.md) and [V2B cascade brief](AB763_V2B_CASCADE_DESIGN_BRIEF_R0.1.md). The factory tube-reference model remains unchanged.
+
 **Date:** 2026-12-03  
 **Branch:** `main`  
 **Status:** architecture candidate defined; no device selection or circuit PASS yet. THT serviceability requirement and candidate screen are documented in `docs/AB763_HV_CASCODE_THT_COMPONENT_POLICY_AND_CANDIDATE_SCREEN_R0.1.md`.
