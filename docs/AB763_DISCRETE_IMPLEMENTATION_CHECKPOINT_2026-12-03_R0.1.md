@@ -1,5 +1,7 @@
 # AB763 discrete implementation checkpoint — 2026-12-03 R0.2
 
+> **Architecture supersession (2026-12-03):** The high-voltage cascode path described in this historical checkpoint/gate is no longer the semiconductor product direction. The final product is tube-free and uses one common symmetric low-voltage supply pair, with nominal voltage selected by full-connected comparison. Do not continue HV-cascode work to connect 2N5088 cells to factory PN1/PN2. Preserve the isolated ±15 V load-cell measurements as local port-characterization evidence only. See [common power architecture decision](AB763_SEMICONDUCTOR_POWER_ARCHITECTURE_DECISION_R0.1.md) and [V2B cascade brief](AB763_V2B_CASCADE_DESIGN_BRIEF_R0.1.md). The factory tube-reference model remains unchanged.
+
 **Repository:** `miloszcichecki/Cucumber---peeling`  
 **Branch:** `main`  
 **Checkpoint status:** V1A/V1B isolated 15 V characterization gates PASS; direct factory-node connection BLOCKED by 2N5088 VCEO; high-voltage cascode redesign OPEN.  
