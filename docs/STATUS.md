@@ -1573,3 +1573,13 @@ The downstream network is therefore still not behaving as an independent one-por
 - Intensity midpoint speaker-output modulation 16.14%; maximum 18.44%. Minimum electrical endpoint nearly mutes the output (1.816 mV RMS), so its 82% percentage metric is not a useful modulation-depth figure.
 - Behavioural lamp/LDR midpoint range 41.2 kΩ–3.18 MΩ; model-derived lamp current 0–1.922 mA is **not a hardware sizing specification**. Lamp/LDR physics remains model-qualified.
 - No more nominal Speed/Intensity point measurements required to begin a semiconductor-equivalent tremolo design. Physical roach/LDR measurements are required only if that original component is retained.
+
+
+---
+
+## 2026-12-03 — M-036 V2A large-signal sweep BLOCKED pending corrected run
+
+**Report:** [AB763_R0.7_V2A_LARGE_SIGNAL_M-036_R0.1.md](../reports/AB763_R0.7_V2A_LARGE_SIGNAL_M-036_R0.1.md)  
+**Initial workflow:** [47126166475 — FAILURE](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47126166475), artifact [15733000535](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47126166475/artifacts/15733000535).
+
+The first transient stopped because the diagnostic deck requested nonexistent `KV2`; canonical V2B shares cathode node `KA`. Corrected vector names and column indexing, and replaced uniform-step FFT assumptions with a least-squares harmonic fit on actual transient timestamps. No V2A large-signal measurement result is accepted yet. Corrected workflow run must produce all six cases before this gate can close.
