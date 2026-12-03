@@ -280,9 +280,9 @@ C_NFB_GRID NFB PPI_G2 0.1u
 * Hammond 1750W: 2000-ohm CT primary / 4-ohm secondary, 100 W.
 * Primary L=2.50H full winding => 0.625H per half; primary DCR 22.8ohm total (11.4ohm/half proxy).
 * Nominal N=sqrt(2000/4)=22.36; Lsec=2.50H/500=5.00mH.
-* Primary leakage 1.31mH => first-order k=sqrt(1-1.31mH/2.50H)=0.9997981.
+* k=0.9997981 is AC-calibrated at 1kHz with the 0.410ohm secondary DCR
 * Secondary DCR 0.410ohm. Replacement proxy only; C-FD does not specify these
-* winding measurements for the original 125A29A. See source note R1.37.
+* winding measurements for the original 125A29A. See source note R1.38.
 
 * Each phase has one 220k grid return, two 1.5k grid stoppers and two 470R
 * screen resistors. Tube model pin order is P G2 G1 K.
@@ -319,7 +319,7 @@ K_OT_PRIMARY L_OT_HOT L_OT_COLD -0.9999
 R_OT_SECONDARY OUT_HOT OUT_HOT_L 0.410
 L_OT_SECONDARY OUT_HOT_L OUT_RETURN 5mH
 R_OT_RETURN_GROUND OUT_RETURN 0 0.01
-* Factory dot: OUT_HOT is dotted with the V9/V10 (V6 pin-1, 100k plate-load) primary half.
+* R0.6 candidate phase: OUT_HOT is dotted with the V7/V8 (V6 pin-6, 82k plate-load) primary half.
 K_OT_HOT L_OT_HOT L_OT_SECONDARY 0.9997981
 K_OT_COLD L_OT_COLD L_OT_SECONDARY -0.9997981
 

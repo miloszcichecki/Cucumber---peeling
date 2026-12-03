@@ -52,3 +52,30 @@ The quick AC/transformer workflow no longer runs the long transient deck. The tr
 ## Status
 
 **NOT PASS / NOT A COMPLETE WORKING AMPLIFIER.** The R0.5 full deck remains blocked by the output-stage transient instability and associated timestep failure. Do not alter the factory circuit topology to force a pass. First compare the four isolated transient cases; then repair the transformer/tube parasitic representation or feedback compensation with documented evidence, rerun AC and transient margins, and only then return to the full loaded power-supply deck.
+
+
+## 5. R0.2 isolated transient comparison — run 2
+
+GitHub Actions run 2 (`47008178292`), commit `19d8532a7a8ba8a18496a768dd2b9f8d80cfe080`, completed all four 500 µs transient decks. The output RMS/min/max measurements are:
+
+| Case | Output RMS, 100–500 µs | Minimum | Maximum |
+|---|---:|---:|---:|
+| R0.2 closed NFB, R0.5 dot sense | 130.416 V | −1317.404 V | +906.830 V |
+| R0.2 NFB opened at OT secondary | 0.327451 V | +0.016743 V | +0.421109 V |
+| R0.2 reversed OT secondary dot sense | 0.179938 V | −0.244884 V | +0.209675 V |
+| R0.2 closed NFB, 10 kΩ output grid stoppers | 128.544 V | −1266.970 V | +882.381 V |
+
+This comparison isolates the instability to the **closed NFB path with the R0.5 transformer polarity assignment**. Opening the NFB loop removes the large output excursion. Reversing the secondary dot sense also removes it and reduces output level relative to the open-loop case. Increasing the four output-tube grid stoppers from the factory 1.5 kΩ to a diagnostic 10 kΩ does not materially change the failure.
+
+Therefore the R0.5 assumed relation `OUT_HOT dotted with V9/V10` is rejected as the working NFB polarity for this model. R0.6 is a candidate with the opposite phase: `OUT_HOT dotted with V7/V8`. The C-FD schematic/layout do not explicitly draw transformer polarity dots; this is a functional inference from the requirement that the factory global-NFB loop be negative, not a claim that the drawing marks a dot.
+
+## 6. AC return-ratio status correction
+
+The R0.6/R0.8 AC return-ratio curves do not yet agree with the time-domain polarity comparison. Their previous phase-margin/gain-margin figures must be treated as **unvalidated** until the voltage-injection sign convention and loop-break orientation are reconciled against the transient result. Do not use the former 14.23° / 29.72 dB figures as a stability PASS or as the basis for final compensation.
+
+## 7. R0.6 full integrated smoke candidates
+
+- `circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_NORMAL_SMOKE.cir`
+- `circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_VIBRATO_SMOKE.cir`
+
+These change only the TR3 secondary polarity relative to R0.5, preserve the complete factory-reference topology and all other component values, run the complete supply/audio path to 1.2 s, and measure rails, bias, preamp, reverb, tremolo, PI and output in the 1.0–1.05 s window. They are smoke candidates, not yet a full 3 s final validation. Their workflow is separate from quick AC tests and is configured not to cancel in-progress jobs.
