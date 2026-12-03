@@ -11,9 +11,12 @@ BASE = ROOT / "tests" / "AB763_V2B_CASCADE_C3_2N5088.cir"
 # Paired values approximately preserve PNP VEB and current while increasing
 # emitter voltage (and therefore PNP VEC) at the same collector operating point.
 CASES = (
-    ("BASELINE", 2870.0, 100000.0),
-    ("HEADROOM_1", 2500.0, 124000.0),
-    ("HEADROOM_2", 2200.0, 145000.0),
+    ("BASELINE", 2870.0, 100000.0, 49900.0),
+    ("HEADROOM_1", 2500.0, 124000.0, 49900.0),
+    ("HEADROOM_2", 2200.0, 145000.0, 49900.0),
+    ("BALANCED_48K", 2500.0, 124000.0, 48000.0),
+    ("BALANCED_47K", 2500.0, 124000.0, 47000.0),
+    ("BALANCED_46K", 2500.0, 124000.0, 46000.0),
 )
 
 def model_name(path, kind):
@@ -53,13 +56,13 @@ Q_NLOAD_COMP NLOAD_BCOMP NLOAD_BCOMP 0 {npn}
 """
 
     OUT.mkdir(parents=True, exist_ok=True)
-    for label, rpe, rpb in CASES:
+    for label, rpe, rpb, rncasb in CASES:
         deck = prefix.replace("R_PLOAD_E VP PLOAD_E 3.95k", f"R_PLOAD_E VP PLOAD_E {rpe:.1f}")
         deck = deck.replace("R_PLOAD_BBOT PLOAD_B 0 100k", f"R_PLOAD_BBOT PLOAD_B 0 {rpb:.1f}")
         deck += f"""
 * C5 PNP compliance isolation; NPN cascode bias remains unchanged.
 R_NCAS_BTOP VP NCAS_B 100k
-R_NCAS_BBOT NCAS_B 0 49.9k
+R_NCAS_BBOT NCAS_B 0 {rncasb:.1f}
 Q_NCAS PN1 NCAS_B NLOAD_C {npn}
 
 V_KA_BIAS KA 0 DC 2.1726 AC 0
@@ -68,7 +71,7 @@ I_KA_TEST KA PN1 DC 0 AC 1m
 .control
 set noaskquit
 op
-echo === C5 PNP COMPLIANCE {label} RPE={rpe:.1f} RPB={rpb:.1f} ===
+echo === C5 PNP COMPLIANCE {label} RPE={rpe:.1f} RPB={rpb:.1f} RNCASB={rncasb:.1f} ===
 print v(KA) v(PN1) v(PLOAD_FEED) v(PLOAD_B) v(PLOAD_E) v(NLOAD_BASE) v(NLOAD_E) v(NLOAD_C) v(NCAS_B)
 print @Q_PLOAD[ic] @Q_NLOAD[ic] @Q_NCAS[ic] @Q_NLOAD_COMP[ic] @Q_PLOAD_COMP1[ic]
 let PLOAD_VEB = v(PLOAD_E)-v(PLOAD_B)
