@@ -1,0 +1,29 @@
+name: 6L6GC G2 plate-voltage dependence diagnostic R0.1
+on:
+  push:
+    paths:
+      - 'models/6l6gc.inc'
+      - 'tests/AB763_6L6GC_G2_VA_INDEPENDENCE_R0.1.cir'
+      - 'scripts/validate_6l6gc_g2_va_independence.py'
+      - '.github/workflows/ngspice-6l6gc-g2-va-independence.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  g2-va-independence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Measure G2 current with plate voltage sweep
+        run: python3 scripts/validate_6l6gc_g2_va_independence.py
+      - name: Upload G2 dependence evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-6l6gc-g2-va-independence-r0.1
+          path: artifacts/6l6gc-g2-va-independence/
+          if-no-files-found: error
