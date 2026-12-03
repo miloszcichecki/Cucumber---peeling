@@ -1438,3 +1438,11 @@ Conclusion: the B03 Z matrix and loaded-transfer formula are now independently v
 - Protocol: [AB763_R0.7_VIBRATO_B03_HT_ABCD_CLAMP_M-025_R0.1.md](../reports/AB763_R0.7_VIBRATO_B03_HT_ABCD_CLAMP_M-025_R0.1.md).
 - Corrected M-017/M-023/M-024 showed individual 1 F AC clamps at D/B/C do not remove the ~0.94–0.95% loaded-transfer residual.
 - M-025 simultaneously AC-clamps the complete HT distribution nodes A/B/C/D with true 1 F capacitors while preserving the DC operating point. This tests a combined rail interaction. **OPEN pending CI and artifact review.**
+
+
+## 2026-12-03 — M-024 bias-preserving downstream reverb impedance
+
+- Protocol: [AB763_R0.7_VIBRATO_B03_BIAS_PRESERVING_ZL_M-024_R0.1.md](../reports/AB763_R0.7_VIBRATO_B03_BIAS_PRESERVING_ZL_M-024_R0.1.md).
+- M-023 all-rail clamp result [47070701446](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47070701446), artifact [15700857830](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47070701446/artifacts/15700857830): residual 0.92621% max / 0.47689°; however ZL fixture still removed V2B and changed DC bias. Do not treat this as rejecting shared HT coupling.
+- M-021 log inspection found direct-H and ZL fixtures have materially different DC operating points when V2B is removed (D shifts 409.014 V→413.557 V; KA 2.172 V→1.476 V). This is a major confound for an active reverb load.
+- M-024 retains V2B and all active stages in the ZL fixture, disconnects only the DC-blocking C_VIB_DRY signal boundary, measures downstream impedance at VIB_DRY, and includes the actual 20 nF coupling capacitor in the effective load. B/C/D AC clamps remain present in all fixtures. **OPEN pending CI result.**
