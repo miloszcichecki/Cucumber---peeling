@@ -28,7 +28,7 @@ for ec2 in EC2S:
     ref = vals[0]
     for va, current in zip(VAS, vals):
         delta = 100.0 * (current / ref - 1.0) if ref else 0.0
-        rows.append(f"GE/GE ET-T1515A,K-55611-TD58-7,0,{ec2},{va},0,{current:.9f},{delta:.9f}")
+        rows.append(f"GE ET-T1515A,K-55611-TD58-7,0,{ec2},{va},0,{current:.9f},{delta:.9f}")
     spread = max(vals) - min(vals)
     if spread > 1e-8:
         raise SystemExit(f"Expected Va-independent canonical branch; Ec2={ec2}, spread={spread}")
@@ -37,7 +37,7 @@ if "ngspice-45.2 done" not in p.stdout:
 (OUT / "canonical_model_grid.csv").write_text("\n".join(rows) + "\n")
 summary = [
     "run_status=COMPLETE",
-    "source_graph=RCA/GE ET-T1515A page 6, K-55611-TD58-7",
+    "source_graph=GE ET-T1515A page 6, K-55611-TD58-7",
     "source_conditions=Ef rated; Ec1=0V; Ec2=50..400V",
     "model=unchanged models/6l6gc.inc",
     "Va_grid_V=100,200,300,400,500,600",
