@@ -51,7 +51,7 @@ jobs:
       - name: Preserve strict electrical gate
         if: always()
         run: |
-          if [ "\${{ steps.analyze.outcome }}" != "success" ]; then
+          if [ "${{ steps.analyze.outcome }}" != "success" ]; then
             echo "C4 V1L all-temperature gate failed; evidence artifact was preserved."
             exit 1
           fi
