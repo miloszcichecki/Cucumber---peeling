@@ -41,7 +41,7 @@ jobs:
       - name: Derive DC and small-signal equivalent from measured baseline OP
         run: |
           set -euo pipefail
-          python3 scripts/generate_r0_7_reverb_load_equivalent.py equivalent artifacts/reverb-load-equivalent/logs/BASELINE_NO_WET.log
+          python3 scripts/generate_r0_7_reverb_load_equivalent.py equivalent artifacts/reverb-load-equivalent/logs/BASELINE_NO_WET.log artifacts/reverb-load-equivalent
       - name: Run reverb-load equivalent
         run: |
           set -euo pipefail
