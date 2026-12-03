@@ -22,7 +22,7 @@ Use the accepted factory V2B two-port report; do not repeat the tube sweep.
 
 | Parameter | 100 Hz | 1 kHz | 10 kHz |
 |---|---:|---:|---:|
-| [0mLoaded gain magnitude | 60.560 V/V | 59.810 V/V | 58.064 V/V |
+| Loaded gain magnitude | 60.560 V/V | 59.810 V/V | 58.064 V/V |
 | Input impedance magnitude | 1.0002 MΩ | 824.629 kΩ | 150.026 kΩ |
 | Input impedance phase | −3.83° | −32.94° | −70.74° |
 | Output impedance magnitude | 37.270 kΩ | 36.622 kΩ | 28.967 kΩ |
