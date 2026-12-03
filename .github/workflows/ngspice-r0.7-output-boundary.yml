@@ -1,0 +1,119 @@
+name: AB763 R0.7 VIBRATO output quartet OT speaker boundary characterization
+
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-r0.7-output-boundary.yml"
+      - "scripts/generate_r0_7_output_boundary.py"
+      - "tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.cir"
+      - "models/12ax7.inc"
+      - "models/12at7.inc"
+      - "models/6l6gc.inc"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  output-boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Generate Vibrato-only output boundary decks
+        run: python3 scripts/generate_r0_7_output_boundary.py artifacts/r0.7-output-boundary
+      - name: Run five output boundary decks
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/r0.7-output-boundary/logs artifacts/r0.7-output-boundary/data
+          count=0
+          for deck in artifacts/r0.7-output-boundary/*.cir; do
+            name="$(basename "$deck" .cir)"
+            log="artifacts/r0.7-output-boundary/logs/$name.log"
+            ngspice -b "$deck" > "$log" 2>&1
+            grep -Fq "ngspice-45.2 done" "$log"
+            if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|singular matrix|Timestep too small)' "$log"; then
+              cat "$log"
+              exit 1
+            fi
+            count=$((count+1))
+          done
+          test "$count" -eq 5
+      - name: Validate eight complex datasets and output-transfer closure
+        run: |
+          python3 - <<'PY'
+          import json, math
+          from pathlib import Path
+
+          root=Path("artifacts/r0.7-output-boundary")
+          summary={
+            "fixture":"R0.7 VIBRATO 6L6GC output quartet / OT / speaker boundary",
+            "ngspice":"45.2",
+            "sweep_hz":[1,1000000],
+            "points_per_dataset":361,
+            "normal_mixer_feed":"isolated",
+            "nfb":"retained and closed",
+            "results":{}
+          }
+
+          def read(kind):
+              path=root/"data"/f"AB763_R0.7_OUTPUT_{kind}.dat"
+              if not path.exists():
+                  raise SystemExit(f"Missing {path}")
+              raw=[line.split() for line in path.read_text().splitlines() if line.strip()]
+              rows=[]
+              for line in raw[1:]:
+                  try: row=[float(x) for x in line]
+                  except ValueError: continue
+                  if not all(math.isfinite(x) for x in row):
+                      raise SystemExit(f"Non-finite data in {path}")
+                  rows.append(row)
+              if len(rows)!=361:
+                  raise SystemExit(f"{kind}: expected 361 points, got {len(rows)}")
+              if any(b[0]<=a[0] for a,b in zip(rows,rows[1:])):
+                  raise SystemExit(f"{kind}: frequency axis is not strictly increasing")
+              if any(r[3]<=0 for r in rows):
+                  raise SystemExit(f"{kind}: non-positive magnitude")
+              def at(freq):
+                  r=min(rows,key=lambda x:abs(x[0]-freq))
+                  return {"frequency_hz":r[0],"real":r[1],"imag":r[2],"magnitude":r[3],"phase":r[4]}
+              summary["results"][kind]={
+                  "points":len(rows),"f_start_hz":rows[0][0],"f_stop_hz":rows[-1][0],
+                  "at_100Hz":at(100),"at_1kHz":at(1000),"at_10kHz":at(10000)
+              }
+              return rows
+
+          kinds=("ZIN_GRID_DIFF","ZOUT_PRIMARY_DIFF","ZOUT_SECONDARY_OPEN",
+                 "ZOUT_SECONDARY_LOADED","H_GRID","H_POWER","H_OT","H_TOTAL")
+          data={k:read(k) for k in kinds}
+
+          max_closure=0.0
+          for grid,power,ot,total in zip(data["H_GRID"],data["H_POWER"],
+                                         data["H_OT"],data["H_TOTAL"]):
+              g=complex(grid[1],grid[2])
+              p=complex(power[1],power[2])
+              o=complex(ot[1],ot[2])
+              t=complex(total[1],total[2])
+              err=abs(t-g*p*o)/max(abs(t),1e-30)
+              max_closure=max(max_closure,err)
+          summary["max_relative_complex_transfer_closure_error"]=max_closure
+          if max_closure>1e-6:
+              raise SystemExit(f"Output transfer closure failed: {max_closure:g}")
+
+          (root/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+          print(json.dumps(summary,indent=2))
+          print("PASS: five output decks and eight 361-point complex datasets validated; full transfer closure passed.")
+          PY
+      - name: Upload decks, logs and raw data
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-r0.7-vibrato-output-boundary-r0.1
+          path: artifacts/r0.7-output-boundary/
+          if-no-files-found: error
