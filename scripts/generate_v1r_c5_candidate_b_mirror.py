@@ -18,7 +18,7 @@ R_SET_VALUES_OHM = (7500, 7870, 8060, 8200, 8250, 8450, 8660, 8870, 9100)
 def model_name(path, kind):
     text = path.read_text(errors="replace")
     match = re.search(
-        r"(?im)^\\s*\\.model\\s+(\\S+)\\s+" + re.escape(kind) + r"\\b",
+        r"(?im)^\s*\.model\s+(\S+)\s+" + re.escape(kind) + r"\b",
         text,
     )
     if not match:
@@ -48,14 +48,10 @@ def main():
         prefix = prefix.replace(old, new)
 
     prefix = prefix.replace("__NPN_MODEL__", npn).replace("__PNP_MODEL__", pnp)
-    prefix = prefix.replace(
-        f"Q_PLOAD PN1 PLOAD_B PLOAD_E {pnp}",
-        f"Q_PLOAD PN1 PLOAD_BIAS PLOAD_E {pnp}",
-    )
-    prefix = prefix.replace(
-        f"Q_NLOAD PN1 NLOAD_BASE NLOAD_E {npn}",
-        f"Q_NLOAD PN1 NLOAD_BASE NLOAD_E {npn}",
-    )
+    old_q = f"Q_PLOAD PN1 PLOAD_B PLOAD_E {pnp}"
+    if old_q not in prefix:
+        raise SystemExit("Could not locate original PNP source")
+    prefix = prefix.replace(old_q, f"Q_PLOAD PN1 PLOAD_BIAS PLOAD_E {pnp}")
 
     prefix += f"""
 * Candidate B: matched physical PNP current mirror drives the high-side source.
@@ -91,6 +87,7 @@ meas ac ZKA_1K FIND ZKA_MAG AT=1k
 meas ac ZKA_10K FIND ZKA_MAG AT=10k
 meas ac ZKA_PHASE_1K FIND ZKA_PHASE AT=1k
 tran 5u 20m 0 5u
+wrdata artifacts/C5_CANDIDATE_B_TRAN.dat v(KA) v(PN1) v(PLOAD_BIAS)
 quit
 .endc
 .end
@@ -98,12 +95,18 @@ quit
 
     OUT.mkdir(parents=True, exist_ok=True)
     for value in R_SET_VALUES_OHM:
-        deck = prefix.replace("R_PLOAD_SET PLOAD_BIAS 0 8.2k",
-                              f"R_PLOAD_SET PLOAD_BIAS 0 {value}").replace(
+        deck = prefix.replace(
+            "R_PLOAD_SET PLOAD_BIAS 0 8.2k",
+            f"R_PLOAD_SET PLOAD_BIAS 0 {value}",
+        )
+        deck_control = control.replace(
             "echo === C5 CANDIDATE B PNP CURRENT MIRROR / SINGLE NPN SINK ===",
             f"echo === C5 CANDIDATE B R_PLOAD_SET={value} OHM ===",
+        ).replace(
+            "artifacts/C5_CANDIDATE_B_TRAN.dat",
+            f"artifacts/C5_CANDIDATE_B_RSET_{value}_TRAN.dat",
         )
-        (OUT / f"C5_CANDIDATE_B_RSET_{value}.cir").write_text(deck + control)
+        (OUT / f"C5_CANDIDATE_B_RSET_{value}.cir").write_text(deck + deck_control)
 
 
 if __name__ == "__main__":
