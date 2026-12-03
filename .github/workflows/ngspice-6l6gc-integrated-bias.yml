@@ -1,0 +1,60 @@
+name: AB763 6L6GC AC linearization at integrated operating points
+
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-6l6gc-integrated-bias.yml"
+      - "tests/AB763_6L6GC_INTEGRATED_BIAS_AC_R0.1.cir"
+      - "models/6l6gc.inc"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  6l6gc-integrated-bias-ac:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out canonical repository
+        uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Run 6L6GC measured-bias DC and AC diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/6l6gc-ac
+          log="artifacts/6l6gc-ac/AB763_6L6GC_INTEGRATED_BIAS_AC_R0.1.log"
+          ngspice -b tests/AB763_6L6GC_INTEGRATED_BIAS_AC_R0.1.cir >"$log" 2>&1
+          cat "$log"
+          if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|singular matrix)' "$log"; then
+            echo "FAIL: ngspice diagnostic reported an execution error"
+            exit 1
+          fi
+          python3 - "$log" <<'PY'
+          import re, sys
+          from pathlib import Path
+          s = Path(sys.argv[1]).read_text(errors="replace").lower()
+          for name in ("gm_nh_1k", "gm_nc_1k", "gm_vh_1k", "gm_vc_1k"):
+              m = re.search(rf"(?m)^\s*{name}\s*=\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)", s)
+              if not m:
+                  raise SystemExit(f"FAIL: missing AC result {name}")
+              value = float(m.group(1))
+              if not (value > 0 and value < 0.02):
+                  raise SystemExit(f"FAIL: implausible {name}={value}")
+              print(f"{name}: {value:.9g} S")
+          if "end 6l6gc measured-bias diagnostic" not in s or "ngspice-45.2 done" not in s:
+              raise SystemExit("FAIL: missing completion markers")
+          print("PASS: all four measured-bias 6L6GC AC gm points solved.")
+          PY
+      - name: Upload raw ngspice evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-6l6gc-integrated-bias-ac-r0.1
+          path: artifacts/6l6gc-ac/
+          if-no-files-found: error
