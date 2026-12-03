@@ -20,7 +20,7 @@ CASES = (
 def model_name(path, kind):
     txt = path.read_text(errors="replace")
     match = re.search(
-        r"(?im)^\\s*\\.model\\s+(\\S+)\\s+" + re.escape(kind) + r"\\b",
+        r"(?im)^\s*\.model\s+(\S+)\s+" + re.escape(kind) + r"\b",
         txt,
     )
     if not match:
