@@ -39,18 +39,20 @@ jobs:
             name=$(basename "$deck" .cir)
             log="artifacts/ngspice-logs/${name}.log"
             fast_deck="artifacts/${name}_FAST50US_1600MS.cir"
-            sed "s/tran 10u 3000m 0 10u uic/tran 50u 1600m 0 50u uic/" "$deck" > "$fast_deck"
+            sed -e "s/tran 10u 3000m 0 10u uic/tran 50u 1600m 0 50u uic/" -e "s/from=2.8 to=3.0/from=1.4 to=1.6/g" "$deck" > "$fast_deck"
             if ! grep -q "tran 50u 1600m 0 50u uic" "$fast_deck"; then echo "FAIL: transient step conversion failed for $deck"; failures=$((failures + 1)); continue; fi
             echo "=== Running $deck at 50 us / 1.6 s functional diagnostic ==="
             set +e
             ngspice -b "$fast_deck" >"$log" 2>&1
             rc=$?
             set -e
-            if [ "$rc" -ne 0 ] || grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix)' "$log"; then
-              echo "FAIL: $deck"
+            data="artifacts/AB763_FULL_REFERENCE_TRAN_R0.5_${name##*_}.dat"
+            last_time=$(tail -n 1 "$data" 2>/dev/null | awk '{print $1}')
+            if [ "$rc" -ne 0 ] || grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix|Timestep too small|TRAN:.*aborted|Error: measure.*out of interval)' "$log" || ! grep -q 'ngspice-45.2 done' "$log" || ! awk -v t="$last_time" 'BEGIN {exit !(t >= 1.599)}'; then
+              echo "FAIL: $deck (last simulated time: ${last_time:-missing})"
               failures=$((failures + 1))
             else
-              echo "PASS: $deck"
+              echo "PASS: $deck (last simulated time: $last_time s)"
             fi
           done
           if [ "$failures" -gt 0 ]; then exit 1; fi
