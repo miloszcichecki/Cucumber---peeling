@@ -13,7 +13,7 @@ TEMPS = (0, 27, 50)
 
 def model_name(path, kind):
     txt = path.read_text(errors="replace")
-    m = re.search(rf"(?im)^\s*\.model\s+(\S+)\s+{kind}\b", txt)
+    m = re.search(rf"(?im)^\\s*\\.model\\s+(\\S+)\\s+{kind}\\b", txt)
     if not m:
         raise SystemExit(f"Missing {kind} model in {path}")
     return m.group(1)
@@ -49,10 +49,11 @@ I_KA_TEST KA PN1 DC 0 AC 1m
 set noaskquit
 op
 echo === C4J T={temp}C RB={rb}k ===
-print v(KA) v(PN1) v(NLOAD_B) v(NLOAD_BASE) v(NLOAD_E) v(NLOAD_BCOMP)
+print v(KA) v(PN1) v(PLOAD_B) v(PLOAD_E) v(NLOAD_B) v(NLOAD_BASE) v(NLOAD_E) v(NLOAD_BCOMP)
 print @Q_NLOAD[ic] @Q_PLOAD[ic] @Q_NLOAD_COMP[ic]
 let NLOAD_VCE = v(PN1)-v(NLOAD_E)
-print NLOAD_VCE
+let PLOAD_VEC = v(PLOAD_E)-v(PN1)
+print NLOAD_VCE PLOAD_VEC
 ac dec 100 10 100k
 let ZKA_VEC = (v(PN1)-v(KA))/1m
 let ZKA_MAG = mag(ZKA_VEC)
