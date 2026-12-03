@@ -34,7 +34,7 @@ With the measured full-primary inductance 2.50 H, the ideal secondary inductance
 L_s=2.50/500=5.00\,\mathrm{mH}
 \]
 
-The model uses two equal 0.625 H primary halves (series-aiding full-primary 2.50 H), 11.4 Ω per half as an equal split of the published 22.8 Ω total primary DCR, and 0.410 Ω secondary DCR. The C-FD factory dot convention is retained at the amplifier interface: the coupled-inductor mutual signs are reversed relative to Hammond's standard BRN-dot / BLK-COM-dot drawing when the model nodes are named OUT_HOT (factory speaker hot) and OUT_RETURN (factory return). This is a phase-only adaptation of the replacement proxy; it does not change the 2k:4 impedance ratio or DCR. Primary-to-secondary coupling magnitude is calculated from the published primary short-circuit leakage:
+The model uses two equal 0.625 H primary halves (series-aiding full-primary 2.50 H), 11.4 Ω per half as an equal split of the published 22.8 Ω total primary DCR, and 0.410 Ω secondary DCR. The factory C-FD schematic/layout do not mark TR3 winding polarity dots. The R0.5 primary-to-secondary dot assignment was a provisional model assumption, not a directly observed factory fact. R0.6 tests the opposite secondary phase because the R0.2 closed-loop transient comparison shows that only this phase suppresses the NFB runaway. This is a functional phase selection, not a claim about a factory dot mark. It does not change the 2k:4 impedance ratio or DCR. Primary-to-secondary coupling magnitude is AC-calibrated from the published primary short-circuit leakage:
 \[
 k=0.9997981 (calibrated from the 1 kHz short-secondary network with 0.410 Ω secondary DCR)
 \]
@@ -52,4 +52,9 @@ R0.5 replaces the earlier 4.2k:4 engineering ratio in R0.4 with the factory-comp
 
 ## 4. Factory phase adaptation and boundary
 
-The Hammond 1750W is a compatible replacement reference, not proof of the exact winding characteristics of every original Fender 125A29A production unit. The factory C-FD TR3 dot/lead mapping takes precedence over the Hammond replacement's default wire-color phase convention; the model therefore adapts mutual-coupling signs at the named speaker-hot interface. No winding capacitance is fabricated. Stability must be checked against the R0.6 Middlebrook return-ratio decks and the R0.5 integrated output stage, then across defensible speaker and transformer corners. A small-signal NFB PASS is not equivalent to full-power stability or hardware validation.
+The Hammond 1750W is a compatible replacement reference, not proof of the exact winding characteristics of every original Fender 125A29A production unit. The C-FD factory drawings do not specify TR3 dot polarity. The Hammond 1750W datasheet provides lead colors (BLU/RED/BRN primary, WHT/BLK secondary) but no explicit winding-dot convention. The R0.6 model's output phase is therefore selected by functional closed-loop transient evidence; the exact original Fender 125A29A lead/dot phase remains unproven. No winding capacitance is fabricated. Stability must be checked against the R0.6 corrected-polarity transient and full integrated decks, then across defensible speaker and transformer corners. A small-signal NFB PASS is not equivalent to full-power stability or hardware validation.
+
+
+## 5. R1.39 erratum — transformer phase authority
+
+R1.39 transient evidence supersedes the earlier provisional polarity assumption in this note. The C-FD schematic and layout show the NFB path and output transformer connections but do not draw polarity dots. Therefore there is no directly documented "factory dot" to preserve in the SPICE model. R0.5's `OUT_HOT dotted with V9/V10` assignment is rejected by the closed-loop transient test; R0.6 uses the opposite phase as the current functional candidate. The original 125A29A production winding phase remains an unresolved manufacturer-data item unless an original winding diagram/lead-phase test is obtained.
