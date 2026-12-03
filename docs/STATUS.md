@@ -1013,3 +1013,22 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - At 100 Hz / 1 kHz / 10 kHz, magnitude closure errors are +0.00242% / −0.00010% / −0.00429%; phase closure errors are −0.00037° / −0.00193° / +0.00008°.
 - All three points meet limits of 0.02% magnitude and 0.01° phase. This is a mathematical consistency audit of existing measured data, not an independent SPICE measurement or tube-model acceptance.
 - **Next measurement:** per-block paired source/load two-port characterization, beginning at V1A→tone-stack and continuing through V1B/Vibrato mix and PI/output. Full-connected tube-model AC linearization remains OPEN.
+
+
+---
+
+## 2026-12-03 — first per-block paired two-port fixture (VIBRATO tone stack)
+
+**Protocol:** [AB763_R0.7_VIBRATO_TONE_STACK_TWO_PORT_R0.1.md](AB763_R0.7_VIBRATO_TONE_STACK_TWO_PORT_R0.1.md)  
+**Generator:** [generate_r0_7_tone_v_two_port.py](../scripts/generate_r0_7_tone_v_two_port.py)  
+**Workflow:** [ngspice-r0.7-tone-v-two-port.yml](../.github/workflows/ngspice-r0.7-tone-v-two-port.yml)  
+**Latest corrected-validator run:** [47047587185 — IN PROGRESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47047587185)
+
+- First per-block paired port test targets the VIBRATO tone stack, with input port PV1 and output port GV2.
+- ZIN fixture disconnects V2A from the input port, injects a normalized 1 A AC current at PV1, and retains V2B plus its grid-leak as the downstream termination.
+- ZOUT fixture retains the biased V2A source with the guitar input AC-grounded, disconnects V2B and its grid-leak, and injects a normalized 1 A AC current at GV2.
+- Both fixtures sweep 1 Hz–1 MHz at 60 points/decade (361 points); raw complex impedance includes real, imaginary, magnitude and phase.
+- The corrected validator extracts requested spot frequencies by nearest frequency-axis match rather than assuming a row index.
+- These are model/fixture measurements only. No PASS is recorded until the corrected-validator GitHub Actions run completes and the raw data are inspected.
+- Canonical R0.7 decks and all previously completed measurement artifacts remain unchanged.
+- **Next:** inspect the paired ZIN/ZOUT raw data and cross-check the loaded two-port against the existing full-connected H(f) matrix; then move to V1B/Vibrato-mix and PI/output interfaces. Keep exact 7025 validation, positive G1 conduction and full-connected tube AC-linearization acceptance OPEN.
