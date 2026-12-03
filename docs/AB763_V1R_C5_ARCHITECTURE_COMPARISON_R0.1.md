@@ -195,6 +195,18 @@ The two current-setting resistors were independently perturbed by ±1% at 0/27/5
 
 **Disposition:** candidate D is nominally promising but not robust. The next isolated topology is a three-transistor Wilson NPN sink, which uses local current feedback to improve output resistance and reduce mirror base-current error without stacking a conventional cascode. This is candidate E; it must still pass the same DC headroom, current, ZKA, temperature and tolerance gates. Wilson topology background: university analog-design notes describe its feedback-based output-resistance improvement and the associated compliance trade-off ([Purdue lecture](https://www.physics.purdue.edu/~jones105/phys53600_Spring2020/lectures/Phys53600_Lecture12.pdf), [Pisa BJT-mirror slides](https://docenti.ing.unipi.it/~a008309/mat_stud/PSM/2023/Slides/pdf/13_BJT_Mirrors_V2.pdf)).
 
+## 3J. Candidate-E Wilson sink — coarse 27 °C screen FAIL; paired screen pending
+
+The first 12-point Wilson reference-resistor screen (7.8–8.9 kΩ, 100 Ω steps) found no point passing all simultaneous gates.
+
+- Workflow [47194381551 — strict nominal gate FAILURE](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47194381551), artifact [15770151577](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47194381551/artifacts/15770151577).
+- At R_NW_SET=7.8 kΩ, Q_NW_Q3 is saturated (VCE≈0.059 V, VCB≈−0.573 V); ZKA≈1.03 kΩ.
+- At 8.0 kΩ, Q_NW_Q3 remains saturated (VCE≈0.151 V, VCB≈−0.477 V); ZKA≈19.96 kΩ, still far below target.
+- At 8.1 kΩ, Q_NW_Q3 has ample headroom (VCE≈7.738 V, VCB≈7.111 V), but the PNP source is saturated (VEC≈0.338 V, VBC≈−0.505 V); ZKA≈8.42 kΩ.
+- At 8.2 kΩ, PNP compliance remains lost and NPN current falls below target. The coarse sweep shows no overlap between output-device compliance and PNP-source compliance.
+
+A follow-up 54-case paired screen varies the Wilson reference resistor (8.000–8.200 kΩ) and the existing PN1 pull-up (750 kΩ–1.50 MΩ) while preserving the physical load and all gates: [workflow 47194652571](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47194652571). It is still running; no candidate-E pass is claimed.
+
 ## 4. Mandatory simultaneous DC compliance budget
 
 For every operating point, report signed terminal voltages and currents, not only node voltages.
