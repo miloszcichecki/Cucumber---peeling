@@ -1,7 +1,7 @@
 * Physical Normal V1B load-equivalent cell C1 — 2N5088 current sink + shunt resistance
 * All components in the candidate load cell are physical PCB parts.
 * I_PLATE_BIAS and I_KA_BIAS are external DC test-fixture sources representing the omitted V2B cathode current.
-* I_TEST is an external AC impedance-injection instrument. None of these sources is part of the production cell.
+* I_TEST and R_C_SENSE are external AC/DC measurement instruments. Neither is part of the production cell.
 
 .include models/2N5088.LIB
 .temp 27
@@ -24,7 +24,7 @@ R_BIAS_TOP VP QB 247k
 R_BIAS_BOTTOM QB 0 100k
 R_BASE_SER QB Q_BASE 10k
 R_E Q_E KA 1k
-Q_LOAD PN2 Q_BASE Q_E 2N5088
+R_C_SENSE PN2 Q_COLLECTOR 1\nQ_LOAD Q_COLLECTOR Q_BASE Q_E 2N5088
 
 * Physical AC-only shunt; the series capacitor prevents DC current through the 62 kOhm branch.
 C_RP_AC PN2 RP_MID 100u
@@ -42,7 +42,7 @@ let I_TOTAL = v(Q_E,KA)/1k
 print I_TOTAL
 
 ac dec 100 10 100k
-let Z_CELL = v(PN2)
+let Z_CELL = v(PN2,KA)
 let Z_MAG = mag(Z_CELL)
 let Z_PHASE = ph(Z_CELL)
 meas ac Z_100 FIND Z_MAG AT=100
