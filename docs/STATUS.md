@@ -1544,3 +1544,18 @@ The downstream network is therefore still not behaving as an independent one-por
 - **M-033:** added model-derived small-signal gm, rp, DC currents and interelectrode capacitances for V3 and V4A. Full-connected no-wet dry-path transfer matched to <=0.000320 dB and <=0.0000132° over 151 points, 20 Hz–20 kHz; maximum DC delta 3.697 mV. **PASS** with declared limits 5 mV DC, 0.25 dB and 0.1° AC. [Run 47121722480](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47121722480), artifact [15729627266](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47121722480/artifacts/15729627266). [Report](../reports/AB763_R0.7_REVERB_LOAD_EQUIVALENT_M-033_R0.1.md)
 - M-027 INT_TOP clamp and repeat standalone port sweeps are **NOT REQUIRED** for the current no-wet target; the retained dry path was validated directly at V4BP, INT_TOP and OUT_HOT.
 - Physical spring-reverb transfer is intentionally omitted. V3 and V4A remain as load-only DC/small-signal equivalents; V4B remains in the retained dry Vibrato path. No canonical reference circuit or tube model was changed.
+
+
+---
+
+## 2026-12-03 — M-034 combined Normal/reverb load-equivalent integration PASS
+
+**Report:** [AB763_R0.7_COMBINED_NORMAL_REVERB_EQUIVALENT_M-034_R0.1.md](../reports/AB763_R0.7_COMBINED_NORMAL_REVERB_EQUIVALENT_M-034_R0.1.md)  
+**Workflow:** [47122762275 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47122762275), artifact [15729138129](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47122762275/artifacts/15729138129)
+
+- Full-connected no-wet comparison with both Normal and reverb functional stages replaced by DC/rp/gm/cap load equivalents.
+- Max DC difference across monitored rails and shared nodes: **1 µV**.
+- Across VIB_DRY, MIX, V4BP, INT_TOP and OUT_HOT over 151 points (20 Hz–20 kHz): max magnitude delta **0.0002204 dB**, max phase delta **0.0000132°**.
+- **PASS**. Normal and physical reverb functional paths may be omitted while their electrical loading is preserved by the accepted equivalents. V4B dry Vibrato path and downstream chain remain intact.
+- M-027 and repeat standalone reverb-port sweeps are **NOT REQUIRED** for the current target.
+- Next: begin first retained Vibrato preamp block; reuse the existing transfer matrix and R0.8 electrode ledger, and obtain only the missing local boundary impedance for that block.
