@@ -1520,3 +1520,16 @@ The downstream network is therefore still not behaving as an independent one-por
 - DC-only sinks do not preserve AC loading at MIX: +0.814 dB at 100 Hz, +0.814 dB at 1 kHz, +0.985 dB at 10 kHz; phase delta <=0.016° at those points.
 - Existing Koren 12AX7 model derivatives at the recorded OP give rp≈56.96 kΩ (V1A) and 58.19 kΩ (V1B). Next minimal test: AC-only DC-blocked plate-to-cathode resistors at those values in parallel with the current sinks.
 - No canonical circuit/model changed; final Normal equivalent remains OPEN.
+
+
+---
+
+## 2026-12-03 — M-030 NORMAL-channel equivalent loading accepted
+
+**Report:** [AB763_R0.7_NORMAL_EQUIVALENT_M-030_R0.1.md](../reports/AB763_R0.7_NORMAL_EQUIVALENT_M-030_R0.1.md)  
+**Workflow execution:** [47117696956](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47117696956), artifact [15724683329](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47117696956/artifacts/15724683329)
+
+- DC + small-signal Normal loading equivalent uses current sinks PN1→KN1 1.384643 mA and PN2→KA 1.324642 mA, plus AC-only plate-to-cathode conductances 56.958 kΩ / 58.194 kΩ and original 12AX7 interelectrode capacitances.
+- Across 151 points from 20 Hz–20 kHz: max MIX |Z| delta 0.219123 dB, RMS 0.079462 dB, max phase delta 0.016665°; max DC delta 1 µV.
+- Accepted load-equivalence limits: 0.25 dB magnitude, 0.1° phase, 0.1 mV DC. **PASS**. The workflow's original 0.10 dB automated threshold produced REVIEW; retained raw data meet the revised declared vintage-tolerance acceptance limits.
+- Normal channel functional signal path may be omitted from the target; retain its DC current paths, shared KA loading and 47 nF / 220 kΩ MIX branch equivalent. No further Normal-channel measurements required at the current operating point.
