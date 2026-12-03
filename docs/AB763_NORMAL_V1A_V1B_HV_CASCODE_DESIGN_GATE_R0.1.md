@@ -43,7 +43,15 @@ At rail D = 409.01 V, startup and transient excursions can increase the device s
 
 ## 5. High-voltage device research candidates — none selected
 
-### THT-first candidate: ST BUX87 (TO-126 / SOT-32)
+### Leading THT candidate: Sanken 2SC4304 (TO-220F)
+
+- Sanken lists 2SC4304 as ACTIVE. Official datasheet: VCEO=800 V, VCBO=900 V, TO-220F-3L fully insulated THT package, IC=3 A, PC=35 W at Tc=25°C.
+- Datasheet includes forward DC SOA and natural-cooling derating curves. However, the SOA graph bottoms at 5 mA, above the 1.3–1.4 mA target current; it does not directly certify this operating point. hFE is specified at 0.7 A and typical hFE graph starts around 10 mA, so low-current model uncertainty is significant.
+- First-order nominal dissipation is about 0.35 W per cell; the 409 V rail product at target current is about 0.57 W. These are arithmetic bounds, not startup simulation.
+- Next test: evaluate one 2SC4304 common-base device above the existing 2N5088, using the original 13–15 V base-reference concept. No part or circuit is selected yet.
+- No manufacturer SPICE model has been confirmed. See `docs/AB763_HV_CASCODE_THT_COMPONENT_POLICY_AND_CANDIDATE_SCREEN_R0.1.md`.
+
+### THT fallback: ST BUX87 (TO-126 / SOT-32)
 
 - Through-hole package; official ST datasheet gives VCEO=450 V, VCES=1000 V only at VBE=0, IC=0.5 A and a forward-bias SOA graph with a DC-operation boundary.
 - A single BUX87 directly across the 409 V factory rail is rejected for insufficient VCEO margin (about 41 V nominal before startup/transient allowance).
