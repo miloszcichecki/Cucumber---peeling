@@ -1,4 +1,5 @@
 * Physical Normal V1A load-equivalent cell C1 — 2N5088 current sink + shunt resistance
+* Test deck revision: trigger quantitative Actions validation after workflow registration.
 * All components in the candidate load cell are physical PCB parts.
 * L_PLATE_FEED, R_C_SENSE and I_TEST are external measurement-fixture instruments only.
 
