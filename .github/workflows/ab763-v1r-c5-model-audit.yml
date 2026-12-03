@@ -1,0 +1,39 @@
+name: AB763 V1R C5 transistor model audit
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/audit_v1r_c5_transistor_models.py"
+      - ".github/workflows/ab763-v1r-c5-model-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  model-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y curl python3
+      - name: Download official Central Semiconductor models
+        run: |
+          mkdir -p models artifacts
+          curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5088.LIB" -o models/2N5088.LIB
+          curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5087.LIB" -o models/2N5087.LIB
+      - name: Validate and report model bytes/parameters
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/audit_v1r_c5_transistor_models.py
+          python3 scripts/audit_v1r_c5_transistor_models.py
+      - name: Upload audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-v1r-c5-model-audit
+          path: artifacts/C5_MODEL_AUDIT.md
+          if-no-files-found: warn
