@@ -1417,3 +1417,10 @@ Conclusion: the B03 Z matrix and loaded-transfer formula are now independently v
 - M-022 PASS: independent 1 MΩ load validated B03 Z/ABCD cascade (4.2515e-5% max H error, 2.4261e-5° max phase error; 0.0014552% max audio-band load error).
 - Original reverb load remains unresolved (~0.9413% max H / 0.5387° max phase in the earlier DC-preserving comparison). M-023 adds 0.1 F AC clamps to all shared HT filter nodes B/C/D while retaining original reverb/dry network and DC-preserving 100 µF input coupling. This tests whether shared HT distribution, rather than the two-port math, causes the non-factorability.
 - **M-023 OPEN pending CI result and artifact review.**
+
+
+## 2026-12-03 — M-024 shared HT node C AC-clamp diagnostic
+
+- Protocol: [AB763_R0.7_VIBRATO_B03_HT_C_CLAMP_M-024_R0.1.md](../reports/AB763_R0.7_VIBRATO_B03_HT_C_CLAMP_M-024_R0.1.md).
+- Corrected M-023 true 1 F clamp at node B did not reduce the mismatch (max 0.95090%, RMS 0.64923%, phase 0.53896°). Node B alone is not the missing path.
+- M-024 clamps node C with a true 1 F capacitor while preserving DC and repeats the four B03 fixtures. **OPEN pending CI and artifact review.**
