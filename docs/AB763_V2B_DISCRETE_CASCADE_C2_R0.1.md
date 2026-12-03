@@ -14,7 +14,7 @@ C1 input impedance at 1 kHz was 824.662 kΩ / −33.654°, compared with the reu
 
 ## Measurement correction
 
-C1's output-impedance fixture returned exactly 0 Ω at 100 Hz, 1 kHz and 10 kHz. This is invalid and is not evidence that the physical output impedance is zero. C2 changes the output-impedance fixture to a 1 V AC reverse-drive source at PV2 and calculates Zout from the inverse measured source current. This is a direct one-port impedance measurement and avoids the invalid zero-valued current-injection result. The analyzer now rejects missing or near-zero Zout values instead of silently reporting them. The workflow also exposes ngspice operating-point and measurement log lines.
+C1's output-impedance fixture returned exactly 0 Ω at 100 Hz, 1 kHz and 10 kHz. This is invalid and is not evidence that the physical output impedance is zero. The first C2 correction still failed because the generator inserted the test source into the downstream-load text block and then deleted that entire block. The corrected generator now removes the downstream load first and inserts a 1 V AC reverse-drive source directly at PV2; Zout is calculated from the inverse measured source current. The analyzer now rejects missing or near-zero Zout values instead of silently reporting them. The workflow also exposes ngspice operating-point and measurement log lines.
 
 ## Frozen boundaries and scope
 
