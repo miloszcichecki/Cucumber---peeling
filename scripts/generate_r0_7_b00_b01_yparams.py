@@ -53,3 +53,5 @@ for block in ("B00","B01"):
 (OUT/"AB763_R0.7_DOWNSTREAM_ZL_R0.1.cir").write_text(load_deck())
 (OUT/"AB763_R0.7_B00_B01_DIRECT_H_R0.1.cir").write_text(direct_deck())
 print(f"Generated 6 independent AC decks in {OUT}")
+
+# Trigger revision: independent Y-matrix workflow validation.
