@@ -1,4 +1,4 @@
-* Fender Twin Reverb AB763 C-FD — complete connected 4 ohm AC diagnostic derivative VIBRATO — 1750W R0.6 current
+* Fender Twin Reverb AB763 C-FD — complete connected 4 ohm AC diagnostic derivative VIBRATO — 1750W_R0.6
 * Authority: factory C-FD schematic + matching C-FD layout.
 * Supplemental: CC0 tube models in ../models, RCA tube basing, bounded tank/OT/speaker surrogates.
 * Canonical R0.6 integration deck; paired Normal deck is run separately by CI.
@@ -315,7 +315,6 @@ X_V10 P10 S10 G10 0 6L6GC
 * Full-primary L=2.50H; primary DCR=22.8ohm total; secondary DCR=0.410ohm.
 * Primary-referred leakage=1.31mH. Winding values are replacement data, not
 * original Fender 125A29A production measurements.
-* 1750W R0.6 current; replacement data only, not original Fender 125A29A winding measurements.
 R_OT_HOT_DCR P_HOT OT_HOT 11.4
 L_OT_HOT OT_HOT A 0.625H
 R_OT_COLD_DCR P_COLD OT_COLD 11.4
@@ -324,7 +323,7 @@ K_OT_PRIMARY L_OT_HOT L_OT_COLD -0.9999
 R_OT_SECONDARY OUT_HOT OUT_HOT_L 0.410
 L_OT_SECONDARY OUT_HOT_L OUT_RETURN 5mH
 R_OT_RETURN_GROUND OUT_RETURN 0 0.01
-* Coupling signs retain the R0.6 stable functional NFB polarity convention.
+* R0.6 candidate phase: OUT_HOT is dotted with the V7/V8 (V6 pin-6, 82k plate-load) primary half.
 K_OT_HOT L_OT_HOT L_OT_SECONDARY 0.9997981
 K_OT_COLD L_OT_COLD L_OT_SECONDARY -0.9997981
 
@@ -412,18 +411,23 @@ meas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100
 meas ac OUT_1KHZ FIND vdb(OUT_HOT) AT=1k
 meas ac OUT_10KHZ FIND vdb(OUT_HOT) AT=10k
 meas ac PHASE_1KHZ FIND vp(OUT_HOT) AT=1k
-meas ac TONE_100HZ FIND db(v(VTRW)/v(PV1)) AT=100
-meas ac TONE_1KHZ FIND db(v(VTRW)/v(PV1)) AT=1k
-meas ac TONE_10KHZ FIND db(v(VTRW)/v(PV1)) AT=10k
-meas ac TONE_PHASE_1KHZ FIND vp(v(VTRW)/v(PV1)) AT=1k
-meas ac POST_TONE_100HZ FIND db(v(OUT_HOT)/v(VTRW)) AT=100
-meas ac POST_TONE_1KHZ FIND db(v(OUT_HOT)/v(VTRW)) AT=1k
-meas ac POST_TONE_10KHZ FIND db(v(OUT_HOT)/v(VTRW)) AT=10k
+let tone_ratio = v(VTRW)/v(PV1)
+let tone_db = 20*log10(mag(tone_ratio))
+let tone_phase = vp(tone_ratio)
+let post_tone_ratio = v(OUT_HOT)/v(VTRW)
+let post_tone_db = 20*log10(mag(post_tone_ratio))
+meas ac TONE_100HZ FIND tone_db AT=100
+meas ac TONE_1KHZ FIND tone_db AT=1k
+meas ac TONE_10KHZ FIND tone_db AT=10k
+meas ac TONE_PHASE_1KHZ FIND tone_phase AT=1k
+meas ac POST_TONE_100HZ FIND post_tone_db AT=100
+meas ac POST_TONE_1KHZ FIND post_tone_db AT=1k
+meas ac POST_TONE_10KHZ FIND post_tone_db AT=10k
 print OUT_100HZ OUT_1KHZ OUT_10KHZ PHASE_1KHZ
 set wr_singlescale
 set wr_vecnames
 wrdata artifacts/tone-ot-boundary-ac/AB763_FULL_R0.6_VIBRATO_1750W_R0.6_4R_AC_DIAG_R0.1.dat vdb(OUT_HOT) vp(OUT_HOT)
-echo === END COMPLETE R0.6 VIBRATO 1750W_R0.6 4R AC DIAGNOSTIC ===
+echo === END COMPLETE R0.6 VIBRATO 4R LOAD AC DIAGNOSTIC ===
 quit
 .endc
 .end

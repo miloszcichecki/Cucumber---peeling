@@ -1,4 +1,4 @@
-* Fender Twin Reverb AB763 C-FD — complete connected 4 ohm AC diagnostic derivative NORMAL — 1760W measured secondary L
+* Fender Twin Reverb AB763 C-FD — complete connected 4 ohm AC diagnostic derivative NORMAL — 1760W_R0.7
 * Authority: factory C-FD schematic + matching C-FD layout.
 * Supplemental: CC0 tube models in ../models, RCA tube basing, bounded tank/OT/speaker surrogates.
 * Canonical R0.6 Normal deck paired with the R0.6 Vibrato deck in CI.
@@ -309,11 +309,8 @@ X_V9 P9 S9 G9 0 6L6GC
 R_SENSE_P_V10 P_COLD P10 1
 X_V10 P10 S10 G10 0 6L6GC
 
-* TR3 125A29A R0.6 replacement-derived model: Hammond 1750W 2k:4 proxy.
-* Full-primary L=2.50H; primary DCR=22.8ohm total; secondary DCR=0.410ohm.
-* Primary-referred leakage=1.31mH. Winding values are replacement data, not
-* original Fender 125A29A production measurements.
-* 1760W measured secondary L; replacement data only, not original Fender 125A29A winding measurements.
+* TR3 alternate replacement proxy; values below are not original Fender winding measurements.
+* Hammond 1760W bounded alternate proxy; not original Fender winding data.
 R_OT_HOT_DCR P_HOT OT_HOT 14.44
 L_OT_HOT OT_HOT A 1.1375H
 R_OT_COLD_DCR P_COLD OT_COLD 13.24
@@ -410,18 +407,23 @@ meas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100
 meas ac OUT_1KHZ FIND vdb(OUT_HOT) AT=1k
 meas ac OUT_10KHZ FIND vdb(OUT_HOT) AT=10k
 meas ac PHASE_1KHZ FIND vp(OUT_HOT) AT=1k
-meas ac TONE_100HZ FIND db(v(NTRW)/v(PN1)) AT=100
-meas ac TONE_1KHZ FIND db(v(NTRW)/v(PN1)) AT=1k
-meas ac TONE_10KHZ FIND db(v(NTRW)/v(PN1)) AT=10k
-meas ac TONE_PHASE_1KHZ FIND vp(v(NTRW)/v(PN1)) AT=1k
-meas ac POST_TONE_100HZ FIND db(v(OUT_HOT)/v(NTRW)) AT=100
-meas ac POST_TONE_1KHZ FIND db(v(OUT_HOT)/v(NTRW)) AT=1k
-meas ac POST_TONE_10KHZ FIND db(v(OUT_HOT)/v(NTRW)) AT=10k
+let tone_ratio = v(NTRW)/v(PN1)
+let tone_db = 20*log10(mag(tone_ratio))
+let tone_phase = vp(tone_ratio)
+let post_tone_ratio = v(OUT_HOT)/v(NTRW)
+let post_tone_db = 20*log10(mag(post_tone_ratio))
+meas ac TONE_100HZ FIND tone_db AT=100
+meas ac TONE_1KHZ FIND tone_db AT=1k
+meas ac TONE_10KHZ FIND tone_db AT=10k
+meas ac TONE_PHASE_1KHZ FIND tone_phase AT=1k
+meas ac POST_TONE_100HZ FIND post_tone_db AT=100
+meas ac POST_TONE_1KHZ FIND post_tone_db AT=1k
+meas ac POST_TONE_10KHZ FIND post_tone_db AT=10k
 print OUT_100HZ OUT_1KHZ OUT_10KHZ PHASE_1KHZ
 set wr_singlescale
 set wr_vecnames
 wrdata artifacts/tone-ot-boundary-ac/AB763_FULL_R0.6_NORMAL_1760W_R0.7_4R_AC_DIAG_R0.1.dat vdb(OUT_HOT) vp(OUT_HOT)
-echo === END COMPLETE R0.6 NORMAL 1760W_R0.7 4R AC DIAGNOSTIC ===
+echo === END COMPLETE R0.6 NORMAL 4R LOAD AC DIAGNOSTIC ===
 quit
 .endc
 .end
