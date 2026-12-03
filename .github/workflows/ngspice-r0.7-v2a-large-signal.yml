@@ -7,6 +7,7 @@ on:
       - "scripts/generate_r0_7_v2a_large_signal_sweep.py"
       - "tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.cir"
       - "tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.3_PHYSICAL_POTS.cir"
+      - "tests/AB763_FULL_R0.8_VIBRATO_AC_DIAG_R0.4_PHYSICAL_POTS_HIGH_INPUT.cir"
       - "models/12ax7.inc"
   workflow_dispatch:
 
@@ -92,7 +93,7 @@ jobs:
           ref=results["VIN_10mV"]["PV1_gain_dB_from_source"]
           for x in results.values():
               x["PV1_gain_compression_vs_10mV_dB"]=x["PV1_gain_dB_from_source"]-ref
-          result={"ngspice":"45.2","scope":"V2A with original Fender tone-stack topology and explicit physical three-terminal pot models; tremolo disabled; Normal input zero; wet reverb disabled","analysis_window_s":[0.05,0.1],"input_frequency_hz":1000,"results":results,"model_limit":"12AX7 Koren model has no validated positive G1 grid-current law. Any row with positive Vgk is not accepted for grid-current/clipping/recovery behaviour."}
+          result={"ngspice":"45.2","scope":"V2A with factory HIGH input jack normalling, original Fender tone-stack topology and explicit physical three-terminal pot models; tremolo disabled; Normal input zero; wet reverb disabled","analysis_window_s":[0.05,0.1],"input_frequency_hz":1000,"results":results,"model_limit":"12AX7 Koren model has no validated positive G1 grid-current law. Any row with positive Vgk is not accepted for grid-current/clipping/recovery behaviour."}
           (root/"summary.json").write_text(json.dumps(result,indent=2)+"\n")
           print(json.dumps(result,indent=2))
           print("\nPASS: V2A amplitude sweep completed. Positive-grid rows, if any, are explicitly outside model validity.")
