@@ -139,6 +139,9 @@ jobs:
                 "L_phase_deg_low":phase[0],"L_phase_deg_high":phase[-1],
                 "L_gain_db_range":[min(mag_db),max(mag_db)],
                 "L_magnitude_low":abs(L[0]),"L_magnitude_high":abs(L[-1]),
+                "nyquist_tail_db_at_100MHz":20*math.log10(abs(L[-1])),
+                "nyquist_tail_closed_below_minus_40dB":abs(L[-1])<0.01,
+                "nyquist_winding_reliable":abs(L[0])<0.01 and abs(L[-1])<0.01,
                 "gain_crossovers":gain_cross,"phase_crossovers":phase_cross,
                 "nyquist_winding_estimate_closed_endpoints":round(winding),
                 "nyquist_winding_raw":winding,
@@ -147,7 +150,7 @@ jobs:
               }
 
           for state in ("TREM_OFF","TREM_ON"): summary["states"][state]=read(state)
-          summary["interpretation"]="Numerical return-ratio and measured-band Nyquist characterization only. Open-loop RHP pole count and project-specific acceptance thresholds remain unestablished."
+          summary["interpretation"]="Numerical return-ratio and measured-band Nyquist characterization only. If the 100 MHz return-ratio tail is not below -40 dB, the endpoint-closed winding estimate is not reliable. Open-loop RHP pole count and project-specific acceptance thresholds remain unestablished."
           (root/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
           print(json.dumps(summary,indent=2))
           print("PASS: both 481-point NFB loop datasets validated; crossovers and Nyquist tail calculated.")
