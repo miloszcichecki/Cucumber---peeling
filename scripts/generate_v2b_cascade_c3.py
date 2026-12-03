@@ -59,7 +59,7 @@ meas ac ZOUT_1K_PHASE FIND zout_phase AT=1k
 meas ac ZOUT_100_PHASE FIND zout_phase AT=100
 meas ac ZOUT_10K_PHASE FIND zout_phase AT=10k
 meas ac ZOUT_10K FIND zout_mag AT=10k
-print v(PV2) i(I_OUT_TEST)
+print v(PV2)
 quit
 .endc"""
     zout = zout[:cstart] + control + zout[cend:]

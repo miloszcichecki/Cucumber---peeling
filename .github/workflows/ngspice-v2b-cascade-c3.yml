@@ -60,10 +60,11 @@ jobs:
           python3 scripts/analyze_v2b_cascade_c3.py artifacts
           grep -Ei 'gain_100|gain_1k|gain_10k|zin_100|zin_1k|zin_10k|zout_100|zout_1k|zout_10k' artifacts/*.log
       - name: Upload evidence
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ab763-v2b-cascade-c3-evidence
           path: |
             artifacts/
             build/v2b_cascade_c3/
-          if-no-files-found: error
+          if-no-files-found: warn
