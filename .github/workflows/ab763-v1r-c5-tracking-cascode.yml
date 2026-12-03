@@ -8,6 +8,7 @@ on:
       - "scripts/generate_v1r_c5_tracking_cascode.py"
       - "scripts/generate_v1r_c5_tracking_re_sweep.py"
       - "scripts/generate_v1r_c5_candidate_b_mirror.py"
+      - "scripts/generate_v1r_c5_candidate_b_output_ratio.py"
       - ".github/workflows/ab763-v1r-c5-tracking-cascode.yml"
 
 permissions:
@@ -57,6 +58,17 @@ jobs:
         run: |
           set -euo pipefail
           for deck in build/v1r_c5_candidate_b_pnp_mirror/*.cir; do
+            name="$(basename "$deck" .cir)"
+            ngspice -b "$deck" -o "artifacts/${name}.log"
+          done
+      - name: Generate candidate B output mirror-ratio sweep
+        run: |
+          python3 -m py_compile scripts/generate_v1r_c5_candidate_b_output_ratio.py
+          python3 scripts/generate_v1r_c5_candidate_b_output_ratio.py
+      - name: Run candidate B output mirror-ratio sweep
+        run: |
+          set -euo pipefail
+          for deck in build/v1r_c5_candidate_b_output_ratio/*.cir; do
             name="$(basename "$deck" .cir)"
             ngspice -b "$deck" -o "artifacts/${name}.log"
           done
