@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 jobs:
-  6l6gc-integrated-bias-ac:
+  output-stage-ac:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
