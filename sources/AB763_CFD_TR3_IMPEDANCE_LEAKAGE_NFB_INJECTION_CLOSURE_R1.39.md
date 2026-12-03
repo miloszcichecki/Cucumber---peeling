@@ -1,5 +1,9 @@
 # AB763 TR3 impedance/leakage and NFB injection-plane closure — R1.39
 
+
+
+> **SUPERSEDED BY R1.42.** The R0.6 implementation described below used the reciprocal of the two-node voltage-injection ratio. Its polarity labels and all phase-margin/gain-margin conclusions are withdrawn. Use `tests/AB763_NFB_RETURN_RATIO_HAMMOND_1750W_R1.0.cir`, its wrong-dot control, and `sources/AB763_CFD_NFB_MIDDLEBROOK_VALIDATION_R1.42.md` for the corrected sign convention and validated results.
+
 **Date:** 2026-12-03  
 **Branch:** `main`  
 **Restore branch created before this increment:** `restore/AB763-R1.39-TR3-impedance-NFB-Zcheck-20261203`  

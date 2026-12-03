@@ -1,0 +1,91 @@
+name: AB763 R0.6 canonical 3-second integrated validation
+
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-full-resolution.yml"
+      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_NORMAL.cir"
+      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_VIBRATO.cir"
+  workflow_dispatch:
+
+concurrency:
+  group: ab763-full-resolution-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  canonical-full-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Run canonical 10 us / 3.0 s NORMAL and VIBRATO decks
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p artifacts/full-resolution
+          decks=(
+            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_NORMAL.cir"
+            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_VIBRATO.cir"
+          )
+          failures=0
+          for deck in "${decks[@]}"; do
+            name=$(basename "$deck" .cir)
+            log="artifacts/full-resolution/$name.log"
+            suffix="${name##*_}"
+            echo "=== Running canonical $deck (10 us / 3.0 s) ==="
+            set +e
+            timeout 35m ngspice -b "$deck" >"$log" 2>&1
+            rc=$?
+            set -e
+            tran="artifacts/AB763_FULL_REFERENCE_TRAN_R0.6_$suffix.dat"
+            supply="artifacts/AB763_FULL_REFERENCE_SUPPLY_R0.6_$suffix.dat"
+            trem="artifacts/AB763_FULL_REFERENCE_TREM_R0.6_$suffix.dat"
+            reverb="artifacts/AB763_FULL_REFERENCE_REVERB_R0.6_$suffix.dat"
+            if [ "$rc" -ne 0 ] || grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix|Timestep too small|TRAN:.*aborted|measure .* out of interval)' "$log"; then
+              echo "FAIL: $deck (ngspice rc=$rc)"
+              failures=$((failures + 1))
+              continue
+            fi
+            if ! grep -Eiq 'out_rms[[:space:]]*=' "$log" || ! grep -Fq 'ngspice-45.2 done' "$log"; then
+              echo "FAIL: completion marker or output RMS missing: $deck"
+              failures=$((failures + 1))
+              continue
+            fi
+            missing=0
+            for data in "$tran" "$supply" "$trem" "$reverb"; do
+              if [ ! -s "$data" ]; then echo "Missing data file: $data"; missing=1; fi
+            done
+            if [ "$missing" -ne 0 ]; then failures=$((failures + 1)); continue; fi
+            final_time=$(awk 'BEGIN{m=0} {if ($1>m) m=$1} END{printf "%.9f",m}' "$tran")
+            if ! awk -v t="$final_time" 'BEGIN{exit !(t>=2.999)}'; then
+              echo "FAIL: $deck ended at $final_time s, expected >=2.999 s"
+              failures=$((failures + 1))
+              continue
+            fi
+            out_rms=$(awk '/out_rms[[:space:]]*=/ {for(i=1;i<=NF;i++) if($i=="="){print $(i+1); exit}}' "$log")
+            if ! awk -v v="$out_rms" 'BEGIN{exit !(v>0 && v<10)}'; then
+              echo "FAIL: nonphysical output RMS $out_rms V in $deck"
+              failures=$((failures + 1))
+              continue
+            fi
+            echo "PASS: $deck reached $final_time s; OUT_RMS=$out_rms V"
+          done
+          if [ "$failures" -gt 0 ]; then exit 1; fi
+      - name: Upload canonical full-run evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-r0.6-canonical-3s-full-results
+          path: |
+            artifacts/full-resolution/
+            artifacts/AB763_FULL_REFERENCE_*_R0.6_*.dat
+          if-no-files-found: warn
