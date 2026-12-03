@@ -1,3 +1,15 @@
+## 2026-12-03 — C4 V1J diode-compensated temperature sweep rejected; PNP headroom is the blocker
+
+**Report:** [AB763_V2B_C4_V1J_TEMPERATURE_COMPENSATION_RESULTS_R0.1.md](../reports/AB763_V2B_C4_V1J_TEMPERATURE_COMPENSATION_RESULTS_R0.1.md)
+
+- Corrected V1J CI run [47170637924 — FAILURE at strict electrical gate](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47170637924), artifact [15757976640](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47170637924/artifacts/15757976640). All 21 ngspice cases completed and were parsed into CSV/JSON.
+- V1J passed 0/21: NPN current 0.716–1.240 mA vs 1.324780 mA target; NPN VCE 6.982–9.271 V; PNP VEC only 0.152–0.289 V; ZKA at 1 kHz only 3.562–3.823 kOhm vs 58.1939 kOhm target.
+- Root cause exposed by the added PNP headroom measurement: Q_PLOAD is near saturation. The prior V1I/V1H acceptance screen checked Q_NLOAD VCE but omitted Q_PLOAD VEC; the low ZKA is therefore not a new effect caused by the diode compensation.
+- V1J parser/generator defects were corrected; the final strict CI failure is an electrical rejection, not missing evidence. No V1J values are production candidates.
+- **Next:** V1K must first redesign the PNP high-side bias (coordinated PNP base-divider and emitter-resistor sweep), then jointly verify NPN current, PNP VEC, NPN VCE and ZKA at 0/27/50 C. Only after an all-temperature pass proceed to resistor/device corners and connected M-030/M-034 integration. Do not repeat accepted tube-reference measurements or freeze C4 BOM values.
+
+---
+
 ## 2026-12-03 — C4 isolated load-cell screening: V1F nominal gate passed
 
 **Diagnostic review:** [AB763_V2B_C4_LOAD_CELL_DIAGNOSTIC_REVIEW_R0.1.md](../reports/AB763_V2B_C4_LOAD_CELL_DIAGNOSTIC_REVIEW_R0.1.md)
