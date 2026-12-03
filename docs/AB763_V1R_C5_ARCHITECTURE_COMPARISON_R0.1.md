@@ -155,6 +155,18 @@ The selected 341 kΩ / 2.490 kΩ / 8.20 kΩ nominal point was subjected to 8 ind
 
 **Disposition:** candidate B is a valid nominal 0/27/50 °C demonstrator but **not a robust fixed-resistor implementation**. Do not select its values for production or build a BOM/PCB from this result. The next comparison replaces the passive NPN divider sink with a physical diode-connected NPN current-mirror sink while preserving the PNP source mirror and all common measurement boundaries. This is a new isolated candidate D, not a modification to canonical C3/C4.
 
+## 3G. Candidate-D complementary current mirrors — paired 27 °C nominal PASS
+
+Candidate D replaces the passive NPN divider with a diode-connected 2N5088 reference transistor and a matched 2N5088 output sink. The existing PNP 2N5087 source mirror and common KA/PN1 measurement boundary remain unchanged. After the first coarse NPN set-resistor screen, a 99-case paired search varied NPN mirror set resistance (8.400–8.500 kΩ) and the existing physical PN1 pull-up (600–1000 kΩ).
+
+- Workflow [47193157313 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47193157313), artifact [15768047301](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47193157313/artifacts/15768047301).
+- **13/99** points passed every unchanged 27 °C nominal gate: NPN current ±1%, source/sink balance ±1%, both mirror ratios ±1%, NPN VCE≥0.5 V / VCB≥0.2 V, PNP VEC≥1.0 V / VBC≥0.2 V, and ZKA(1 kHz) ±1%.
+- Best-balanced point carried forward: R_NLOAD_SET=8.50 kΩ, R_PN1_PULLUP=750 kΩ. Other values unchanged: NPN reference/output emitter=620 Ω, PNP output emitter=2.490 kΩ, PNP reference emitter=2.50 kΩ, PNP mirror set=8.20 kΩ, R_RP=65.1 kΩ.
+- At 27 °C: NPN current error +0.784%; PNP/NPN mismatch 0.707%; PNP mirror output/reference mismatch 0.402%; NPN mirror output/reference mismatch 0.135%.
+- Compliance: NPN VCE=4.916 V, VCB=4.289 V; PNP VEC=3.777 V, VBC=2.935 V.
+- ZKA: 58.066 kΩ at 100 Hz, 58.065 kΩ at 1 kHz (−0.222%), 57.961 kΩ at 10 kHz; phase at 1 kHz≈−0.344°.
+- The 13/99 result is only a nominal 27 °C screen. Selected-point 0/27/50 °C validation is running separately under workflow [47193388382](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47193388382). No tolerance or device-spread PASS is claimed.
+
 ## 4. Mandatory simultaneous DC compliance budget
 
 For every operating point, report signed terminal voltages and currents, not only node voltages.
