@@ -285,8 +285,8 @@ ac dec 60 1 10meg
 * Measure the two impedances at the actual series-injection plane independently.
 * Z2 looks back into the amplifier output plus its connected speaker load.
 * Z1 looks forward into the feedback divider, tail path and PI grid branch.
-let Z2 = v(OUT_HOT,OUT_RETURN)/i(I_Z2)
-let Z1 = v(NFB_SRC)/i(I_Z1)
+let Z2 = v(OUT_HOT,OUT_RETURN)
+let Z1 = v(NFB_SRC)
 let Z_RATIO = Z2/Z1
 let Z1_MAG = mag(Z1)
 let Z2_MAG = mag(Z2)
