@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate full-connected R0.7 VIBRATO input- and output-impedance fixtures (parser-trigger revision)."""
+"""Generate full-connected R0.7 VIBRATO input- and output-impedance fixtures (validated 10 kHz label revision)."""
 from pathlib import Path
 import re, sys
 
