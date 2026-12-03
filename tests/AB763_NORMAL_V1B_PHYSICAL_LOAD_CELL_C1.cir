@@ -20,14 +20,14 @@ R_PLATE_FEED VP PN2 10Meg
 
 * Physical NPN current sink referenced to the shared KA node.
 * Base divider is referenced to ground, not KA, to avoid injecting divider current into KA.
-R_BIAS_TOP VP QB 270k
+R_BIAS_TOP VP QB 247k
 R_BIAS_BOTTOM QB 0 100k
 R_BASE_SER QB Q_BASE 10k
-R_E Q_E KA 988
+R_E Q_E KA 1k
 Q_LOAD PN2 Q_BASE Q_E 2N5088
 
 * Physical shunt resistance establishes the required incremental plate/cathode load.
-R_RP PN2 KA 62k
+C_RP_AC PN2 RP_MID 100u\nR_RP RP_MID KA 62k
 
 * External 1 A AC injection at the PN2/KA port; KA is AC-grounded by physical C_KA.
 I_TEST 0 PN2 DC 0 AC 1
@@ -37,10 +37,8 @@ set noaskquit
 op
 echo === PHYSICAL V1B LOAD CELL OPERATING POINT ===
 print v(KA) v(PN2) v(QB) v(Q_BASE) v(Q_E) v(PN2,KA)
-let I_RE = v(Q_E,KA)/988
-let I_RP = v(PN2,KA)/62k
-let I_TOTAL = I_RE+I_RP
-print I_RE I_RP I_TOTAL
+let I_TOTAL = v(Q_E,KA)/1k
+print I_TOTAL
 
 ac dec 100 10 100k
 let Z_CELL = v(PN2)
