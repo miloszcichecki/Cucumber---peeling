@@ -32,11 +32,13 @@ New isolated experiment added:
 ## CI history
 - Run `47177531326` failed before simulation because the first version of the C5 model-name regex was over-escaped.
 - Regex corrected in commit `741445834f3d904b46b86371ce088218e1f9c116`.
-- Corrected run: `47177604697`, workflow job `144507652408`; at checkpoint time the run was still in progress at the ngspice installation step.
+- Run `47177604697` completed, but its first C5 deck omitted the C4 bias-helper transistors and did not reproduce the C4 fixture; its numerical results are invalid for topology comparison and must not be used.
+- The generator was corrected to reproduce all C4 bias-helper elements and nominal resistor values before inserting the cascode.
+- Corrected-fixture run: `47177952230`, commit `9a8f0d09adbfe597ba3468e25758dadabb7e4062`; queued/in progress at checkpoint update.
 - Do not interpret the C5 candidate as PASS until the corrected run has completed and its logs are inspected.
 
 ## Next steps
-1. Retrieve run `47177604697` and inspect the five nominal trim logs.
+1. Retrieve run `47177952230` and inspect the five nominal trim logs; disregard the earlier C5 logs because their fixture differed from C4.
 2. Select no trim value unless PN1, Q_NLOAD VCE, Q_NCAS VCE, PNP compliance, current balance and ZKA are all physically acceptable.
 3. If one nominal trim is promising, run only targeted 0 °C / 50 °C cases at that trim and adjacent resistor values.
 4. If the cascode does not achieve the reference impedance, investigate a PNP-side compliance/cascode issue or the 61.7 kΩ shunt/reference definition before adding more circuitry.
