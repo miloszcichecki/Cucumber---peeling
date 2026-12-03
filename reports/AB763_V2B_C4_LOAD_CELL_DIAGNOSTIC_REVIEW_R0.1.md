@@ -26,6 +26,7 @@ The isolated fixture uses a DC source only to hold the already-measured KA bias 
 | C4 V1F | 3 | 3 PASS | Nearby bias pair improved current error while retaining VCE headroom and the 1 kHz impedance match |
 | C4 V1G | 5 | 3 PASS | Emitter-resistor refinement shows 513–515 Ohm passing; 511–512 Ohm approach saturation |
 | C4 V1H | 9 | 3 PASS | Base-feed/emitter matrix confirms only the 309 kOhm base-feed row remains in the active region |
+| C4 V1I | 48 | 2 PASS | Independent ±1% resistor corners at 0/27/50 C expose severe fixed-bias sensitivity |
 | C4 V1F | 3 | 3 PASS | Nearby bias pair improved current error while retaining VCE headroom and the 1 kHz impedance match |
 
 ### V1E measured result
@@ -102,11 +103,28 @@ Fixed R_PN1_PULLUP = 1.30 MOhm and R_RP = 65.1 kOhm. The 3×3 matrix confirms a 
 V1H CI run [47168837393 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47168837393), artifact [15757546155](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47168837393/artifacts/15757546155). The strict physical gate passed 3/9 cases.
 
 
+
+### V1I resistor-tolerance / temperature corners
+
+The provisional V1H point (309 kOhm / 515 Ohm / 1.30 MOhm / 65.1 kOhm) was tested with independent ±1% corners on all four resistors at 0 C, 27 C and 50 C: 16 combinations per temperature, 48 ngspice runs total. The official Central 2N5088 / 2N5087 models were used with their built-in temperature behavior.
+
+| Temperature | Passing corners | I_C error range | VCE range | Z error range |
+|---:|---:|---:|---:|---:|
+| 0 C | 0/16 | -8.910% to -1.852% | 3.863–7.137 V | -93.559% to +1.130% |
+| 27 C | 0/16 | -3.357% to -0.581% | 0.159–6.787 V | -92.920% to -88.217% |
+| 50 C | 2/16 | +0.168% to +0.254% | 0.148–1.229 V | -95.979% to +0.687% |
+| **Total** | **2/48** | | | |
+
+V1I CI run [47169033717 — FAILURE at strict corner gate](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47169033717), artifact [15758165010](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47169033717/artifacts/15758165010). All 48 simulations completed and were preserved. Only 2/48 met all three local criteria.
+
+**Engineering conclusion:** the fixed base-divider bias is not robust. The nominal V1F/V1H pass is a narrow 27 C operating point, not a production-ready solution. At 0 C current is too low; at 50 C several corners lose collector headroom and incremental impedance. Do not freeze these resistor values.
+
+
 ## Interpretation and limitations
 
 1. C4 V1E demonstrates that the local small-signal impedance target can be met without disturbing the chosen DC bias point: the 100 uF coupling capacitor isolates the R_RP change at DC.
 2. 64.9 kOhm is the preferred provisional THT 1% nominal because it is a standard E96 value and measured -0.1701% from the target. 65.0 and 65.1 kOhm also passed this one nominal run.
-3. V1F improves current error to -0.6879% and retains 1.577 V VCE. This is a better nominal margin than V1E, but it still requires tolerance and temperature-corner validation.
+3. V1F/V1H pass only at nominal 27 C. V1I fails the independent ±1% resistor and 0/27/50 C corner gate (2/48 total), proving the fixed base-divider bias is not robust.
 4. The pass is only a local, nominal, 27 C ngspice screen. It does not establish tolerance-corner robustness, temperature stability, connected loading, frequency-dependent impedance, or full V2B cascade performance.
 5. The original C3 candidate remains NOT ACCEPTED. The V2B cascade still needs the complete M-030 interelectrode capacitances and 47 nF / 220 kOhm MIX branch, and the M-034 connected dry-path boundary.
 6. No production BOM values are frozen by this review.
