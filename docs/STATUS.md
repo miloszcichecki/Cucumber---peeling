@@ -1446,3 +1446,10 @@ Conclusion: the B03 Z matrix and loaded-transfer formula are now independently v
 - M-023 all-rail clamp result [47070701446](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47070701446), artifact [15700857830](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47070701446/artifacts/15700857830): residual 0.92621% max / 0.47689°; however ZL fixture still removed V2B and changed DC bias. Do not treat this as rejecting shared HT coupling.
 - M-021 log inspection found direct-H and ZL fixtures have materially different DC operating points when V2B is removed (D shifts 409.014 V→413.557 V; KA 2.172 V→1.476 V). This is a major confound for an active reverb load.
 - M-024 retains V2B and all active stages in the ZL fixture, disconnects only the DC-blocking C_VIB_DRY signal boundary, measures downstream impedance at VIB_DRY, and includes the actual 20 nF coupling capacitor in the effective load. B/C/D AC clamps remain present in all fixtures. **OPEN pending CI result.**
+
+
+## Result — 2026-12-03
+
+- M-025 [47071042773 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47071042773): simultaneous true 1 F AC clamps at HT nodes A/B/C/D leave the loaded-transfer residual at 0.926216% max / 0.592008% RMS / 0.476881° max phase. **The complete HT distribution is not the material missing cross-boundary path.** Individual and combined HT-rail clamping do not explain the ~0.94% residual.
+- Artifact review next focuses on DC operating-point mismatch in the downstream-load extraction fixture. In M-021's reverb direct-H versus ZL logs, removing V2B changed D from 409.014 V to 413.557 V and shared cathode KA from 2.172 V to 1.476 V, while V4 plate nodes shifted from 276.55 V to 279.67 V. This changes the reverb stages' linearized operating point.
+- M-026 will preserve V2B and the original DC operating point, open only C_VIB_DRY, inject test current at VIB_DRY, and refer the measured downstream impedance back to PV2 by adding the known series C_VIB_DRY impedance. This isolates the load without removing V2B's DC plate/cathode loading.
