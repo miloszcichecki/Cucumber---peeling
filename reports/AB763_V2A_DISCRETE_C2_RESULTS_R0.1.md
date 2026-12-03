@@ -87,3 +87,6 @@ C2 is a viable pre-TMB gain-redistribution candidate:
 It is **not** a complete V2A one-to-one replacement. The 13.2 dB gain reduction must be recovered by the following physical V2B replacement. The next design task is therefore a real V2B gain stage with approximately 271.9 V/V loaded gain, 824.6 kΩ // 105 pF input, approximately 36.6 kΩ output impedance, and the original 100 nF / 220 kΩ PI interface.
 
 No ideal gain block, dummy load, fixed-pot substitute or non-PCB helper element is authorized in that next stage.
+
+
+**Boundary clarification (2026-12-03):** the V2B tube reference is not a phase-inverter input stage. Its plate drives the factory 20 nF C_VIB_DRY capacitor and the connected Vibrato dry/reverb network. The measured V2B H(f) includes that downstream network; the V2B Zout fixture disconnects only C_VIB_DRY/downstream loading. Any next-stage design must use that boundary. The 100 nF / 220 kΩ PI load mentioned in the initial draft was an incorrect carry-over from a different circuit and is withdrawn.
