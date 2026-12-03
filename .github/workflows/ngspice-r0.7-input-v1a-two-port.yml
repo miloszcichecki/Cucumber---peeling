@@ -25,7 +25,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ngspice
           ngspice --version
-      - name: Generate six paired diagnostic decks
+      - name: Generate seven paired diagnostic decks
         run: python3 scripts/generate_r0_7_input_v1a_two_port.py artifacts/r0.7-input-v1a-two-port
       - name: Run ngspice sweeps
         shell: bash
@@ -69,7 +69,7 @@ jobs:
                  "100Hz":at(100),"1kHz":at(1000),"10kHz":at(10000)}
           (root/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
           print(json.dumps(summary,indent=2))
-          print("PASS: B00 input network and B01 V2A paired sweeps.")
+          print("PASS: six B00/B01 port datasets plus direct connected cascade transfer.")
           PY
       - name: Upload decks, logs and raw data
         if: always()
