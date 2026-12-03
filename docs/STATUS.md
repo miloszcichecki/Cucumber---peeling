@@ -1,3 +1,17 @@
+## 2026-12-03 — C5 PNP/NPN load-line crossover closed; architecture comparison opened
+
+**Design plan:** [AB763_V1R_C5_ARCHITECTURE_COMPARISON_R0.1.md](AB763_V1R_C5_ARCHITECTURE_COMPARISON_R0.1.md)  
+**Evidence:** workflow [47182713672](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47182713672), artifact [15763675791](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47182713672/artifacts/15763675791).
+
+- The 115–120 kΩ side keeps the NPN devices active but drives the PNP source close to saturation (PNP VEC approximately 0.317–0.417 V); ZKA reaches only 20.34 kΩ at 1 kHz.
+- The 121–124 kΩ side restores PNP compliance but saturates the upper NPN cascode (at 121 kΩ, Q_NCAS VCE ≈ 0.142 V and VCB ≈ −0.487 V). There is no simultaneous acceptable operating point in the fine sweep.
+- C5 remains **FAIL**. Stop resistor-only trimming; no swept value is selected or promoted.
+- New isolated comparison plan covers: (A) PNP source with independent base drive, (B) single-NPN sink, and (C) cascode with independent bias/reference. All use the same +15/0/−15 V rails, KA=2.1726 V, 1.324780 mA target and 58.194 kΩ reference.
+- **Next:** verify model parameters/hashes, build separate DC-only A/B/C fixtures, and apply simultaneous PNP/NPN compliance gates. AC ZKA is measured only for candidates that pass DC.
+- C3 canonical deck and all C4 evidence remain unchanged. The separate C4 V1P ±1% corner task remains open; it is not replaced by this C5 topology investigation.
+
+---
+
 ## 2026-12-03 — C4 V1O fine nominal sweep: select 38.6 kOhm / 2.80 kOhm for corners
 
 **Report:** [AB763_V2B_C4_V1O_FINE_PNP_NOMINAL_SWEEP_RESULTS_R0.1.md](../reports/AB763_V2B_C4_V1O_FINE_PNP_NOMINAL_SWEEP_RESULTS_R0.1.md)
