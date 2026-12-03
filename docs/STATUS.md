@@ -1,3 +1,15 @@
+## 2026-12-03 — Candidate-B independent resistor corners rejected; candidate D opened
+
+**Candidate-B corners:** [47191954020 — FAILURE](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47191954020), artifact [15768477608](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47191954020/artifacts/15768477608).  
+**Candidate-D complementary mirror screen:** [47192382831](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47192382831) — in progress.
+
+- The 768 independent ±1% resistor/temperature cases yielded only 53 PASS (21/256 at 0 °C, 15/256 at 27 °C, 17/256 at 50 °C). Candidate B is **not production robust**.
+- Current source/sink balance itself remained within 0.267–0.923% in every case, but the PNP mirror output/reference mismatch failed in 444 cases, NPN current target in 440 cases, ZKA in 619 cases, PNP headroom in 328–332 cases and NPN collector-base/collector-emitter compliance in 256/238 cases.
+- PNP mirror set resistor tolerance is the dominant single sensitivity: 4/384 passing cases at its −1% corner versus 49/384 at +1%. No value is frozen; no BOM/PCB.
+- Candidate D tests a physical diode-connected 2N5088 NPN current-mirror sink paired with the existing physical 2N5087 PNP source mirror. It is an isolated new candidate; canonical C3/C4 and all earlier evidence remain unchanged.
+
+---
+
 ## 2026-12-03 — Candidate-B PNP mirror / single-NPN: nominal 0/27/50 °C PASS
 
 **Temperature calibration:** [47191563843 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47191563843), artifact [15768891027](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47191563843/artifacts/15768891027).  
