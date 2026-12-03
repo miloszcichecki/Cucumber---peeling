@@ -1,3 +1,18 @@
+## 2026-12-03 — V2B C2 measured; C3 bias/headroom/gain correction prepared
+
+**C2 report:** [AB763_V2B_CASCADE_C2_RESULTS_R0.1.md](../reports/AB763_V2B_CASCADE_C2_RESULTS_R0.1.md)  
+**C3 design:** [AB763_V2B_DISCRETE_CASCADE_C3_R0.1.md](AB763_V2B_DISCRETE_CASCADE_C3_R0.1.md)  
+**C3 workflow:** [ngspice-v2b-cascade-c3.yml](../.github/workflows/ngspice-v2b-cascade-c3.yml)
+
+- C2 workflow [47162299313 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47162299313), artifact [15752804400](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47162299313/artifacts/15752804400). Loaded gain 297.1249 V/V (+9.28% vs 271.9 target); Zin 824.662 kΩ / −33.654°; Zout 36.503 kΩ / −0.0817° at 1 kHz; transient outputs 1.15524 Vpk / 2.88078 Vpk, THD 0.0230% / 0.0597%.
+- C2's 1 kHz Zout magnitude is within 0.32%, but 10 kHz magnitude is 36.497 kΩ vs 28.967 kΩ target and the phase is not matched. Frequency-dependent output impedance remains OPEN.
+- C2 DC review: KA=2.148968 V vs R0.8 reference 2.1726 V; Normal load cell 1.161233 mA vs 1.32478 mA; V2B1 current 1.452689 mA vs 1.32478 mA; QNLOAD VCE only 0.103663 V (near saturation). This physical load-cell bias is not accepted.
+- C3 changes the load-cell current/headroom and shared-node bias, and changes V2B2 collector resistor 10 kΩ→9.15 kΩ to target 271.9 V/V. Adds a dedicated KA differential-impedance fixture at the already measured 2.1726 V operating point.
+- The complete M-030 interelectrode capacitances and 47 nF / 220 kΩ MIX branch, plus M-034 connected downstream boundary, remain integration requirements. No original tube-reference measurement campaign is repeated.
+- No C2 or C3 circuit PASS is claimed.
+
+---
+
 ## 2026-12-03 — V2B C2 Zout-fixture root cause found and corrected
 
 - C2 run 47162138964 completed the transistor decks but the strict analyzer found no Zout 1 kHz result.
