@@ -1069,3 +1069,17 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - Protocol updated: [AB763_R0.7_VIBRATO_TONE_STACK_TWO_PORT_R0.1.md](AB763_R0.7_VIBRATO_TONE_STACK_TWO_PORT_R0.1.md).
 - **Authoritative six-deck run:** [47048523995 — QUEUED/RUNNING](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47048523995). An earlier run [47048508565](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47048508565) began before the validator was expanded to require all six decks; do not use it as the final ON/OFF acceptance.
 - Do not call Bright OFF accepted until all six raw datasets pass and ON/OFF differences are compared at identical frequency points.
+
+
+### Bright comparison result — PASS
+
+- Authoritative six-deck run [47048523995 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47048523995); artifact [15692306408](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47048523995/artifacts/15692306408).
+- Bright ON and OFF each passed independent Zin, Zout and loaded H(f) 361-point sweeps (1 Hz–1 MHz). The OFF fixture opens only the switch contact (1 GΩ); the 120 pF capacitor remains installed.
+- At 10 kHz, loaded |H| is 0.0402560 V/V with Bright ON and 0.00799470 V/V with Bright OFF (−14.04 dB OFF vs ON). At 1 kHz, OFF is −1.56 dB; at 100 Hz, difference is only −0.008 dB.
+- At 10 kHz, Zout changes from 71.059 kΩ ON to 90.217 kΩ OFF (+26.96%); Zin changes by less than 0.04% at the three comparison points.
+- Full comparison and caveats are appended to [AB763_R0.7_VIBRATO_TONE_STACK_TWO_PORT_RESULTS_R0.1.md](AB763_R0.7_VIBRATO_TONE_STACK_TWO_PORT_RESULTS_R0.1.md).
+
+### V2B results recorded
+
+- [AB763_R0.7_VIBRATO_V2B_TWO_PORT_RESULTS_R0.1.md](AB763_R0.7_VIBRATO_V2B_TWO_PORT_RESULTS_R0.1.md), run [47048038686 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47048038686), artifact [15691207183](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47048038686/artifacts/15691207183).
+- Next block to characterize: Vibrato dry-feed / reverb-return summing node around V4B grid V4BG, preserving the parallel V3/tank/V4A return path and measuring the reverb pedal/mute state explicitly. Do not mistakenly label Normal V1B as part of the Vibrato signal path; its shared cathode connection remains a factory reference loading condition only.
