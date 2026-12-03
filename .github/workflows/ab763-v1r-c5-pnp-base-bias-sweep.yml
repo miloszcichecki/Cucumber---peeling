@@ -1,0 +1,47 @@
+name: AB763 V1R C5 PNP base bias sweep
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/generate_v1r_c5_pnp_base_bias_sweep.py"
+      - ".github/workflows/ab763-v1r-c5-pnp-base-bias-sweep.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  pnp-base-bias:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice curl python3
+      - name: Download official Central transistor models
+        run: |
+          mkdir -p models artifacts
+          curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5088.LIB" -o models/2N5088.LIB
+          curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5087.LIB" -o models/2N5087.LIB
+          sha256sum models/2N5088.LIB models/2N5087.LIB > artifacts/models.sha256
+      - name: Validate generator
+        run: python3 -m py_compile scripts/generate_v1r_c5_pnp_base_bias_sweep.py
+      - name: Generate decks
+        run: python3 scripts/generate_v1r_c5_pnp_base_bias_sweep.py
+      - name: Run ngspice
+        run: |
+          set -euo pipefail
+          printf "set ngbehavior=ps\nset numdgt=12\n" > .spiceinit
+          for deck in build/v1r_c5_pnp_base_bias_sweep/*.cir; do
+            name="$(basename "$deck" .cir)"
+            ngspice -b "$deck" -o "artifacts/$name.log"
+          done
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-v1r-c5-pnp-base-bias-evidence
+          path: artifacts/
+          if-no-files-found: warn
