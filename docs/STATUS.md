@@ -1431,3 +1431,10 @@ Conclusion: the B03 Z matrix and loaded-transfer formula are now independently v
 - M-023 [47070833135 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47070833135): true 1 F clamp at HT node B; max residual 0.950903%, RMS 0.649225%, max phase 0.538959°. No improvement; node B alone is not the missing path.
 - M-024 [47070865275 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47070865275): true 1 F clamp at HT node C; max residual 0.951681%, RMS 0.649190%, max phase 0.538617°. No improvement; node C alone is not the missing path.
 - Together with corrected M-017 (node D clamp), individual clamping of B, C, or D does not remove the ~0.94–0.95% mismatch. M-025 will clamp A/B/C/D simultaneously to test the complete HT distribution as a combined coupling path.
+
+
+## 2026-12-03 — M-025 combined HT A/B/C/D AC-clamp diagnostic
+
+- Protocol: [AB763_R0.7_VIBRATO_B03_HT_ABCD_CLAMP_M-025_R0.1.md](../reports/AB763_R0.7_VIBRATO_B03_HT_ABCD_CLAMP_M-025_R0.1.md).
+- Corrected M-017/M-023/M-024 showed individual 1 F AC clamps at D/B/C do not remove the ~0.94–0.95% loaded-transfer residual.
+- M-025 simultaneously AC-clamps the complete HT distribution nodes A/B/C/D with true 1 F capacitors while preserving the DC operating point. This tests a combined rail interaction. **OPEN pending CI and artifact review.**
