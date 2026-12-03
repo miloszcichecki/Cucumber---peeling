@@ -842,3 +842,19 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - DC currents: 12AX7 1.19999993 mA; 12AT7 9.99999397 mA; 6L6GC plate 72.0002249 mA and screen 5.00000913 mA.
 - **PASS applies only to device-model anchor checks.** It does not close the complete amplifier's loaded DC/AC operating-point validation.
 - Complete-reference in-situ AC linearization remains **OPEN**. The next step is to extract settled tube-section DC conditions from the existing R0.6 full-system evidence and assess small-signal behaviour without disconnecting the factory-connected circuit.
+
+
+## 2026-12-03 — 6L6GC measured-bias AC derivative validation R0.2
+
+**Evidence:** [AB763_6L6GC_INTEGRATED_BIAS_AC_LINEARIZATION_R0.2.md](../sources/AB763_6L6GC_INTEGRATED_BIAS_AC_LINEARIZATION_R0.2.md)  
+**Deck:** `tests/AB763_6L6GC_INTEGRATED_BIAS_AC_R0.2.cir`  
+**Workflow:** [ngspice-6l6gc-ac-check.yml](../.github/workflows/ngspice-6l6gc-ac-check.yml)  
+**Run:** [47028351345 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47028351345)
+
+- Extracted four 6L6GC electrode-bias averages from the retained R0.6 NORMAL/VIBRATO 2.8–3.0 s transient logs.
+- At each point, compared AC gm at 1 kHz with the central DC finite-difference derivative from a symmetric ±1 mV G1 perturbation.
+- NORMAL hot/cold gm: 3.04855555 / 3.02087503 mS (DC) versus 3.048556 / 3.020876 mS (AC).
+- VIBRATO hot/cold gm: 3.03793854 / 3.01022172 mS (DC) versus 3.037939 / 3.010222 mS (AC).
+- All four AC/DC derivative mismatches are below 0.001%; **PASS for 6L6GC model-level small-signal linearization at the measured bias points**.
+- R0.6 checkpoint output-tube transient mean currents were corrected from the raw logs. These are transient means, not quiescent DC values.
+- Complete connected in-situ AC linearization remains **OPEN**. Next: derive equivalent bias-point checks for the 12AX7/7025 and 12AT7 stages, then assess connected-system AC behavior without altering the canonical decks.
