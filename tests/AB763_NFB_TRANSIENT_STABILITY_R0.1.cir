@@ -280,7 +280,6 @@ set noaskquit
 set filetype=ascii
 op
 ac dec 60 1 10meg
-tran 10u 250m 0 10u
 * Canonical R0.6 return-ratio deck; uses Middlebrook's two-node voltage-injection ratio.
 * Middlebrook voltage-injection ratio. Source polarity is + at OUT_HOT, - at
 * NFB_SRC, so Vz=Vx+Vy with Vx=V(OUT_HOT), Vy=-V(NFB_SRC).
@@ -295,6 +294,7 @@ let T_RETURN_MAG = mag(T_RETURN)
 let T_RETURN_PHASE = phase(T_RETURN)
 wrdata artifacts/AB763_NFB_RETURN_RATIO_COMPLEX_R0.6.dat frequency T_RETURN_REAL T_RETURN_IMAG
 wrdata artifacts/AB763_NFB_RETURN_RATIO_MAGPHASE_R0.6.dat frequency T_RETURN_MAG T_RETURN_PHASE
+tran 10u 250m 0 10u
 meas tran OUT_RMS RMS v(OUT_HOT) from=0.2 to=0.25
 meas tran OUT_MIN MIN v(OUT_HOT) from=0.2 to=0.25
 meas tran OUT_MAX MAX v(OUT_HOT) from=0.2 to=0.25
