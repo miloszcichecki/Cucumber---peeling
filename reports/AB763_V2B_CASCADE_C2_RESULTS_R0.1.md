@@ -1,7 +1,8 @@
 # AB763 V2B discrete cascade C2 — official-model run review R0.1
 
-**Workflow:** [47162299313 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47162299313)  
-**Artifact:** [15752804400](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47162299313/artifacts/15752804400)  
+**Corrected workflow:** [47162954458 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47162954458)  
+**Corrected artifact:** [15754356842](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47162954458/artifacts/15754356842)  
+**Earlier diagnostic run:** 47162299313 (its 1 V AC / DC 0 Zout fixture was withdrawn because it clamped the output node's DC bias).  
 **Simulator:** ngspice 45.2  
 **Disposition:** EXECUTION PASS; CANDIDATE NOT YET ACCEPTED
 
@@ -33,7 +34,7 @@ No tube-reference measurements were repeated. The candidate uses the accepted V2
 | 100 mVpk guitar-equivalent | 1.15524 Vpk | 1.05772 Vpk | 0.02304% |
 | 250 mVpk guitar-equivalent | 2.88078 Vpk | 2.63916 Vpk | 0.05969% |
 
-The 10 kΩ V2B2 collector resistor substantially corrected C1's excessive gain. C2 remains about 9.3% high, consistently at both signal levels. The output impedance magnitude is close at 1 kHz but its frequency dependence and phase do not yet match the tube reference, especially at 10 kHz.
+The corrected Zout fixture injects 1 mA AC with DC=0 after removing the downstream load, preserving the transistor DC operating point. The corrected run confirms 36.50472 kΩ at 1 kHz and −0.0795° phase. The 10 kΩ V2B2 collector resistor substantially corrected C1's excessive gain. C2 remains about 9.3% high, consistently at both signal levels. Output impedance magnitude is close at 1 kHz but its frequency dependence and phase do not yet match the tube reference, especially at 10 kHz.
 
 ## DC operating point and shared KA
 
