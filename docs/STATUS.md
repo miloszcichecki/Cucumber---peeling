@@ -1316,3 +1316,11 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - Found an unintended AC shunt: the ZL fixture's `R_LOAD_DCREF PV2 0 1G` sits in parallel with the measured load, unlike the direct loaded fixture. Changed it to 1 TΩ in generator commit `a121496c1d078c2a5f982e839a3cd470d84784d6`; rerun pending. Shared HT/cathode coupling remains unproven.
 
 - M-016 1 TΩ rerun [47067405419 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47067405419), artifact [15699089928](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47067405419/artifacts/15699089928): open-circuit B03 Z transfer remains exact (max 6.01×10⁻⁷%), but loaded transfer remains 0.94131% / 0.53874°. The 1 GΩ→1 TΩ DC-reference change did not fix it. M-016 remains REVIEW: likely shared finite-impedance HT node D couples the V2B output and downstream reverb load; M-017 will test with D AC-clamped while preserving DC.
+
+
+## 2026-12-03 — M-017 shared HT rail D coupling diagnostic
+
+- Protocol: [AB763_R0.7_VIBRATO_B03_SHARED_HT_M-017_R0.1.md](../reports/AB763_R0.7_VIBRATO_B03_SHARED_HT_M-017_R0.1.md).
+- M-016 proves B03 open-circuit Z extraction is correct (max 6.01×10⁻⁷%) but loaded reconstruction remains 0.94131%; 1 GΩ→1 TΩ load DC reference did not change it.
+- M-017 repeats B03 Z EX1/EX2, direct loaded H and downstream ZL with a 1 F capacitor from shared HT node D to ground. This clamps D in AC while leaving the DC operating point unchanged, testing whether finite-impedance HT coupling prevents treating ZL as an independent termination.
+- **M-017 OPEN pending CI result and artifact review.** Canonical R0.7 netlist/models remain unchanged.
