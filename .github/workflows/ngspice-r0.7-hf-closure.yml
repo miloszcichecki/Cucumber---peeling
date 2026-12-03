@@ -1,0 +1,23 @@
+name: AB763 R0.7 VIBRATO complex H(f) matrix closure audit
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-r0.7-hf-closure.yml"
+      - "scripts/validate_r0_7_hf_closure.py"
+      - "docs/AB763_R0.7_VIBRATO_BLOCK_TRANSFER_MATRIX_R0.1.md"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  closure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate complex block-matrix reconstruction
+        run: python3 scripts/validate_r0_7_hf_closure.py
+      - name: Upload closure evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-r0.7-vibrato-hf-closure-r0.1
+          path: artifacts/r0.7-hf-closure/
+          if-no-files-found: error
