@@ -133,14 +133,17 @@ A replacement may intentionally differ, but each difference must be explicit, me
 7. **Production corners** — component tolerances, exact tube-type variation, tube-section mismatch, supply and speaker variants.
 8. **Discrete replacement, one block at a time** — preserve all reference decks; compare isolated block and complete connected system after each substitution.
 
-## 7. Immediate next task
+## 7. Completed inventory and immediate next task
 
-Do not start by inventing grid-current values. First build a source-backed **R0.8 DC operating-point and electrode-current audit** from the existing R0.7 decks:
+The R0.7 instance and measurement-coverage inventory is now recorded in [AB763_R0.7_MEASUREMENT_COVERAGE_AUDIT_R0.1.md](AB763_R0.7_MEASUREMENT_COVERAGE_AUDIT_R0.1.md). It confirms existing settled-window measurements for tube plate branches, output-valve plate currents (1 Ω sense resistors), output-valve screen currents (470 Ω drops), electrode voltages, supply rails, tremolo/LDR and selected signal nodes. It also confirms that no valid positive G1 current is available from the current v0 tube models.
 
-1. enumerate all tube instances and map each to factory socket/type;
-2. enumerate existing .op print/measure statements and node aliases;
-3. add series 0 V sensing sources to a separate instrumented copy for each plate, G1, G2, cathode and supply branch;
-4. run the instrumented copy and compare every DC node voltage against the uninstrumented R0.7 operating point;
-5. only after that comparison is within the agreed instrumentation perturbation limit, publish the DC ledger.
+Do not start by inventing grid-current values. Next build a source-backed **R0.8 settled-DC/electrode-current audit** from separate copies of the R0.7 decks:
 
-**Status:** measurement architecture defined; R0.7 baseline preserved; complete per-block measurement matrix NOT YET RUN; R0.8 instrumented DC audit is the next execution gate.
+1. preserve the real rectifier and ripple behaviour; use the existing 2.8–3.0 s settled transient window for DC averages rather than treating zero-crossing AC supply sources as valid .op DC supplies;
+2. export every tube electrode voltage and supply node in the settled window;
+3. add direct series current probes in separate instrumented copies for triode P/G/K and 6L6GC P/G2/G1/K, without double-counting the existing 1 Ω output plate sensors;
+4. probe the two paralleled V3 12AT7 sections individually and compare their sharing;
+5. compare instrumented versus original R0.7 node voltages and supply currents; publish only if instrumentation perturbation is negligible;
+6. keep grid current marked model-unavailable until an exact-type conduction law is sourced and validated.
+
+**Status:** measurement architecture defined; tube-instance and existing-measurement inventory COMPLETE; R0.7 baseline preserved; full block two-port matrix NOT YET RUN; R0.8 electrode-current audit is the next execution gate.
