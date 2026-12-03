@@ -25,11 +25,13 @@ def once(text, old, new, label):
     return text.replace(old, new, 1)
 
 def state_source(state):
-    # Factory footswitch semantics: CLOSED-to-ground mutes the tank return.
-    value = "0" if state == "MUTED" else "1"
-    return once(base, "V_REVERB_PEDAL REV_PEDAL 0 DC 0",
-                f"V_REVERB_PEDAL REV_PEDAL 0 DC {value}",
-                f"set reverb pedal {state}")
+    # The static AC diagnostic deck reduces the footswitch to a shunt resistor:
+    # CLOSED-to-ground mutes the tank return; OPEN leaves it active.
+    value = "0.1" if state == "MUTED" else "1G"
+    name = "R_REVERB_MUTE_CLOSED" if state == "MUTED" else "R_REVERB_MUTE_OPEN"
+    return once(base, "R_REVERB_MUTE_OPEN TANK_OUT 0 1G",
+                f"{name} TANK_OUT 0 {value}",
+                f"set reverb pedal {state} in static AC fixture")
 
 def add_complex_measurements(text, kind, expression, state):
     prefix = f"{kind}_{state}"
