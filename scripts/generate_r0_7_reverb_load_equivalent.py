@@ -7,6 +7,7 @@ loads. The equivalent replaces only V3 driver and V4A recovery triodes with
 current sinks and model-derived small-signal plate conductances.
 """
 from pathlib import Path
+import json
 import math
 import re
 import sys
@@ -93,7 +94,9 @@ def make_equivalent(log):
     t="* DIAGNOSTIC ONLY — V3/V4A replaced by DC+AC loading equivalents; canonical R0.7 unchanged.\n"+t
     p=DECKS/"EQUIVALENT_NO_WET.cir"
     p.write_text(t)
-    return {"deck":str(p.relative_to(ROOT)),"baseline_op":op,"derived":{"i_v3_total_A":i_v3,"i_v4a_A":i_v4a,"rp_v3_parallel_ohm":rp_v3_parallel,"rp_v4a_ohm":rp_v4a}}
+    result={"deck":str(p.relative_to(ROOT)),"baseline_op":op,"derived":{"i_v3_total_A":i_v3,"i_v4a_A":i_v4a,"rp_v3_parallel_ohm":rp_v3_parallel,"rp_v4a_ohm":rp_v4a}}
+    (OUT/"equivalent_parameters.json").write_text(json.dumps(result,indent=2)+"\n")
+    return result
 
 if __name__=="__main__":
     mode=sys.argv[1] if len(sys.argv)>1 else "baseline"
