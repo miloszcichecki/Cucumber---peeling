@@ -18,6 +18,10 @@
 | D-014 | The reference model must include all shared loading paths, DC operating-point interactions, transformer interfaces, bias and heater supplies, feedback paths, switching/control states and external tank/speaker interfaces before any block is removed. | Accepted |
 | D-015 | Distinguish the complete factory reference from later product scope. Reverb spring physics need not be recreated in the eventual semiconductor product, but its original electrical effects must first be characterized in the reference. | Accepted |
 
+| D-016 | The tube-free semiconductor product shall first use one common symmetric analog supply pair (+V / 0 V / −V) for the complete signal path. Nominal voltage remains open and must be selected by comparative full-connected validation; local conversion is allowed only after common-rail options demonstrably fail a defined requirement. | Accepted; see `AB763_SEMICONDUCTOR_POWER_ARCHITECTURE_DECISION_R0.1.md` |
+| D-017 | The final semiconductor product shall not reproduce factory HT voltages or physically connect low-voltage devices to original tube plate nodes. The original tube amplifier remains the reference model only; high-voltage cascode studies are archived research, not the product architecture. | Accepted; supersedes the HV-cascode product path |
+| D-018 | Investigate a cascaded physical transistor implementation for V2B to recover the gain intentionally removed by V2A C2, using the accepted factory two-port and connected dry/reverb boundary. | Accepted for investigation; no candidate PASS yet |
+
 ## Change control
 
 Any proposed change to an accepted decision must include: the reason, source/evidence, affected files/tests, expected impact and explicit approval before it becomes binding.
