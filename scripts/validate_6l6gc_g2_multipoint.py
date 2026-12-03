@@ -22,9 +22,9 @@ if p.returncode:
     raise SystemExit(p.stdout)
 
 def value(name):
-    match = re.search(rf"(?im)^\\s*{name}\\s*=\\s*([-+0-9.eE]+)", p.stdout)
+    match = re.search(rf"(?im)^\s*{name}\s*=\s*([-+0-9.eE]+)", p.stdout)
     if not match:
-        raise SystemExit(f"Missing {name} in ngspice output\\n{p.stdout}")
+        raise SystemExit(f"Missing {name} in ngspice output\n{p.stdout}")
     return float(match.group(1))
 
 points = [
@@ -56,11 +56,11 @@ if "ngspice-45.2 done" not in p.stdout:
     raise SystemExit("ngspice-45.2 completion marker missing")
 lines.append("multi_point_fit_status=" + ("PASS" if not failed else "FAIL"))
 lines.append("out_of_tolerance_points=" + (",".join(failed) if failed else "none"))
-(out / "summary.csv").write_text("\\n".join(lines) + "\\n")
+(out / "summary.csv").write_text("\n".join(lines) + "\n")
 (out / "disposition.txt").write_text(
-    "The run completed and values were captured.\\n"
-    "A FAIL is a model-validity finding, not a solver failure.\\n"
-    "Do not retune the model to force agreement without a documented fit procedure.\\n"
-    + "Out-of-tolerance points: " + (",".join(failed) if failed else "none") + "\\n"
+    "The run completed and values were captured.\n"
+    "A FAIL is a model-validity finding, not a solver failure.\n"
+    "Do not retune the model to force agreement without a documented fit procedure.\n"
+    + "Out-of-tolerance points: " + (",".join(failed) if failed else "none") + "\n"
 )
 print("DIAGNOSTIC COMPLETE; multi-point fit " + ("PASS" if not failed else "FAIL: " + ", ".join(failed)))
