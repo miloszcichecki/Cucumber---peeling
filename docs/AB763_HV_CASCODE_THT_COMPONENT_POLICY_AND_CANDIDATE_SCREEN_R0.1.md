@@ -1,0 +1,92 @@
+# High-voltage cascode THT policy and candidate screen — R0.1
+
+**Date:** 2026-12-03  
+**Branch:** `main`  
+**Status:** preliminary screening only; no transistor or cascode is selected or validated.
+
+## 1. Binding assembly and serviceability requirement
+
+The user prefers through-hole (THT) mounting because they cannot solder SMD and need straightforward repair/service.
+
+- All discrete resistors, capacitors, diodes, transistors, connectors and other passive/discrete components should be THT wherever a suitable part exists.
+- ICs may be SMD only when supplied/pre-mounted on a suitable adapter that presents THT pins to the main PCB.
+- Do not require the user to solder any SMD package directly.
+- A discrete SMD transistor is not an acceptable default merely because it has better electrical ratings. It may be retained as a research comparison, not silently placed in the production BOM.
+- PCB footprints, spacing and mechanical support must permit component replacement and probing.
+
+This requirement applies to the physical implementation and BOM, not to SPICE-only test instruments.
+
+## 2. Context and electrical stress
+
+The accepted M-034 factory reference has:
+- Rail D = 409.013943 V.
+- PN1 = 270.549640 V, target current 1.384643 mA.
+- PN2 = 276.549742 V, target current 1.324642 mA.
+
+The existing 2N5088 load devices are rated VCEO = 30 V and must remain protected. The cascode/load-stack is a reference-load implementation, not evidence that the final low-voltage product must contain a 409 V supply.
+
+## 3. Candidate screen
+
+### A. STMicroelectronics BUX87 — preferred THT research candidate
+
+- Package: SOT-32 / TO-126, through-hole, tube packaging.
+- VCEO = 450 V; VCES = 1000 V only with VBE = 0 (do not confuse VCES with VCEO).
+- IC = 0.5 A; datasheet provides a forward-bias SOA plot explicitly including a DC-operation boundary.
+- The manufacturer product page lists BUX87 as active/in volume production; TME lists it as a THT NPN part.
+- The datasheet hFE electrical test points are at 40–50 mA, well above the approximately 1.3–1.4 mA operating current here. Low-current model fitting and corner coverage are therefore mandatory.
+- No manufacturer SPICE model has been confirmed in this screen. Do not treat a generic model as vendor-validated.
+
+A single BUX87 directly spanning the full 409 V rail is **not accepted**: its 450 V VCEO leaves only about 41 V nominal headroom before any startup/line/surge allowance. The 1000 V VCES rating does not rescue that direct connection when the base-emitter condition is not zero.
+
+### B. Two-device BUX87 THT cascode stack — next architecture to test
+
+Investigate two series common-base high-voltage devices per load cell, above the already characterized 2N5088. A first-order target is to bias the lower HV device around a 15 V emitter/base reference and the upper HV device around a 140 V emitter/base reference. This gives roughly 125–135 V nominal VCE per device at PN1/PN2 and keeps the lower 2N5088 collector near its previously characterized ~14 V region.
+
+This is only a starting topology, not a finished bias design. It must be simulated with:
+- Actual 100 kΩ factory plate feed and 409.014 V rail, not the isolated 15 V / 100 kH fixture.
+- Both nominal and worst-case PN1/PN2 startup trajectories; do not assume the plate node remains at its nominal 270–277 V during power-up.
+- Base-divider loading, bias-reference stiffness, base current, base-emitter discharge paths and bypass capacitor charging.
+- Worst-case VCE of both BUX87 devices and the 2N5088, including rail tolerance and transients.
+- DC SOA read-off/digitization at actual VCE/IC and temperature derating; thermal resistance and real board/copper conditions.
+- Low-current beta/leakage/capacitance ranges and a transparent datasheet-bounded model.
+- AC port impedance, phase and connected MIX transfer from 20 Hz–20 kHz.
+
+No PASS is implied by the first-order voltage split. If the stack cannot maintain a conservative voltage margin and verified DC SOA across all corners, reject it and continue searching for a suitable THT device/topology.
+
+### C. Diodes Incorporated DSSHV8560E — comparison only, not primary BOM candidate
+
+- 600 V NPN, SOT-223 (SMD).
+- Official datasheet includes a DC SOA curve and PCB-dependent power/thermal derating.
+- The official product page states that additional technical documents are available on request; no public manufacturer SPICE model was confirmed.
+- It conflicts with the user's preference against direct SMD soldering. Keep it as an electrical comparison only unless the user explicitly accepts a factory-assembled THT adapter solution.
+
+### D. ST BUV48A / BUL742C / MJE13007 — not selected
+
+These are through-hole switching-oriented devices with SOA information, but their published VCEO ratings are 400–450 V, not sufficient for an unprotected single-device connection to a 409 V rail with transient margin. Any stacked use would need its own DC-SOA, thermal, low-current-model and bias validation. Do not choose from headline power or VCES alone.
+
+## 4. Required decision gates
+
+1. Confirm a THT device/stack architecture with adequate VCEO margin at every startup and signal condition.
+2. Digitize the manufacturer's DC SOA graph and document the actual current/voltage/temperature margin.
+3. Build a datasheet-bounded low-current SPICE model with explicit uncertainty; model agreement is not SOA proof.
+4. Calculate worst-case junction temperature using the actual PCB and ambient assumptions.
+5. Verify the low-voltage 2N5088 VCE remains conservatively below its 30 V absolute maximum (design target remains <=15 V).
+6. Run connected DC, transient and AC port tests against accepted M-030/M-034 data. Reuse original tube reference data; do not repeat it.
+7. Only after every gate passes may the device be selected in the physical BOM.
+
+## 5. References
+
+- ST BUX87 official product page: https://www.st.com/en/power-transistors/bux87.html
+- ST BUX87 official datasheet (Doc ID 4508 Rev 5): https://www.st.com/resource/en/datasheet/bux87.pdf
+- TME BUX87 THT listing: https://www.tme.eu/en/details/bux87/npn-tht-transistors/stmicroelectronics/
+- Diodes DSSHV8560E official product page: https://www.diodes.com/part/view/DSSHV8560E
+- Diodes DSSHV8560E official datasheet (DS47776 Rev. 1-2): https://www.diodes.com/datasheet/download/DSSHV8560E.pdf
+- ST BUL742C official datasheet: https://www.st.com/resource/en/datasheet/bul742c.pdf
+- onsemi MJE13007 official datasheet: https://www.onsemi.com/download/data-sheet/pdf/mje13007-d.pdf
+
+## 6. Explicit non-claims
+
+- BUX87 is a research candidate, not an accepted production part.
+- The two-BUX87 stack is an architecture to test, not a proven circuit.
+- No SOA, thermal, startup, connected-load or AC matching gate has passed for the cascode.
+- No new BOM selection is authorized by this screening note.
