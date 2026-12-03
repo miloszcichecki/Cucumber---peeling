@@ -103,7 +103,11 @@ def make_h(state):
         "wrdata artifacts/full-static-ac-r0.7-switchfix/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.dat vdb(OUT_HOT) vp(OUT_HOT)",
         "* Original full-path export omitted; loaded V4B H(f) is exported separately.",
         f"remove original export for H {state}")
-    text = add_complex_measurements(text, "H", "v(V4BP)/v(V4BG)", state)
+    # Separate the loaded summing-node transfer, intrinsic V4B stage transfer,
+    # and end-to-end transfer. Their complex product must close numerically.
+    text = add_complex_measurements(text, "H_GRID", "v(V4BG)/v(JV1)", state)
+    text = add_complex_measurements(text, "H_STAGE", "v(V4BP)/v(V4BG)", state)
+    text = add_complex_measurements(text, "H_TOTAL", "v(V4BP)/v(JV1)", state)
     return text
 
 decks = []
