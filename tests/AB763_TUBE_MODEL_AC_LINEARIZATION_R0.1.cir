@@ -1,0 +1,54 @@
+* AB763 tube-model AC small-signal linearization diagnostic — R0.1
+* DIAGNOSTIC ONLY: isolated device-characterization fixtures, not amplifier acceptance.
+* Models are the exact CC0 model files included by the canonical R0.6 decks.
+* Bias points are the model's documented datasheet calibration anchors.
+* AC grid excitation = 1 V (linearized derivative; AC magnitude is normalized).
+* The plate supply source current is the negative of plate current.
+.include ../models/12ax7.inc
+.include ../models/12at7.inc
+.include ../models/6l6gc.inc
+
+* RCA 12AX7 calibration anchor: Va=250 V, Vgk=-2 V, Ia approx 1.2 mA, gm approx 1.6 mS.
+VPA PA 0 DC 250 AC 0
+VGA GA 0 DC -2 AC 1
+VKA KA 0 DC 0
+X12AX7 PA GA KA 12AX7
+
+* RCA 12AT7 calibration anchor: Va=250 V, Vgk=-2 V, Ia approx 10 mA, gm approx 5.5 mS.
+VPB PB 0 DC 250 AC 0
+VGB GB 0 DC -2 AC 1
+VKB KB 0 DC 0
+X12AT7 PB GB KB 12AT7
+
+* RCA 6L6-GC Class-A1 anchor: Va=250 V, Vg2=250 V, Vg1=-14 V,
+* Ia approx 72 mA, Ig2 approx 5 mA, gm approx 6.0 mS.
+VPC PC 0 DC 250 AC 0
+VG2C G2C 0 DC 250 AC 0
+VG1C G1C 0 DC -14 AC 1
+VKC KC 0 DC 0
+X6L6GC PC G2C G1C KC 6L6GC
+
+.options reltol=1e-6 abstol=1p vntol=1u gmin=1e-12
+.control
+set noaskquit
+set numdgt=8
+echo === AB763 TUBE MODEL DC OPERATING POINT ===
+op
+let ID_12AX7 = -i(VPA)
+let ID_12AT7 = -i(VPB)
+let ID_6L6GC = -i(VPC)
+let IG2_6L6GC = -i(VG2C)
+print ID_12AX7 ID_12AT7 ID_6L6GC IG2_6L6GC
+echo === AB763 TUBE MODEL AC SMALL-SIGNAL LINEARIZATION ===
+ac dec 30 10 100k
+let GM_12AX7 = real(-i(VPA))
+let GM_12AT7 = real(-i(VPB))
+let GM_6L6GC = real(-i(VPC))
+meas ac GM_12AX7_1K FIND GM_12AX7 AT=1k
+meas ac GM_12AT7_1K FIND GM_12AT7 AT=1k
+meas ac GM_6L6GC_1K FIND GM_6L6GC AT=1k
+print GM_12AX7_1K GM_12AT7_1K GM_6L6GC_1K
+echo === END TUBE MODEL AC LINEARIZATION DIAGNOSTIC ===
+quit
+.endc
+.end
