@@ -1292,3 +1292,5 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - Preserves B03 shared cathode node A interaction with factory Normal V1B, consistent with the existing V2B boundary characterization; this is reference-model coupling, not implementation scope expansion.
 - Workflow M-014 is configured to run all ten ngspice decks on a common 361-point 1 Hz–1 MHz grid and compare the four-block ABCD cascade against direct connected H(f).
 - **M-014 remains OPEN pending CI result and artifact review.** No canonical R0.7 source deck or model was modified.
+- Initial M-014 CI [47066104824](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47066104824) exposed a floating unused PV2 node in the isolated B02 fixture after V2B removal. Added a 1 GΩ DC reference at that disconnected node only; corrected run [47066218253](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47066218253) is pending. This does not alter canonical R0.7 circuits.
+
