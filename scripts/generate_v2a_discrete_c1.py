@@ -46,6 +46,7 @@ def main() -> None:
     deck250 = base.replace(".param VIN_PK=100m", ".param VIN_PK=250m")
     deck250 = re.sub(r"(?m)^ac dec 100 10 100k\s*\n", "", deck250)
     deck250 = re.sub(r"(?m)^meas ac .*\n", "", deck250)
+    deck250 = re.sub(r"(?m)^let (gain_vec|gain_mag|gain_db|gain_phase|zin_vec|zin_mag|zin_phase) .*\n", "", deck250)
     deck250 = deck250.replace("artifacts/C1_100mV.dat", "artifacts/C1_250mV.dat")
     (OUT_DIR / "C1_250mV.cir").write_text(deck250)
 
