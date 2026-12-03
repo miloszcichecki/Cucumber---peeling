@@ -64,8 +64,11 @@ def main() -> None:
 set noaskquit
 op
 ac dec 100 10 100k
-meas ac ZOUT_MAG_1K FIND mag(-V(Q1_C)/I(I_OUT_TEST)) AT=1k
-meas ac ZOUT_PHASE_1K FIND ph(-V(Q1_C)/I(I_OUT_TEST)) AT=1k
+let zout_vec = -v(Q1_C)/i(I_OUT_TEST)
+let zout_mag = mag(zout_vec)
+let zout_phase = ph(zout_vec)
+meas ac ZOUT_MAG_1K FIND zout_mag AT=1k
+meas ac ZOUT_PHASE_1K FIND zout_phase AT=1k
 quit
 .endc"""
     zdeck = zdeck[:cstart] + control + zdeck[cend:]
