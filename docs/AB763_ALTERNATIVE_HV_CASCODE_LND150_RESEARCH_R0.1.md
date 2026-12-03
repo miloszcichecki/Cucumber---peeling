@@ -109,3 +109,28 @@ Priority order:
 | SOA/thermal validation | OPEN |
 | Connected 20 Hz–20 kHz load matching | OPEN |
 | Production BOM / PCB selection | NOT AUTHORIZED |
+
+
+## 7. Critical topology correction — cascode device voltage is not the full 409 V rail
+
+**This section supersedes the earlier first-order thermal calculation and candidate disposition in Sections 2, 3, 5 and 6 wherever they assume that one cascode device sees approximately 399–409 V or that a two-device LND150 stack is preferred.**
+
+The original 100 kΩ factory plate-feed resistor remains between D=409.013943 V and the factory plate node:
+- PN1 = 270.549640 V at 1.384643 mA.
+- PN2 = 276.549742 V at 1.324642 mA.
+
+The cascode transistor is placed below the factory plate node and above the low-voltage 2N5088 collector. The previous 2SC4304 review in the continuation checkpoint already used a single common-base high-voltage transistor, with its emitter/lower-device node around 14–15 V and estimated VCE around 256–262 V. Therefore the high-voltage cascode device is not connected directly across the 409 V rail.
+
+Using a provisional 14.3 V lower cascode node:
+- PN1 cascode VDS/VCE ≈ 270.549640 − 14.3 = 256.25 V; P ≈ 0.355 W.
+- PN2 cascode VDS/VCE ≈ 276.549742 − 14.3 = 262.25 V; P ≈ 0.347 W.
+
+This changes the candidate screen materially:
+- A **single LND150N3-G per cell** is now the preferred next test, not a two-LND150 stack.
+- At about 0.35 W, one TO-92 device has substantially better thermal margin than the erroneous ~0.55 W estimate. The two-device stack adds voltage-sharing and bias complexity without being required by the nominal static voltage.
+- A single DN2540 may also be within its 400 V rating at ~256–262 V; the prior assumption that two DN2540 devices were the minimum stack because the supply is 409 V is superseded. The low-current transfer evidence gap remains.
+- MPSA42 at ~256–262 V is below its 300 V VCEO rating, but its SOA evidence still does not cover the 1.3–1.4 mA operating point; it remains low priority.
+
+The LND150 TO-92 dissipation estimate of ~0.35 W is below the manufacturer's 600 mW AN-D10 recommendation. Using the datasheet power-derating line, approximate package capability is 0.592 W at 50°C ambient and 0.533 W at 60°C. These are first-order thermal screens only; board layout, enclosure ambient, device spread and junction temperature still require validation.
+
+**Updated next action:** build a single-LND150N3-G common-gate/cascode cell above the existing 2N5088, retain the factory 100 kΩ feed, and evaluate the actual lower-node bias, current setpoint, DC SOA, thermal corners and audio-band incremental impedance. Keep a single-DN2540 cell as the competing comparison. Do not build series stacks unless startup/transient voltage excursions or a future rail change demonstrate that they are needed.
