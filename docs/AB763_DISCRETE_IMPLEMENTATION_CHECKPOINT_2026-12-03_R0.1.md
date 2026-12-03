@@ -71,14 +71,14 @@
 
 The standalone V2B C1 workflow run is an invalid fixture. Do not quote its gain, THD, impedance or headroom numbers as V2B candidate performance. The corrected V2B candidate must be built against the factory PV2/C_VIB_DRY/shared-KA boundary.
 
-## 7. Physical Normal V1B load cell — measurement correction pending
+## 7. Physical Normal V1B load cell — active-region bias and impedance flatness OPEN
 
 Design basis: `docs/AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_R0.1.md`  
-Execution note: `reports/AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_EXECUTION_STATUS_R0.2.md`
+Execution note: `reports/AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_EXECUTION_STATUS_R0.1.md`
 
-- Candidate production parts remain Central 2N5088, 247 kΩ / 100 kΩ base divider, 10 kΩ base resistor, 1 kΩ emitter resistor, physical 100 µF series capacitor + 62 kΩ AC shunt, and physical shared KA 820 Ω / 25 µF.
-- Run 47144728925 completed successfully, but its artifact used ground-referenced injection and emitter-current calculation; it is not valid evidence for differential PN2-to-KA impedance or collector current.
-- The old artifact recorded V(PN2,Q_E) = 0.18997 V. Reassess headroom with the corrected deck; do not infer acceptance from the CI green status.
-- Latest deck correction commit: `1df77b0eeed127585bf1baa4b8fbe41951531c4f`. It injects AC directly between KA and PN2, measures V(PN2,KA), adds a 1 Ω collector sense element in the fixture, and reports VCE and emitter current separately.
-- No verified Actions artifact for the latest deck is available yet. **V1B remains OPEN.**
-- External current sources, collector sense resistor and AC injection are measurement-fixture instruments only, never production PCB components.
+- Candidate production parts: Central 2N5088, 247 kΩ / 100 kΩ base divider, 10 kΩ base series resistor, 1 kΩ emitter resistor, physical 100 µF series capacitor + 62 kΩ AC shunt, physical shared KA 820 Ω / 25 µF.
+- Run 47147983919 (commit 9082bbf) corrected the measurement to differential PN2-to-KA AC injection and direct collector-current sensing. It measured 1.325031 mA collector current, VCE 0.1913 V, |Z| 56.522 kΩ at 1 kHz and 49.959 kΩ at 10 kHz. Low VCE means this is not accepted.
+- Run 47148217512 (commit 9733120) used a 100 kH DC-only plate-bias feed fixture to force high collector headroom. It measured VCE 11.4689 V, collector current 1.341287 mA, |Z| 56.522 kΩ at 1 kHz and 49.958 kΩ at 10 kHz. This confirms high headroom but current is +1.256% and 10 kHz impedance is about 14.2% below the 58.194 kΩ reference. Not PASS.
+- Latest test commit: `3bfc8b437b6e8dc8bd3d92b4af38891902917ca1`. It adds a physical 10 µF bypass capacitor from QB to ground to test bias-node AC stiffness and impedance flatness. Actions run 47148481457 was pending at the last inspection; inspect its artifact before further changes.
+- The 100 kH feed, 1 Ω collector sense resistor, I_KA_BIAS and I_TEST are measurement-fixture instruments only, never production PCB components.
+- **V1B remains OPEN.** Do not tune the shunt or build the V1A cell until the base-bypass result is inspected and the V1B electrical targets are met.
