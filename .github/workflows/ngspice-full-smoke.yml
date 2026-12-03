@@ -1,10 +1,10 @@
-name: AB763 full integrated R0.6 NFB-polarity smoke validation
+name: AB763 full integrated R0.7 NFB-polarity smoke validation
 
 on:
   push:
     paths:
       - ".github/workflows/ngspice-full-smoke.yml"
-      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_*_SMOKE.cir"
+      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.7_*_SMOKE.cir"
   workflow_dispatch:
 
 concurrency:
@@ -32,8 +32,8 @@ jobs:
           set -uo pipefail
           mkdir -p artifacts/full-smoke
           decks=(
-            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_NORMAL_SMOKE.cir"
-            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_VIBRATO_SMOKE.cir"
+            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.7_NORMAL_SMOKE.cir"
+            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.7_VIBRATO_SMOKE.cir"
           )
           failures=0
           for deck in "${decks[@]}"; do
