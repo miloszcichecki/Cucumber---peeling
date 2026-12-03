@@ -39,15 +39,15 @@ def finish(s,extra,label,keep_output_measurements=False):
     # unexcited or outside the measured response range; do not let unrelated
     # full-amplifier probes invalidate a local two-port measurement.
     if keep_output_measurements:
-        s=once(s,anchor,extra+"\\n"+anchor,label+" measurements")
+        s=once(s,anchor,extra+"\n"+anchor,label+" measurements")
     else:
         s=once(s,anchor,extra,label+" measurements")
         for line in (
-            "meas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100\\n",
-            "meas ac OUT_1KHZ FIND vdb(OUT_HOT) AT=1k\\n",
-            "meas ac OUT_10KHZ FIND vdb(OUT_HOT) AT=10k\\n",
-            "meas ac PHASE_1KHZ FIND vp(OUT_HOT) AT=1k\\n",
-            "print OUT_100HZ OUT_1KHZ OUT_10KHZ PHASE_1KHZ\\n",
+            "meas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100\n",
+            "meas ac OUT_1KHZ FIND vdb(OUT_HOT) AT=1k\n",
+            "meas ac OUT_10KHZ FIND vdb(OUT_HOT) AT=10k\n",
+            "meas ac PHASE_1KHZ FIND vp(OUT_HOT) AT=1k\n",
+            "print OUT_100HZ OUT_1KHZ OUT_10KHZ PHASE_1KHZ\n",
         ):
             s=s.replace(line,"")
     s=once(s,"wrdata artifacts/full-static-ac-r0.7-switchfix/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.dat vdb(OUT_HOT) vp(OUT_HOT)",
