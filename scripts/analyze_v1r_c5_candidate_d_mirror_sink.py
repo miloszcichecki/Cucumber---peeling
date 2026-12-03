@@ -34,6 +34,11 @@ for path in sorted(ART.glob("C5_D_NPN_SET_*.log")):
     rset = int(match.group(1))
     log = path.read_text(errors="replace")
     row = {"nload_mirror_set_ohm": rset, "temperature_c": 27}
+    if re.search(r"singular matrix|gmin stepping failed|source stepping failed", log, re.I):
+        row["solver_warning"] = "singular/failed operating-point convergence"
+        row["pass"] = False
+        rows.append(row)
+        continue
     for key, pattern in PATTERNS.items():
         found = re.search(pattern, log, re.I | re.M)
         row[key] = float(found.group(1)) if found else None
