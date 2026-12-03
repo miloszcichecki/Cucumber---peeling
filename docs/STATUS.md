@@ -1236,3 +1236,17 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - Root cause was duplicate sweep-range replacement in the H(f) helpers. Corrected in `9c0ef022a56a125fb8befb42db30a73fa835589c`; workflow metadata revision `66c33872474249a2dd9c426d33352d069576ef98`.
 - B00/B01 remain OPEN pending a corrected run with six decks and six validated complex 361-point datasets. Do not quote numeric values until that artifact exists.
 - This preserves the failed run as traceable evidence rather than silently replacing it. Canonical R0.7 reference and earlier raw measurement reports remain unchanged.
+
+
+## 2026-12-03 — B00/B01 paired-port measurements and connected transfer check
+
+**Measurement register:** [AB763 R0.7 VIBRATO MEASUREMENT REGISTER R0.1](../reports/AB763_R0.7_VIBRATO_MEASUREMENT_REGISTER_R0.1.md)  
+**Paired-port results:** [B00/B01 two-port results R0.1](../reports/AB763_R0.7_VIBRATO_B00_B01_TWO_PORT_RESULTS_R0.1.md)  
+**Connected transfer check:** [B00→B01 connected transfer factorization R0.1](../reports/AB763_R0.7_VIBRATO_B00_B01_CONNECTED_RECONSTRUCTION_R0.1.md)
+
+- Corrected the B00/B01 fixture generator: impedance fixtures no longer inherit unrelated OUT_HOT probes when the downstream stage is deliberately isolated.
+- M-010 now has six successful 361-point complex datasets (1 Hz–1 MHz): B00 Zin/Zout/H and B01 Zin/Zout/H. ngspice 45.2; run 47063857921 PASS.
+- Added a seventh direct connected H_B00_B01 = V(PV1)/V(JV1) dataset. Run 47064098832 PASS.
+- Direct connected H(f) versus H_B00 × H_B01: maximum relative complex residual 5.2596e-7 %, maximum phase residual 1.7941e-7 degrees. **Transfer factorization consistency PASS**, same-model/internal check only.
+- **Open:** full loaded two-port ABCD/Y/Z reconstruction and independent comparison; B02/B03 connected reconstruction; dry-only B04/B06 boundary; M-008 NFB stability; M-009 tube-model AC linearization. No block replacement or hardware readiness is accepted.
+- Preserve the first failed runs as traceability evidence. Canonical full-connected R0.7 deck and earlier raw measurement artifacts remain unchanged.
