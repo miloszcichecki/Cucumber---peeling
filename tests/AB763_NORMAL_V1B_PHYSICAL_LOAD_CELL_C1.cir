@@ -31,16 +31,17 @@ Q_LOAD Q_COLLECTOR Q_BASE Q_E 2N5088
 C_RP_AC PN2 RP_MID 100u
 R_RP RP_MID KA 62k
 
-* External 1 A AC injection at the PN2/KA port; KA is AC-grounded by physical C_KA.
-I_TEST 0 PN2 DC 0 AC 1
+* True differential 1 A AC injection directly across the PN2-to-KA port.
+I_TEST KA PN2 DC 0 AC 1
 
 .control
 set noaskquit
 op
 echo === PHYSICAL V1B LOAD CELL OPERATING POINT ===
-print v(KA) v(PN2) v(QB) v(Q_BASE) v(Q_E) v(PN2,KA)
-let I_TOTAL = v(Q_E,KA)/1k
-print I_TOTAL
+print v(KA) v(PN2) v(QB) v(Q_BASE) v(Q_E) v(PN2,KA) v(PN2,Q_E)
+let I_TOTAL = v(PN2,Q_COLLECTOR)/1
+let I_EMITTER = v(Q_E,KA)/1k
+print I_TOTAL I_EMITTER
 
 ac dec 100 10 100k
 let Z_CELL = v(PN2,KA)
