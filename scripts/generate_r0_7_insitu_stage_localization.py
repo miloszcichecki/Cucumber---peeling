@@ -14,9 +14,9 @@ CHANNELS={
  "NORMAL":{
   "active":"V_NORM_IN","inactive":"V_VIB_IN","input":"JN1",
   "stages":[
-   ("V1A_PLATE","PN1"),("TREBLE_WIPER","NTRW"),("V1B_PLATE","PN2"),
-   ("PI_HOT_PLATE","PPI_HOT"),("PI_COLD_PLATE","PPI_COLD"),
-   ("PI_DIFF","PPI_HOT,PPI_COLD"),
+   ("V1A_GRID","GN1"),("V1A_PLATE","PN1"),("V1A_PLATE_RDROP","D,PN1"),
+   ("TREBLE_WIPER","NTRW"),("V1B_GRID","GN2"),("V1B_PLATE","PN2"),("V1B_PLATE_RDROP","D,PN2"),
+   ("PI_HOT_PLATE","PPI_HOT"),("PI_COLD_PLATE","PPI_COLD"),("PI_DIFF","PPI_HOT,PPI_COLD"),
    ("PI_HOT_RDROP","C,PPI_HOT"),("PI_COLD_RDROP","C,PPI_COLD"),
    ("V7_PLATE_SENSE","P_HOT,P7"),("V9_PLATE_SENSE","P_COLD,P9"),
    ("OT_PRIMARY_DIFF","P_HOT,P_COLD"),("OUT_HOT","OUT_HOT")
@@ -24,10 +24,10 @@ CHANNELS={
  "VIBRATO":{
   "active":"V_VIB_IN","inactive":"V_NORM_IN","input":"JV1",
   "stages":[
-   ("V2A_PLATE","PV1"),("TREBLE_WIPER","VTRW"),("V2B_PLATE","PV2"),
+   ("V2A_GRID","GV1"),("V2A_PLATE","PV1"),("V2A_PLATE_RDROP","D,PV1"),
+   ("TREBLE_WIPER","VTRW"),("V2B_GRID","GV2"),("V2B_PLATE","PV2"),("V2B_PLATE_RDROP","D,PV2"),
    ("V3A_PLATE","V3P"),("V4A_PLATE","V4AP"),("V4B_PLATE","V4BP"),
-   ("PI_HOT_PLATE","PPI_HOT"),("PI_COLD_PLATE","PPI_COLD"),
-   ("PI_DIFF","PPI_HOT,PPI_COLD"),
+   ("PI_HOT_PLATE","PPI_HOT"),("PI_COLD_PLATE","PPI_COLD"),("PI_DIFF","PPI_HOT,PPI_COLD"),
    ("PI_HOT_RDROP","C,PPI_HOT"),("PI_COLD_RDROP","C,PPI_COLD"),
    ("V7_PLATE_SENSE","P_HOT,P7"),("V9_PLATE_SENSE","P_COLD,P9"),
    ("OT_PRIMARY_DIFF","P_HOT,P_COLD"),("OUT_HOT","OUT_HOT")
@@ -68,14 +68,18 @@ for channel,meta in CHANNELS.items():
             ac_lines += [f"let {vector} = v({a})-v({b})",
                          f"let {dbvector} = 20*log10(mag({vector}))",
                          f"meas ac {ac_name} FIND {dbvector} AT=1k"]
-            vexpr=f"v({a},{b})"
+            tvector=f"tran_stage_{label.lower()}"
+            tran_lines += [
+                f"let {tvector} = v({a})-v({b})",
+                f"meas tran {tran_name}_MAX MAX {tvector} FROM=400m TO=500m",
+                f"meas tran {tran_name}_MIN MIN {tvector} FROM=400m TO=500m"
+            ]
         else:
             ac_lines.append(f"meas ac {ac_name} FIND vdb({expr}) AT=1k")
-            vexpr=f"v({expr})"
-        tran_lines += [
-            f"meas tran {tran_name}_MAX MAX {vexpr} FROM=400m TO=500m",
-            f"meas tran {tran_name}_MIN MIN {vexpr} FROM=400m TO=500m"
-        ]
+            tran_lines += [
+                f"meas tran {tran_name}_MAX MAX v({expr}) FROM=400m TO=500m",
+                f"meas tran {tran_name}_MIN MIN v({expr}) FROM=400m TO=500m"
+            ]
     end=f"echo === END COMPLETE R0.7 {channel} AC DIAGNOSTIC ==="
     if lines.count(end)!=1: raise ValueError(f"{stem}: end marker missing")
     endix=lines.index(end)
