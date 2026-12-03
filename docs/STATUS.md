@@ -1311,3 +1311,6 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - M-015 confirmed superposition and measured small upstream crossfeed. Do not mark the shared HT rail D or shared cathode KA as proven root cause yet.
 - M-016 independently compares B03 Z-derived open-circuit and loaded transfer with direct GV2 voltage-drive fixtures, and independently measures downstream ZL. Five ngspice decks; 361-point 1 Hz–1 MHz sweep; audio-band complex residual/phase diagnostics.
 - **M-016 OPEN pending CI and artifact review.** Canonical R0.7 netlist and device models remain unchanged.
+
+- M-016 first run [47067226310](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47067226310), artifact [15699339572](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47067226310/artifacts/15699339572): B03 open-circuit Z-derived H matches direct H to max 6.01×10⁻⁷%; loaded H still differs by 0.94154% / 0.53861°. This localizes the discrepancy to the ZL measurement/termination, not the B03 Z matrix.
+- Found an unintended AC shunt: the ZL fixture's `R_LOAD_DCREF PV2 0 1G` sits in parallel with the measured load, unlike the direct loaded fixture. Changed it to 1 TΩ in generator commit `a121496c1d078c2a5f982e839a3cd470d84784d6`; rerun pending. Shared HT/cathode coupling remains unproven.
