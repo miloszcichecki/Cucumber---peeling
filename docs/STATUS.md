@@ -1599,3 +1599,23 @@ The first transient stopped because the diagnostic deck requested nonexistent `K
 - Replaced frozen tone-stack resistor pairs in the new R0.3 diagnostic fixture with explicit three-terminal potentiometer models (track, taper, wiper contact and nominal shaft position). Historical R0.2 fixture remains unchanged. Exact vendor order codes, production tolerance and mechanical footprint remain BOM-selection items.
 - This is a tube-reference simulation, not a physical amplifier measurement or a discrete-PCB validation. Positive-G1 current, clipping and recovery remain unvalidated.
 - **Next:** begin the V2A discrete replacement using only orderable physical PCB components. Preserve the actual Normal and High input networks and physical tone-control potentiometers. Reuse existing DC/AC/impedance/transfer results; perform additional tests only when a specific design decision requires them.
+
+
+---
+
+## 2026-12-03 — R0.8 factory reference correction and M-036 closure
+
+**Corrected input-jack ledger:** [R1.34](../sources/AB763_CFD_INPUT_JACK_TERMINAL_LEDGER_R1.34.md)  
+**Full R0.8 integration report:** [AB763_R0.8_FULL_REFERENCE_INTEGRATION_R0.1.md](../reports/AB763_R0.8_FULL_REFERENCE_INTEGRATION_R0.1.md)  
+**M-036 corrected result:** [AB763_R0.8_V2A_LARGE_SIGNAL_M-036_R0.3.md](../reports/AB763_R0.8_V2A_LARGE_SIGNAL_M-036_R0.3.md)  
+**Physical pot candidates:** [AB763_TMB_PHYSICAL_POTENTIOMETER_CANDIDATES_R0.1.md](AB763_TMB_PHYSICAL_POTENTIOMETER_CANDIDATES_R0.1.md)
+
+- R1.33's input-jack normal-contact interpretation is superseded. Input 1 HIGH plugged / Input 2 empty must connect Input 2 TIP to Input 1 TIP, putting the two 68 kΩ grid-feed resistors in parallel. Input 1 empty / Input 2 LOW plugged uses the Input 1 grounded normal contact to create the 6 dB pad.
+- New canonical full-reference candidates are circuits/AB763_FACTORY_REFERENCE_FULL_R0.8_NORMAL.cir and circuits/AB763_FACTORY_REFERENCE_FULL_R0.8_VIBRATO.cir. They preserve the full reference paths, correct the two-jack network, and use three-terminal physical TMB/Volume pot models. R0.7 remains unchanged historical evidence.
+- Full R0.8 workflow [47136761046 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47136761046), artifact [15740238748](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47136761046/artifacts/15740238748). Both NORMAL and VIBRATO decks reached 3.000 s in ngspice 45.2 with expected output measurements and no simulator errors. This is an execution PASS, not a physical hardware or total model-accuracy PASS.
+- M-036 corrected workflow [47136668541 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47136668541), artifact [15740540221](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47136668541/artifacts/15740540221). Six 1 kHz levels from 10 mV to 1 V were completed using Input 1 HIGH / Input 2 empty correctly normalled and explicit physical pot models.
+- At 100 mV source peak, corrected V2A reference gain is 33.165 dB (about 45.5 V/V) and THD is 0.4251%. At 1 V, gain compression is 0.3007 dB and THD is 4.6889%; Vgk remains negative, so no positive-grid-current result is claimed.
+- M-036 R0.2 is superseded for the factory HIGH-input case because its fixture grounded the empty Input 2 tip. Its results remain historical only.
+- The four tone/volume controls now have concrete CTS MPN candidates and explicit three-terminal SPICE models. The CTS 295 detailed taper, sample data, orderability, tolerances and mechanical fit remain open BOM gates.
+- The user's private secondary repository was consulted read-only for the CTS order-code candidates and prior candidate architecture. No changes were made to that repository. Its old T1-A candidate is not accepted as production design; it uses a third-party transistor proxy, frozen pot resistor approximations and a non-factory coupling arrangement.
+- **Next:** begin the V2A discrete replacement against the corrected R0.8 reference. Reuse accepted DC, local AC, impedance and transfer evidence. Use only actual orderable PCB components and the physical pot candidates; no fixed-resistor substitutes, dummy devices or ideal buffers in the production signal path. Do not repeat closed reference tests unless a specific source-boundary correction requires it.
