@@ -32,7 +32,7 @@ jobs:
         run: python3 scripts/generate_v1r_c4_selected_nominal_tolerance_corners.py
       - name: Run all C4 cases
         run: |
-          printf "set ngbehavior=ps\\nset numdgt=12\\n" > .spiceinit
+          printf "set ngbehavior=ps\nset numdgt=12\n" > .spiceinit
           for deck in build/v1r_c4/*.cir; do
             name="$(basename "$deck" .cir)"
             ngspice -b "$deck" -o "artifacts/$name.log"
@@ -51,7 +51,7 @@ jobs:
       - name: Preserve strict tolerance gate
         if: always()
         run: |
-          if [ "\\${{ steps.analyze.outcome }}" != "success" ]; then
+          if [ "${{ steps.analyze.outcome }}" != "success" ]; then
             echo "C4 V1R independent-corner gate failed; evidence artifact was preserved."
             exit 1
           fi
