@@ -166,3 +166,25 @@ The sweep demonstrates a compliance crossover with no overlap:
 No value in this sweep meets simultaneous source and cascode compliance, and no ZKA value is qualified. This confirms that adjusting only the lower NPN emitter resistor cannot rescue candidate C. Stop the R_NLOAD_E sweep; do not extend it to finer steps or promote a resistor value.
 
 **Candidate C disposition: FAIL — no simultaneous active-region operating point in the tested range.** The next topology experiment should address the source/sink compliance interaction directly (candidate B: buffered/rebiased high-side PNP drive/current-balanced single-NPN sink), using the preserved C4 result as the same-fixture control. Do not start another broad resistor-only sweep.
+
+
+## Candidate B — PNP current-mirror source / single NPN sink (workflow run #5)
+
+Workflow run: [47187697625](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47187697625)
+Generator: `scripts/generate_v1r_c5_candidate_b_mirror.py`
+The candidate uses a physical 2N5087 PNP current mirror: diode-connected reference Q_PLOAD_REF, a 2.5 kΩ reference emitter resistor, a 2.5 kΩ output emitter resistor, and R_PLOAD_SET to ground. The output PNP drives PN1; the sink is one 2N5088 NPN with the same C4-derived 340 kΩ / compensated 100 kΩ base network and 620 Ω emitter resistor. No ideal source is used inside the current mirror. The ideal KA bias and AC test current are retained only as the common measurement fixture.
+
+Nine R_PLOAD_SET values (7.5–9.1 kΩ) were simulated at 27 °C. Only two values meet the nominal DC forward-active/headroom and current-balance gates:
+
+| R_PLOAD_SET | PNP Q_PLOAD VEC | PNP VBC | NPN Q_NLOAD VCE | NPN VCB | source/sink mismatch | ZKA @1 kHz |
+|---:|---:|---:|---:|---:|---:|---:|
+| 8.06 kΩ | 1.947 V | 1.103 V | 6.699 V | 6.072 V | 0.304% | 59.043 kΩ |
+| 8.20 kΩ | 6.831 V | 5.990 V | 1.865 V | 1.237 V | 0.587% | 58.892 kΩ |
+
+At 8.06 kΩ, Q_PLOAD current is 1.337801 mA and Q_NLOAD current is 1.341874 mA. At 8.20 kΩ, the corresponding currents are 1.320968 mA and 1.328766 mA. Both are within the 1% current-balance limit, and all four transistor voltage margins are positive and exceed the nominal DC limits (NPN VCE ≥0.5 V; PNP VEC ≥1.0 V).
+
+However, ZKA at 1 kHz is +1.459% (8.06 kΩ) and +1.200% (8.20 kΩ) above the 58.194 kΩ reference. Both miss the strict ±1% impedance gate. Values outside this pair fail DC compliance: at lower R_SET the PNP source loses VEC/VBC; at higher R_SET the single NPN sink loses VCE/VCB. Therefore no candidate-B value is yet a complete PASS.
+
+The 8.06 kΩ point is the best current-balance candidate; 8.20 kΩ has more PNP compliance but less NPN headroom. Neither is promoted to production. No temperature corners are started because the nominal AC gate is not yet met.
+
+Disposition: **CANDIDATE B — NOMINAL DC PASS AT 8.06/8.20 kΩ; AC ZKA FAIL BY 1.20–1.46%; NO CORNER PASS.** This is the first topology in the comparison to produce a simultaneous nominal active-region point with acceptable current balance. The next controlled task is to inspect the small-signal model/port contribution to the remaining 1–1.5% impedance error without changing the fixed fixture or fitting component values blindly.
