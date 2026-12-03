@@ -167,6 +167,23 @@ Candidate D replaces the passive NPN divider with a diode-connected 2N5088 refer
 - ZKA: 58.066 kΩ at 100 Hz, 58.065 kΩ at 1 kHz (−0.222%), 57.961 kΩ at 10 kHz; phase at 1 kHz≈−0.344°.
 - The 13/99 result is only a nominal 27 °C screen. Selected-point 0/27/50 °C validation is running separately under workflow [47193388382](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47193388382). No tolerance or device-spread PASS is claimed.
 
+## 3H. Candidate-D fixed NPN mirror set — nominal 0/27/50 °C PASS
+
+The first candidate-D selected point (8.50 kΩ) missed the hot current gate at +1.131%. A fine four-value NPN mirror set sweep at 0/27/50 °C found one fixed value that passed all nominal gates:
+
+- Workflow [47193639744 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47193639744), artifact [15768624282](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47193639744/artifacts/15768624282).
+- Selected NPN mirror set R_NLOAD_SET=8.520 kΩ; existing PN1 pull-up=750 kΩ. All other candidate-D nominal values unchanged.
+
+| Temperature | NPN current error | PNP/NPN mismatch | NPN VCE | NPN VCB | PNP VEC | PNP VBC | ZKA @ 1 kHz |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 °C | +0.205% | 0.492% | 7.103 V | 6.426 V | 1.607 V | 0.720 V | 58.215 kΩ (+0.035%) |
+| 27 °C | +0.614% | 0.552% | 6.485 V | 5.858 V | 2.211 V | 1.368 V | 58.084 kΩ (−0.190%) |
+| 50 °C | +0.964% | 0.604% | 5.937 V | 5.353 V | 2.746 V | 1.942 V | 57.970 kΩ (−0.385%) |
+
+PNP mirror output/reference mismatch was 0.387–0.396%; NPN mirror output/reference mismatch was 0.180–0.185%. All three nominal temperatures pass the current, mirror, active-region and 1 kHz impedance gates.
+
+**Sensitivity warning:** the 50 °C current error is only 0.036 percentage points inside the +1% limit, while the 0 °C PNP VEC/VBC margins are 1.607/0.720 V. This is not a robust design claim. The next test must perturb the two mirror set resistors independently by ±1% before any production decision.
+
 ## 4. Mandatory simultaneous DC compliance budget
 
 For every operating point, report signed terminal voltages and currents, not only node voltages.
