@@ -1464,3 +1464,10 @@ Conclusion: the B03 Z matrix and loaded-transfer formula are now independently v
 - **M-026 OPEN pending CI result and artifact review.**
 
 - M-024 [47071114988 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47071114988), artifact [15702295500](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47071114988/artifacts/15702295500): DC operating points now match exactly across direct-H and ZL fixtures (B/C/D, KA, PV2, V3/V4 all identical), but loaded-transfer residual remains 0.92620% max / 0.59192% RMS / 0.47683° max phase. B/C/D AC clamps do not resolve it. **M-024 REVIEW.** Next M-025 independently verifies ZL at VIB_DRY by current injection versus DC-blocked reverse voltage drive before further conclusions.
+
+
+## 2026-12-03 — M-025 independent downstream ZL cross-check
+
+- Protocol: [AB763_R0.7_VIBRATO_B03_ZL_CROSSCHECK_M-025_R0.1.md](../reports/AB763_R0.7_VIBRATO_B03_ZL_CROSSCHECK_M-025_R0.1.md).
+- M-024 [47071114988](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47071114988): direct-H and ZL DC operating points are identical, but loaded transfer residual remains 0.92620% max / 0.47683° max phase. B/C/D rails are AC-clamped; this does not resolve the discrepancy.
+- M-025 independently compares downstream ZL at VIB_DRY using 1 nA current injection and 1 V reverse drive through 100 µF, with V2B retained and identical DC operating point. **OPEN pending CI.**
