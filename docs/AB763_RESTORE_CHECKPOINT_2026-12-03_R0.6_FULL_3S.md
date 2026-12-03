@@ -96,3 +96,11 @@ Resume from this checkpoint without restarting the completed full R0.6 run, Midd
 - Detailed evidence: [AB763_FULL_CONNECTED_STATIC_RAIL_AC_DIAGNOSTIC_R0.1.md](../sources/AB763_FULL_CONNECTED_STATIC_RAIL_AC_DIAGNOSTIC_R0.1.md) and [AB763_FULL_CONNECTED_AC_SPEAKER_LOAD_SENSITIVITY_R0.1.md](../sources/AB763_FULL_CONNECTED_AC_SPEAKER_LOAD_SENSITIVITY_R0.1.md).
 - No canonical circuit changes were made. The 4 Ω deck is a diagnostic control only.
 - **Exact next task:** compare the remaining 4 Ω response with the factory AB763 tone-stack transfer and the OT model boundaries, then assess control-position and speaker-load corners. Preserve canonical R0.6 until a factory-reference discrepancy is demonstrated.
+
+
+## Treble control correction — 2026-12-03
+
+- Corrected the earlier mistaken “80% treble” interpretation. R0.6 uses 200k upper / 50k lower; for a linear divider this is a 20% wiper-voltage fraction from the signal-side. It is not a physical A-taper knob percentage.
+- Equal-resistance 125k/125k sensitivity control completed in run [47030189345 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47030189345). It raises 1 kHz output by ~7.4 dB and 10 kHz by ~7.7 dB in both channels.
+- The factory part is 250 kΩ-A; the exact audio-taper position mapping remains OPEN. No canonical setting was changed.
+- Evidence: [AB763_FULL_CONNECTED_TREBLE_SPLIT_SENSITIVITY_R0.1.md](../sources/AB763_FULL_CONNECTED_TREBLE_SPLIT_SENSITIVITY_R0.1.md).
