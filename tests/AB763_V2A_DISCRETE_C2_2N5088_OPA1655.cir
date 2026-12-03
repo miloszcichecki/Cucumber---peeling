@@ -1,0 +1,96 @@
+* AB763 V2A gain-redistribution candidate C2
+* Physical parts only in the signal path: TI OPA1655ID + Central 2N5088 + physical passives/pots.
+* External V2A_GRID source and +/-15 V rails are bench instruments/supplies, not PCB components.
+* Central 2N5088 official model is included at CI runtime; no model is bundled here.
+
+.include models/OPA1655.LIB
+.include models/2N5088.LIB
+
+.temp 27
+.options reltol=1e-4 abstol=1e-12 vntol=1e-7 method=gear
+
+.param VIN_PK=100m
+
+* External +/-15 V bench supplies.
+VCCP VP 0 DC 15
+VCCN VN 0 DC -15
+
+* External small-signal / transient stimulus at the V2A grid boundary.
+V_IN V2A_GRID 0 DC 0 AC 1 SIN(0 {VIN_PK} 1k)
+
+* Physical input-capacitance compensation component, selected from the R0.8 B01 boundary.
+C_EQ V2A_GRID 0 78.7p
+
+* Physical supply decoupling at the OPA1655 and gain cell.
+C_U1_POS_HF VP 0 100n
+C_U1_NEG_HF VN 0 100n
+C_U1_POS_BULK VP 0 10u
+C_U1_NEG_BULK VN 0 10u
+C_Q1_POS_HF VP 0 100n
+
+* U1: actual TI OPA1655ID unity buffer.
+XU1 V2A_GRID U1_OUT VP VN U1_OUT __OPA_SUBCKT__
+R_U1_SER U1_OUT U1_DRV 100
+C_Q1_IN U1_DRV Q1_B 10u
+
+* Q1: actual Central Semiconductor 2N5088 NPN common-emitter gain cell.
+* First-pass bias / gain values; not yet accepted.
+R_BIAS_TOP VP Q1_B 560k
+R_BIAS_BOTTOM Q1_B 0 56k
+R_C VP Q1_C 27k
+R_E1 Q1_E Q1_E2 2k
+R_E2 Q1_E2 0 1k
+C_E Q1_E2 0 100u
+Q1 Q1_C Q1_B Q1_E __Q1_MODEL__
+
+* Factory V2A-to-TMB coupling capacitor, retained at 47 nF.
+C_OUT Q1_C TMB_IN 47n
+
+* Physical three-terminal potentiometer component model.
+.subckt POT3 A B W params: RT=250k POS=0.5 SHAPE=3.321928 RW=0.1 TOL=0
+R_TRACK_A A POT_TAP {RT*(1+TOL)*pow(POS,SHAPE)}
+R_TRACK_B POT_TAP B {RT*(1+TOL)*(1-pow(POS,SHAPE))}
+R_WIPER POT_TAP W {RW}
+.ends POT3
+
+* Original Fender Vibrato-channel passive TMB/Volume topology.
+R_VIB_SLOPE TMB_IN VSLOPE 100k
+C_VIB_TREBLE TMB_IN VTREBLE 250p
+C_VIB_BASS VSLOPE VBASS 100n
+C_VIB_MID VSLOPE VMID 47n
+X_VIB_BASS_POT VBASS VBASS_END VMID POT3 params: RT=250k POS=0.5 SHAPE=3.321928
+X_VIB_MID_POT VMID VMID_END 0 POT3 params: RT=10k POS=0.5 SHAPE=3.321928
+X_VIB_TREBLE_POT VBASS VTREBLE VTRW POT3 params: RT=250k POS=0.5 SHAPE=3.321928
+X_VIB_VOL_POT 0 VTRW VVOLW POT3 params: RT=1meg POS=0.5 SHAPE=3.321928
+C_VIB_BRIGHT VTRW VBRIGHT 120p
+R_VIB_BRIGHT_SWITCH VBRIGHT VVOLW 0.1
+R_V2B_GRID VVOLW 0 1meg
+
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+
+op
+echo === C1 OPERATING POINT ===
+print v(V2A_GRID) v(U1_OUT) v(Q1_B) v(Q1_E) v(Q1_C) @Q1[ic] @Q1[ib]
+
+ac dec 100 10 100k
+let gain_vec = v(Q1_C)/v(V2A_GRID)
+let gain_mag = mag(gain_vec)
+let gain_db = db(gain_vec)
+let gain_phase = ph(gain_vec)
+let zin_vec = -v(V2A_GRID)/i(V_IN)
+let zin_mag = mag(zin_vec)
+let zin_phase = ph(zin_vec)
+meas ac GAIN_1K FIND gain_mag AT=1k
+meas ac GAIN_DB_1K FIND gain_db AT=1k
+meas ac GAIN_PHASE_1K FIND gain_phase AT=1k
+meas ac ZIN_MAG_1K FIND zin_mag AT=1k
+meas ac ZIN_PHASE_1K FIND zin_phase AT=1k
+
+tran 5u 100m 0 5u
+wrdata artifacts/C2_100mV.dat v(V2A_GRID) v(Q1_C) v(TMB_IN) v(VVOLW)
+quit
+.endc
+.end
