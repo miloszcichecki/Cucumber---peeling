@@ -33,7 +33,7 @@ def make(name,speed,int_top,int_bottom):
            "F_TANK_TRANSFER TANK_OUT 0 V_TANK_SENSE 0",name+" no-wet target condition")
     start=t.index("echo === COMPLETE CONNECTED R0.7 VIBRATO AC RESPONSE ===")
     end=t.index("echo === END COMPLETE R0.7 VIBRATO AC DIAGNOSTIC ===",start)
-    vectors="v(V5AP) v(TOSC1) v(TOSC3) v(LAMP_STATE) v(LDR_STATE) v(INT_TOP) v(INT_WIPER) v(VIB_DRY) v(MIX) v(OUT_HOT) v(B) v(C) v(D)"
+    vectors="v(V5AP) v(TOSC1) v(TOSC3) v(LAMP_STATE) v(LDR_STATE) v(INT_TOP) v(INT_WIPER) v(VIB_DRY) v(MIX) v(OUT_HOT) v(B) v(C) v(D) v(LAMP_FEED) v(V5BP)"
     block=f"""echo === {name} TRANSIENT CONTROL-RANGE DIAGNOSTIC ===
 tran 100u 8s 0 100u
 set wr_singlescale
