@@ -1294,3 +1294,11 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - **M-014: PASS at the documented 1% / 1° fixture-screen level.** Corrected run [47066218253 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47066218253), artifact [15699043714](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47066218253/artifacts/15699043714). Four-block B00–B03 cascade max audio-band complex error 0.92570%, RMS 0.59936%, max phase error 0.52948°. The near-limit residual is concentrated at B03/shared-neighbour boundary; B02 independently agrees to 0.0006765%. Follow with M-015 shared-supply/shared-cathode feedthrough localization before extending the cascade. This is not physical validation. No canonical R0.7 source deck or model was modified.
 - Initial M-014 CI [47066104824](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47066104824) exposed a floating unused PV2 node in the isolated B02 fixture after V2B removal. Added a 1 GΩ DC reference at that disconnected node only; corrected run [47066218253](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47066218253) is pending. This does not alter canonical R0.7 circuits.
 
+
+
+## 2026-12-03 — M-015 B03 local transfer / shared-neighbour crossfeed
+
+- Protocol: [AB763_R0.7_VIBRATO_B03_LOCAL_CROSSFEED_M-015_R0.1.md](../reports/AB763_R0.7_VIBRATO_B03_LOCAL_CROSSFEED_M-015_R0.1.md).
+- M-014's 0.9257% maximum residual is concentrated at B03. M-015 separates the local V2B transfer (independent source at GV2, upstream input AC-grounded) from upstream feedthrough with GV2 clamped to AC ground.
+- Three fixtures measure H_LOCAL, H_XFEED, H_FULL and H_INPUT; CI validates the complex superposition identity H_FULL = H_LOCAL × H_INPUT + H_XFEED and quantifies the crossfeed fraction.
+- **M-015 remains OPEN pending CI result and artifact review.** This diagnostic is intended to determine whether B03 must be represented as a multiport due to shared supply/cathode coupling.
