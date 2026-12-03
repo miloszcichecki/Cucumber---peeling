@@ -1,3 +1,19 @@
+## 2026-12-03 — Analog rack behavioral-replica direction accepted
+
+**Architecture:** [AB763_ANALOG_RACK_BEHAVIORAL_ARCHITECTURE_DECISION_R0.1.md](AB763_ANALOG_RACK_BEHAVIORAL_ARCHITECTURE_DECISION_R0.1.md)  
+**Strategy:** combine original functional/topological reconstruction (A) with whole-amplifier behavioral matching (C), block by block.
+
+- Target: serviceable tube-free analog Twin Reverb AB763 rack unit with an analog speaker/cabinet simulator and line-level output.
+- Preserve the complete Twin feature set and original HIGH/LOW input/control behaviour unless a separately approved product-scope decision says otherwise.
+- Keep the complete factory SPICE reconstruction as the comparison baseline; existing calculations are reusable, but no unvalidated result is promoted to PASS.
+- Retain the common symmetric analog supply architecture; ±15 V remains the baseline, not a frozen final rail.
+- Prefer THT; ICs are permitted when technically beneficial and must be serviceable via THT adapters/modules where SMD-only.
+- C5 mirror candidate D failed independent ±1% mirror-set corners (1/12 pass). Candidate E Wilson paired workflow [47194652571](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47194652571) completed with strict nominal-gate failure. Preserve evidence; stop treating these isolated mirror variants as the main product path.
+- Next: inventory the complete reference's validated/open gates and map its existing blocks to the rack product. Do not restart completed measurements; do not mark tube-model AC small-signal linearization PASS without evidence.
+- No production BOM/PCB approval.
+
+---
+
 ## 2026-12-03 — Candidate-E Wilson sink coarse screen rejected; paired screen running
 
 **Coarse screen:** [47194381551 — FAILURE](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47194381551), artifact [15770151577](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47194381551/artifacts/15770151577).  
