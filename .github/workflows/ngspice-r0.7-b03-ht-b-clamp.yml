@@ -1,4 +1,4 @@
-name: AB763 R0.7 VIBRATO B03 HT node B AC clamp M-017 R0.1
+name: AB763 R0.7 VIBRATO B03 HT node B AC clamp M-023 R0.1
 on:
   push:
     paths:
@@ -22,7 +22,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ngspice
           ngspice --version
-      - name: Generate four D-clamped fixtures
+      - name: Generate four B-clamped fixtures
         run: python3 scripts/generate_r0_7_b03_ht_b_clamp.py artifacts/r0.7-b03-ht-b-clamp
       - name: Run four AC fixtures
         shell: bash
@@ -36,7 +36,7 @@ jobs:
             grep -Fq "ngspice-45.2 done" "$log"
             if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|singular matrix|Timestep too small)' "$log"; then cat "$log"; exit 1; fi
           done
-      - name: Validate factorization with shared HT rail AC-clamped
+      - name: Validate factorization with HT node B AC-clamped
         run: |
           python3 - <<'PY'
           import json, math, cmath
