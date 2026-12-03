@@ -51,7 +51,7 @@ New AC decks:
 
 Post-processing is reproducible with `scripts/analyze_nfb_middlebrook_r1.py`, which combines the raw complex voltage-injection ratio with the measured complex impedance ratio and applies (T=(T_v-r)/(1+r)).
 
-Completed quick workflow run 129 (GitHub run `47008639537`, commit `7b835db5df89bd92a3bcdf7681a1c4b10dea0c26`) produced the R1.0 AC data. The corrected results are:
+Completed main-branch quick workflow run 131 (GitHub run `47009864140`, commit `1324199b3c18e4f424d319f50a5e499882308787`) produced the R1.0 AC data and passed the reproducible post-processing gate. The corrected results are:
 
 ### NFB-stable secondary phase
 
@@ -94,7 +94,7 @@ Canonical full decks on main:
 
 These are the current canonical integrated decks. They include the NFB-stable TR3 secondary phase and the R1.40 HT transformer leakage/regulation refinements. The final workflow runs the complete 3.0 s / 10 µs decks.
 
-Full 3.0 s / 10 µs transient evidence from run 1 (GitHub run `47009156481`, commit `7b892a7caa8e92c43af396ed89d81d18a7ed9f04`) shows both Normal and Vibrato decks completed to exactly 3.0 s with `ngspice-45.2 done`, no timestep abort, and all measurements produced. The workflow wrapper initially failed only because it expected `artifacts/$name.dat` while the decks correctly wrote `artifacts/AB763_FULL_REFERENCE_R0.6_NORMAL.dat` and `_VIBRATO.dat`. The path was corrected in commit `7b5ad9ce50886e2ab360d32b43fb7b2c90b51b20`; run 2 verifies the wrapper fix.
+Full 3.0 s / 10 µs transient validation passed in main-branch run 2 (GitHub run `47009606308`, commit `7b5ad9ce50886e2ab360d32b43fb7b2c90b51b20`). Both Normal and Vibrato decks reached exactly 3.000000 s, produced all measurements and data files, and completed with `ngspice-45.2 done`; no timestep abort or numerical failure. The preceding run 1 failed only because the workflow expected the wrong data filename; the wrapper path was corrected before run 2.
 
 Measured at 2.8–3.0 s:
 - Normal output RMS: 0.179864 V; Vibrato output RMS: 1.40332 V (10 mV peak, 1 kHz input; channel controls differ, so do not compare these as equal-gain tests).
@@ -107,8 +107,8 @@ Measured at 2.8–3.0 s:
 - Reverb return/tank path is active; tank output RMS 0.000685 V Normal and 0.005896 V Vibrato.
 
 Remaining acceptance gates:
-1. Confirm final workflow run 2 passes the corrected 3.0 s artifact-path check.
-2. Add large-signal grid-current/blocking/recovery and output-power/THD validation; the current CC0 6L6GC model explicitly omits G1 current.
-3. Sweep the 1750W OT proxy, speaker load, HT source/leakage and tube corners. The original Fender 125A29A winding impedance/capacitance remain undocumented and must stay bounded engineering assumptions.
+1. Add large-signal grid-current/blocking/recovery and output-power/THD validation; the current CC0 6L6GC model explicitly omits G1 current.
+2. Sweep the 1750W OT proxy, speaker load, HT source/leakage and tube corners. The original Fender 125A29A winding impedance/capacitance remain undocumented and must stay bounded engineering assumptions.
+3. Validate input-jack loading/normal-contact states and both input sensitivity settings across corners; the full transient pass is not yet a full RF/noise or hardware stability guarantee.
 
-**Status:** NFB polarity and baseline 1750W proxy small-signal stability are now supported by independent AC and transient evidence. The complete Twin Reverb remains under validation; no final hardware-ready PASS is claimed.
+**Status:** The full Normal + Vibrato AB763 integrated model has now completed the 3.0 s transient run in ngspice. NFB polarity and the 1750W replacement proxy are supported by corrected Middlebrook AC analysis and independent transient controls. Reverb, tremolo, HT, bias and heater paths remain active in the integrated run. Remaining work is large-signal model validation, input/jack corner tests, speaker/tank/transformer corners and output-power/THD checks. This is a validated SPICE reference model, not a claim of hardware-ready or bench-measured performance.
