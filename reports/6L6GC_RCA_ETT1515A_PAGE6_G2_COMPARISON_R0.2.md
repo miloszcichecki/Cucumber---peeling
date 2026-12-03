@@ -36,14 +36,14 @@ Expected model values (identical at every Va for each Ec2):
 
 | Ec2 (V) | Canonical Ig2 (mA) |
 |---:|---:|
-| 50 | 0.367 |
-| 100 | 1.039 |
-| 150 | 1.909 |
-| 200 | 2.939 |
-| 250 | 4.109 |
-| 300 | 5.401 |
-| 350 | 6.803 |
-| 400 | 8.306 |
+| 50 | 1.090 |
+| 100 | 3.084 |
+| 150 | 5.666 |
+| 200 | 8.724 |
+| 250 | 12.192 |
+| 300 | 16.026 |
+| 350 | 20.195 |
+| 400 | 24.674 |
 
 Correction: the values in this table are computed from the actual expression above; the earlier DATA 6 values at Vg2=300 V and varying Vg1 are not interchangeable with this Ec1=0 V page-6 condition.
 
