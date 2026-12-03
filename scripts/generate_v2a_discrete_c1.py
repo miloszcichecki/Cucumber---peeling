@@ -65,7 +65,7 @@ def main() -> None:
 set noaskquit
 op
 ac dec 100 10 100k
-let zout_vec = -v(Q1_C)/i(I_OUT_TEST)
+let zout_vec = -v(Q1_C)
 let zout_mag = mag(zout_vec)
 let zout_phase = ph(zout_vec)
 meas ac ZOUT_MAG_1K FIND zout_mag AT=1k
