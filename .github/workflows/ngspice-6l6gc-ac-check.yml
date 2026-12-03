@@ -40,7 +40,7 @@ jobs:
           from pathlib import Path
           s = Path(sys.argv[1]).read_text(errors="replace").lower()
           def val(name):
-              m = re.search(rf"(?m)^\\s*{name}\\s*=\\s*([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?)", s)
+              m = re.search(rf"(?m)^\s*{name}\s*=\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)", s)
               if not m:
                   raise SystemExit(f"FAIL: missing numeric result {name}")
               return float(m.group(1))
