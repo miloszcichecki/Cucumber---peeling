@@ -114,3 +114,53 @@ The PNP compliance experiment was extended with isolated measurements and contro
 - PNP high-side compliance is no longer the leading unresolved issue after the corrected isolated Rout measurement.
 - The dominant observed fault remains Q_NCAS saturation (VCE approximately 0.05 V) and low full-port ZKA.
 - Resume by inspecting the actual logs/artifact for workflow run `47181497034`. If the fine NPN bias trim does not move Q_NCAS into forward-active operation while preserving Q_NLOAD and Q_PLOAD headroom and the 58.194 kΩ impedance target, stop resistor-only trimming and diagnose the NPN cascode topology / bias reference as a whole. Do not modify C3 or C4 and do not call C5 PASS without the complete measured gates.
+
+
+## Continuation checkpoint — cascode base-bias and source-current diagnosis (2026-12-03)
+
+### Fine NPN sink-current trim
+- Workflow run: `47181497034`; artifact: `15760794590`; ngspice 45.2.
+- R_NLOAD_BTOP = 339.5–340.5 kΩ, 200 Ω steps around the nominal 340 kΩ fixture.
+- Q_NCAS VCE remains 47.2–55.6 mV; Q_NLOAD VCE rises only 0.387–0.678 V.
+- ZKA @ 1 kHz remains 21.551–21.800 kΩ.
+- Disposition: fine trim does not recover the upper NPN cascode from saturation. No value selected.
+
+### Cascode-base divider sweep
+- Workflow run: `47181934755`; artifact: `15761619265`.
+- R_NCAS_BTOP swept 100–330 kΩ with R_NCAS_BBOT=49.9 kΩ.
+- At 100–120 kΩ, Q_NCAS remains saturated (VCE 50.9–61.9 mV; VCB about -0.57 to -0.58 V).
+- At 150 kΩ and above, the upper NPN is driven toward cutoff and PN1 rises toward the positive rail; Q_NCAS collector current falls from 1.205 mA at 150 kΩ to effectively zero at 270–330 kΩ.
+- ZKA @ 1 kHz falls to about 2.4–2.6 kΩ in these cutoff cases.
+- Disposition: changing the upper cascode divider alone does not produce a valid operating point. No value selected.
+
+### Higher cascode-base bias sweep
+- Workflow run: `47182228106`; artifact: `15763352178`.
+- R_NCAS_BTOP swept 50–100 kΩ, fixed R_NCAS_BBOT=49.9 kΩ.
+- Q_NCAS remains saturated across all cases: VCE approximately 43.5–50.9 mV and VCB approximately -0.59 V.
+- The lower NPN's collector-base margin improves as PN1 rises, but the upper NPN still clamps in saturation. ZKA @ 1 kHz ranges 17.9–21.7 kΩ.
+- Disposition: the present bias-divider-only cascode implementation cannot establish the required collector headroom. No value selected.
+
+### Important circuit interpretation
+The two NPN devices in the diagnostic cascode are not both in forward-active operation. In the 100 kΩ upper-base-divider case:
+- Q_NLOAD: VCE ≈ 0.532 V, VCB ≈ -0.096 V (near saturation / inadequate collector-base margin).
+- Q_NCAS: VCE ≈ 0.051 V, VCB ≈ -0.581 V (deep saturation).
+The upper device's collector is PN1 and its emitter is NLOAD_C; the measured PN1−NLOAD_C difference remains only about 50 mV while its base is roughly 0.58 V above its collector. This is a topology/bias-headroom problem, not a component-tolerance refinement.
+
+The prior PNP emitter-resistor fine sweep (2.475–2.510 kΩ) was not an effective way to trim collector current: the PNP collector current barely moved. The next controlled variable is the PNP base-divider return resistor R_PLOAD_BBOT, which directly changes the PNP base bias and should expose whether additional source current can move PN1 above the cascode base while preserving both NPN devices' active-region margins. The dedicated workflow is:
+- `scripts/generate_v1r_c5_pnp_base_bias_sweep.py`
+- `.github/workflows/ab763-v1r-c5-pnp-base-bias-sweep.yml`
+- Workflow run `47182466171` was still running when this checkpoint was prepared. Do not infer its outcome.
+
+### Private Fender Twin repository cross-reference
+The private `Fender-Twin-Reverb-simulator-` repository was consulted as the source-of-truth reference, not as a source of arbitrary substitute resistor values:
+- `AB763_EXECUTION_RESTORE_POINT_R1_15_2026-12-03.md` confirms that the full original factory AB763 reference is still incomplete and must not be described as a completed simulation.
+- `RACK15_PI_AB763_GRID_LOAD_INTEGRATION_RESULTS_2026-12-01.md` provides a source-derived downstream PI boundary: two 100 nF coupling capacitors and 220 kΩ grid-leak loads per phase. It explicitly does not claim that the 6L6GC/OT/speaker power stage is represented.
+- `RACK15_T1A_LOADED_AB763_TMB_VOLUME_AUDIT_2026-12-01.md` confirms the actual passive TMB/Volume topology and the material effect of real pot taper and loading.
+These are useful reference constraints for later integrated blocks. They do not validate the current C5 cascode, and their component values must not be transplanted into C5 without a matching circuit boundary.
+
+## Updated status
+- C3 canonical source deck remains unchanged.
+- C4 remains FAIL.
+- C5 remains FAIL; no final component values selected.
+- The latest evidence makes it inappropriate to continue blind resistor tweaking around the existing two-NPN cascode. First establish a valid current-source/current-sink balance and active-region DC headroom; only then measure port impedance.
+- Keep the 58.194 kΩ target as a reference measurement, not a knob to fit by altering topology or acceptance gates.
