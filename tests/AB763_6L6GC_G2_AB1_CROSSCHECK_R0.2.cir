@@ -1,0 +1,32 @@
+* RCA 6L6-GC DATA 2/3 AB1 full plate and screen current cross-check R0.2
+* Published zero-signal currents are for two tubes; divide by two for this single-tube model.
+* P1: Va=360V, Vg2=270V, Vg1=-22.5V; Ia pair=88mA, Ig2 pair=5.0mA
+* P2: Va=450V, Vg2=350V, Vg1=-30V; Ia pair=95mA, Ig2 pair=3.4mA
+* P3: Va=450V, Vg2=400V, Vg1=-37V; Ia pair=116mA, Ig2 pair=5.6mA
+.include "models/6l6gc.inc"
+VP1 P1 0 DC 360
+VG21 G21 0 DC 270
+VG11 G11 0 DC -22.5
+X1 P1 G21 G11 0 6L6GC
+VP2 P2 0 DC 450
+VG22 G22 0 DC 350
+VG12 G12 0 DC -30
+X2 P2 G22 G12 0 6L6GC
+VP3 P3 0 DC 450
+VG23 G23 0 DC 400
+VG13 G13 0 DC -37
+X3 P3 G23 G13 0 6L6GC
+.control
+set noaskquit
+set numdgt=10
+op
+let ip1_ma = -i(VP1)*1000
+let ig21_ma = -i(VG21)*1000
+let ip2_ma = -i(VP2)*1000
+let ig22_ma = -i(VG22)*1000
+let ip3_ma = -i(VP3)*1000
+let ig23_ma = -i(VG23)*1000
+print ip1_ma ig21_ma ip2_ma ig22_ma ip3_ma ig23_ma
+quit
+.endc
+.end
