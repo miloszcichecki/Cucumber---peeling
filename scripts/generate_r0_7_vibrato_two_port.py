@@ -34,7 +34,7 @@ meas ac ZIN_PHASE_10KHZ FIND ZIN_PHASE AT=10k
 """
  s=once(s,anchor,measures+anchor,"input impedance measurements")
  s=once(s,"wrdata artifacts/full-static-ac-r0.7-switchfix/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.dat vdb(OUT_HOT) vp(OUT_HOT)",
-        "wrdata artifacts/r0.7-two-port/AB763_R0.7_VIBRATO_ZIN.dat ZIN_REAL ZIN_IMAG ZIN_MAG ZIN_PHASE","input raw export")
+        "wrdata artifacts/r0.7-two-port/data/AB763_R0.7_VIBRATO_ZIN.dat ZIN_REAL ZIN_IMAG ZIN_MAG ZIN_PHASE","input raw export")
  return s
 
 def make_output():
@@ -59,7 +59,7 @@ meas ac ZOUT_PHASE_10KHZ FIND ZOUT_PHASE AT=10k
 """
  s=once(s,anchor,measures+anchor,"output impedance measurements")
  s=once(s,"wrdata artifacts/full-static-ac-r0.7-switchfix/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.dat vdb(OUT_HOT) vp(OUT_HOT)",
-        "wrdata artifacts/r0.7-two-port/AB763_R0.7_VIBRATO_ZOUT.dat ZOUT_REAL ZOUT_IMAG ZOUT_MAG ZOUT_PHASE","output raw export")
+        "wrdata artifacts/r0.7-two-port/data/AB763_R0.7_VIBRATO_ZOUT.dat ZOUT_REAL ZOUT_IMAG ZOUT_MAG ZOUT_PHASE","output raw export")
  return s
 
 for name,fn in (("AB763_R0.7_VIBRATO_ZIN_R0.1.cir",make_input),
