@@ -58,8 +58,8 @@ A successful CI run means only that the deck executed. It is not a circuit PASS.
 ## Implementation order
 
 1. Create a separate generator and deck for each architecture; do not edit the C3 source deck or overwrite previous C4/C5 files.
-2. Build candidate A first as the minimum-topology control. If its DC operating point is invalid, diagnose the source/sink load line before measuring AC.
-3. Build candidate B only after candidate A's fixture and measurement outputs are verified.
+2. Treat the already measured C4 single-NPN-sink / PNP-source result as candidate A's baseline; do not rerun or relabel it as a new pass. First verify that its fixture and measurement definition match the corrected C5 fixture.
+3. Proceed to candidate B or C only as a genuinely new topology, keeping C4 as the immutable same-fixture control.
 4. Build candidate C with an explicit tracking-bias network and its own loading/startup checks; do not reuse the failed fixed 100 kΩ / 49.9 kΩ divider as if it were a valid bias reference.
 5. Run identical CI/ngspice checks and retain per-candidate decks, logs, measurements, model hashes and workflow metadata.
 6. Select no architecture until the evidence table contains a simultaneous valid DC operating point and the subsequent AC/transient/corner results.
