@@ -999,3 +999,17 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - Mechanical 250 kΩ-A taper mapping and a bounded voice-coil Le interval remain OPEN. Le=0.9 mH was held fixed rather than assigning an unsupported tolerance.
 - No canonical R0.6 changes were made.
 - **Next:** obtain traceable A-taper and speaker-Le bounds before expanding the corners; preserve the current canonical proxy settings until evidence supports a change.
+
+
+---
+
+## 2026-12-03 — VIBRATO complex H(f) matrix closure audit R0.1
+
+**Evidence:** [AB763_R0.7_VIBRATO_HF_MATRIX_CLOSURE_R0.1.md](AB763_R0.7_VIBRATO_HF_MATRIX_CLOSURE_R0.1.md)  
+**Validator:** [validate_r0_7_hf_closure.py](../scripts/validate_r0_7_hf_closure.py)  
+**Workflow:** [ngspice-r0.7-hf-closure.yml](../.github/workflows/ngspice-r0.7-hf-closure.yml)
+
+- Reconstructed the complete complex input-to-output transfer from the existing 12-boundary matrix, treating the PI/output hot and cold legs as parallel differential branches rather than a serial chain.
+- At 100 Hz / 1 kHz / 10 kHz, magnitude closure errors are +0.00242% / −0.00010% / −0.00429%; phase closure errors are −0.00037° / −0.00193° / +0.00008°.
+- All three points meet limits of 0.02% magnitude and 0.01° phase. This is a mathematical consistency audit of existing measured data, not an independent SPICE measurement or tube-model acceptance.
+- **Next measurement:** per-block paired source/load two-port characterization, beginning at V1A→tone-stack and continuing through V1B/Vibrato mix and PI/output. Full-connected tube-model AC linearization remains OPEN.
