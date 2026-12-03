@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the minimum V2A loaded large-signal amplitude sweep."""
+"""Generate the minimum V2A loaded large-signal amplitude sweep using explicit physical potentiometer models."""
 from pathlib import Path
 import json
 import sys
@@ -11,7 +11,7 @@ DECKS=OUT/"decks"
 DATA=OUT/"data"
 DECKS.mkdir(parents=True,exist_ok=True)
 DATA.mkdir(parents=True,exist_ok=True)
-BASE=(ROOT/"tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.cir").read_text()
+BASE=(ROOT/"tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.3_PHYSICAL_POTS.cir").read_text()
 
 def once(t,o,n,label):
     c=t.count(o)
