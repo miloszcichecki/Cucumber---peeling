@@ -1036,3 +1036,16 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - These are model/fixture measurements only. No PASS is recorded until run 47047652106 completes and the raw data are inspected.
 - Canonical R0.7 decks and all previously completed measurement artifacts remain unchanged.
 - **Next:** inspect the paired ZIN/ZOUT raw data and cross-check the loaded two-port against the existing full-connected H(f) matrix; then move to V1B/Vibrato-mix and PI/output interfaces. Keep exact 7025 validation, positive G1 conduction and full-connected tube AC-linearization acceptance OPEN.
+
+
+## 2026-12-03 — next block: VIBRATO V2B stage paired ports
+
+**Protocol:** [AB763_R0.7_VIBRATO_V2B_TWO_PORT_R0.1.md](AB763_R0.7_VIBRATO_V2B_TWO_PORT_R0.1.md)  
+**Generator:** [generate_r0_7_v2b_two_port.py](../scripts/generate_r0_7_v2b_two_port.py)  
+**Workflow:** [ngspice-r0.7-v2b-two-port.yml](../.github/workflows/ngspice-r0.7-v2b-two-port.yml)  
+**Run:** [47048038686 — QUEUED](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47048038686)
+
+- Next adjacent block uses GV2 as V2B input and PV2 as V2B plate output.
+- Three fixtures are prepared: V2B Zin with the downstream dry/reverb loading retained; V2B Zout with the upstream tone-stack source terminated and downstream dry coupling removed; loaded H(f)=V(PV2)/V(GV2) with the full connected VIBRATO fixture.
+- The factory shared cathode node A remains connected, preserving its coupling to the V1B reference triode in this circuit model.
+- Each fixture runs 361 AC points from 1 Hz to 1 MHz. No V2B result is accepted until workflow and raw-data validation pass.
