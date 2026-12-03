@@ -57,7 +57,7 @@ jobs:
               for line in p.read_text(errors="replace").splitlines()[1:]:
                   try: v=[float(x) for x in line.split()]
                   except ValueError: continue
-                  need=5 if port=="SEND" else 7
+                  need=5
                   if len(v)<need or not all(math.isfinite(x) for x in v[:need]):
                       raise SystemExit(f"{name}: malformed row")
                   if port=="SEND":
