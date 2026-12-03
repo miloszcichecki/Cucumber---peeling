@@ -1,0 +1,51 @@
+name: AB763 R0.7 focused output plate and screen swing R0.1
+
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-r0.7-output-plate-swing.yml"
+      - "scripts/generate_r0_7_output_plate_swing.py"
+      - "scripts/validate_r0_7_output_plate_swing.py"
+      - "tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.cir"
+      - "models/6l6gc.inc"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plate-screen-swing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Generate focused decks
+        run: python3 scripts/generate_r0_7_output_plate_swing.py artifacts/output-plate-swing/decks
+      - name: Run ngspice
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/output-plate-swing/logs
+          for deck in artifacts/output-plate-swing/decks/*.cir; do
+            name="$(basename "$deck" .cir)"
+            log="artifacts/output-plate-swing/logs/$name.log"
+            ngspice -b "$deck" > "$log" 2>&1
+            grep -Fq "ngspice-45.2 done" "$log"
+            if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|singular matrix|Timestep too small)' "$log"; then
+              cat "$log"; exit 1
+            fi
+          done
+      - name: Validate raw data
+        run: python3 scripts/validate_r0_7_output_plate_swing.py artifacts/output-plate-swing
+      - name: Upload measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-r0.7-output-plate-screen-swing-r0.1
+          path: artifacts/output-plate-swing/
+          if-no-files-found: error
