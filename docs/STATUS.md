@@ -1,3 +1,12 @@
+## 2026-12-03 — V2B C2 Zout-fixture root cause found and corrected
+
+- C2 run 47162138964 completed the transistor decks but the strict analyzer found no Zout 1 kHz result.
+- Root cause: the generator inserted the AC test source by replacing the factory output-capacitor line, then sliced away the entire downstream-load block containing that new source. The Zout deck therefore had no active test source. This explains both the C1 zero result and C2's missing measurement; it was a test-generator defect, not evidence about the transistor circuit.
+- Generator corrected: it now removes the downstream network first and inserts V_OUT_TEST PV2 0 DC 0 AC 1 directly at PV2. The 1 V AC reverse-drive measurement uses Zout = -1 / I(V_OUT_TEST). The strict analyzer remains in place.
+- Next run must expose the full ngspice logs and produce finite nonzero Zout before C2 can be reviewed. No candidate PASS is claimed.
+
+---
+
 ## 2026-12-03 — V2B C2 first execution; output-impedance fixture corrected
 
 - C2 workflow [47161902828 — FAILURE at analyzer gate](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47161902828). All three ngspice decks completed, but the analyzer correctly stopped because the Zout fixture still returned 0 Ω. This is a test-fixture failure, not a transistor-circuit failure; no C2 Zout or overall PASS is claimed.
