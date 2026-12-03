@@ -72,3 +72,16 @@ The integrated 3-second SPICE reference is running and stable in its present ope
 - original Fender 125A29A winding impedance/capacitance are not published; Hammond 1750W is a documented replacement proxy, not original winding measurements.
 
 Resume from this checkpoint without restarting the completed full R0.6 run, Middlebrook analysis or polarity controls.
+
+
+## AC small-signal continuation checkpoint — 2026-12-03
+
+- Isolated model derivative consistency is now validated for all three model families used by R0.6:
+  - 12AX7 and 12AT7: seven measured-bias points, AC gm versus central DC finite difference mismatch ≤0.0002%.
+  - 6L6GC: four measured-bias points, mismatch <0.001%.
+- Full connected R0.6 NORMAL and VIBRATO static-rail AC diagnostics both converged in ngspice 45.2 and completed 121 points from 10 Hz to 100 kHz.
+- Static rail DC equivalent was calibrated to the retained transient means: HT source inputs ±464.48 V; bias source −60.94 V; solved A/B/C/D = 460.1454/459.3162/446.9329/409.0139 V; NBIAS = −52.0103 V.
+- Full connected AC results and limitations are recorded in [AB763_FULL_CONNECTED_STATIC_RAIL_AC_DIAGNOSTIC_R0.1.md](../sources/AB763_FULL_CONNECTED_STATIC_RAIL_AC_DIAGNOSTIC_R0.1.md). Run: [47029292801 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47029292801).
+- Do not claim complete-reference AC frequency-response acceptance yet. The measured gain rises strongly between 1 kHz and 10 kHz in both channels; investigate output transformer/speaker surrogate behaviour and missing high-frequency parasitics.
+- Static LDR state does not model tremolo-rate modulation; DC-equivalent HT/bias sources do not model supply ripple. Canonical R0.6 transient decks remain unchanged.
+- **Exact next task:** investigate the 1–10 kHz gain rise using existing AC evidence and the existing OT/speaker network. Do not change canonical R0.6 components/topology until the cause is isolated and documented.
