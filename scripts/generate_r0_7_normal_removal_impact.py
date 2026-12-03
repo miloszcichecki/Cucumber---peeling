@@ -64,7 +64,7 @@ meas ac MIXZPH_10KHZ FIND vp(MIX) AT=10k"""
     text = replace_once(
         text,
         old_wr,
-        f"wrdata artifacts/normal-removal-impact/data/{name}.dat v(MIX)",
+        f"wrdata artifacts/normal-removal-impact/data/{name}.dat vdb(MIX) vp(MIX)",
         name + " raw MIX impedance data",
     )
     op_anchor = "print v(A) v(B) v(C) v(D) v(BRAW) v(BIAS_RAW) v(NBIAS)"
