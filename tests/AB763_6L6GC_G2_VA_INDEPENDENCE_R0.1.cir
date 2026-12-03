@@ -1,0 +1,38 @@
+* 6L6GC G2 plate-voltage independence diagnostic R0.1
+* Hold G2=250V and G1=-14V; vary plate voltage only.
+* This tests the structural dependence of the imported Bg2 branch,
+* not agreement with a physical tube or datasheet acceptance.
+.include "models/6l6gc.inc"
+VP100 P100 0 DC 100
+VG2100 G2100 0 DC 250
+VG1100 G1100 0 DC -14
+X100 P100 G2100 G1100 0 6L6GC
+VP200 P200 0 DC 200
+VG2200 G2200 0 DC 250
+VG1200 G1200 0 DC -14
+X200 P200 G2200 G1200 0 6L6GC
+VP300 P300 0 DC 300
+VG2300 G2300 0 DC 250
+VG1300 G1300 0 DC -14
+X300 P300 G2300 G1300 0 6L6GC
+VP400 P400 0 DC 400
+VG2400 G2400 0 DC 250
+VG1400 G1400 0 DC -14
+X400 P400 G2400 G1400 0 6L6GC
+VP500 P500 0 DC 500
+VG2500 G2500 0 DC 250
+VG1500 G1500 0 DC -14
+X500 P500 G2500 G1500 0 6L6GC
+.control
+set noaskquit
+set numdgt=10
+op
+let ig2_100_ma = -i(VG2100)*1000
+let ig2_200_ma = -i(VG2200)*1000
+let ig2_300_ma = -i(VG2300)*1000
+let ig2_400_ma = -i(VG2400)*1000
+let ig2_500_ma = -i(VG2500)*1000
+print ig2_100_ma ig2_200_ma ig2_300_ma ig2_400_ma ig2_500_ma
+quit
+.endc
+.end
