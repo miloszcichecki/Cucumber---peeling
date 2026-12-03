@@ -115,3 +115,15 @@ Resume from this checkpoint without restarting the completed full R0.6 run, Midd
 - No canonical R0.6 deck or component value was changed. The 4 Ω load remains a diagnostic control, not the factory speaker cabinet.
 - **Exact next task:** run Bass/Middle/Treble electrical-position corners and speaker-proxy parameter corners using full-connected diagnostic derivatives. Do not label electrical fractions as mechanical knob positions without a verified A-taper curve; preserve canonical R0.6.
 - Detailed evidence: [AB763_FULL_CONNECTED_TONE_STACK_OT_BOUNDARY_AC_R0.1.md](AB763_FULL_CONNECTED_TONE_STACK_OT_BOUNDARY_AC_R0.1.md).
+
+
+## Full-connected control-position and speaker-proxy corners — 2026-12-03
+
+- Sixteen diagnostic-only full-connected NORMAL/VIBRATO decks completed in [run 47031970238 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47031970238); raw generated decks, logs, manifest and 121-point data: [artifact 15683129145](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47031970238/artifacts/15683129145).
+- Treble electrical positions E10/E20/E50/E80/E90 were tested as linear resistor splits. Relative to E20 (R0.6 200k/50k), E10 changes 1–10 kHz output by about −5.82/−5.86 dB; E50 by +7.41/+7.70 dB; E80 by +11.01/+11.84 dB; E90 by +11.89/+12.95 dB in both channels.
+- Bass E10/E90 and Middle E10/E90 have small effects in the 1–10 kHz band: Bass <0.01 dB, Middle about ±0.08 dB. Bass has a larger effect only below 25 Hz.
+- Speaker Rm 38.8 Ω versus 42.5 Ω per driver changes the full two-speaker proxy response by at most 0.1101 dB (at 125.9 Hz); at 1–10 kHz the change is negligible.
+- The 250 kΩ-A mechanical taper mapping and a bounded C12N voice-coil Le interval remain OPEN. Le=0.9 mH was held fixed; no unsupported tolerance was invented.
+- No canonical R0.6 deck or component value was changed.
+- **Exact next task:** source and close the 250 kΩ-A taper/rotation curve and a traceable voice-coil inductance range. Only then rerun the control/speaker corners with those bounds.
+- Detailed evidence: [AB763_FULL_CONNECTED_CONTROL_SPEAKER_CORNERS_R0.1.md](AB763_FULL_CONNECTED_CONTROL_SPEAKER_CORNERS_R0.1.md).

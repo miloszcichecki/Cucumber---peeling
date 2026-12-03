@@ -934,3 +934,22 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - These are sensitivity results for replacement proxies. The original Fender 125A29A winding data and exact 250 kΩ-A mechanical taper mapping remain OPEN.
 - No canonical R0.6 circuit was modified. The 4 Ω load is a diagnostic control, not the factory cabinet.
 - **Next:** run Bass/Middle/Treble electrical-position and speaker-proxy parameter corners. Preserve canonical R0.6 and do not infer mechanical knob angle from a linear resistor split.
+
+
+---
+
+## 2026-12-03 — full-connected control-position and speaker-proxy corners R0.1
+
+**Evidence:** [AB763_FULL_CONNECTED_CONTROL_SPEAKER_CORNERS_R0.1.md](AB763_FULL_CONNECTED_CONTROL_SPEAKER_CORNERS_R0.1.md)  
+**Generator:** [generate_tone_speaker_corner_decks.py](../scripts/generate_tone_speaker_corner_decks.py)  
+**Workflow:** [ngspice-tone-speaker-corners.yml](../.github/workflows/ngspice-tone-speaker-corners.yml)  
+**Run:** [47031970238 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47031970238)  
+**Artifact:** [15683129145](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47031970238/artifacts/15683129145)
+
+- All 16 full-connected NORMAL/VIBRATO diagnostic corner decks converged and completed 121-point AC sweeps.
+- Treble E10/E20/E50/E80/E90 linear electrical splits show a strong output effect: relative to E20, E10 is −5.82/−5.86 dB at 1/10 kHz; E50 is +7.41/+7.70 dB; E80 is +11.01/+11.84 dB; E90 is +11.89/+12.95 dB.
+- Bass and Middle corners are minor in the 1–10 kHz band (<0.01 dB for Bass and about ±0.08 dB for Middle).
+- The documented speaker motional-resistance interval 38.8–42.5 Ω per driver changes the full two-speaker response by at most 0.1101 dB near 125.9 Hz and negligibly at 1–10 kHz.
+- Mechanical 250 kΩ-A taper mapping and a bounded voice-coil Le interval remain OPEN. Le=0.9 mH was held fixed rather than assigning an unsupported tolerance.
+- No canonical R0.6 changes were made.
+- **Next:** obtain traceable A-taper and speaker-Le bounds before expanding the corners; preserve the current canonical proxy settings until evidence supports a change.
