@@ -1424,3 +1424,10 @@ Conclusion: the B03 Z matrix and loaded-transfer formula are now independently v
 - Protocol: [AB763_R0.7_VIBRATO_B03_HT_C_CLAMP_M-024_R0.1.md](../reports/AB763_R0.7_VIBRATO_B03_HT_C_CLAMP_M-024_R0.1.md).
 - Corrected M-023 true 1 F clamp at node B did not reduce the mismatch (max 0.95090%, RMS 0.64923%, phase 0.53896°). Node B alone is not the missing path.
 - M-024 clamps node C with a true 1 F capacitor while preserving DC and repeats the four B03 fixtures. **OPEN pending CI and artifact review.**
+
+
+## Corrected-unit result — 2026-12-03
+
+- M-023 [47070833135 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47070833135): true 1 F clamp at HT node B; max residual 0.950903%, RMS 0.649225%, max phase 0.538959°. No improvement; node B alone is not the missing path.
+- M-024 [47070865275 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47070865275): true 1 F clamp at HT node C; max residual 0.951681%, RMS 0.649190%, max phase 0.538617°. No improvement; node C alone is not the missing path.
+- Together with corrected M-017 (node D clamp), individual clamping of B, C, or D does not remove the ~0.94–0.95% mismatch. M-025 will clamp A/B/C/D simultaneously to test the complete HT distribution as a combined coupling path.
