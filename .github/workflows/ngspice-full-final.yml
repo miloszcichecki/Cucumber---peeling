@@ -40,7 +40,7 @@ jobs:
           for deck in "${decks[@]}"; do
             name=$(basename "$deck" .cir)
             log="artifacts/full-final/$name.log"
-            data="artifacts/$name.dat"
+            data="artifacts/AB763_FULL_REFERENCE_R0.6_${name##*_}.dat"
             echo "=== Running $deck ==="
             set +e
             timeout 25m ngspice -b "$deck" >"$log" 2>&1
