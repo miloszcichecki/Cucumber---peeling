@@ -20,7 +20,7 @@ def make_input():
  s=base
  s=once(s,"ac dec 30 10 100k","ac dec 60 1 1meg","input sweep")
  anchor="meas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100"
- measures="""let ZIN = 1/i(V_VIB_IN)
+ measures="""let ZIN = -1/i(V_VIB_IN)
 let ZIN_MAG = mag(ZIN)
 let ZIN_REAL = real(ZIN)
 let ZIN_IMAG = imag(ZIN)
@@ -45,7 +45,7 @@ def make_output():
  s=once(s,"R_NFB_100 NFB 0 100","R_NFB_100 NFB 0 100\nV_ZOUT_TEST OUT_HOT OUT_RETURN DC 0 AC 1","output injection")
  s=once(s,"ac dec 30 10 100k","ac dec 60 1 1meg","output sweep")
  anchor="meas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100"
- measures="""let ZOUT = 1/i(V_ZOUT_TEST)
+ measures="""let ZOUT = -1/i(V_ZOUT_TEST)
 let ZOUT_MAG = mag(ZOUT)
 let ZOUT_REAL = real(ZOUT)
 let ZOUT_IMAG = imag(ZOUT)
