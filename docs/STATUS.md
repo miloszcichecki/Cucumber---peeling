@@ -1,3 +1,14 @@
+## 2026-12-03 — Candidate-D mirror-set tolerance rejected; Wilson candidate E opened
+
+**Candidate-D critical corners:** [47193981377 — FAILURE](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47193981377), artifact [15768714585](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47193981377/artifacts/15768714585).
+
+- The two independent PNP/NPN mirror set resistors were tested at ±1% across 0/27/50 °C (12 cases). Only 1/12 passed all gates.
+- Candidate D remains a nominal 0/27/50 °C demonstrator, not a robust fixed-resistor solution. Set-resistor tolerance causes loss of PNP compliance and ZKA in most cases.
+- A full 8-resistor corner matrix is deferred until the current-setting architecture is improved; no BOM/PCB.
+- Next isolated architecture: candidate E, a three-transistor Wilson NPN current sink paired with the existing PNP source mirror. Its local feedback may improve output resistance and reduce mirror base-current error without conventional cascode stacking. It must pass the same DC, AC, temperature and tolerance gates.
+
+---
+
 ## 2026-12-03 — Candidate-D NPN mirror set 8.520 kΩ passes nominal 0/27/50 °C
 
 **Temperature calibration:** [47193639744 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47193639744), artifact [15768624282](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47193639744/artifacts/15768624282).  
