@@ -1,0 +1,81 @@
+name: AB763 complete R0.6 integrated Twin reference validation
+
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-full-final.yml"
+      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_NORMAL.cir"
+      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_VIBRATO.cir"
+  workflow_dispatch:
+
+concurrency:
+  group: ab763-full-final-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  full-integrated-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Run complete 3.0 s NORMAL and VIBRATO decks
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p artifacts/full-final
+          decks=(
+            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_NORMAL.cir"
+            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_VIBRATO.cir"
+          )
+          failures=0
+          for deck in "${decks[@]}"; do
+            name=$(basename "$deck" .cir)
+            log="artifacts/full-final/$name.log"
+            data="artifacts/$name.dat"
+            echo "=== Running $deck ==="
+            set +e
+            timeout 25m ngspice -b "$deck" >"$log" 2>&1
+            rc=$?
+            set -e
+            if [ "$rc" -ne 0 ] || grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix|Timestep too small|measure .* out of interval)' "$log"; then
+              echo "FAIL: $deck (ngspice rc=$rc)"
+              failures=$((failures + 1))
+              continue
+            fi
+            if ! grep -Eiq 'out_rms[[:space:]]*=' "$log" || ! grep -Fq 'ngspice-45.2 done' "$log"; then
+              echo "FAIL: completion marker or output RMS missing: $deck"
+              failures=$((failures + 1))
+              continue
+            fi
+            if [ ! -s "$data" ]; then
+              echo "FAIL: expected transient data file missing: $data"
+              failures=$((failures + 1))
+              continue
+            fi
+            final_time=$(awk 'BEGIN{m=0} {if ($1>m) m=$1} END{printf "%.9f",m}' "$data")
+            if ! awk -v t="$final_time" 'BEGIN{exit !(t>=2.999)}'; then
+              echo "FAIL: transient did not reach 3.0 s; final time=$final_time"
+              failures=$((failures + 1))
+              continue
+            fi
+            echo "PASS: $deck reached $final_time s and completed output RMS measurements"
+          done
+          if [ "$failures" -gt 0 ]; then exit 1; fi
+      - name: Upload full integrated evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-r0.6-complete-integrated-reference
+          path: |
+            artifacts/full-final/
+            artifacts/AB763_FULL_REFERENCE_R0.6_*.dat
+          if-no-files-found: warn
