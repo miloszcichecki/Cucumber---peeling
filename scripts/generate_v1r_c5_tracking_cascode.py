@@ -61,7 +61,7 @@ Q_NLOAD_COMP NLOAD_BCOMP NLOAD_BCOMP 0 {npn}
 * physically modeled PNP emitter follower. No ideal bias source is used.
 R_PCAS_E VP NCAS_B 47k
 R_PCAS_C PCAS_C VN 47k
-Q_PCAS_TRACK NCAS_B NLOAD_C PCAS_C {pnp}
+Q_PCAS_TRACK PCAS_C NLOAD_C NCAS_B {pnp}
 Q_NCAS PN1 NCAS_B NLOAD_C {npn}
 
 V_KA_BIAS KA 0 DC 2.1726 AC 0
