@@ -31,7 +31,7 @@ The factory C-FD drawing does not explicitly mark winding dots. This is the elec
    - BRAW: Normal 460.262 V; Vibrato 459.938 V.
    - D rail: Normal 409.133 V; Vibrato 408.830 V.
    - Heater bus: 6.2893 V RMS.
-   - Output tube cathode current: Normal V7/V8 31.880 mA each, V9/V10 31.591 mA each; Vibrato V7/V8 31.880 mA each, V9/V10 31.594 mA each. Pair mismatch about 0.29 mA.
+   - Output tube cathode current (2.8–3.0 s transient-window means; corrected against the retained R0.6 raw logs): Normal V7/V8 31.15348 mA each, V9/V10 30.74147 mA each; Vibrato V7/V8 31.87980 mA each, V9/V10 31.59420 mA each. Pair mismatch: Normal 0.41201 mA; Vibrato 0.28560 mA. These are driven-transient means, not quiescent DC operating-point values. See `sources/AB763_6L6GC_INTEGRATED_BIAS_AC_LINEARIZATION_R0.2.md` for measured electrode averages and device-level AC derivative checks.
    - Reverb/tremolo paths active; see R1.41 for measured tank and LDR/lamp details.
 
 2. **Corrected Middlebrook AC NFB PASS**
