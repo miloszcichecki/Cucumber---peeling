@@ -27,7 +27,21 @@ The existing 2N5088 load devices are rated VCEO = 30 V and must remain protected
 
 ## 3. Candidate screen
 
-### A. STMicroelectronics BUX87 — preferred THT research candidate
+### A. Sanken 2SC4304 — leading THT research candidate (not selected)
+
+- Manufacturer status: ACTIVE on Sanken's official product database.
+- Package: TO-220F-3L, fully insulated, through-hole.
+- Ratings: VCEO=800 V, VCBO=900 V, IC=3 A, PC=35 W at Tc=25°C.
+- The official datasheet includes a forward-bias SOA plot with a DC boundary and a no-heatsink/natural-cooling derating plot.
+- At the reference points, first-order Q_HV dissipation is approximately 0.355 W (V1A) and 0.348 W (V1B) at nominal plate voltages. If the plate node temporarily approaches rail D=409.014 V while current remains near target, the conservative product is about 0.57 W. These are arithmetic estimates, not transient simulation results.
+- The datasheet's SOA graph lower current axis is 5 mA; the target 1.3–1.4 mA is below the plotted range. The graph therefore does not directly certify the operating point. Its DC curve must not be extrapolated without qualification.
+- hFE is specified at IC=0.7 A, and typical hFE plots begin at approximately 10 mA. The target current is below the published gain-characterization range. Low-current beta, leakage, VBE, capacitance and temperature behavior remain uncertain.
+- No manufacturer SPICE model has been confirmed in this screen. Build a transparent, bounded model and retain a separate datasheet/thermal SOA gate.
+- The official Sanken product page lists the part as ACTIVE; distributor lead time/stock must be checked again at procurement.
+
+This is the leading THT device to evaluate in the **single high-voltage common-base cascode** already described in the design gate: collector at PN1/PN2, base held near the 13–15 V low-voltage reference, emitter feeding the existing 2N5088 collector. This is not a selection or PASS.
+
+### B. STMicroelectronics BUX87 — THT fallback only
 
 - Package: SOT-32 / TO-126, through-hole, tube packaging.
 - VCEO = 450 V; VCES = 1000 V only with VBE = 0 (do not confuse VCES with VCEO).
@@ -38,7 +52,7 @@ The existing 2N5088 load devices are rated VCEO = 30 V and must remain protected
 
 A single BUX87 directly spanning the full 409 V rail is **not accepted**: its 450 V VCEO leaves only about 41 V nominal headroom before any startup/line/surge allowance. The 1000 V VCES rating does not rescue that direct connection when the base-emitter condition is not zero.
 
-### B. Two-device BUX87 THT cascode stack — next architecture to test
+### C. Two-device BUX87 THT cascode stack — fallback architecture to test
 
 Investigate two series common-base high-voltage devices per load cell, above the already characterized 2N5088. A first-order target is to bias the lower HV device around a 15 V emitter/base reference and the upper HV device around a 140 V emitter/base reference. This gives roughly 125–135 V nominal VCE per device at PN1/PN2 and keeps the lower 2N5088 collector near its previously characterized ~14 V region.
 
@@ -53,16 +67,16 @@ This is only a starting topology, not a finished bias design. It must be simulat
 
 No PASS is implied by the first-order voltage split. If the stack cannot maintain a conservative voltage margin and verified DC SOA across all corners, reject it and continue searching for a suitable THT device/topology.
 
-### C. Diodes Incorporated DSSHV8560E — comparison only, not primary BOM candidate
+### D. Diodes Incorporated DSSHV8560E — comparison only, not primary BOM candidate
 
 - 600 V NPN, SOT-223 (SMD).
 - Official datasheet includes a DC SOA curve and PCB-dependent power/thermal derating.
 - The official product page states that additional technical documents are available on request; no public manufacturer SPICE model was confirmed.
 - It conflicts with the user's preference against direct SMD soldering. Keep it as an electrical comparison only unless the user explicitly accepts a factory-assembled THT adapter solution.
 
-### D. ST BUV48A / BUL742C / MJE13007 — not selected
+### E. UTC N5027 / onsemi KSC5027OTU / ST BUV48A / BUL742C / MJE13007 — comparison only
 
-These are through-hole switching-oriented devices with SOA information, but their published VCEO ratings are 400–450 V, not sufficient for an unprotected single-device connection to a 409 V rail with transient margin. Any stacked use would need its own DC-SOA, thermal, low-current-model and bias validation. Do not choose from headline power or VCES alone.
+UTC N5027 and onsemi KSC5027OTU are THT TO-220 candidates with 800 V VCEO and published DC SOA, but the onsemi KSC5027OTU is listed EOL/obsolete by distributors and N5027 sourcing/model status is unresolved. Keep them as comparisons, not preferred BOM choices. ST BUV48A, BUL742C and MJE13007 have 400–450 V VCEO and are not suitable as a single device across the 409 V startup envelope. Do not choose from headline power or VCES alone.
 
 ## 4. Required decision gates
 
@@ -76,6 +90,9 @@ These are through-hole switching-oriented devices with SOA information, but thei
 
 ## 5. References
 
+- Sanken 2SC4304 official product page: https://www.semicon.sanken-ele.co.jp/ctrl/en/product/category/Transistor/detail/?product=2SC4304
+- Sanken 2SC4304 official datasheet: https://www.semicon.sanken-ele.co.jp/sk_content/2sc4304_ds_en.pdf
+- onsemi KSC5027 official datasheet: https://www.onsemi.com/download/data-sheet/pdf/ksc5027-d.pdf
 - ST BUX87 official product page: https://www.st.com/en/power-transistors/bux87.html
 - ST BUX87 official datasheet (Doc ID 4508 Rev 5): https://www.st.com/resource/en/datasheet/bux87.pdf
 - TME BUX87 THT listing: https://www.tme.eu/en/details/bux87/npn-tht-transistors/stmicroelectronics/
