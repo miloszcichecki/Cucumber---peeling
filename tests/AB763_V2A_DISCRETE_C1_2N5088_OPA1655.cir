@@ -35,10 +35,10 @@ C_Q1_IN U1_DRV Q1_B 10u
 
 * Q1: actual Central Semiconductor 2N5088 NPN common-emitter gain cell.
 * First-pass bias / gain values; not yet accepted.
-R_BIAS_TOP VP Q1_B 680k
+R_BIAS_TOP VP Q1_B 780k
 R_BIAS_BOTTOM Q1_B 0 56k
-R_C VP Q1_C 30k
-R_E1 Q1_E Q1_E2 410
+R_C VP Q1_C 27k
+R_E1 Q1_E Q1_E2 360
 R_E2 Q1_E2 0 1k
 C_E Q1_E2 0 100u
 Q1 Q1_C Q1_B Q1_E __Q1_MODEL__
@@ -76,14 +76,21 @@ echo === C1 OPERATING POINT ===
 print v(V2A_GRID) v(U1_OUT) v(Q1_B) v(Q1_E) v(Q1_C) @Q1[ic] @Q1[ib]
 
 ac dec 100 10 100k
-meas ac GAIN_1K FIND mag(V(Q1_C)/V(V2A_GRID)) AT=1k
-meas ac GAIN_DB_1K FIND db(V(Q1_C)/V(V2A_GRID)) AT=1k
-meas ac GAIN_PHASE_1K FIND ph(V(Q1_C)/V(V2A_GRID)) AT=1k
-meas ac ZIN_MAG_1K FIND mag(-V(V2A_GRID)/I(V_IN)) AT=1k
-meas ac ZIN_PHASE_1K FIND ph(-V(V2A_GRID)/I(V_IN)) AT=1k
+let gain_vec = v(Q1_C)/v(V2A_GRID)
+let gain_mag = mag(gain_vec)
+let gain_db = db(gain_vec)
+let gain_phase = ph(gain_vec)
+let zin_vec = -v(V2A_GRID)/i(V_IN)
+let zin_mag = mag(zin_vec)
+let zin_phase = ph(zin_vec)
+meas ac GAIN_1K FIND gain_mag AT=1k
+meas ac GAIN_DB_1K FIND gain_db AT=1k
+meas ac GAIN_PHASE_1K FIND gain_phase AT=1k
+meas ac ZIN_MAG_1K FIND zin_mag AT=1k
+meas ac ZIN_PHASE_1K FIND zin_phase AT=1k
 
 tran 5u 100m 0 5u
-wrdata artifacts/C1_100mV.dat time v(V2A_GRID) v(Q1_C) v(TMB_IN) v(VVOLW)
+wrdata artifacts/C1_100mV.dat v(V2A_GRID) v(Q1_C) v(TMB_IN) v(VVOLW)
 quit
 .endc
 .end
