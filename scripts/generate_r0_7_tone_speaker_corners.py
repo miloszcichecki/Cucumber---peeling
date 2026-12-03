@@ -54,7 +54,7 @@ def instrument(text, channel, stem):
         "meas ac POST_TONE_10KHZ FIND post_tone_db AT=10k",
     ))
     text = replace_once(text, anchor, anchor + "\n" + measures, stem + " two-boundary instrumentation")
-    wr = re.compile(r"(?m)^wrdata\\s+\\S+\\.dat\\s+vdb\\(OUT_HOT\\)\\s+vp\\(OUT_HOT\\)\\s*$")
+    wr = re.compile(r"(?m)^wrdata\s+\S+\.dat\s+vdb\(OUT_HOT\)\s+vp\(OUT_HOT\)\s*$")
     text, n = wr.subn(f"wrdata artifacts/r0.7-tone-speaker-corners/data/{stem}.dat vdb(OUT_HOT) vp(OUT_HOT)", text)
     if n != 1:
         raise ValueError(f"{stem}: expected one output wrdata statement, found {n}")
