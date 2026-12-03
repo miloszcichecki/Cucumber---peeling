@@ -24,13 +24,11 @@ The replacement's measured parameters are useful bounds for a plausible paper-wo
 
 The NFB test deck uses two equal primary-half inductors, each 1.1375 H, so their series-aiding full-primary inductance is 4.55 H. The half-winding DCRs are kept distinct at 14.44 Ω and 13.24 Ω. The 4 Ω secondary is 11.46 mH with 0.110 Ω DCR.
 
-The short-circuit leakage ratio is translated into a first-order coupling estimate:
+The 1.28 mH short-circuit leakage is calibrated in the explicit three-winding AC network, including the unequal 14.44/13.24 Ω primary-half DCR and 0.110 Ω secondary DCR. The primary-half mutual coupling is set to `Kpp=-0.9999`. The per-half-to-secondary coupling is:
+- R0.7 raw 11.46 mH secondary: `Kps=0.99983549`;
+- R0.8 ratio-derived 9.11 mH secondary: `Kps=0.99983617`.
 
-\[
-k=\sqrt{1-\frac{1.28\,\mathrm{mH}}{4.55\,\mathrm{H}}}=0.999859
-\]
-
-The model applies this coupling magnitude to each primary-half/secondary pair and the corresponding opposing sign to the centre-tapped primary mutual coupling. The calculation is a simplified coupled-inductor equivalent; it does not reconstruct winding geometry, distributed capacitance, interleaving, core loss, or frequency-dependent permeability.
+These are per-half mutual coefficients; the effective full-primary-to-secondary coupling is different because the two primary halves combine in series. Do not substitute the simple `sqrt(1-Lleak/Lprimary)` estimate directly as the per-half K value. The model remains a simplified coupled-inductor equivalent and does not reconstruct winding geometry, distributed capacitance, interleaving, core loss, or frequency-dependent permeability.
 
 Canonical tests:
 - `tests/AB763_NFB_RETURN_RATIO_HAMMOND_1760W_PROXY_R0.7.cir` — published 11.46 mH secondary L
