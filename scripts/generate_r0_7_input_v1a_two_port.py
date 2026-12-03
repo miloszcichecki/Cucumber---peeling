@@ -31,10 +31,25 @@ def h_export(name,expr):
       "set wr_singlescale","set wr_vecnames",
       f"wrdata artifacts/r0.7-input-v1a-two-port/data/AB763_R0.7_{name}.dat {name}_REAL {name}_IMAG {name}_MAG {name}_PHASE"])
 
-def finish(s,extra,label):
+def finish(s,extra,label,keep_output_measurements=False):
     s=once(s,"ac dec 30 10 100k","ac dec 60 1 1meg",label+" sweep")
     anchor="meas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100"
-    s=once(s,anchor,extra+"\n"+anchor,label+" measurements")
+    # Output-stage measurements are valid only for the H(f) fixtures. In Zin/Zout
+    # fixtures a downstream stage is deliberately isolated, so OUT_HOT may be
+    # unexcited or outside the measured response range; do not let unrelated
+    # full-amplifier probes invalidate a local two-port measurement.
+    if keep_output_measurements:
+        s=once(s,anchor,extra+"\\n"+anchor,label+" measurements")
+    else:
+        s=once(s,anchor,extra,label+" measurements")
+        for line in (
+            "meas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100\\n",
+            "meas ac OUT_1KHZ FIND vdb(OUT_HOT) AT=1k\\n",
+            "meas ac OUT_10KHZ FIND vdb(OUT_HOT) AT=10k\\n",
+            "meas ac PHASE_1KHZ FIND vp(OUT_HOT) AT=1k\\n",
+            "print OUT_100HZ OUT_1KHZ OUT_10KHZ PHASE_1KHZ\\n",
+        ):
+            s=s.replace(line,"")
     s=once(s,"wrdata artifacts/full-static-ac-r0.7-switchfix/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.dat vdb(OUT_HOT) vp(OUT_HOT)",
            "* Original full-path export omitted in paired-port derivative.",label+" export")
     return s
@@ -57,7 +72,7 @@ def b00_zout():
     return finish(s,sweep("B00_ZOUT","GV1"),"B00 Zout")
 
 def b00_h():
-    return finish(base,h_export("H_B00","v(GV1)/v(JV1)"),"B00 H")
+    return finish(base,h_export("H_B00","v(GV1)/v(JV1)"),"B00 H",keep_output_measurements=True)
 
 def b01_zin():
     s=once(base,"V_VIB_IN JV1 0 DC 0 AC 1 SIN(0 0.01 1000)",
@@ -77,7 +92,7 @@ def b01_zout():
     return finish(s,sweep("B01_ZOUT","PV1"),"B01 Zout")
 
 def b01_h():
-    return finish(base,h_export("H_B01","v(PV1)/v(GV1)"),"B01 H")
+    return finish(base,h_export("H_B01","v(PV1)/v(GV1)"),"B01 H",keep_output_measurements=True)
 
 decks=[
 ("AB763_R0.7_B00_ZIN_R0.1.cir",b00_zin),
