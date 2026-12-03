@@ -1,0 +1,57 @@
+name: AB763 V1L C4 PNP temperature-tracking sweep
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/generate_v1l_c4_pnp_temp_track_sweep.py"
+      - "scripts/analyze_v1l_c4_pnp_temp_track_sweep.py"
+      - "tests/AB763_V2B_CASCADE_C3_2N5088.cir"
+      - ".github/workflows/ab763-v1l-c4-pnp-temp-track-sweep.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  pnp-temperature-track:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice curl python3
+      - name: Download official Central transistor models
+        run: |
+          mkdir -p models artifacts
+          curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5088.LIB" -o models/2N5088.LIB
+          curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5087.LIB" -o models/2N5087.LIB
+          sha256sum models/2N5088.LIB models/2N5087.LIB > artifacts/models.sha256
+      - name: Generate 150 temperature-tracking diagnostic decks
+        run: python3 scripts/generate_v1l_c4_pnp_temp_track_sweep.py
+      - name: Run all C4 cases
+        run: |
+          printf "set ngbehavior=ps\nset numdgt=12\n" > .spiceinit
+          for deck in build/v1l_c4/*.cir; do
+            name="$(basename "$deck" .cir)"
+            ngspice -b "$deck" -o "artifacts/$name.log"
+          done
+      - name: Analyze and enforce all-temperature candidate gate
+        id: analyze
+        continue-on-error: true
+        run: python3 scripts/analyze_v1l_c4_pnp_temp_track_sweep.py artifacts
+      - name: Upload diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-v1l-c4-pnp-temp-track-evidence
+          path: artifacts/
+          if-no-files-found: warn
+      - name: Preserve strict electrical gate
+        if: always()
+        run: |
+          if [ "\${{ steps.analyze.outcome }}" != "success" ]; then
+            echo "C4 V1L all-temperature gate failed; evidence artifact was preserved."
+            exit 1
+          fi
