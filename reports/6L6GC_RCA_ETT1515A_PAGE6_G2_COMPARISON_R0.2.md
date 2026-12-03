@@ -1,4 +1,4 @@
-# RCA/GE ET-T1515A page-6 screen-current comparison plan — R0.2
+# GE ET-T1515A page-6 screen-current comparison plan — R0.2
 
 Date: 2026-12-03
 Branch: main
@@ -62,6 +62,6 @@ Correction: the values in this table are computed from the actual expression abo
 - Original manufacturer page-6 G2-versus-Va family identified and visually inspected: COMPLETE.
 - 48-point canonical ngspice output grid: implemented in companion test/workflow; CI result pending.
 - Physical page-6 curve digitization with pixel provenance: OPEN.
-- Residual/error assessment against RCA/GE graph: OPEN.
+- Residual/error assessment against GE graph: OPEN.
 - Independent non-GE/RCA multi-condition source: OPEN.
 - Canonical model parameters: UNCHANGED.
