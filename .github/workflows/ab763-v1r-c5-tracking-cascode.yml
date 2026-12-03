@@ -1,0 +1,44 @@
+name: AB763 V1R C5 candidate C tracking cascode
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/c5-architecture-comparison-r0.1]
+    paths:
+      - "scripts/generate_v1r_c5_tracking_cascode.py"
+      - ".github/workflows/ab763-v1r-c5-tracking-cascode.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  tracking-cascode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice python3
+      - name: Download official Central transistor models
+        run: |
+          mkdir -p models artifacts
+          curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5088.LIB" -o models/2N5088.LIB
+          curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5087.LIB" -o models/2N5087.LIB
+          sha256sum models/2N5088.LIB models/2N5087.LIB > artifacts/models.sha256
+      - name: Validate generator
+        run: python3 -m py_compile scripts/generate_v1r_c5_tracking_cascode.py
+      - name: Generate deck
+        run: python3 scripts/generate_v1r_c5_tracking_cascode.py
+      - name: Run ngspice
+        run: |
+          set -euo pipefail
+          printf "set ngbehavior=ps\nset numdgt=12\n" > .spiceinit
+          ngspice -b build/v1r_c5_tracking_cascode/C5_C_TRACKING_CASCODE.cir -o artifacts/C5_C_TRACKING_CASCODE.log
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-v1r-c5-tracking-cascode-evidence
+          path: artifacts/
+          if-no-files-found: warn
