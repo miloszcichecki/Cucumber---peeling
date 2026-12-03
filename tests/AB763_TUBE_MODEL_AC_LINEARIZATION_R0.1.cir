@@ -4,9 +4,9 @@
 * Bias points are the model's documented datasheet calibration anchors.
 * AC grid excitation = 1 V (linearized derivative; AC magnitude is normalized).
 * The plate supply source current is the negative of plate current.
-.include ../models/12ax7.inc
-.include ../models/12at7.inc
-.include ../models/6l6gc.inc
+.include models/12ax7.inc
+.include models/12at7.inc
+.include models/6l6gc.inc
 
 * RCA 12AX7 calibration anchor: Va=250 V, Vgk=-2 V, Ia approx 1.2 mA, gm approx 1.6 mS.
 VPA PA 0 DC 250 AC 0
