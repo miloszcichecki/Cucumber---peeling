@@ -50,9 +50,10 @@ jobs:
               for f in (100,1000,10000):
                   for suffix in ("mag","phase"):
                       key=f"{prefix}_{suffix}_{f}hz" if f!=1000 else f"{prefix}_{suffix}_1khz"
-                      m=re.search(rf"(?m)^\s*{key}\s*=\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)",log)
-                      if not m: raise SystemExit(f"Missing {key} in {stem}")
-                      print(f"{stem} {key}={float(m.group(1)):.8g}")
+                      line=next((x for x in log.splitlines() if x.strip().startswith(key+" ")),None)
+                      if line is None or "=" not in line: raise SystemExit(f"Missing {key} in {stem}")
+                      value=float(line.split("=",1)[1].strip().split()[0])
+                      print(f"{stem} {key}={value:.8g}")
               data=root/"data"/(stem.replace("_R0.1","")+".dat")
               if not data.exists(): raise SystemExit(f"Missing {data}")
               rows=[]
