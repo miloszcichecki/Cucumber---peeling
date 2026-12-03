@@ -114,7 +114,7 @@ The next controlled variable was the **existing physical PN1 pull-up to the comm
 - At 27 °C: I_NPN=1.334054 mA (+0.700%); I_PNP=1.325829 mA; source/sink mismatch=0.617%; PNP mirror reference current=1.320418 mA; NPN VCE=3.774 V, VCB=3.147 V; PNP VEC=4.920 V, VBC=4.078 V; PNP/NPN collector-emitter dissipation estimates=6.52/5.03 mW.
 - ZKA: 58.177 kΩ at 100 Hz, 58.165 kΩ at 1 kHz (−0.050% vs target), and 56.950 kΩ at 10 kHz. Phase at 1 kHz≈−1.18°. Only the 1 kHz impedance target is currently a strict numeric gate; retain the full frequency response for later comparison.
 
-**Disposition:** this is a promising 27 °C nominal candidate, not a selected production value. The three-temperature check at 0/27/50 °C is running separately. If it passes, the next gate is independent resistor/device corners and mirror mismatch/spread—not BOM freeze.
+**Disposition:** this is a promising 27 °C nominal candidate, not a selected production value. The first 0/27/50 °C follow-up [47190852979](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47190852979) is rejected as a complete AC/DC validation because its deck omitted the AC current-injection source; its DC data remain usable and show a 50 °C current error of +1.027% (just outside the ±1% gate). A corrected 15-case 0/27/50 °C calibration now sweeps the existing NPN base-feed resistor 340–344 kΩ with the required DC=0 / AC=1 mA KA injection: [workflow 47191563843](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47191563843). If one fixed resistor passes all three temperatures, the next gate is independent resistor/device corners and mirror mismatch/spread—not BOM freeze.
 
 ## 4. Mandatory simultaneous DC compliance budget
 
