@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate full-connected R0.7 VIBRATO stage-boundary complex transfer sweep."""
+"""Generate full-connected R0.7 VIBRATO stage-boundary complex transfer sweep (metric parser correction)."""
 from pathlib import Path
 import sys
 
