@@ -6,7 +6,7 @@
 - The first temperature generator omitted the AC current-injection source, so ngspice returned ZKA=0 at all frequencies. Its AC result is invalid and must not be used.
 - Its DC operating points are still usable: all three temperatures passed the PNP/NPN active-region and current-balance checks, but at 50 °C the NPN current error was +1.027%, just outside the ±1% gate. 0/27 °C errors were +0.318/+0.700%; source/sink mismatch 0.584–0.647%; VCE 3.342–4.241 V; VCB 2.757–3.564 V; PNP VEC 4.466–5.340 V and VBC 3.580–4.536 V.
 - Corrective test adds the missing DC=0 / AC=1 mA KA injection and sweeps only the existing NPN base-feed top resistor 340–344 kΩ in 1 kΩ steps, at 0/27/50 °C (15 cases). All current, balance, mirror, active-region and 1 kHz impedance gates remain unchanged.
-- No temperature or tolerance PASS is claimed until the corrected run completes and the CSV/JSON artifact is inspected.
+- Corrected workflow [47191563843 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47191563843), artifact [15768891027](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47191563843/artifacts/15768891027): 341 kΩ NPN base-feed passed all nominal 0/27/50 °C current, balance, mirror, active-region and ZKA gates. 340 kΩ missed the hot current gate by 0.027 percentage points; 342 kΩ and above lost PNP compliance and collapsed ZKA. This is a nominal temperature PASS only; independent ±1% corners remain mandatory.
 
 ---
 
