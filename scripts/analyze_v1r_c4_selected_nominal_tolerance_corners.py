@@ -10,7 +10,7 @@ ART = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("artifacts")
 rows = []
 for p in sorted(ART.glob("C4R_*.log")):
     t = p.read_text(errors="replace")
-    m = re.search(r"C4R_T(\\d+)_N([01])([01])_P([01])([01])_L([01])_S([01])", p.name)
+    m = re.search(r"C4R_T(\d+)_N([01])([01])_P([01])([01])_L([01])_S([01])", p.name)
     if not m:
         raise SystemExit(f"Unrecognized V1R log filename: {p.name}")
     temp, nrb, nre, prb, pre, pull, shunt = map(int, m.groups())
@@ -25,15 +25,15 @@ for p in sorted(ART.glob("C4R_*.log")):
         "pload_emitter_ohm": 2900 * (1.01 if pre else 0.99),
         "pn1_pullup_ohm": 1.30e6 * (1.01 if pull else 0.99),
         "ac_shunt_ohm": 65100 * (1.01 if shunt else 0.99),
-        "ka_v": val(r"v\\(ka\\)\\s*=\\s*([-+0-9.eE]+)"),
-        "pn1_v": val(r"v\\(pn1\\)\\s*=\\s*([-+0-9.eE]+)"),
-        "pload_e_v": val(r"v\\(pload_e\\)\\s*=\\s*([-+0-9.eE]+)"),
-        "nload_e_v": val(r"v\\(nload_e\\)\\s*=\\s*([-+0-9.eE]+)"),
-        "nload_ic_a": val(r"@q_nload\\[ic\\]\\s*=\\s*([-+0-9.eE]+)"),
-        "pload_ic_a": val(r"@q_pload\\[ic\\]\\s*=\\s*([-+0-9.eE]+)"),
-        "vce_v": val(r"nload_vce\\s*=\\s*([-+0-9.eE]+)"),
-        "pload_vec_v": val(r"pload_vec\\s*=\\s*([-+0-9.eE]+)"),
-        "zka_1k_ohm": val(r"zka_1k\\s*=\\s*([-+0-9.eE]+)"),
+        "ka_v": val(r"v\(ka\)\s*=\s*([-+0-9.eE]+)"),
+        "pn1_v": val(r"v\(pn1\)\s*=\s*([-+0-9.eE]+)"),
+        "pload_e_v": val(r"v\(pload_e\)\s*=\s*([-+0-9.eE]+)"),
+        "nload_e_v": val(r"v\(nload_e\)\s*=\s*([-+0-9.eE]+)"),
+        "nload_ic_a": val(r"@q_nload\[ic\]\s*=\s*([-+0-9.eE]+)"),
+        "pload_ic_a": val(r"@q_pload\[ic\]\s*=\s*([-+0-9.eE]+)"),
+        "vce_v": val(r"nload_vce\s*=\s*([-+0-9.eE]+)"),
+        "pload_vec_v": val(r"pload_vec\s*=\s*([-+0-9.eE]+)"),
+        "zka_1k_ohm": val(r"zka_1k\s*=\s*([-+0-9.eE]+)"),
     }
     required = ("nload_ic_a", "pload_ic_a", "vce_v", "pload_vec_v", "zka_1k_ohm")
     complete = all(row[k] is not None for k in required)
@@ -61,7 +61,7 @@ with (ART / "C4_V1R_SELECTED_NOMINAL_CORNERS.csv").open("w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=fields)
     w.writeheader()
     w.writerows(rows)
-(ART / "C4_V1R_SELECTED_NOMINAL_CORNERS.json").write_text(json.dumps(rows, indent=2) + "\\n")
+(ART / "C4_V1R_SELECTED_NOMINAL_CORNERS.json").write_text(json.dumps(rows, indent=2) + "\n")
 
 passed = [r for r in rows if r["screen_pass"]]
 for temp in (0, 27, 50):
