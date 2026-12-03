@@ -1049,3 +1049,23 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - Three fixtures are prepared: V2B Zin with the downstream dry/reverb loading retained; V2B Zout with the upstream tone-stack source terminated and downstream dry coupling removed; loaded H(f)=V(PV2)/V(GV2) with the full connected VIBRATO fixture.
 - The factory shared cathode node A remains connected, preserving its coupling to the V1B reference triode in this circuit model.
 - Each fixture runs 361 AC points from 1 Hz to 1 MHz. No V2B result is accepted until workflow and raw-data validation pass.
+
+
+---
+
+## 2026-12-03 — VIBRATO V2B paired two-port results and Bright OFF comparison
+
+**V2B results:** [AB763_R0.7_VIBRATO_V2B_TWO_PORT_RESULTS_R0.1.md](AB763_R0.7_VIBRATO_V2B_TWO_PORT_RESULTS_R0.1.md)  
+**V2B run:** [47048038686 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47048038686)  
+**V2B artifact:** [15691207183](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47048038686/artifacts/15691207183)
+
+- V2B Zin, Zout and loaded H(f) each completed and passed 361-point validation from 1 Hz to 1 MHz.
+- At 100 Hz / 1 kHz / 10 kHz, |Zin| = 1.0002 MΩ / 824.629 kΩ / 150.026 kΩ; |Zout| = 37.270 kΩ / 36.622 kΩ / 28.967 kΩ; |H| = 60.560 / 59.810 / 58.064 V/V.
+- These are model fixture results with the shared cathode node A still connected to factory Normal V1B in the reference circuit; they are not exact 7025 or hardware validation.
+
+**Matched Bright ON/OFF test added:**
+- The R0.7 AC fixture's Bright ON contact is the 0.1 Ω path from VBRIGHT to VVOLW. Bright OFF is represented by changing only that contact to 1 GΩ; the 120 pF capacitor stays in circuit and all other controls, models, bias points and source/load terminations remain identical.
+- The generator now emits six decks: Zin, Zout and loaded H for Bright ON, plus the same three for Bright OFF.
+- Protocol updated: [AB763_R0.7_VIBRATO_TONE_STACK_TWO_PORT_R0.1.md](AB763_R0.7_VIBRATO_TONE_STACK_TWO_PORT_R0.1.md).
+- **Authoritative six-deck run:** [47048523995 — QUEUED/RUNNING](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47048523995). An earlier run [47048508565](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47048508565) began before the validator was expanded to require all six decks; do not use it as the final ON/OFF acceptance.
+- Do not call Bright OFF accepted until all six raw datasets pass and ON/OFF differences are compared at identical frequency points.
