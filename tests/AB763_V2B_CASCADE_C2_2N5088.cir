@@ -92,7 +92,7 @@ set wr_singlescale
 set wr_vecnames
 
 op
-echo === V2B CASCADE C1 OPERATING POINT ===
+echo === V2B CASCADE C2 OPERATING POINT ===
 print v(KA) v(PN1) v(PLOAD_B) v(PLOAD_E) v(NLOAD_BASE) v(NLOAD_E)
 print v(GV2) v(BUF_N1) v(BUF_OUT)
 print v(V2B1_B) v(V2B1_E) v(V2B1_C)
