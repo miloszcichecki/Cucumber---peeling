@@ -1,3 +1,19 @@
+## 2026-12-03 — Semiconductor product architecture reset: common rail, no tube HT
+
+**Architecture decision:** [AB763_SEMICONDUCTOR_POWER_ARCHITECTURE_DECISION_R0.1.md](AB763_SEMICONDUCTOR_POWER_ARCHITECTURE_DECISION_R0.1.md)  
+**Next-block brief:** [AB763_V2B_CASCADE_DESIGN_BRIEF_R0.1.md](AB763_V2B_CASCADE_DESIGN_BRIEF_R0.1.md)
+
+- User-approved product rule: one common symmetric analog supply pair (+V / 0 V / −V) for the whole semiconductor signal path; nominal voltage is deliberately not frozen yet.
+- ±15 V remains the existing baseline. ±16 V and ±17 V are candidate comparisons; ±18 V is only a boundary/stress case for OPA1655/OPA1656-containing paths because 36 V total is the device maximum and provides no positive tolerance margin.
+- Local DC/DC conversion is allowed only if comparative evidence shows that all sensible common-rail options fail a defined requirement.
+- The final product is tube-free and does not reproduce the original 270–409 V HT nodes. The original factory tube amplifier remains the reference model and its accepted decks/measurements are not to be modified or repeated.
+- High-voltage cascode work (2SC4304/LND150/DN2540) is archived research, not a required product path. Do not continue it to force 2N5088 cells onto factory plate nodes.
+- Existing isolated ±15 V physical V1A/V1B load-cell results and V2A C2 results remain valid only within their documented local test boundaries.
+- The next discrete block is a cascaded V2B gain cell. Its C2-compatible loaded gain target is approximately 271.9 V/V at 1 kHz, with the original 20 nF C_VIB_DRY and connected dry/reverb loading retained. This is a design target, not a candidate PASS.
+- No new tube-reference measurements were run. No new discrete simulation PASS is claimed in this architecture commit.
+
+---
+
 ## 2026-12-03 — V1B physical load cell C1 corrected deck committed; execution pending
 
 **Design basis:** [AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_R0.1.md](AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_R0.1.md)  
