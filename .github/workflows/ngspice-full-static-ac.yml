@@ -60,14 +60,14 @@ jobs:
               p = root / f"AB763_FULL_R0.6_{channel}_AC_DIAG_R0.1.log"
               s = p.read_text(errors="replace").lower()
               for key in ("out_100hz", "out_1khz", "out_10khz", "phase_1khz"):
-                  m = re.search(rf"(?m)^\\s*{key}\\s*=\\s*([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?)", s)
+                  m = re.search(rf"(?m)^\s*{key}\s*=\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)", s)
                   if not m:
                       raise SystemExit(f"FAIL: {channel} missing {key}")
                   print(f"{channel} {key}: {float(m.group(1)):.6g}")
               # DC rails must be in a plausible HT operating region and the
               # negative bias divider must produce a negative output-grid bus.
               for node, low, high in (("v(a)", 400, 500), ("v(d)", 350, 450), ("v(nbias)", -60, -45)):
-                  m = re.search(rf"(?m)^\\s*{re.escape(node)}\\s*=\\s*([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?)", s)
+                  m = re.search(rf"(?m)^\s*{re.escape(node)}\s*=\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)", s)
                   if not m:
                       raise SystemExit(f"FAIL: {channel} missing DC node {node}")
                   value = float(m.group(1))
