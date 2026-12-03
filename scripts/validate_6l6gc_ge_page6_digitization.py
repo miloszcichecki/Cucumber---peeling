@@ -61,6 +61,7 @@ def main():
     residuals = []
     effective_uncertainties = []
     normalized = []
+    point_locations = []
     for ec2 in EC2_GRID:
         curve = []
         current_uncertainties = []
@@ -90,6 +91,7 @@ def main():
             residuals.append(model_minus_graph)
             effective_uncertainties.append(u_eff)
             normalized.append(model_minus_graph / u_eff)
+            point_locations.append((va, ec2))
 
     # At fixed Va, screen current must increase with Ec2 in this graph.
     for va in VA_GRID:
@@ -111,8 +113,7 @@ def main():
         sum((r*r) / (u*u) for r, u in zip(residuals, effective_uncertainties)) / weight_sum
     )
     worst = max(range(len(normalized)), key=lambda i: abs(normalized[i]))
-    worst_va = VA_GRID[worst // len(EC2_GRID)]
-    worst_ec2 = EC2_GRID[worst % len(EC2_GRID)]
+    worst_va, worst_ec2 = point_locations[worst]
 
     print("PASS: 48 unique GE page-6 points; grid and monotonicity checks passed")
     print("Residual = canonical model minus provisional GE graph read")
