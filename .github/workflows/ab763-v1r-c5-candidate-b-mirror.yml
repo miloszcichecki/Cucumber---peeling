@@ -1,0 +1,47 @@
+name: AB763 V1R candidate B PNP current mirror
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/c5-architecture-comparison-r0.1]
+    paths:
+      - "scripts/generate_v1r_c5_candidate_b_mirror.py"
+      - ".github/workflows/ab763-v1r-c5-candidate-b-mirror.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  candidate-b:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice python3
+      - name: Download official Central transistor models
+        run: |
+          mkdir -p models artifacts
+          curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5088.LIB" -o models/2N5088.LIB
+          curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5087.LIB" -o models/2N5087.LIB
+          sha256sum models/2N5088.LIB models/2N5087.LIB > artifacts/models.sha256
+      - name: Validate and generate candidate B
+        run: |
+          python3 -m py_compile scripts/generate_v1r_c5_candidate_b_mirror.py
+          python3 scripts/generate_v1r_c5_candidate_b_mirror.py
+      - name: Run candidate B set-resistor sweep
+        run: |
+          set -euo pipefail
+          printf "set ngbehavior=ps\nset numdgt=12\n" > .spiceinit
+          for deck in build/v1r_c5_candidate_b_pnp_mirror/*.cir; do
+            name="$(basename "$deck" .cir)"
+            ngspice -b "$deck" -o "artifacts/\${name}.log"
+          done
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-v1r-candidate-b-pnp-mirror-evidence
+          path: artifacts/
+          if-no-files-found: warn
