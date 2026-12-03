@@ -425,6 +425,9 @@ meas ac OUT_1KHZ FIND vdb(OUT_HOT) AT=1k
 meas ac OUT_10KHZ FIND vdb(OUT_HOT) AT=10k
 meas ac PHASE_1KHZ FIND vp(OUT_HOT) AT=1k
 print OUT_100HZ OUT_1KHZ OUT_10KHZ PHASE_1KHZ
+set wr_singlescale
+set wr_vecnames
+wrdata artifacts/full-static-ac/AB763_FULL_R0.6_VIBRATO_AC_DIAG_R0.1.dat vdb(OUT_HOT) vp(OUT_HOT)
 echo === END COMPLETE R0.6 VIBRATO AC DIAGNOSTIC ===
 quit
 .endc
