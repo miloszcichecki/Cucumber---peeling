@@ -58,3 +58,18 @@ Therefore 2SC4304 is a THT research candidate, **not selected**. Do not claim SO
 | Production BOM / PCB selection | NOT AUTHORIZED |
 
 Do not repeat closed reference tests. Do not start connected Normal/Vibrato integration until the high-voltage cascode passes.
+
+
+## Priority research-path update — DN2540
+
+A better-matched THT linear candidate was identified after the 2SC4304 review:
+
+- Microchip DN2540N5-G, TO-220 THT, 400 V depletion-mode vertical DMOS.
+- Manufacturer explicitly lists linear amplifiers and constant-current sources; vertical DMOS is described as free from thermally induced secondary breakdown.
+- Its typical DC SOA plot covers the low-milliamp region relevant to this load; this is more directly relevant than the 2SC4304 SOA plot, which bottoms at 5 mA.
+- Because the factory rail is 409 V, do not use one DN2540 across the rail. Study two devices in series per cell, each with a source-referenced local gate bias and controlled voltage sharing.
+- The typical SOA/transfer curves are not guaranteed. The TO-220 drain tab is live, and the gate bias must be local to the floating source. No simulation or safety PASS exists.
+
+New design note: docs/AB763_DN2540_THT_LINEAR_HV_CASCODE_CANDIDATE_R0.1.md. The candidate screen was updated to make DN2540 the preferred research path and demote 2SC4304 to alternate status.
+
+Next action: design a two-DN2540 source-referenced gate-bias/equalization fixture and derive bounded gate-bias/current corners from the manufacturer transfer curves before writing a production netlist.
