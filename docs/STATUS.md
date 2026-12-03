@@ -1,3 +1,19 @@
+## 2026-12-03 — Candidate-B PNP mirror: 27 °C nominal gate recovered
+
+**27 °C search:** [47190602029 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47190602029), artifact [15765908703](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47190602029/artifacts/15765908703).  
+**Paired trim rejection:** [47190310151](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47190310151), artifact [15768351026](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47190310151/artifacts/15768351026).  
+**Comparison:** [AB763_V1R_C5_ARCHITECTURE_COMPARISON_R0.1.md](AB763_V1R_C5_ARCHITECTURE_COMPARISON_R0.1.md)
+
+- The earlier 50-case R_SET/output-emitter paired sweep passed 0/50. Its closest ZKA point (58.242 kΩ, +0.083%) had Q_NLOAD VCE=0.381 V and VCB=−0.248 V, so it was rejected as saturated. The best DC-compliant point missed ZKA by +1.126%.
+- The candidate-C PNP tracking cascode screen also failed to find simultaneous compliance: low sink emitter resistance saturates Q_NCAS; higher resistance loses PNP VEC and collapses current/ZKA. Do not promote C.
+- A new 28-case sweep changed only the existing PN1 pull-up and output PNP emitter resistor in the physical PNP-mirror / single-NPN topology. 21/28 cases passed all unchanged 27 °C nominal gates.
+- Best-margin point for follow-up: R_PN1_PULLUP=1.00 MΩ, R_PLOAD_SET=8.20 kΩ, output PNP R_E=2.490 kΩ; NPN sink R_BTOP=340 kΩ / R_E=620 Ω; PNP mirror reference R_E=2.50 kΩ; R_RP=65.1 kΩ.
+- At 27 °C: I_NPN=1.334054 mA (+0.700%); I_PNP=1.325829 mA; source/sink mismatch=0.617%; NPN VCE/VCB=3.774/3.147 V; PNP VEC/VBC=4.920/4.078 V; ZKA=58.165 kΩ at 1 kHz (−0.050%). 100 Hz=58.177 kΩ; 10 kHz=56.950 kΩ.
+- This is nominal-only. The separate 0/27/50 °C selected-point validation is **in progress** under workflow [47190852979](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47190852979).
+- If all temperatures pass, proceed to independent ±1% resistor corners and transistor mirror mismatch/device-spread checks. No production BOM, PCB, or complete V2B acceptance.
+
+---
+
 ## 2026-12-03 — C5 Central transistor model provenance verified
 
 **CI:** [47189085075 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47189085075)  
