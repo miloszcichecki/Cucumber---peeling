@@ -53,6 +53,9 @@ for channel,meta in CHANNELS.items():
     text=replace_once(text,"V_VIBRATO_PEDAL VIB_PEDAL 0 DC 1","V_VIBRATO_PEDAL VIB_PEDAL 0 DC 0",stem+" oscillator")
     text=replace_once(text,"B_LDR INT_WIPER 0 I=V(INT_WIPER)/V(LDR_STATE)","R_LDR_FIXED INT_WIPER 0 3.41737061Meg",stem+" frozen LDR")
     lines=text.splitlines()
+    ac_wr=[i for i,line in enumerate(lines) if line.startswith("wrdata ") and "vdb(OUT_HOT)" in line and "vp(OUT_HOT)" in line]
+    if len(ac_wr)!=1: raise ValueError(f"{stem}: expected one AC wrdata command, found {len(ac_wr)}")
+    lines[ac_wr[0]]=f"wrdata artifacts/tube-ac-stage-localization/data/{stem}-ac.dat vdb(OUT_HOT) vp(OUT_HOT)"
     ac_lines=[]
     tran_lines=[]
     for label,expr in meta["stages"]:
