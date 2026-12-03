@@ -4,7 +4,6 @@ on:
     paths:
       - ".github/workflows/ngspice-r0.7-b00-b01-yparams.yml"
       - "scripts/generate_r0_7_b00_b01_yparams.py"
-      - "scripts/yparams-trigger.txt"
       - "tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.cir"
       - "models/12ax7.inc"
       - "models/12at7.inc"
