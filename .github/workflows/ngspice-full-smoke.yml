@@ -1,0 +1,66 @@
+name: AB763 full integrated R0.6 NFB-polarity smoke validation
+
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-full-smoke.yml"
+      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_*_SMOKE.cir"
+  workflow_dispatch:
+
+concurrency:
+  group: ab763-full-smoke-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  full-integrated-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Run full integrated 1.2 s smoke decks
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p artifacts/full-smoke
+          decks=(
+            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_NORMAL_SMOKE.cir"
+            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_VIBRATO_SMOKE.cir"
+          )
+          failures=0
+          for deck in "${decks[@]}"; do
+            name=$(basename "$deck" .cir)
+            log="artifacts/full-smoke/$name.log"
+            echo "=== Running $deck ==="
+            set +e
+            timeout 22m ngspice -b "$deck" >"$log" 2>&1
+            rc=$?
+            set -e
+            if [ "$rc" -ne 0 ] || grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix|Timestep too small)' "$log"; then
+              echo "FAIL: $deck (ngspice rc=$rc)"
+              failures=$((failures + 1))
+            elif ! grep -Eiq 'out_rms[[:space:]]*=' "$log"; then
+              echo "FAIL: no valid output RMS measurement for $deck"
+              failures=$((failures + 1))
+            else
+              echo "PASS: full 1.2 s transient completed and output RMS measured: $deck"
+            fi
+          done
+          if [ "$failures" -gt 0 ]; then exit 1; fi
+      - name: Upload full-smoke evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-full-r0.6-nfb-polarity-smoke
+          path: |
+            artifacts/full-smoke/
+            artifacts/*.dat
+          if-no-files-found: warn
