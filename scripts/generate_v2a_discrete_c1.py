@@ -27,7 +27,7 @@ def opa_subckt(path: Path) -> str:
 
 def main() -> None:
     base = BASE.read_text()
-    q_model_file = MODEL_DIR / "2N5088_CSM.LIB"
+    q_model_file = MODEL_DIR / "2N5088.LIB"
     opa_model_file = MODEL_DIR / "OPA1655.LIB"
     if not q_model_file.exists() or not opa_model_file.exists():
         raise SystemExit("Missing official Central 2N5088 or TI OPA1655 model file")
