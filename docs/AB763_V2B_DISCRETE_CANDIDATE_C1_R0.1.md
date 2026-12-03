@@ -82,7 +82,7 @@ These values are starting points only. The official Central model and its operat
 
 At 100 mVpk input, the C2 Volume-wiper signal is about 3.9 mVpk. Q2 should produce roughly 65 mVpk, and U4 roughly 1.2 Vpk before the output series/load divider. At 250 mVpk, the expected final output is about 2.6 Vpk. At 1 Vpk, the final loaded output is about 10.6 Vpk.
 
-This keeps the transistor gain cell in a small-signal region and leaves the high output swing to the OPA1655 stage, which runs from the physical ±15 V rails. The output stage must be checked for actual swing, distortion and stability with the 36.6 kΩ / 100 nF / 220 kΩ interface connected.
+This keeps the transistor gain cell in a small-signal region and leaves the high output swing to the OPA1655 stage, which runs from the physical ±15 V rails. The output stage must be checked for actual swing, distortion and stability with the factory 20 nF C_VIB_DRY coupling and the complete connected downstream dry/reverb network.
 
 ## 6. Physical-only acceptance rules
 
@@ -101,3 +101,12 @@ This keeps the transistor gain cell in a small-signal region and leaves the high
 - U4 closed-loop stability and output swing with the real output network.
 - Distortion match against the tube V2B target; if too clean, adjust the physical transistor gain cell, not a dummy source.
 - No V2B candidate simulation has yet been run. This document is a design basis, not a PASS.
+
+
+## 8. Critical boundary correction
+
+The V2B two-port report establishes that the V2B plate output is PV2, followed by the factory **20 nF C_VIB_DRY** capacitor and the complete connected Vibrato dry/reverb network. H(f) was measured with that full downstream path connected; Zout was measured with C_VIB_DRY/downstream loading disconnected. There is no 100 nF / 220 kΩ phase-inverter interface at this point. Any candidate or test fixture using that load is invalid for this project.
+
+The V2B stage also shares cathode node KA with the Normal-channel V1B reference. The physical discrete design must preserve the 820 Ω / 25 µF KA network and provide a physical equivalent for the omitted Normal V1B loading. Ideal current sinks or behavioural helper sources from the M-030 reference-equivalent deck are not allowed in the production PCB path; they must be replaced by real transistor/resistor/capacitor circuitry.
+
+The earlier V2B C1 standalone deck was created before this boundary review and must not be used for design acceptance. Its 100 nF / 220 kΩ load and independent emitter-to-ground bias topology do not reproduce the factory V2B interface/shared KA node.
