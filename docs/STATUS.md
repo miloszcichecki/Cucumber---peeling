@@ -1,3 +1,17 @@
+## 2026-12-03 — Candidate-D complementary mirrors: nominal 0/27/50 °C PASS
+
+**Temperature calibration:** [47193639744 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47193639744), artifact [15768624282](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47193639744/artifacts/15768624282).  
+**Next:** independent ±1% mirror-set corner test.
+
+- Fixed NPN mirror set R_NLOAD_SET=8.520 kΩ with PN1 pull-up=750 kΩ passes the nominal 0/27/50 °C gates.
+- Current error: +0.205/+0.614/+0.964%; source/sink mismatch: 0.492/0.552/0.604%.
+- NPN VCE=7.103/6.485/5.937 V; VCB=6.426/5.858/5.353 V.
+- PNP VEC=1.607/2.211/2.746 V; VBC=0.720/1.368/1.942 V.
+- ZKA at 1 kHz=58.215/58.084/57.970 kΩ (+0.035/−0.190/−0.385%). PNP mirror mismatch 0.387–0.396%; NPN mirror mismatch 0.180–0.185%.
+- This is a nominal temperature PASS only. The hot current margin is only 0.036 percentage points; the cold PNP compliance margins are 1.607 V VEC and 0.720 V VBC. Independently test ±1% NPN and PNP mirror-set resistors before any wider corners or BOM.
+
+---
+
 ## 2026-12-03 — Candidate-D complementary current mirrors: 27 °C nominal PASS
 
 **Paired nominal search:** [47193157313 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47193157313), artifact [15768047301](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47193157313/artifacts/15768047301).  
