@@ -72,7 +72,7 @@ jobs:
                   if not m:
                       raise SystemExit(f"{name}: missing operating-point v({key})")
                   out["v_"+key]=float(m.group(1))
-              for key in ("i_v1a_dc","i_v1b_dc","i_ka_res","mixz_100hz","mixz_1khz","mixz_10khz"):
+              for key in ("i_v1a_dc","i_v1b_dc","i_ka_res","mixzdb_100hz","mixzdb_1khz","mixzdb_10khz","mixzph_100hz","mixzph_1khz","mixzph_10khz"):
                   m=re.search(rf"(?m)^\s*{key}\s*=\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)",s)
                   if not m:
                       raise SystemExit(f"{name}: missing {key}")
@@ -87,7 +87,7 @@ jobs:
                   except ValueError: continue
                   if len(vals)<3 or not all(math.isfinite(x) for x in vals[:3]):
                       raise SystemExit(f"{name}: malformed complex AC row: {line}")
-                  rows.append((vals[0],complex(vals[1],vals[2])))
+                  rows.append((vals[0],(vals[1],vals[2])))
               if len(rows)!=151:
                   raise SystemExit(f"{name}: expected 151 AC points, got {len(rows)}")
               if any(b[0]<=a[0] for a,b in zip(rows,rows[1:])):
@@ -99,7 +99,7 @@ jobs:
           base=summary["fixtures"]["BASELINE_NORMAL_PRESENT"]["operating_point"]
           for name,item in summary["fixtures"].items():
               op=item["operating_point"]
-              item["delta_vs_baseline"]={k:op[k]-base[k] for k in ("v_d","v_ka","v_pv2","mixz_100hz","mixz_1khz","mixz_10khz")}
+              item["delta_vs_baseline"]={k:op[k]-base[k] for k in ("v_d","v_ka","v_pv2","mixzdb_100hz","mixzdb_1khz","mixzdb_10khz")}
           (root/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
           print(json.dumps(summary,indent=2))
           print("\nPASS: all four diagnostic decks executed and 151-point MIX impedance sweeps were retained.")
