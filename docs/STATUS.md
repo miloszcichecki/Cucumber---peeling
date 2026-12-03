@@ -27,7 +27,7 @@
 
 ## Current next measurement
 
-A new R0.7-specific workflow has been added: [ngspice-r0.7-tone-speaker-corners.yml](../.github/workflows/ngspice-r0.7-tone-speaker-corners.yml). It generates 18 separate full-connected AC diagnostic decks from the corrected R0.7 R0.2 fixtures:
+A new R0.7-specific workflow has been added: [ngspice-r0.7-tone-speaker-corners.yml](../.github/workflows/ngspice-r0.7-tone-speaker-corners.yml). It generates 20 separate full-connected AC diagnostic decks from the corrected R0.7 R0.2 fixtures:
 - Treble electrical resistor positions 225k/25k, 125k/125k, 50k/200k and 25k/225k;
 - Bass rheostat 25k and 225k;
 - Middle rheostat 1k and 9k;
