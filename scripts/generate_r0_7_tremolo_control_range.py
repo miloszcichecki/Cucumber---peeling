@@ -47,11 +47,11 @@ wrdata artifacts/tremolo-control-range/data/{name}.dat {vectors}
     return {"name":name,"speed_resistance_ohm":speed,"intensity_top_ohm":int_top,"intensity_bottom_ohm":int_bottom,"deck":str(p.relative_to(ROOT))}
 
 cases=[
- make("SPEED_FAST", "0", "25k", "25k"),
+ make("SPEED_FAST", "1", "25k", "25k"),
  make("SPEED_MID", "1.5meg", "25k", "25k"),
  make("SPEED_SLOW", "3meg", "25k", "25k"),
- make("INTENSITY_MIN", "1.5meg", "50k", "0"),
- make("INTENSITY_MAX", "1.5meg", "0", "50k"),
+ make("INTENSITY_MIN", "1.5meg", "50k", "1"),
+ make("INTENSITY_MAX", "1.5meg", "1", "50k"),
 ]
 (OUT/"manifest.json").write_text(json.dumps(cases,indent=2)+"\n")
 print(f"Generated {len(cases)} 8-second transient fixtures in {DECKS}")
