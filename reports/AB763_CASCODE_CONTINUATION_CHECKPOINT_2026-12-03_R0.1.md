@@ -1,0 +1,60 @@
+# Cascode continuation checkpoint — 2026-12-03 R0.1
+
+**Repository:** `miloszcichecki/Cucumber---peeling`  
+**Branch:** `main`  
+**Current task:** protect the accepted physical Normal V1A/V1B 2N5088 load cells from the original Fender high-voltage plate nodes using a THT high-voltage cascode.  
+**Status:** architecture under investigation; no cascode simulation or safety gate has passed.
+
+## User assembly constraint
+
+THT is the default for all discrete parts. No direct SMD soldering by the user. ICs may be pre-mounted on adapters with THT pins. Design PCB for repair, probing and replacement.
+
+## Reuse these accepted results
+
+- M-030/M-034 original tube-reference data is accepted. Do not repeat the tube-reference campaign.
+- V1A C1 isolated 15 V physical 2N5088 load cell: PASS only at its isolated fixture conditions.
+- V1B C1 isolated 15 V physical 2N5088 load cell: PASS only at its isolated fixture conditions.
+- Factory reference: D=409.013943 V; PN1=270.549640 V / 1.384643 mA; PN2=276.549742 V / 1.324642 mA; factory plate feed 100 kΩ.
+- Direct connection of the 30 V VCEO 2N5088 to PN1/PN2 remains BLOCKED.
+
+## Latest work
+
+Added `docs/AB763_2SC4304_COMMON_BASE_CASCODE_PRELIMINARY_ELECTRICAL_REVIEW_R0.1.md`.
+
+It defines a provisional single 2SC4304 common-base device above each existing 2N5088. First-order 15 V base reference implies Q_HV emitter/Q_MID around 14.3 V, Q_HV VCE around 256–262 V, nominal dissipation around 0.35 W per cell, and approximately 0.57 W if the plate node reaches the 409 V rail while current remains near target. These are arithmetic estimates only.
+
+Critical manufacturer-data limitations:
+- 2SC4304 hFE is specified at 0.7 A, not 1.3 mA.
+- ICBO max 100 µA is specified at VCB=800 V; actual VCB and hot leakage need investigation.
+- The forward SOA plot's lowest displayed current is 5 mA, above the 1.3–1.4 mA target.
+- 2SC4304 is a high-voltage switching transistor, not a manufacturer-qualified linear pass device.
+- No manufacturer 2SC4304 SPICE model was found in Sanken's public model list.
+
+Therefore 2SC4304 is a THT research candidate, **not selected**. Do not claim SOA, thermal or model PASS from an arbitrary generic SPICE card.
+
+## Next actions (in order)
+
+1. Build a separate provisional cascode SPICE fixture using the official Central 2N5088 model and a clearly labelled, bounded 2SC4304 sensitivity model. Never merge fixture sources into a production netlist.
+2. Sweep low-current beta (include deliberately pessimistic cases), VBE, leakage, temperature and high-voltage CCB/CJC. Report base current and bias-reference stiffness, Q_MID, 2N5088 VCE and current error.
+3. Run factory 100 kΩ feed DC and startup/power-down sequences for both V1A and V1B. Include reference-before-HV, HV-before-reference, brownout, rail tolerance, and bias component faults.
+4. Resolve manufacturer DC SOA at the real operating point. The target current lies below the plotted SOA range; unless this can be justified by authoritative evidence or a suitably qualified physical test, reject 2SC4304 for linear use.
+5. Calculate thermal margins using TO-220F mounting, board copper and ambient assumptions.
+6. Only after the above gates pass, run 20 Hz–20 kHz differential port impedance and connected MIX magnitude/phase against M-030/M-034. Preserve the physical 47 nF / 220 kΩ MIX branch and all cathode networks.
+7. If 2SC4304 fails, evaluate a THT multi-device stack or another THT linear-rated high-voltage solution. Do not substitute an SMD device silently.
+
+## Current gate summary
+
+| Gate | State |
+|---|---|
+| Original tube reference | CLOSED / reuse |
+| Isolated V1A 15 V characterization | PASS / isolated only |
+| Isolated V1B 15 V characterization | PASS / isolated only |
+| Direct 2N5088 factory-node connection | BLOCKED |
+| 2SC4304 preliminary arithmetic/datasheet review | COMPLETE / screening only |
+| 2SC4304 low-current SPICE model | OPEN |
+| Cascode DC/startup | OPEN |
+| DC SOA / thermal | OPEN |
+| Connected AC/load matching | OPEN |
+| Production BOM / PCB selection | NOT AUTHORIZED |
+
+Do not repeat closed reference tests. Do not start connected Normal/Vibrato integration until the high-voltage cascode passes.
