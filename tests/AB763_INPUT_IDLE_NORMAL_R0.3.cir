@@ -1,0 +1,421 @@
+* Fender Twin Reverb AB763 C-FD — complete factory-reference integrated deck R0.7 NORMAL
+* Authority: factory C-FD schematic + matching C-FD layout.
+* Supplemental: CC0 tube models in ../models, RCA tube basing, bounded tank/OT/speaker surrogates.
+* Canonical R0.7 Normal deck paired with the R0.7 Vibrato deck in CI.
+* This deck integrates the full C-FD audio path, HT rectifier/filter, bias rectifier,
+* heater buses, tremolo, reverb, PI, output quartet, OT and speaker load. 50 Hz
+* mains/export operation is used; factory secondary winding DCR and transformer
+* transfer parameters remain bounded engineering surrogates where not printed.
+*
+* Tube-model limitations: no grid current in these CC0 v0 models; no heater
+* physics; 6L6GC screen-current model is approximate. Large-signal blocking and
+* recovery are not yet claimed. The 125A29A OT, 125A20B reverb transformer,
+* external tank and two-speaker cabinet are engineering surrogates, not
+* manufacturer winding measurements. See docs/AB763_MODEL_LIMITATIONS_R0.1.md.
+
+.include models/12ax7.inc
+.include models/12at7.inc
+.include models/6l6gc.inc
+
+* ------------------------- TR1 HT supply, rectifier and filters ---------------
+* 340-0-340 VAC C-FD secondary, 50 Hz export/mains-frequency model.
+* 12 ohm half-winding source resistance is a provisional transformer-regulation
+* parameter; the factory drawing does not specify winding DCR.
+V_HT_A HT_A_SRC 0 SIN(0 480.832 50)
+V_HT_B HT_B_SRC 0 SIN(0 480.832 50 0 0 180)
+L_HT_A_LEAK HT_A_SRC HT_A_L 5mH
+R_HT_A HT_A_L HT_A 12
+L_HT_B_LEAK HT_B_SRC HT_B_L 5mH
+R_HT_B HT_B_L HT_B 12
+.model DRECT D(Is=5n Rs=0.5 N=1.8 Cjo=15p M=0.33 Vj=0.7 Bv=1000 Ibv=1u Tt=2u)
+D_HT_A1 HT_A HT_A1 DRECT
+D_HT_A2 HT_A1 HT_A2 DRECT
+D_HT_A3 HT_A2 BRAW DRECT
+D_HT_B1 HT_B HT_B1 DRECT
+D_HT_B2 HT_B1 HT_B2 DRECT
+D_HT_B3 HT_B2 BRAW DRECT
+* Standby opens the rectifier-to-reservoir path until 200 ms; bias is already up.
+V_STBY STBY_CTRL 0 PULSE(0 1 0.2 1m 1m 10 20)
+S_STANDBY BRAW A STBY_CTRL 0 SW_STBY
+.model SW_STBY SW(Ron=0.1 Roff=1e9 Vt=0.5 Vh=0.05)
+* Factory 2 x 70 uF / 350 V series reservoir with 220 k / 1 W balancers.
+C_RES_TOP A A_MID 70u
+C_RES_BOTTOM A_MID 0 70u
+R_RES_BAL_TOP A A_MID 220k
+R_RES_BAL_BOTTOM A_MID 0 220k
+* TR2 125C1A: 4 H / 90 mA source cross-check; 40 ohm DCR is a fitted proxy.
+R_CHOKE_DCR A CHOKE_IN 40
+L_CHOKE CHOKE_IN B 4H
+C_FILTER_B B 0 20u
+R_FILTER_BC B C 1k
+C_FILTER_C C 0 20u
+R_FILTER_CD C D 4.7k
+C_FILTER_D D 0 20u
+
+* ------------------------- TR1 fixed-bias supply ------------------------------
+* 48 VAC is a provisional tap value; C-FD labels the negative bias output -52 V.
+* Negative half-wave rectification: diode anode at BIAS_RAW, cathode at AC lead.
+V_BIAS_AC BIAS_AC 0 SIN(0 67.882 50)
+R_BIAS_470 BIAS_AC BIAS_AC_SER 470
+D_BIAS BIAS_RAW BIAS_AC_SER DRECT
+C_BIAS 0 BIAS_RAW 50u
+* 10 k-L control represented at the setting that reproduces the -52 V grid bus;
+* 27 k return leg to ground. Wiper node is NBIAS.
+R_BIAS_POT_TOP BIAS_RAW NBIAS 4.7k
+R_BIAS_POT_BOTTOM NBIAS BIAS_LOW 5.3k
+R_BIAS_27K BIAS_LOW 0 27k
+
+* ------------------------- Input jacks: NORMAL -------------------------------
+* Input 1 active; Input 2 empty. Empty-jack NORMAL contact grounds its own TIP.
+R_NORM_68K_1 JN1 GN1 68k
+R_NORM_68K_2 JN2 GN1 68k
+R_NORM_1M JN1 0 1meg
+V_NORM1_PLUG NORM1_CTRL 0 DC 1
+V_NORM2_PLUG NORM2_CTRL 0 DC 1
+S_NORM1_NORMAL JN1 0 NORM1_CTRL 0 SWPED
+S_NORM2_NORMAL JN2 JN1 NORM2_CTRL 0 SWPED
+
+* ------------------------- Input jacks: VIBRATO ------------------------------
+* Input 1 active; Input 2 empty. Same factory normalled-jack topology.
+R_VIB_68K_1 JV1 GV1 68k
+R_VIB_68K_2 JV2 GV1 68k
+R_VIB_1M JV1 0 1meg
+V_VIB1_PLUG VIB1_CTRL 0 DC 1
+V_VIB2_PLUG VIB2_CTRL 0 DC 1
+S_VIB1_NORMAL JV1 0 VIB1_CTRL 0 SWPED
+S_VIB2_NORMAL JV2 JV1 VIB2_CTRL 0 SWPED
+
+* ------------------------- V1 NORMAL 7025 ------------------------------------
+* First triode: factory socket pins 1/2/3.
+R_V1A_PLATE D PN1 100k
+X_V1A PN1 GN1 KN1 12AX7
+R_V1A_CATH KN1 0 1.5k
+C_V1A_BYP KN1 0 25u
+
+* Factory Normal three-knob tone stack and switched Bright/Volume.
+C_NORM_TONE_IN PN1 NTONE_IN 0.047u
+R_NORM_SLOPE NTONE_IN NSLOPE 100k
+C_NORM_TREBLE NTONE_IN NTREBLE 250p
+C_NORM_BASS NSLOPE NBASS 0.1u
+C_NORM_MID NSLOPE NMID 0.047u
+R_NORM_BASS_POT NBASS 0 125k
+R_NORM_MID_POT NMID 0 5k
+R_NORM_TREBLE_TOP NTREBLE NTRW 200k
+R_NORM_TREBLE_BOTTOM NTRW 0 50k
+R_NORM_VOL_TOP NTRW NVOLW 900k
+R_NORM_VOL_BOTTOM NVOLW 0 100k
+R_NORM_VOL_TO_GRID NVOLW GN2 1
+C_NORM_BRIGHT NTRW NBRIGHT 120p
+V_NORM_BRIGHT_CTRL NBRIGHT_CTRL 0 DC 1
+S_NORM_BRIGHT NBRIGHT NVOLW NBRIGHT_CTRL 0 SWPED
+
+* Second triode: factory socket pins 6/7/8; shared cathode node [A] with V2B.
+R_V1B_PLATE D PN2 100k
+X_V1B PN2 GN2 KA 12AX7
+R_V1B_GRID GN2 0 1meg
+C_NORM_TO_MIX PN2 NORM_DRY 0.047u
+R_NORM_MIX NORM_DRY MIX 220k
+
+* ------------------------- V2 VIBRATO 7025 ----------------------------------
+* First triode: factory socket pins 1/2/3.
+R_V2A_PLATE D PV1 100k
+X_V2A PV1 GV1 KV1 12AX7
+R_V2A_CATH KV1 0 1.5k
+C_V2A_BYP KV1 0 25u
+
+* Factory Vibrato three-knob tone stack and switched Bright/Volume.
+C_VIB_TONE_IN PV1 VTONE_IN 0.047u
+R_VIB_SLOPE VTONE_IN VSLOPE 100k
+C_VIB_TREBLE VTONE_IN VTREBLE 250p
+C_VIB_BASS VSLOPE VBASS 0.1u
+C_VIB_MID VSLOPE VMID 0.047u
+R_VIB_BASS_POT VBASS 0 125k
+R_VIB_MID_POT VMID 0 5k
+R_VIB_TREBLE_TOP VTREBLE VTRW 200k
+R_VIB_TREBLE_BOTTOM VTRW 0 50k
+R_VIB_VOL_TOP VTRW VVOLW 900k
+R_VIB_VOL_BOTTOM VVOLW 0 100k
+R_VIB_VOL_TO_GRID VVOLW GV2 1
+C_VIB_BRIGHT VTRW VBRIGHT 120p
+V_VIB_BRIGHT_CTRL VBRIGHT_CTRL 0 DC 1
+S_VIB_BRIGHT VBRIGHT VVOLW VBRIGHT_CTRL 0 SWPED
+
+* Second triode: factory socket pins 6/7/8; shared cathode node [A] with V1B.
+R_V2B_PLATE D PV2 100k
+X_V2B PV2 GV2 KA 12AX7
+R_V2B_GRID GV2 0 1meg
+R_NODE_A KA 0 820
+C_NODE_A KA 0 25u
+C_VIB_DRY PV2 VIB_DRY 0.02u
+
+* ------------------------- V3 12AT7 REVERB DRIVER ----------------------------
+* Both 12AT7 sections are paralleled (plates 1+6, grids 2+7, cathodes 3+8).
+C_REVERB_SEND VIB_DRY V3G 500p
+R_V3_GRID_LEAK V3G 0 1meg
+X_V3_UNIT2 V3P V3G V3K 12AT7
+X_V3_UNIT1 V3P V3G V3K 12AT7
+R_V3_CATH V3K 0 2.2k
+C_V3_CATH_BYP V3K 0 25u
+* TR4 125A20B: factory identity; 25k:8R impedance ratio is secondary-source
+* corroboration. Effective primary DC resistance is a fitted parameter, not a
+* factory winding measurement. 40H/12.8mH gives approx. 25k:8 impedance ratio.
+R_TR4_DCR B TR4P0 4.7k
+L_TR4_PRIMARY TR4P0 V3P 40H
+L_TR4_SECONDARY TR4S0 TR4S1 12.8mH
+K_TR4 L_TR4_PRIMARY L_TR4_SECONDARY 0.999
+R_TR4_SECONDARY TR4S1 TANK_DRV 0.2
+R_TR4_SECONDARY_RETURN TR4S0 TANK_RETURN 0.2
+
+* ------------------------- External spring tank surrogate --------------------
+* Tank is external in the factory drawing. This two-port is a bounded dynamic
+* surrogate, not a claim that C-FD specifies one exact tank model.
+V_TANK_SENSE TANK_DRV TANK_SENSE 0
+R_TANK_INPUT TANK_SENSE TANK_RETURN 8
+R_TANK_RETURN_GROUND TANK_RETURN 0 0.1
+F_TANK_TRANSFER TANK_OUT 0 V_TANK_SENSE 0.001
+R_TANK_OUTPUT TANK_OUT TANK_O1 2.25k
+L_TANK_OUTPUT TANK_O1 0 0.1H
+* Lightly damped modal branches represent the spring assembly's dispersive tail.
+R_TANK_MODE1 TANK_OUT TM1A 45k
+L_TANK_MODE1 TM1A TM1B 1.0H
+C_TANK_MODE1 TM1B 0 3.0u
+R_TANK_MODE2 TANK_OUT TM2A 70k
+L_TANK_MODE2 TM2A TM2B 0.22H
+C_TANK_MODE2 TM2B 0 1.0u
+R_TANK_MODE3 TANK_OUT TM3A 90k
+L_TANK_MODE3 TM3A TM3B 0.047H
+C_TANK_MODE3 TM3B 0 0.47u
+* Reverb pedal CLOSED-to-ground mutes the tank return; OPEN leaves it active.
+V_REVERB_PEDAL REV_PEDAL 0 DC 0
+S_REVERB_MUTE TANK_OUT 0 REV_PEDAL 0 SWPED
+
+* ------------------------- V4 7025 recovery and dry/wet mix ------------------
+* Recovery triode is pins 1/2/3; dry/wet mix driver is pins 6/7/8.
+R_V4A_GRID_LEAK TANK_OUT V4AG 220k
+R_V4A_PLATE D V4AP 100k
+X_V4A V4AP V4AG KE 12AX7
+C_V4A_REVERB_COUPLE V4AP REV_TOP 0.0033u
+R_REVERB_POT_TOP REV_TOP REV_WIPER 50k
+R_REVERB_POT_BOTTOM REV_WIPER 0 50k
+R_REVERB_RETURN REV_WIPER V4BG 470k
+
+* Dry feed: 3.3M with 10pF in parallel; 220k grid leak.
+R_V4B_DRY  VIB_DRY V4BG 3.3meg
+C_V4B_DRY  VIB_DRY V4BG 10p
+R_V4B_GRID_LEAK V4BG 0 220k
+R_V4B_PLATE D V4BP 100k
+X_V4B V4BP V4BG KE 12AX7
+R_NODE_E KE 0 820
+C_NODE_E KE 0 25u
+C_V4B_OUTPUT V4BP INT_TOP 0.1u
+
+* ------------------------- V5 12AX7 optical tremolo --------------------------
+* V5A phase-shift oscillator. Footswitch CLOSED-to-ground enables oscillation.
+R_V5A_PLATE B V5AP 220k
+X_V5A V5AP V5AG V5AK 12AX7
+R_V5A_CATH V5AK 0 2.7k
+C_V5A_BYP V5AK 0 25u
+C_TREM_1 V5AP TOSC1 0.02u
+R_SPEED_CONTROL TOSC1 TOSC_SPEED 1.5meg
+R_SPEED_MAX TOSC_SPEED 0 100k
+C_TREM_2 TOSC1 TOSC3 0.01u
+C_TREM_3 TOSC3 V5AG 0.01u
+R_TREM_MID_LEAK TOSC3 TFOOT 1meg
+R_TREM_GRID_LEAK V5AG TFOOT 1meg
+R_TREM_JUMPSTART TFOOT BIAS_RAW 2.2meg
+V_VIBRATO_PEDAL VIB_PEDAL 0 DC 1
+S_VIBRATO_ENABLE TFOOT 0 VIB_PEDAL 0 SWPED
+
+* V5B neon lamp driver. The neon model is a behavioral switching approximation.
+* V5B grid is directly connected to the oscillator's middle ladder node;
+* R_TREM_MID_LEAK is its 1 MΩ return to the footswitch reference.
+X_V5B V5BP TOSC3 V5BK 12AX7
+R_V5B_CATH V5BK 0 100k
+C_V5B_BYP V5BK 0 25u
+R_LAMP_FEED B LAMP_FEED 100k
+* Smooth dynamic NE-2 surrogate: strike threshold 76 V, holding threshold 58 V.
+* LAMP_STATE is a 0..1 state with a 10 ms response; state-dependent threshold
+* supplies hysteresis without a hard switch that collapses the transient timestep.
+B_LAMP_TARGET LAMP_TARGET 0 V=0.5*(1+tanh((V(LAMP_FEED,V5BP)-(76-18*V(LAMP_STATE)))/2))
+R_LAMP_STATE LAMP_TARGET LAMP_STATE 10k
+C_LAMP_STATE LAMP_STATE 0 1u
+R_LAMP_STATE_BLEED LAMP_STATE 0 1meg
+* Smooth lamp I-V: dark leakage plus illuminated current above the 58 V holding knee.
+B_NEON LAMP_FEED V5BP I=V(LAMP_FEED,V5BP)/10meg+V(LAMP_STATE)*(150u/(1+exp(-(V(LAMP_FEED,V5BP)-58)/1))+0.5*((V(LAMP_FEED,V5BP)-58)+sqrt((V(LAMP_FEED,V5BP)-58)*(V(LAMP_FEED,V5BP)-58)+0.01))/100k)
+* 10 MΩ bleeder is across the complete 100 kΩ + neon path (B to V5B plate).
+R_LAMP_BLEED B V5BP 10meg
+* LDR target: ~4 MΩ dark, ~500 Ω illuminated; 25 ms first-order response.
+B_LDR_TARGET LDR_TARGET 0 V=500+4meg*(1-V(LAMP_STATE))
+* CdS LDR surrogate: fast light attack (~5 ms), slower dark recovery (~100 ms).
+R_LDR_ATTACK LDR_STATE LDR_ATTACK_NODE 5k
+D_LDR_ATTACK LDR_ATTACK_NODE LDR_TARGET D_LDR
+R_LDR_RELEASE LDR_TARGET LDR_STATE 100k
+C_LDR_TAU LDR_STATE 0 1u
+R_LDR_BLEED LDR_STATE 0 4meg
+B_LDR INT_WIPER 0 I=V(INT_WIPER)/V(LDR_STATE)
+
+* Intensity control and LDR shunt on the Vibrato branch only.
+R_INTENSITY_TOP INT_TOP INT_WIPER 25k
+R_INTENSITY_BOTTOM INT_WIPER 0 25k
+R_VIBRATO_MIX INT_WIPER MIX 220k
+
+* ------------------------- V6 12AT7 long-tailed-pair phase inverter -----------
+* Pin 7 driven grid / pin 6 82k plate = hot output.
+* Pin 2 NFB grid / pin 1 100k plate = cold output.
+R_V6A_PLATE C PPI_HOT 82k
+X_V6_HOT PPI_HOT PPI_G7 KPI 12AT7
+R_V6B_PLATE C PPI_COLD 100k
+X_V6_COLD PPI_COLD PPI_G2 KPI 12AT7
+R_V6_CATHODE_LINK KPI JPI 470
+R_V6_HOT_GRID_RETURN PPI_G7 JPI 1meg
+R_V6_COLD_GRID_RETURN PPI_G2 JPI 1meg
+R_V6_TAIL JPI NFB 22k
+C_PI_INPUT MIX PPI_G7 0.001u
+C_NFB_GRID NFB PPI_G2 0.1u
+
+* ------------------------- Output quartet and OT TR3 -------------------------
+* TR3 replacement proxy electrical model:
+* Hammond 1750W: 2000-ohm CT primary / 4-ohm secondary, 100 W.
+* Primary L=2.50H full winding => 0.625H per half; primary DCR 22.8ohm total (11.4ohm/half proxy).
+* Nominal N=sqrt(2000/4)=22.36; Lsec=2.50H/500=5.00mH.
+* k=0.9997981 is AC-calibrated at 1kHz with the 0.410ohm secondary DCR
+* Secondary DCR 0.410ohm. Replacement proxy only; C-FD does not specify these
+* winding measurements for the original 125A29A. See source note R1.38.
+
+* Each phase has one 220k grid return, two 1.5k grid stoppers and two 470R
+* screen resistors. Tube model pin order is P G2 G1 K.
+R_BIAS_HOT NBIAS GHB 220k
+R_BIAS_COLD NBIAS GCB 220k
+C_PI_HOT PPI_HOT GHB 0.1u
+C_PI_COLD PPI_COLD GCB 0.1u
+R_GS_V7 GHB G7 1.5k
+R_GS_V8 GHB G8 1.5k
+R_GS_V9 GCB G9 1.5k
+R_GS_V10 GCB G10 1.5k
+R_SCREEN_V7 B S7 470
+R_SCREEN_V8 B S8 470
+R_SCREEN_V9 B S9 470
+R_SCREEN_V10 B S10 470
+R_SENSE_P_V7 P_HOT P7 1
+X_V7 P7 S7 G7 0 6L6GC
+R_SENSE_P_V8 P_HOT P8 1
+X_V8 P8 S8 G8 0 6L6GC
+R_SENSE_P_V9 P_COLD P9 1
+X_V9 P9 S9 G9 0 6L6GC
+R_SENSE_P_V10 P_COLD P10 1
+X_V10 P10 S10 G10 0 6L6GC
+
+* TR3 125A29A R0.7 replacement-derived model: Hammond 1750W 2k:4 proxy.
+* Full-primary L=2.50H; primary DCR=22.8ohm total; secondary DCR=0.410ohm.
+* Primary-referred leakage=1.31mH. Winding values are replacement data, not
+* original Fender 125A29A production measurements.
+R_OT_HOT_DCR P_HOT OT_HOT 11.4
+L_OT_HOT OT_HOT A 0.625H
+R_OT_COLD_DCR P_COLD OT_COLD 11.4
+L_OT_COLD OT_COLD A 0.625H
+K_OT_PRIMARY L_OT_HOT L_OT_COLD -0.9999
+R_OT_SECONDARY OUT_HOT OUT_HOT_L 0.410
+L_OT_SECONDARY OUT_HOT_L OUT_RETURN 5mH
+R_OT_RETURN_GROUND OUT_RETURN 0 0.01
+* R0.7 candidate phase: OUT_HOT is dotted with the V7/V8 (V6 pin-6, 82k plate-load) primary half.
+K_OT_HOT L_OT_HOT L_OT_SECONDARY 0.9997981
+K_OT_COLD L_OT_COLD L_OT_SECONDARY -0.9997981
+
+* Global NFB: speaker hot -> 820R -> NFB node; 100R to ground.
+R_NFB_820 OUT_HOT NFB 820
+R_NFB_100 NFB 0 100
+
+* Two Jensen C12N 8-ohm reference proxies in parallel (4-ohm nominal cabinet).
+* Re=6.05 ohm, Le=0.9mH, Fs=113Hz, Mms=29.9g, Cms=66um/N, Bl=10.46Tm.
+* Parallel motional RLC: R=42.5 ohm (published R_ES), L=7.221mH, C=273.28uF.
+* Qms/Qes cross-check gives Rmot≈38.8 ohm; sweep 38.8–42.5 ohm. Not a claim
+* that the exact original C-FD production cabinet used Jensen C12N drivers.
+R_SPK1_VOICE OUT_HOT SPK1A 6.05
+L_SPK1_VOICE SPK1A SPK1B 0.9mH
+R_SPK1_MOT SPK1B OUT_RETURN 42.5
+L_SPK1_MOT SPK1B OUT_RETURN 7.221mH
+C_SPK1_MOT SPK1B OUT_RETURN 273.28u
+R_SPK2_VOICE OUT_HOT SPK2A 6.05
+L_SPK2_VOICE SPK2A SPK2B 0.9mH
+R_SPK2_MOT SPK2B OUT_RETURN 42.5
+L_SPK2_MOT SPK2B OUT_RETURN 7.221mH
+C_SPK2_MOT SPK2B OUT_RETURN 273.28u
+
+ 
+* ------------------------- 6.3 VAC heater bus and per-socket wiring ------------
+* Factory layout: GREEN/GREEN twisted heater pair, pilot lamp in parallel;
+* heater reference/centre connection is grounded (INTERNAL GROUND).
+* The tube models omit heaters, so hot-resistance equivalents load the bus.
+V_HEATER_H1 H1_SRC 0 SIN(0 4.455 50)
+V_HEATER_H2 H2_SRC 0 SIN(0 4.455 50 0 0 180)
+R_HEATER_H1_SOURCE H1_SRC H1 0.001
+R_HEATER_H2_SOURCE H2_SRC H2 0.001
+* Four 6L6GC: pin 2 to H1, pin 7 to H2; 6.3 V / 0.90 A = 7 ohm.
+R_V7_H1 H1 V7_PIN2 0.01
+R_V7_H2 H2 V7_PIN7 0.01
+R_V7_HEATER V7_PIN2 V7_PIN7 7
+R_V8_H1 H1 V8_PIN2 0.01
+R_V8_H2 H2 V8_PIN7 0.01
+R_V8_HEATER V8_PIN2 V8_PIN7 7
+R_V9_H1 H1 V9_PIN2 0.01
+R_V9_H2 H2 V9_PIN7 0.01
+R_V9_HEATER V9_PIN2 V9_PIN7 7
+R_V10_H1 H1 V10_PIN2 0.01
+R_V10_H2 H2 V10_PIN7 0.01
+R_V10_HEATER V10_PIN2 V10_PIN7 7
+* Six noval valves: pins 4+5 strapped to H1, pin 9 to H2.
+* Each 12A*7 heater: 6.3 V / 0.30 A = 21 ohm nominal hot resistance.
+R_V6_H1 H1 V6_PIN4 0.01
+R_V6_H2 H2 V6_PIN9 0.01
+R_V6_PIN45 V6_PIN4 V6_PIN5 0.001
+R_V6_HEATER V6_PIN5 V6_PIN9 21
+R_V5_H1 H1 V5_PIN4 0.01
+R_V5_H2 H2 V5_PIN9 0.01
+R_V5_PIN45 V5_PIN4 V5_PIN5 0.001
+R_V5_HEATER V5_PIN5 V5_PIN9 21
+R_V4_H1 H1 V4_PIN4 0.01
+R_V4_H2 H2 V4_PIN9 0.01
+R_V4_PIN45 V4_PIN4 V4_PIN5 0.001
+R_V4_HEATER V4_PIN5 V4_PIN9 21
+R_V3_H1 H1 V3_PIN4 0.01
+R_V3_H2 H2 V3_PIN9 0.01
+R_V3_PIN45 V3_PIN4 V3_PIN5 0.001
+R_V3_HEATER V3_PIN5 V3_PIN9 21
+R_V2_H1 H1 V2_PIN4 0.01
+R_V2_H2 H2 V2_PIN9 0.01
+R_V2_PIN45 V2_PIN4 V2_PIN5 0.001
+R_V2_HEATER V2_PIN5 V2_PIN9 21
+R_V1_H1 H1 V1_PIN4 0.01
+R_V1_H2 H2 V1_PIN9 0.01
+R_V1_PIN45 V1_PIN4 V1_PIN5 0.001
+R_V1_HEATER V1_PIN5 V1_PIN9 21
+* Pilot lamp equivalent 6.3 V / 0.15 A; exact bulb rating not printed.
+R_PILOT_LAMP H1 H2 42
+
+* ------------------------- Device models -------------------------------------
+.model SWPED SW(Ron=0.1 Roff=1e9 Vt=0.5 Vh=0.05)
+.model D_LDR D(Is=1n N=1.2 Rs=10)
+
+
+* ------------------------- Analyses ------------------------------------------
+.options method=gear reltol=0.003 abstol=1n vntol=1u gmin=1e-10
+.ic V(TOSC1)=0.1 V(TOSC3)=0 V(LDR_STATE)=4meg V(LAMP_STATE)=0
+.control
+set noaskquit
+set filetype=ascii
+tran 10u 3000m 0 10u uic
+meas tran OUT_RMS RMS v(OUT_HOT) from=2.8 to=3.0
+meas tran OUT_MIN MIN v(OUT_HOT) from=2.8 to=3.0
+meas tran OUT_MAX MAX v(OUT_HOT) from=2.8 to=3.0
+meas tran GRID_NORM_RMS RMS v(GN1) from=2.8 to=3.0
+meas tran GRID_VIB_RMS RMS v(GV1) from=2.8 to=3.0
+meas tran BRAW_AVG AVG v(BRAW) from=2.8 to=3.0
+meas tran BRAW_MIN MIN v(BRAW) from=2.8 to=3.0
+meas tran BRAW_MAX MAX v(BRAW) from=2.8 to=3.0
+meas tran NBIAS_AVG AVG v(NBIAS) from=2.8 to=3.0
+let VHEATER = v(H1)-v(H2)
+meas tran HEATER_RMS RMS VHEATER from=2.8 to=3.0
+wrdata artifacts/AB763_INPUT_IDLE_NORMAL_R0.3.dat time v(JN1) v(JN2) v(JV1) v(JV2) v(GN1) v(GV1) v(OUT_HOT) v(BRAW) v(NBIAS)
+quit
+.endc
+.end
