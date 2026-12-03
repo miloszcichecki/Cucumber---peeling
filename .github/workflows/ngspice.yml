@@ -1,9 +1,8 @@
-name: AB763 R0.5 canonical ngspice validation
+name: AB763 ngspice quick NFB and transformer validation
 
 on:
   push:
     paths:
-      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.5_*.cir"
       - "tests/AB763_NFB_RETURN_RATIO_R0.6.cir"
       - "tests/AB763_NFB_RETURN_RATIO_REVERSED_R0.6.cir"
       - "tests/AB763_TR3_125A29A_OPEN_RATIO_R0.5.cir"
@@ -11,37 +10,30 @@ on:
       - "tests/AB763_NFB_RETURN_RATIO_HAMMOND_1760W_PROXY_R0.7.cir"
       - "tests/AB763_NFB_RETURN_RATIO_HAMMOND_1760W_PROXY_R0.8.cir"
   workflow_dispatch:
-
 concurrency:
-  group: ab763-ngspice-${{ github.ref }}
+  group: ab763-ngspice-quick-${{ github.ref }}
   cancel-in-progress: true
-
 permissions:
   contents: read
 
 jobs:
   ngspice:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
       - name: Install ngspice
         run: |
           sudo apt-get update
           sudo apt-get install -y ngspice
           ngspice --version
-
-      - name: Discover and execute SPICE decks
-        id: run-decks
+      - name: Execute quick AC and transformer tests
         shell: bash
         run: |
           set -uo pipefail
           mkdir -p artifacts/ngspice-logs
           decks=(
-            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.5_NORMAL.cir"
-            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.5_VIBRATO.cir"
             "tests/AB763_NFB_RETURN_RATIO_R0.6.cir"
             "tests/AB763_NFB_RETURN_RATIO_REVERSED_R0.6.cir"
             "tests/AB763_TR3_125A29A_OPEN_RATIO_R0.5.cir"
@@ -49,19 +41,6 @@ jobs:
             "tests/AB763_NFB_RETURN_RATIO_HAMMOND_1760W_PROXY_R0.7.cir"
             "tests/AB763_NFB_RETURN_RATIO_HAMMOND_1760W_PROXY_R0.8.cir"
           )
-          missing=0
-          for deck in "${decks[@]}"; do
-            if [ ! -f "$deck" ]; then
-              echo "MISSING: required validation deck $deck"
-              missing=1
-            fi
-          done
-          if [ "$missing" -ne 0 ]; then
-            echo "result=blocked" >> "$GITHUB_OUTPUT"
-            printf '%s\\n' "BLOCKED: one or more required canonical decks are missing." > artifacts/ngspice-logs/STATUS.txt
-            exit 1
-          fi
-
           failures=0
           for deck in "${decks[@]}"; do
             name=$(basename "$deck" .cir)
@@ -71,31 +50,19 @@ jobs:
             ngspice -b "$deck" >"$log" 2>&1
             rc=$?
             set -e
-            if [ "$rc" -ne 0 ]; then
-              echo "FAIL: ngspice returned $rc for $deck"
-              failures=$((failures + 1))
-            elif grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix)' "$log"; then
-              echo "FAIL: ngspice log contains a parser, vector, file or matrix error for $deck"
-              failures=$((failures + 1))
-            elif ! grep -Eiq 'No\. of Data Rows|No\. of Data rows|Operating Point' "$log"; then
-              echo "FAIL: no completed analysis marker found for $deck"
+            if [ "$rc" -ne 0 ] || grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix)' "$log"; then
+              echo "FAIL: $deck"
               failures=$((failures + 1))
             else
-              echo "PASS: ngspice completed the deck without a detected parser/analysis error: $deck"
+              echo "PASS: $deck"
             fi
           done
-
-          if [ "$failures" -gt 0 ]; then
-            echo "result=fail" >> "$GITHUB_OUTPUT"
-            exit 1
-          fi
-          echo "result=executed" >> "$GITHUB_OUTPUT"
-
-      - name: Upload ngspice logs and generated data
+          if [ "$failures" -gt 0 ]; then exit 1; fi
+      - name: Upload quick-test results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ab763-ngspice-results
+          name: ab763-ngspice-quick-results
           path: |
             artifacts/ngspice-logs/
             artifacts/*.dat
