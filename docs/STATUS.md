@@ -1507,3 +1507,16 @@ The downstream network is therefore still not behaving as an independent one-por
 - Removing V1B alone shifts shared KA by −696.4 mV and V2B plate by −42.994 V; V1B baseline current is 1.324642 mA. The Normal channel cannot be deleted without preserving V1B's shared cathode/plate loading.
 - Removing V1B changes total MIX impedance by +0.81 to +0.99 dB at 100 Hz–10 kHz. Retain the MIX coupling/220 kΩ branch or provide an equivalent.
 - Next minimum test: DC-current-only equivalents at PN1→KN1 and PN2→KA; compare operating point and MIX impedance. Canonical R0.7 circuits remain unchanged.
+
+
+---
+
+## 2026-12-03 — M-029 NORMAL DC-current-equivalent result
+
+**Report:** [AB763_R0.7_NORMAL_DC_EQUIVALENT_M-029_R0.1.md](../reports/AB763_R0.7_NORMAL_DC_EQUIVALENT_M-029_R0.1.md)  
+**Workflow:** [47116778788 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47116778788)
+
+- V1A/V1B DC current sinks (1.384643 mA and 1.324642 mA) preserve A/B/C/D, KA, PV2, PN1, PN2 and KN1 to within 1 µV maximum.
+- DC-only sinks do not preserve AC loading at MIX: +0.814 dB at 100 Hz, +0.814 dB at 1 kHz, +0.985 dB at 10 kHz; phase delta <=0.016° at those points.
+- Existing Koren 12AX7 model derivatives at the recorded OP give rp≈56.96 kΩ (V1A) and 58.19 kΩ (V1B). Next minimal test: AC-only DC-blocked plate-to-cathode resistors at those values in parallel with the current sinks.
+- No canonical circuit/model changed; final Normal equivalent remains OPEN.
