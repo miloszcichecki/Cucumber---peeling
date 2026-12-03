@@ -85,3 +85,14 @@ Resume from this checkpoint without restarting the completed full R0.6 run, Midd
 - Do not claim complete-reference AC frequency-response acceptance yet. The measured gain rises strongly between 1 kHz and 10 kHz in both channels; investigate output transformer/speaker surrogate behaviour and missing high-frequency parasitics.
 - Static LDR state does not model tremolo-rate modulation; DC-equivalent HT/bias sources do not model supply ripple. Canonical R0.6 transient decks remain unchanged.
 - **Exact next task:** investigate the 1–10 kHz gain rise using existing AC evidence and the existing OT/speaker network. Do not change canonical R0.6 components/topology until the cause is isolated and documented.
+
+
+## AC response / speaker-load continuation — 2026-12-03
+
+- Full connected static-rail AC sweeps are exported (121 points, 10 Hz–100 kHz) for NORMAL and VIBRATO with the two-speaker proxy and with a diagnostic 4 Ω resistor control.
+- The 4 Ω control reduces the 1–10 kHz rise by 5.249 dB in both channels, quantifying the contribution of the C12N proxy's voice-coil inductance.
+- Two-speaker proxy impedance: 3.948 Ω at 1 kHz; 28.407 Ω at 10 kHz. Broad system peaks are 7.356 kHz NORMAL / 7.943 kHz VIBRATO with the speaker proxy; the 4 Ω control peaks at 5.843 / 7.356 kHz.
+- R0.6 tone-stack controls are fixed at Treble ~80%, Bass ~50%, Middle ~50%; factory C-FD potentiometer values are 250 kΩ Bass, 10 kΩ Middle, 250 kΩ Treble. This setting contributes to the response and is not a factory-mandated knob position.
+- Detailed evidence: [AB763_FULL_CONNECTED_STATIC_RAIL_AC_DIAGNOSTIC_R0.1.md](../sources/AB763_FULL_CONNECTED_STATIC_RAIL_AC_DIAGNOSTIC_R0.1.md) and [AB763_FULL_CONNECTED_AC_SPEAKER_LOAD_SENSITIVITY_R0.1.md](../sources/AB763_FULL_CONNECTED_AC_SPEAKER_LOAD_SENSITIVITY_R0.1.md).
+- No canonical circuit changes were made. The 4 Ω deck is a diagnostic control only.
+- **Exact next task:** compare the remaining 4 Ω response with the factory AB763 tone-stack transfer and the OT model boundaries, then assess control-position and speaker-load corners. Preserve canonical R0.6 until a factory-reference discrepancy is demonstrated.
