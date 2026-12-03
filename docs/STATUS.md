@@ -1,3 +1,14 @@
+## 2026-12-03 — C4 V1M independent ±1% corners reject the V1L fixed-resistor candidate
+
+**Report:** [AB763_V2B_C4_V1M_TOLERANCE_CORNER_RESULTS_R0.1.md](../reports/AB763_V2B_C4_V1M_TOLERANCE_CORNER_RESULTS_R0.1.md)
+
+- V1M CI [47172083288 — FAILURE at strict every-corner gate](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47172083288), artifact [15759437487](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47172083288/artifacts/15759437487). All 192 simulations completed and were parsed.
+- Only 8/192 independent ±1% resistor/temperature corners passed: 4/64 at 0 C, 0/64 at 27 C, 4/64 at 50 C. Current error spans -2.93% to +3.03%; several corners drive either Q_NLOAD or Q_PLOAD close to saturation and collapse ZKA.
+- V1L remains a nominal 0/27/50 C PASS only. The fixed-resistor candidate is NOT production robust.
+- **Next:** V1N evaluates a serviceable THT trim element and a fixed 27 C calibration procedure, then checks the unchanged setting at 0/50 C across resistor corners. No per-temperature retuning; no production BOM or connected V2B PASS.
+
+---
+
 ## 2026-12-03 — C4 V1L PNP temperature tracking: nominal all-temperature gate PASS
 
 **Report:** [AB763_V2B_C4_V1L_PNP_TEMPERATURE_TRACKING_RESULTS_R0.1.md](../reports/AB763_V2B_C4_V1L_PNP_TEMPERATURE_TRACKING_RESULTS_R0.1.md)
