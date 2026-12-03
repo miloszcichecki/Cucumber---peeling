@@ -1478,3 +1478,18 @@ Conclusion: the B03 Z matrix and loaded-transfer formula are now independently v
 Run [47071491717 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47071491717), artifact [15702250610](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47071491717/artifacts/15702250610). The direct-H and ZL fixtures now have **exactly identical DC operating points** at all eight monitored nodes (A/B/C/D, KA, V3P, V4AP, V4BP; max difference 0 V). However, loaded-transfer residual remains 0.941193% max / 0.646492% RMS / 0.538672° max phase. **DC operating-point mismatch is ruled out as the cause.**
 
 The downstream network is therefore still not behaving as an independent one-port at the B03 boundary. M-027 will AC-clamp INT_TOP (the reverb mix output into the main signal path) in all four fixtures to test whether that second signal-path connection is the missing cross-boundary coupling.
+
+
+---
+
+## 2026-12-03 — measurement-minimization audit for discrete replacement
+
+**Audit:** [MEASUREMENT_MINIMIZATION_AUDIT_2026-12-03.md](MEASUREMENT_MINIMIZATION_AUDIT_2026-12-03.md)  
+**Audit baseline:** M-026 archive commit `4df0dcc400182b029ce0d4b17b07bcd746810960`
+
+- Reused completed full-connected R0.7/R0.8 transfer, terminal impedance, tone/speaker-proxy, electrode and tremolo evidence; no baseline reruns authorized.
+- M-027 INT_TOP AC clamp is deferred and NOT REQUIRED before the first discrete replacements. Revisit only at the reverb-removal interface gate if a multiport parameter is still missing.
+- 6L6GC G2 source validation and positive G1 conduction remain required before nonlinear output-stage equivalence, but are not blockers for preamp replacement.
+- Per-block impedance and clipping tests are deferred until the specific block is replaced; no upfront full matrix.
+- Broad Monte Carlo, repeated tube pin measurements, and repeated historical tests are NOT REQUIRED absent a design-changing uncertainty.
+- The full-connected AC-linearization label remains OPEN; this audit does not promote it to PASS.
