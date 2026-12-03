@@ -49,7 +49,7 @@ jobs:
               log=(root/"logs"/(stem+".log")).read_text(errors="replace").lower()
               for f in (100,1000,10000):
                   for suffix in ("mag","phase"):
-                      key=f"{prefix}_{suffix}_{f}hz" if f!=1000 else f"{prefix}_{suffix}_1khz"
+                      label={100:"100hz",1000:"1khz",10000:"10khz"}[f]\n                      key=f"{prefix}_{suffix}_{label}"
                       line=next((x for x in log.splitlines() if x.strip().startswith(key+" ")),None)
                       if line is None or "=" not in line: raise SystemExit(f"Missing {key} in {stem}")
                       value=float(line.split("=",1)[1].strip().split()[0])
