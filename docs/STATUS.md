@@ -890,3 +890,18 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - Frequency-response shape remains **OPEN**: the measured gain rises strongly from 1 kHz to 10 kHz. Investigate the output transformer/speaker surrogate and omitted high-frequency parasitics before accepting the response.
 - Static LDR state does not represent time-varying tremolo; supply ripple and dynamic tremolo remain outside this AC fixture.
 - All three tube-model families have separately passed AC-vs-DC finite-difference gm consistency checks at measured bias conditions. The next task is to explain the 1–10 kHz rise without altering canonical R0.6 until its cause is isolated.
+
+
+## 2026-12-03 — speaker-load sensitivity of full connected AC response R0.1
+
+**Evidence:** [AB763_FULL_CONNECTED_AC_SPEAKER_LOAD_SENSITIVITY_R0.1.md](../sources/AB763_FULL_CONNECTED_AC_SPEAKER_LOAD_SENSITIVITY_R0.1.md)  
+**Speaker-proxy sweep:** [47029833154 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47029833154)  
+**4 Ω control:** [47029844219 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47029844219)
+
+- Both original speaker-proxy and 4 Ω resistive-load full-system sweeps exported 121-point magnitude/phase data from 10 Hz to 100 kHz.
+- The two-speaker proxy impedance magnitude is 3.948 Ω at 1 kHz and 28.407 Ω at 10 kHz; this rise adds approximately 5.249 dB to the 1–10 kHz output-gain rise.
+- With the frequency-dependent speaker proxy, the 1–10 kHz rise is 11.696 dB NORMAL / 15.070 dB VIBRATO. With a constant 4 Ω load, it is 6.447 dB / 9.821 dB.
+- Broad response peaks occur around 5.8–7.9 kHz, followed by roll-off toward 100 kHz; this is not a narrow spike.
+- R0.6 tone controls are currently set to Treble ≈80%, Bass ≈50%, Middle ≈50%. These are modeled settings, not fixed factory response. C-FD control values are 250 kΩ Bass, 10 kΩ Middle, 250 kΩ Treble.
+- **Interpretation:** speaker inductance explains a substantial part of the high-frequency rise; the remaining rise with 4 Ω is associated with tone-stack voicing and amplifier/OT closed-loop transfer. No canonical component change is justified.
+- Next: compare the remaining 4 Ω response with the factory tone-stack transfer and OT model boundaries, then validate realistic control-position and speaker-load corners.
