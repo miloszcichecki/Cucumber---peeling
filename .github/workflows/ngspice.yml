@@ -14,11 +14,10 @@ on:
       - "tests/AB763_HT_RECTIFIER_STARTUP_R0.1_BASE.cir"
       - "tests/AB763_HT_RECTIFIER_STARTUP_R0.1_R18.cir"
       - "tests/AB763_HT_RECTIFIER_STARTUP_R0.1_TT0P2U.cir"
-      - "tests/AB763_NFB_TRANSIENT_STABILITY_R0.1.cir"
   workflow_dispatch:
 concurrency:
   group: ab763-ngspice-quick-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: read
 
@@ -50,7 +49,6 @@ jobs:
             "tests/AB763_HT_RECTIFIER_STARTUP_R0.1_BASE.cir"
             "tests/AB763_HT_RECTIFIER_STARTUP_R0.1_R18.cir"
             "tests/AB763_HT_RECTIFIER_STARTUP_R0.1_TT0P2U.cir"
-            "tests/AB763_NFB_TRANSIENT_STABILITY_R0.1.cir"
           )
           failures=0
           for deck in "${decks[@]}"; do

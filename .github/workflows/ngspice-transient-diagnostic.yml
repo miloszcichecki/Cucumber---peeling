@@ -1,0 +1,68 @@
+name: AB763 isolated output-stage transient stability diagnostics
+
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-transient-diagnostic.yml"
+      - "tests/AB763_NFB_TRANSIENT_*_R0.2.cir"
+  workflow_dispatch:
+
+concurrency:
+  group: ab763-transient-diagnostic-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  transient-diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Run isolated transient diagnostics
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p artifacts/ngspice-transient
+          decks=(
+            "tests/AB763_NFB_TRANSIENT_CLOSED_R0.2.cir"
+            "tests/AB763_NFB_TRANSIENT_OPEN_LOOP_R0.2.cir"
+            "tests/AB763_NFB_TRANSIENT_REVERSED_DOTS_R0.2.cir"
+            "tests/AB763_NFB_TRANSIENT_GRIDSTOPPER_10K_R0.2.cir"
+          )
+          failures=0
+          for deck in "${decks[@]}"; do
+            name=$(basename "$deck" .cir)
+            log="artifacts/ngspice-transient/$name.log"
+            echo "=== Running $deck ==="
+            set +e
+            timeout 8m ngspice -b "$deck" >"$log" 2>&1
+            rc=$?
+            set -e
+            if [ "$rc" -ne 0 ] || grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix|Timestep too small)' "$log"; then
+              echo "FAIL: $deck (ngspice rc=$rc)"
+              failures=$((failures + 1))
+            elif ! grep -Eiq 'out_rms[[:space:]]*=' "$log"; then
+              echo "FAIL: no valid output RMS measurement for $deck"
+              failures=$((failures + 1))
+            else
+              echo "PASS: transient completed and output RMS was measured: $deck"
+            fi
+          done
+          if [ "$failures" -gt 0 ]; then exit 1; fi
+      - name: Upload transient diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-output-transient-diagnostics
+          path: |
+            artifacts/ngspice-transient/
+            artifacts/*.dat
+          if-no-files-found: warn
