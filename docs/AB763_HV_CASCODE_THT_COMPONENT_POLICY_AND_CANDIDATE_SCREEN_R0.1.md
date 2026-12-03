@@ -107,3 +107,16 @@ UTC N5027 and onsemi KSC5027OTU are THT TO-220 candidates with 800 V VCEO and pu
 - The two-BUX87 stack is an architecture to test, not a proven circuit.
 - No SOA, thermal, startup, connected-load or AC matching gate has passed for the cascode.
 - No new BOM selection is authorized by this screening note.
+
+
+## 7. Priority update — DN2540 THT linear device screen (2026-12-03)
+
+The initial R0.1 screen prioritized 2SC4304 because it had an 800 V rating and a THT TO-220F package. A subsequent manufacturer-datasheet review identified Microchip DN2540N5-G (THT TO-220, 400 V depletion-mode vertical DMOS) as a better-matched **research candidate for linear operation**:
+
+- Microchip explicitly lists linear amplifiers and constant-current sources as applications and describes the vertical DMOS as free from thermally induced secondary breakdown.
+- Its published DC SOA plot covers the low-milliamp region relevant to the 1.3–1.4 mA load current, unlike the 2SC4304 graph whose lowest displayed current is 5 mA.
+- A single DN2540 cannot span the 409 V factory rail; investigate two DN2540 devices in series per load cell, with local source-referenced gate bias and verified voltage sharing.
+- The SOA and transfer plots are typical/statistical and not guaranteed. The 400 V rating is an absolute breakdown rating, not a design target. The TO-220 tab is electrically connected to drain.
+- No production selection is authorized. See docs/AB763_DN2540_THT_LINEAR_HV_CASCODE_CANDIDATE_R0.1.md.
+
+Accordingly, DN2540 is now the preferred **research path** for the linear-HV THT cascode. 2SC4304 remains an alternate only; its earlier priority is superseded. Both candidates remain unvalidated and outside the production BOM.
