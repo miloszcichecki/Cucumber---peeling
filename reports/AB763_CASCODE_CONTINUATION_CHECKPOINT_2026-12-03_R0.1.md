@@ -73,3 +73,12 @@ A better-matched THT linear candidate was identified after the 2SC4304 review:
 New design note: docs/AB763_DN2540_THT_LINEAR_HV_CASCODE_CANDIDATE_R0.1.md. The candidate screen was updated to make DN2540 the preferred research path and demote 2SC4304 to alternate status.
 
 Next action: design a two-DN2540 source-referenced gate-bias/equalization fixture and derive bounded gate-bias/current corners from the manufacturer transfer curves before writing a production netlist.
+
+
+## Follow-on study — two-device DN2540 local bias and sharing
+
+Added `docs/AB763_DN2540_TWO_DEVICE_LOCAL_BIAS_EQUALIZATION_STUDY_R0.1.md`.
+
+The note records a source-referenced self-bias concept (`VGS ≈ -ID × RS`), exploratory RS sweep points, the need to bound DN2540 behavior at 1.3–1.4 mA, and separate static/dynamic voltage-sharing gates. No resistor value, equalization network, SPICE model, safety margin, or production topology is approved.
+
+Next action: derive a bounded low-current DN2540 model from the official transfer and DC-SOA plots, then build a separate two-device fixture. Do not integrate into connected Normal/Vibrato until DC, startup/shutdown/fault, SOA/thermal, and AC gates pass.
