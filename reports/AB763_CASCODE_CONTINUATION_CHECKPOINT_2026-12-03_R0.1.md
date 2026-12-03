@@ -135,3 +135,23 @@ Next action:
 5. Keep all physical HV tests within a qualified enclosed/interlocked laboratory fixture.
 
 No physical measurement, vendor support request, production selection, or connected amplifier integration has been performed or authorized.
+
+
+## 2026-12-03 architecture correction — one cascode device may be sufficient
+
+A topology review caught a material error in the earlier two-device stack assumption: the high-voltage cascode device is **not connected directly across the 409.014 V supply rail**. The original 100 kΩ plate-feed resistor remains between the 409 V rail and the factory plate node (PN1 ≈270.55 V, PN2 ≈276.55 V). The cascode device sits between that plate node and the low-voltage 2N5088 collector.
+
+The earlier 2SC4304 common-base arithmetic already placed the lower cascode node around 14–15 V and estimated one device's VCE around 256–262 V. Using 14.3 V as a provisional lower node:
+- PN1: about 256.25 V at 1.384643 mA, about 0.355 W.
+- PN2: about 262.25 V at 1.324642 mA, about 0.347 W.
+
+This supersedes the earlier statements that two DN2540 devices or two LND150 devices are the minimum stack solely because the rail is 409 V. One device per cell may be sufficient at the nominal operating point, subject to transient, SOA, bias, thermal and startup validation.
+
+Updated priority:
+1. **Single LND150N3-G TO-92 per cell** — preferred next candidate. Its 500 V minimum breakdown rating, high-voltage low-mA typical curves, and Microchip AN-D10 current-source reference are promising. At ~0.35 W the thermal estimate is much more comfortable than the previously assumed ~0.55 W.
+2. **Single DN2540N5-G TO-220 per cell** — competing candidate. Its 400 V rating is above the estimated 256–262 V cascode drop, but low-current transfer data remains unresolved.
+3. **2SC4304 / MPSA42** — remain low priority because their manufacturer SOA/model evidence does not establish linear operation at 1.3–1.4 mA.
+
+The two-device stack studies remain useful for contingency analysis, but are no longer the default. Do not add a second device unless transient or operating-point evidence demonstrates the need. Preserve the 100 kΩ factory plate-feed resistor and verify the actual cascode incremental impedance so the original load behavior is not replaced by an ideal current source.
+
+The next test is a single-LND150 and single-DN2540 matched cascode-cell comparison using the exact factory operating points, existing physical 2N5088 model, and a clearly labelled provisional high-voltage device model. Then evaluate DC SOA/thermal, startup/shutdown/faults, and only afterwards 20 Hz–20 kHz impedance and gain/phase. No connected integration or physical HV testing is authorized by this correction.
