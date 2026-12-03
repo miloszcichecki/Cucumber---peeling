@@ -20,7 +20,7 @@ def once(s,old,new,label):
 def measurements(kind,node,source):
     z=f"Z_{kind}"
     lines=[
-        f"let {z} = v({node})/i({source})",
+        f"let {z} = v({node})",  # 1 A normalized current source: V/I = V/1 A
         f"let {z}_REAL = real({z})",
         f"let {z}_IMAG = imag({z})",
         f"let {z}_MAG = mag({z})",
