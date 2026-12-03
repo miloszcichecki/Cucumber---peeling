@@ -82,3 +82,10 @@ Added `docs/AB763_DN2540_TWO_DEVICE_LOCAL_BIAS_EQUALIZATION_STUDY_R0.1.md`.
 The note records a source-referenced self-bias concept (`VGS ≈ -ID × RS`), exploratory RS sweep points, the need to bound DN2540 behavior at 1.3–1.4 mA, and separate static/dynamic voltage-sharing gates. No resistor value, equalization network, SPICE model, safety margin, or production topology is approved.
 
 Next action: derive a bounded low-current DN2540 model from the official transfer and DC-SOA plots, then build a separate two-device fixture. Do not integrate into connected Normal/Vibrato until DC, startup/shutdown/fault, SOA/thermal, and AC gates pass.
+
+
+## Critical evidence gap — DN2540 low-current transfer
+
+After inspecting the official datasheet Figure 2-8 (page 5), the typical transfer plot is too coarse at 1.3–1.4 mA to establish useful production corners. The specified VGS(OFF) range is measured at 10 µA and cannot be substituted for an ID/VGS limit at the required operating current.
+
+The two-device bias/equalization study now records this as a blocking evidence gap. Do not fit a narrow or falsely precise model from the plot. Next gate is written Microchip clarification and/or multi-sample physical characterization at the intended current, VDS and temperature, followed by a bounded provisional SPICE model and separate fixture.
