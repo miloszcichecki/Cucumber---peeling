@@ -1022,7 +1022,7 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 **Protocol:** [AB763_R0.7_VIBRATO_TONE_STACK_TWO_PORT_R0.1.md](AB763_R0.7_VIBRATO_TONE_STACK_TWO_PORT_R0.1.md)  
 **Generator:** [generate_r0_7_tone_v_two_port.py](../scripts/generate_r0_7_tone_v_two_port.py)  
 **Workflow:** [ngspice-r0.7-tone-v-two-port.yml](../.github/workflows/ngspice-r0.7-tone-v-two-port.yml)  
-**Current corrected measurement run:** [47047652106 — QUEUED/RUNNING](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47047652106)
+**Completed measurement run:** [47047652106 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47047652106)
 
 - First per-block paired port test targets the VIBRATO tone stack, with input port PV1 and output port GV2.
 - ZIN fixture disconnects V2A from the input port, injects a normalized 1 A AC current at PV1, and retains V2B plus its grid-leak as the downstream termination.
@@ -1033,7 +1033,7 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - **Paired Zin/Zout result:** [AB763_R0.7_VIBRATO_TONE_STACK_TWO_PORT_RESULTS_R0.1.md](AB763_R0.7_VIBRATO_TONE_STACK_TWO_PORT_RESULTS_R0.1.md); run [47047652106 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47047652106), artifact [15691370949](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47047652106/artifacts/15691370949). Both 361-point sweeps passed. |Zin| = 120.798/96.650/73.481 kΩ and |Zout| = 90.426/90.020/71.059 kΩ at 100 Hz/1 kHz/10 kHz.
 - Added a third full-connected H(f) fixture at the actual block ports PV1→GV2; run [47047875021 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47047875021). This avoids using the Treble-pot wiper as a substitute for the V2B grid boundary.
 - Loaded H(f) result and complex ratio to the existing PV1→VTRW matrix are documented in the results report. At 100 Hz/1 kHz/10 kHz, |H(PV1→GV2)| = 0.0116434/0.00388037/0.0402560 V/V; the downstream Volume/Bright contribution relative to VTRW is 0.09196/0.10997/0.39704 V/V. The three-fixture dataset is complete for this first boundary pair; reverse transfer is not claimed. The first H-fixture attempt exposed an escaped-newline error in the generated netlist; the generator was corrected and authoritative run 47047875021 passed. Earlier failed runs remain diagnostic only.
-- These are model/fixture measurements only. No PASS is recorded until run 47047652106 completes and the raw data are inspected.
+- These are model/fixture measurements only; the raw datasets were inspected and archived. Bright ON/OFF comparison is recorded below.
 - Canonical R0.7 decks and all previously completed measurement artifacts remain unchanged.
 - **Next:** inspect the paired ZIN/ZOUT raw data and cross-check the loaded two-port against the existing full-connected H(f) matrix; then move to V1B/Vibrato-mix and PI/output interfaces. Keep exact 7025 validation, positive G1 conduction and full-connected tube AC-linearization acceptance OPEN.
 
@@ -1043,7 +1043,7 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 **Protocol:** [AB763_R0.7_VIBRATO_V2B_TWO_PORT_R0.1.md](AB763_R0.7_VIBRATO_V2B_TWO_PORT_R0.1.md)  
 **Generator:** [generate_r0_7_v2b_two_port.py](../scripts/generate_r0_7_v2b_two_port.py)  
 **Workflow:** [ngspice-r0.7-v2b-two-port.yml](../.github/workflows/ngspice-r0.7-v2b-two-port.yml)  
-**Run:** [47048038686 — QUEUED](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47048038686)
+**Run:** [47048038686 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47048038686)
 
 - Next adjacent block uses GV2 as V2B input and PV2 as V2B plate output.
 - Three fixtures are prepared: V2B Zin with the downstream dry/reverb loading retained; V2B Zout with the upstream tone-stack source terminated and downstream dry coupling removed; loaded H(f)=V(PV2)/V(GV2) with the full connected VIBRATO fixture.
@@ -1067,8 +1067,7 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - The R0.7 AC fixture's Bright ON contact is the 0.1 Ω path from VBRIGHT to VVOLW. Bright OFF is represented by changing only that contact to 1 GΩ; the 120 pF capacitor stays in circuit and all other controls, models, bias points and source/load terminations remain identical.
 - The generator now emits six decks: Zin, Zout and loaded H for Bright ON, plus the same three for Bright OFF.
 - Protocol updated: [AB763_R0.7_VIBRATO_TONE_STACK_TWO_PORT_R0.1.md](AB763_R0.7_VIBRATO_TONE_STACK_TWO_PORT_R0.1.md).
-- **Authoritative six-deck run:** [47048523995 — QUEUED/RUNNING](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47048523995). An earlier run [47048508565](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47048508565) began before the validator was expanded to require all six decks; do not use it as the final ON/OFF acceptance.
-- Do not call Bright OFF accepted until all six raw datasets pass and ON/OFF differences are compared at identical frequency points.
+- **Authoritative six-deck run:** [47048523995 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47048523995), artifact [15692306408](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47048523995/artifacts/15692306408). All six raw datasets passed and the ON/OFF differences were compared at identical frequency points.
 
 
 ### Bright comparison result — PASS
