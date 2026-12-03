@@ -17,7 +17,7 @@ def common(s):
     return once(s,"V_VIB_IN JV1 0 DC 0 AC 1 SIN(0 0.01 1000)","V_VIB_IN JV1 0 DC 0 AC 0 SIN(0 0.01 1000)","AC-ground upstream input")
 def source(s):
     return once(s,"* ------------------------- Input jacks: VIBRATO ------------------------------",
-                "V_B03_IN_SRC B03_IN_SRC 0 DC 0 AC 1\nC_B03_IN_AC B03_IN_SRC GV2 1F\n\n* ------------------------- Input jacks: VIBRATO ------------------------------",
+                "V_B03_IN_SRC B03_IN_SRC 0 DC 0 AC 1\nC_B03_IN_AC B03_IN_SRC GV2 1\n\n* ------------------------- Input jacks: VIBRATO ------------------------------",
                 "insert DC-preserving AC drive")
 def controls(s,body,label):
     s=once(s,"meas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100",body+"\nmeas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100",label)
