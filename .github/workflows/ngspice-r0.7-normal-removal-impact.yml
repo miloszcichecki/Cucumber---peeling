@@ -68,12 +68,12 @@ jobs:
               s=(root/"logs"/(name+".log")).read_text(errors="replace").lower()
               out={}
               for key in ("a","b","c","d","ka","pv2","pn1","pn2"):
-                  m=re.search(rf"(?m)^\\s*v\\({key}\\)\\s*=\\s*([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?)",s)
+                  m=re.search(rf"(?m)^\s*v\({key}\)\s*=\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)",s)
                   if not m:
                       raise SystemExit(f"{name}: missing operating-point v({key})")
                   out["v_"+key]=float(m.group(1))
               for key in ("i_v1a_dc","i_v1b_dc","i_ka_res","mixz_100hz","mixz_1khz","mixz_10khz"):
-                  m=re.search(rf"(?m)^\\s*{key}\\s*=\\s*([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?)",s)
+                  m=re.search(rf"(?m)^\s*{key}\s*=\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)",s)
                   if not m:
                       raise SystemExit(f"{name}: missing {key}")
                   out[key]=float(m.group(1))
@@ -100,9 +100,9 @@ jobs:
           for name,item in summary["fixtures"].items():
               op=item["operating_point"]
               item["delta_vs_baseline"]={k:op[k]-base[k] for k in ("v_d","v_ka","v_pv2","mixz_100hz","mixz_1khz","mixz_10khz")}
-          (root/"summary.json").write_text(json.dumps(summary,indent=2)+"\\n")
+          (root/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
           print(json.dumps(summary,indent=2))
-          print("\\nPASS: all four diagnostic decks executed and 151-point MIX impedance sweeps were retained.")
+          print("\nPASS: all four diagnostic decks executed and 151-point MIX impedance sweeps were retained.")
           print("NOTE: this is an impact diagnostic, not acceptance of an equivalent-load design.")
           PY
       - name: Upload decks, logs, raw AC data and summary
