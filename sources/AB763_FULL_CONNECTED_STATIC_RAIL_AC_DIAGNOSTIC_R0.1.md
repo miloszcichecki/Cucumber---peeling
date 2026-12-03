@@ -9,7 +9,7 @@
 **Workflow:** [ngspice-full-static-ac.yml](../.github/workflows/ngspice-full-static-ac.yml)  
 **Run:** [47029292801 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47029292801)  
 **ngspice:** 45.2  
-**Raw log artifact:** [15682917796](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47029292801/artifacts/15682917796)
+**Raw log artifact:** [15683820107](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47029292801/artifacts/15682917796)
 
 ## Purpose and scope
 
