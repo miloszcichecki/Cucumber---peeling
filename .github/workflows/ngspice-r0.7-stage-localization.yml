@@ -5,8 +5,8 @@ on:
     paths:
       - ".github/workflows/ngspice-r0.7-stage-localization.yml"
       - "scripts/generate_r0_7_insitu_stage_localization.py"
-      - "tests/AB763_FULL_R0.7_NORMAL_AC_DIAG_R0.1.cir"
-      - "tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.1.cir"
+      - "tests/AB763_FULL_R0.7_NORMAL_AC_DIAG_R0.2.cir"
+      - "tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.cir"
       - "models/12ax7.inc"
       - "models/12at7.inc"
       - "models/6l6gc.inc"
