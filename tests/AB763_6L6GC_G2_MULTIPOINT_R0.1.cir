@@ -1,0 +1,40 @@
+* RCA 6L6-GC DATA 1 independent multi-point current check R0.1
+* Points: Va / Vg2 / Vg1; currents are taken from the published fixed-bias table.
+* RCA DATA 1, 8-60:
+* P1 200V / 200V / -11.5V -> Ia 52mA, Ig2 3.5mA
+* P2 250V / 250V / -14.0V -> Ia 72mA, Ig2 5.0mA (existing fitted anchor)
+* P3 300V / 200V / -12.5V -> Ia 48mA, Ig2 2.5mA
+* P4 350V / 250V / -18.0V -> Ia 54mA, Ig2 2.5mA
+.include "models/6l6gc.inc"
+VP1 P1 0 DC 200
+VG21 G21 0 DC 200
+VG11 G11 0 DC -11.5
+X1 P1 G21 G11 0 6L6GC
+VP2 P2 0 DC 250
+VG22 G22 0 DC 250
+VG12 G12 0 DC -14
+X2 P2 G22 G12 0 6L6GC
+VP3 P3 0 DC 300
+VG23 G23 0 DC 200
+VG13 G13 0 DC -12.5
+X3 P3 G23 G13 0 6L6GC
+VP4 P4 0 DC 350
+VG24 G24 0 DC 250
+VG14 G14 0 DC -18
+X4 P4 G24 G14 0 6L6GC
+.control
+set noaskquit
+set numdgt=10
+op
+let ip1_ma = -i(VP1)*1000
+let ig21_ma = -i(VG21)*1000
+let ip2_ma = -i(VP2)*1000
+let ig22_ma = -i(VG22)*1000
+let ip3_ma = -i(VP3)*1000
+let ig23_ma = -i(VG23)*1000
+let ip4_ma = -i(VP4)*1000
+let ig24_ma = -i(VG24)*1000
+print ip1_ma ig21_ma ip2_ma ig22_ma ip3_ma ig23_ma ip4_ma ig24_ma
+quit
+.endc
+.end
