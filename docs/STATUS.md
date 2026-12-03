@@ -1,3 +1,14 @@
+## 2026-12-03 — Candidate-E Wilson sink coarse screen rejected; paired screen running
+
+**Coarse screen:** [47194381551 — FAILURE](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47194381551), artifact [15770151577](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47194381551/artifacts/15770151577).  
+**Paired follow-up:** [47194652571](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47194652571) — in progress.
+
+- The 12-point Wilson NPN sink reference-resistor screen (7.8–8.9 kΩ) had 0/12 points passing.
+- Low reference resistance saturates the Wilson output transistor; higher resistance restores its headroom but saturates the PNP source and collapses ZKA. No simultaneous compliance overlap was found.
+- The paired follow-up varies R_NW_SET=8.000–8.200 kΩ and the existing PN1 pull-up=750 kΩ–1.50 MΩ, with the same model hashes and unchanged electrical gates. Do not claim a candidate-E pass until its artifact is inspected.
+
+---
+
 ## 2026-12-03 — Candidate-D mirror-set tolerance rejected; Wilson candidate E opened
 
 **Candidate-D critical corners:** [47193981377 — FAILURE](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47193981377), artifact [15768714585](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47193981377/artifacts/15768714585).
