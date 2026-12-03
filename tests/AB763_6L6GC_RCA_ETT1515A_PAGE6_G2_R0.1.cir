@@ -1,4 +1,4 @@
-* RCA ET-T1515A page 6 average screen-characteristics comparison fixture R0.1
+* GE ET-T1515A page 6 average screen-characteristics comparison fixture R0.1
 * Fixed Ec1=0 V; sweep Va=100..600 V and Ec2=50..400 V.
 * Diagnostic only: canonical Koren model remains unchanged.
 .include "models/6l6gc.inc"
