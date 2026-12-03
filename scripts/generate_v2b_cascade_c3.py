@@ -43,14 +43,14 @@ def main():
     end = zout.index(".control", start)
     # Remove the downstream load block first, then place the AC test source at PV2.
     # Replacing C_VIB_DRY before slicing would accidentally delete the test source.
-    zout = zout[:start] + "V_OUT_TEST PV2 0 DC 0 AC 1\n\n" + zout[end:]
+    zout = zout[:start] + "I_OUT_TEST PV2 0 DC 0 AC 1m\n\n" + zout[end:]
     cstart = zout.index(".control")
     cend = zout.index(".endc", cstart) + len(".endc")
     control = """.control
 set noaskquit
 op
 ac dec 100 10 100k
-let zout_vec = -1/i(V_OUT_TEST)
+let zout_vec = -v(PV2)/1m
 let zout_mag = mag(zout_vec)
 let zout_phase = ph(zout_vec)
 meas ac ZOUT_100 FIND zout_mag AT=100
@@ -59,7 +59,7 @@ meas ac ZOUT_1K_PHASE FIND zout_phase AT=1k
 meas ac ZOUT_100_PHASE FIND zout_phase AT=100
 meas ac ZOUT_10K_PHASE FIND zout_phase AT=10k
 meas ac ZOUT_10K FIND zout_mag AT=10k
-print v(PV2) i(V_OUT_TEST)
+print v(PV2) i(I_OUT_TEST)
 quit
 .endc"""
     zout = zout[:cstart] + control + zout[cend:]
@@ -67,15 +67,15 @@ quit
     ka = base
     start = ka.index("* V2B input boundary")
     end = ka.index(".control", start)
-    ka = ka[:start] + "V_KA_BIAS KA 0 DC 2.1726 AC 0\nV_KA_TEST PN1 KA DC 0 AC 1\n\n" + ka[end:]
+    ka = ka[:start] + "V_KA_BIAS KA 0 DC 2.1726 AC 0\nI_KA_TEST PN1 KA DC 0 AC 1m\n\n" + ka[end:]
     cstart = ka.index(".control")
     cend = ka.index(".endc", cstart) + len(".endc")
-    ka_control = """ .control
+    ka_control = """.control
 set noaskquit
 op
 print v(KA) v(PN1) v(NLOAD_BASE) v(NLOAD_E) @Q_PLOAD[ic] @Q_NLOAD[ic]
 ac dec 100 10 100k
-let zka_vec = -1/i(V_KA_TEST)
+let zka_vec = (v(PN1)-v(KA))/1m
 let zka_mag = mag(zka_vec)
 let zka_phase = ph(zka_vec)
 meas ac ZKA_100 FIND zka_mag AT=100
