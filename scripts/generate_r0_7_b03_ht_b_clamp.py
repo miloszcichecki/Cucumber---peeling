@@ -45,7 +45,7 @@ def zdeck(ex):
     s=once(s,"* ------------------------- Input jacks: VIBRATO ------------------------------",
            f"I_PORT1 0 GV2 DC 0 AC {a}\nI_PORT2 0 PV2 DC 0 AC {b}\n\n* ------------------------- Input jacks: VIBRATO ------------------------------",
            "insert port current sources")
-    name=f"B03_Z_EX{ex}_DCLAMP"
+    name=f"B03_Z_EX{ex}_BCLAMP"
     if ex==1: body=output(name,[("Z11","v(GV2)/1e-9"),("Z21","v(PV2)/1e-9")])
     else: body=output(name,[("Z12","v(GV2)/1e-9"),("Z22","v(PV2)/1e-9")])
     return controls(s,body,name)
@@ -56,7 +56,7 @@ def hloaded():
     s=once(s,"* ------------------------- Input jacks: VIBRATO ------------------------------",
            "V_B03_IN GV2 0 DC 0 AC 1\n\n* ------------------------- Input jacks: VIBRATO ------------------------------",
            "insert direct B03 source")
-    return controls(s,output("B03_H_LOADED_DCLAMP",[("H","v(PV2)/v(GV2)")]),"direct loaded H")
+    return controls(s,output("B03_H_LOADED_BCLAMP",[("H","v(PV2)/v(GV2)")]),"direct loaded H")
 
 def zload():
     s=common(BASE)
@@ -64,13 +64,13 @@ def zload():
     s=once(s,"R_V2B_PLATE D PV2 100k\nX_V2B PV2 GV2 KA 12AX7\nR_V2B_GRID GV2 0 1meg",
            "R_LOAD_DCREF PV2 0 1T\nI_LOAD 0 PV2 DC 0 AC 1n",
            "remove V2B and inject downstream load current")
-    return controls(s,output("B03_ZL_DCLAMP",[("ZL","v(PV2)/1e-9")]),"downstream ZL")
+    return controls(s,output("B03_ZL_BCLAMP",[("ZL","v(PV2)/1e-9")]),"downstream ZL")
 
 decks={
- "AB763_R0.7_B03_Z_EX1_DCLAMP_M023_R0.1.cir":zdeck(1),
- "AB763_R0.7_B03_Z_EX2_DCLAMP_M023_R0.1.cir":zdeck(2),
- "AB763_R0.7_B03_H_LOADED_DCLAMP_M023_R0.1.cir":hloaded(),
- "AB763_R0.7_B03_ZL_DCLAMP_M023_R0.1.cir":zload(),
+ "AB763_R0.7_B03_Z_EX1_BCLAMP_M023_R0.1.cir":zdeck(1),
+ "AB763_R0.7_B03_Z_EX2_BCLAMP_M023_R0.1.cir":zdeck(2),
+ "AB763_R0.7_B03_H_LOADED_BCLAMP_M023_R0.1.cir":hloaded(),
+ "AB763_R0.7_B03_ZL_BCLAMP_M023_R0.1.cir":zload(),
 }
 for name,content in decks.items(): (OUT/name).write_text(content)
 print(f"Generated {len(decks)} B03 ht-b-clamp AC-clamp fixtures; 1 F bypass preserves DC operating point.")
