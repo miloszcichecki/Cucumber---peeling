@@ -1334,3 +1334,11 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - M-017 D-only AC clamp did not change the original loaded residual; do not infer node D is the cause.
 - M-018 replaces the downstream dry/reverb network with a known 1 MΩ resistor in both direct-H and independent-ZL fixtures, while retaining the B03 Z extraction. This validates the ABCD/load reconstruction independently of reverb network cross-coupling.
 - **M-018 OPEN pending CI result and artifact review.**
+
+
+## 2026-12-03 — M-019 independent reverse-port Z12/Z22 validation
+
+- Protocol: [AB763_R0.7_VIBRATO_B03_REVERSE_PORT_M-019_R0.1.md](../reports/AB763_R0.7_VIBRATO_B03_REVERSE_PORT_M-019_R0.1.md).
+- M-018 known 1 MΩ load result: measured ZL agrees with 1 MΩ to 0.0001%, but the Z-cascade transfer differs from direct H by 1.90143% max / 0.14545° (worst near 19.95 kHz). The issue is not unique to the reverb load.
+- M-019 directly validates the EX2 column Z12/Z22 by reverse-driving PV2 with a 1 V AC voltage source and measuring the delivered source current. This closes the missing independent check of the second Z-matrix column.
+- **M-019 OPEN pending CI result and artifact review.**
