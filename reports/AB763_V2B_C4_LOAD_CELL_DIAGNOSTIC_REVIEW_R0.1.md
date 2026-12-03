@@ -24,6 +24,7 @@ The isolated fixture uses a DC source only to hold the already-measured KA bias 
 | C4 V1D | 7 | 0 PASS | Increasing PN1 pull-up from 1.0 MOhm to 1.3 MOhm raised Z only to 55.520 kOhm |
 | C4 V1E | 7 | 3 PASS | AC shunt R_RP around 65 kOhm reached the 58.194 kOhm target while leaving DC bias unchanged |
 | C4 V1F | 3 | 3 PASS | Nearby bias pair improved current error while retaining VCE headroom and the 1 kHz impedance match |
+| C4 V1F | 3 | 3 PASS | Nearby bias pair improved current error while retaining VCE headroom and the 1 kHz impedance match |
 
 ### V1E measured result
 
