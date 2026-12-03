@@ -1493,3 +1493,17 @@ The downstream network is therefore still not behaving as an independent one-por
 - Per-block impedance and clipping tests are deferred until the specific block is replaced; no upfront full matrix.
 - Broad Monte Carlo, repeated tube pin measurements, and repeated historical tests are NOT REQUIRED absent a design-changing uncertainty.
 - The full-connected AC-linearization label remains OPEN; this audit does not promote it to PASS.
+
+
+---
+
+## 2026-12-03 — M-028 NORMAL-channel removal impact
+
+**Report:** [AB763_R0.7_NORMAL_REMOVAL_IMPACT_M-028_R0.1.md](../reports/AB763_R0.7_NORMAL_REMOVAL_IMPACT_M-028_R0.1.md)  
+**Workflow:** [47116231766 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47116231766), artifact [15726451846](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47116231766/artifacts/15726451846)
+
+- Diagnostic-only four-fixture comparison: baseline, V1A removed, V1B removed, both removed; 151-point MIX impedance sweep per case.
+- Removing V1A alone raises HT node D by 7.290 V and Vibrato V2B plate by 5.014 V; V1A baseline current is 1.384643 mA.
+- Removing V1B alone shifts shared KA by −696.4 mV and V2B plate by −42.994 V; V1B baseline current is 1.324642 mA. The Normal channel cannot be deleted without preserving V1B's shared cathode/plate loading.
+- Removing V1B changes total MIX impedance by +0.81 to +0.99 dB at 100 Hz–10 kHz. Retain the MIX coupling/220 kΩ branch or provide an equivalent.
+- Next minimum test: DC-current-only equivalents at PN1→KN1 and PN2→KA; compare operating point and MIX impedance. Canonical R0.7 circuits remain unchanged.
