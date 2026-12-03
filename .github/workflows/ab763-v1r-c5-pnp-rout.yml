@@ -26,6 +26,8 @@ jobs:
           curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5088.LIB" -o models/2N5088.LIB
           curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5087.LIB" -o models/2N5087.LIB
           sha256sum models/2N5088.LIB models/2N5087.LIB > artifacts/models.sha256
+      - name: Identify corrected load-current fixture
+        run: echo "Using measured Q_NCAS DC load currents from C5 compliance evidence"
       - name: Validate diagnostic generator syntax
         run: python3 -m py_compile scripts/generate_v1r_c5_pnp_rout.py
       - name: Generate isolated PNP Rout decks
