@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Generate V1P independent +/-1% corners for the refined V1O nominal candidate."""
+# Revision trigger: launch the first V1P refined tolerance-corner CI matrix.
 from itertools import product
 from pathlib import Path
 import re
