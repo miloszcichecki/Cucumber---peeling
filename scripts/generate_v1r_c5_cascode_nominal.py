@@ -21,8 +21,8 @@ def main():
     npn = model_name(MODEL_DIR / "2N5088.LIB", "npn")
     pnp = model_name(MODEL_DIR / "2N5087.LIB", "pnp")
     prefix = base[:base.index("* V2B input boundary")]
-    prefix = prefix.replace("__NPN_MODEL__", npn).replace("__PNP_MODEL__", pnp)
-    # Match the C4 selected-nominal test fixture exactly before adding the cascode.
+
+    # Reproduce the selected-nominal C4 test fixture exactly before changing topology.
     replacements = {
         "R_NLOAD_BTOP VP NLOAD_B 230k": "R_NLOAD_BTOP VP NLOAD_B 340k",
         "R_NLOAD_BBOT NLOAD_B 0 100k": "R_NLOAD_BBOT NLOAD_B NLOAD_BCOMP 100k",
@@ -35,30 +35,32 @@ def main():
         if old_line not in prefix:
             raise SystemExit(f"Missing expected C3 fixture line: {old_line}")
         prefix = prefix.replace(old_line, new_line)
+
     prefix = prefix.replace("__NPN_MODEL__", npn).replace("__PNP_MODEL__", pnp)
-    # Isolate the original NPN sink collector from PN1 and insert a common-base cascode.
-    prefix = prefix.replace(
-        "Q_NLOAD PN1 NLOAD_BASE NLOAD_E " + npn,
-        "Q_NLOAD NLOAD_C NLOAD_BASE NLOAD_E " + npn
-    )
-    if "Q_NLOAD NLOAD_C" not in prefix:
+
+    # Move the original NPN sink collector to an internal node and add a common-base cascode.
+    old_q = "Q_NLOAD PN1 NLOAD_BASE NLOAD_E " + npn
+    if old_q not in prefix:
         raise SystemExit("Could not locate original Q_NLOAD line; refusing to emit a changed deck")
+    prefix = prefix.replace(old_q, "Q_NLOAD NLOAD_C NLOAD_BASE NLOAD_E " + npn)
+
+    # C4's complementary bias helper devices are part of the actual test fixture.
     prefix += f"""
 Q_PLOAD_COMP1 VP VP PLOAD_FEED {npn}
 Q_NLOAD_COMP NLOAD_BCOMP NLOAD_BCOMP 0 {npn}
 """
+
     OUT.mkdir(parents=True, exist_ok=True)
     for rpe in R_PLOAD_E_VALUES:
+        deck = prefix.replace("R_PLOAD_E VP PLOAD_E 3.95k",
                               f"R_PLOAD_E VP PLOAD_E {rpe:.1f}")
-        deck = deck.replace("R_PLOAD_E VP PLOAD_E 3.95k", f"R_PLOAD_E VP PLOAD_E {rpe:.1f}")
         deck += f"""
 * V1R C5 diagnostic: common-base cascode isolates Q_NLOAD from PN1.
-* The divider sets Q_NCAS base near 4.8 V; the emitter sits near 4.1 V.
 R_NCAS_BTOP VP NCAS_B 100k
 R_NCAS_BBOT NCAS_B 0 49.9k
 Q_NCAS PN1 NCAS_B NLOAD_C {npn}
 
-* DC test fixture: same KA bias and 1 kHz port-impedance reference as C4.
+* Same KA DC bias and port-impedance injection used in C4.
 V_KA_BIAS KA 0 DC 2.1726 AC 0
 I_KA_TEST KA PN1 DC 0 AC 1m
 
