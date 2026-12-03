@@ -1,5 +1,9 @@
 # AB763 C-FD NFB polarity and Middlebrook validation — R1.39
 
+
+
+> **SUPERSEDED BY R1.41 — DO NOT USE THE PRIOR PHASE/POLARITY ACCEPTANCE.** The R0.2 closed-loop transient comparison found the opposite result: the deck using the former "factory-dot" signs runs away, while opening NFB or reversing the secondary signs is stable. Consequently the prior designation of normal R0.6 as the stable factory-dot baseline, the reversed-dot "wrong polarity" classification, and all phase-margin/gain-margin conclusions based on those curves are withdrawn pending a corrected AC injection/sign analysis. The measured injection-point impedance data remain useful as a separate impedance check, but do not validate the return-ratio sign or stability conclusion.
+
 **Date:** 2026-12-03  
 **Scope:** factory TR3 dot polarity, series-injection return ratio, and injection-point impedance validation  
 **Status:** baseline proxy PASS; exact factory TR3/load corners remain open
