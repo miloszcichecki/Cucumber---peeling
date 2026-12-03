@@ -25,6 +25,7 @@ The isolated fixture uses a DC source only to hold the already-measured KA bias 
 | C4 V1E | 7 | 3 PASS | AC shunt R_RP around 65 kOhm reached the 58.194 kOhm target while leaving DC bias unchanged |
 | C4 V1F | 3 | 3 PASS | Nearby bias pair improved current error while retaining VCE headroom and the 1 kHz impedance match |
 | C4 V1G | 5 | 3 PASS | Emitter-resistor refinement shows 513–515 Ohm passing; 511–512 Ohm approach saturation |
+| C4 V1H | 9 | 3 PASS | Base-feed/emitter matrix confirms only the 309 kOhm base-feed row remains in the active region |
 | C4 V1F | 3 | 3 PASS | Nearby bias pair improved current error while retaining VCE headroom and the 1 kHz impedance match |
 
 ### V1E measured result
@@ -79,6 +80,26 @@ Fixed values: R_NLOAD_BTOP = 309 kOhm, R_PN1_PULLUP = 1.30 MOhm and R_RP = 65.1 
 | 515 Ohm | -0.6879% | 1.5770 V | 58.140 kOhm | PASS |
 
 V1G CI run [47168666814 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47168666814), artifact [15756809188](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47168666814/artifacts/15756809188). The strict physical gate passed 3/5 cases. The 511–512 Ohm values are rejected because VCE is below the 0.5 V screening floor and the impedance collapses.
+
+
+
+### V1H base-feed / emitter matrix
+
+Fixed R_PN1_PULLUP = 1.30 MOhm and R_RP = 65.1 kOhm. The 3×3 matrix confirms a sharp operating-region boundary: reducing the base-feed resistor to 307 or 308 kOhm drives the NPN load transistor close to saturation, despite its collector current being close to target.
+
+| R_NLOAD_BTOP | R_NLOAD_E | I_C error | VCE | ZKA at 1 kHz | Screen |
+|---:|---:|---:|---:|---:|---|
+| 307 kOhm | 513 Ohm | -0.5894% | 0.1757 V | 6.967 kOhm | FAIL |
+| 307 kOhm | 514 Ohm | -0.5896% | 0.1779 V | 7.470 kOhm | FAIL |
+| 307 kOhm | 515 Ohm | -0.5899% | 0.1804 V | 8.055 kOhm | FAIL |
+| 308 kOhm | 513 Ohm | -0.5909% | 0.1978 V | 13.114 kOhm | FAIL |
+| 308 kOhm | 514 Ohm | -0.5914% | 0.2031 V | 15.084 kOhm | FAIL |
+| 308 kOhm | 515 Ohm | -0.5919% | 0.2095 V | 17.742 kOhm | FAIL |
+| 309 kOhm | 513 Ohm | -0.6218% | 0.6378 V | 58.062 kOhm | PASS |
+| 309 kOhm | 514 Ohm | -0.6547% | 1.1059 V | 58.108 kOhm | PASS |
+| 309 kOhm | 515 Ohm | -0.6879% | 1.5770 V | 58.140 kOhm | PASS |
+
+V1H CI run [47168837393 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47168837393), artifact [15757546155](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47168837393/artifacts/15757546155). The strict physical gate passed 3/9 cases.
 
 
 ## Interpretation and limitations
