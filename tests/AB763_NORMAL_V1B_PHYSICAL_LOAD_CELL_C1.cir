@@ -1,6 +1,7 @@
 * Physical Normal V1B load-equivalent cell C1 — 2N5088 current sink + shunt resistance
 * All components in the candidate load cell are physical PCB parts.
-* I_PLATE_BIAS and I_KA_BIAS are external DC test-fixture sources representing the omitted V2B cathode current.
+* I_KA_BIAS is an external DC test-fixture source representing the omitted V2B cathode current.
+* L_PLATE_FEED is a high-impedance DC-only bias instrument; it is not a production component.
 * I_TEST and R_C_SENSE are external AC/DC measurement instruments. Neither is part of the production cell.
 
 .include models/2N5088.LIB
@@ -15,8 +16,8 @@ C_KA KA 0 25u
 * External test-fixture DC currents: the second current represents the V2B stage
 * sharing KA. They are disconnected in AC (AC 0) and are not PCB components.
 I_KA_BIAS 0 KA DC 1.324642m AC 0
-I_PLATE_BIAS 0 PN2 DC 1.3239m AC 0
-R_PLATE_FEED VP PN2 10Meg
+* High-impedance DC feed holds the NPN collector in forward-active region while minimally loading AC.
+L_PLATE_FEED VP PN2 100kH
 
 * Physical NPN current sink referenced to the shared KA node.
 * Base divider is referenced to ground, not KA, to avoid injecting divider current into KA.
