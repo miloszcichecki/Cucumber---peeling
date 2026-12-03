@@ -1,3 +1,14 @@
+## 2026-12-03 — C4 V1O fine nominal sweep: select 38.6 kOhm / 2.80 kOhm for corners
+
+**Report:** [AB763_V2B_C4_V1O_FINE_PNP_NOMINAL_SWEEP_RESULTS_R0.1.md](../reports/AB763_V2B_C4_V1O_FINE_PNP_NOMINAL_SWEEP_RESULTS_R0.1.md)
+
+- V1O CI [47173054014 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47173054014), artifact [15758897916](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47173054014/artifacts/15758897916). All 165 cases completed; 11 PNP resistor pairs passed nominal 0/27/50 C gates.
+- Select 38.6 kOhm PNP base-feed / 2.80 kOhm emitter as the balanced nominal candidate: current error -0.255/+0.083/+0.352%; NPN VCE 4.477/3.878/3.255 V; PNP VEC 3.980/4.566/5.179 V; ZKA error +0.170/-0.026/-0.214%.
+- This is nominal only; it does not overturn V1M's 8/192 corner result.
+- **Next:** V1P repeats the 192 independent ±1% resistor/temperature corners using the new 38.6 kOhm / 2.80 kOhm nominal point. No production BOM or connected V2B PASS until every required corner and device spread passes.
+
+---
+
 ## 2026-12-03 — C4 V1N THT trim calibration: no improvement over V1L nominal point
 
 **Report:** [AB763_V2B_C4_V1N_THT_TRIM_CALIBRATION_RESULTS_R0.1.md](../reports/AB763_V2B_C4_V1N_THT_TRIM_CALIBRATION_RESULTS_R0.1.md)
