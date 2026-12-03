@@ -18,7 +18,7 @@ CASES = (
 
 def model_name(path, kind):
     txt = path.read_text(errors="replace")
-    m = re.search(r"(?im)^\\s*\\.model\\s+(\\S+)\\s+" + re.escape(kind) + r"\\b", txt)
+    m = re.search(r"(?im)^\s*\.model\s+(\S+)\s+" + re.escape(kind) + r"\\b", txt)
     if not m:
         raise SystemExit(f"Missing {kind} model in {path}")
     return m.group(1)
