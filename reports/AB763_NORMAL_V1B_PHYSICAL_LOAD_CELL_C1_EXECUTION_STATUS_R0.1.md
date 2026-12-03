@@ -57,3 +57,8 @@ Proceed to the analogous physical Normal V1A load cell using M-030 targets:
 - Preserve the original KN1 1.5 kΩ / 25 µF cathode network and 47 nF / 220 kΩ MIX branch.
 
 Reuse the accepted M-030 reference data. After V1A passes, integrate V1A and V1B physical loading and validate the connected MIX boundary. Do not repeat closed tube-reference measurements.
+
+
+## High-voltage compatibility restriction — added 2026-12-03
+
+The isolated C1 PASS is limited to the 15 V fixture used by its test deck. It does **not** qualify direct connection to the original factory plate nodes. The accepted M-034 reference has PN1 = 270.549640 V, PN2 = 276.549742 V and D = 409.013943 V. Central 2N5088 has a maximum VCEO of 30 V. Directly connecting this device to PN1/PN2 would violate its rating. Keep the low-voltage characterization result, but treat the physical cell as **NOT PRODUCTION-READY / NOT APPROVED FOR DIRECT FACTORY-NODE CONNECTION** until a high-voltage cascode/load-stack is designed and validated for voltage, power, SOA, thermal and impedance matching. See `reports/AB763_NORMAL_V1A_V1B_HIGH_VOLTAGE_COMPATIBILITY_AUDIT_R0.1.md`.
