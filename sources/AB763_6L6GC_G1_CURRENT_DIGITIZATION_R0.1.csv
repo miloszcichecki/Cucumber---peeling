@@ -1,0 +1,6 @@
+source_id,source_curve,screen_voltage_V,plate_voltage_V,control_grid_voltage_V,grid_current_mA,reading_uncertainty_mA
+Tung-Sol-6L6GC-1960-plate5819,Ec1=+4V,400,459,4,6.0,0.7
+Tung-Sol-6L6GC-1960-plate5819,Ec1=+8V,400,459,8,10.1,0.7
+Tung-Sol-6L6GC-1960-plate5819,Ec1=+12V,400,459,12,15.5,0.7
+Tung-Sol-6L6GC-1960-plate5819,Ec1=+16V,400,459,16,20.6,0.7
+Tung-Sol-6L6GC-1960-plate5819,Ec1=+20V,400,459,20,26.2,0.7
