@@ -1,0 +1,18 @@
+* 6L6GC datasheet G2-current anchor verification R0.1
+* RCA/Tung-Sol model anchor: Va=250V, Vg2=250V, Vg1=-14V, K=0V
+.include "models/6l6gc.inc"
+VP P 0 DC 250
+VG2 G2 0 DC 250
+VG1 G1 0 DC -14
+XU1 P G2 G1 0 6L6GC
+.control
+set noaskquit
+set numdgt=10
+echo === 6L6GC MODEL DATASHEET ANCHOR ===
+op
+let IP_MA = -i(VP)*1000
+let IG2_MA = -i(VG2)*1000
+print IP_MA IG2_MA
+quit
+.endc
+.end
