@@ -1559,3 +1559,17 @@ The downstream network is therefore still not behaving as an independent one-por
 - **PASS**. Normal and physical reverb functional paths may be omitted while their electrical loading is preserved by the accepted equivalents. V4B dry Vibrato path and downstream chain remain intact.
 - M-027 and repeat standalone reverb-port sweeps are **NOT REQUIRED** for the current target.
 - Next: begin first retained Vibrato preamp block; reuse the existing transfer matrix and R0.8 electrode ledger, and obtain only the missing local boundary impedance for that block.
+
+
+---
+
+## 2026-12-03 — M-035 tremolo control-range result
+
+**Report:** [AB763_R0.7_TREMOLO_CONTROL_RANGE_M-035_R0.1.md](../reports/AB763_R0.7_TREMOLO_CONTROL_RANGE_M-035_R0.1.md)  
+**Workflow:** [47124931818 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47124931818), artifact [15731074466](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47124931818/artifacts/15731074466)
+
+- Five full-connected 8 s nominal transients: Speed fast/mid/slow and Intensity minimum/maximum; Normal input zero, wet reverb transfer disabled.
+- Model oscillator range: **3.656–10.475 Hz**; midpoint 1.5 MΩ gives **4.3704 Hz**, matching the earlier 4.36925 Hz nominal result.
+- Intensity midpoint speaker-output modulation 16.14%; maximum 18.44%. Minimum electrical endpoint nearly mutes the output (1.816 mV RMS), so its 82% percentage metric is not a useful modulation-depth figure.
+- Behavioural lamp/LDR midpoint range 41.2 kΩ–3.18 MΩ; model-derived lamp current 0–1.922 mA is **not a hardware sizing specification**. Lamp/LDR physics remains model-qualified.
+- No more nominal Speed/Intensity point measurements required to begin a semiconductor-equivalent tremolo design. Physical roach/LDR measurements are required only if that original component is retained.
