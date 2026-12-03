@@ -57,8 +57,7 @@ def b00_zout():
     return finish(s,sweep("B00_ZOUT","GV1"),"B00 Zout")
 
 def b00_h():
-    s=once(base,"ac dec 30 10 100k","ac dec 60 1 1meg","B00 H sweep")
-    return finish(s,h_export("H_B00","v(GV1)/v(JV1)"),"B00 H")
+    return finish(base,h_export("H_B00","v(GV1)/v(JV1)"),"B00 H")
 
 def b01_zin():
     s=once(base,"V_VIB_IN JV1 0 DC 0 AC 1 SIN(0 0.01 1000)",
@@ -78,8 +77,7 @@ def b01_zout():
     return finish(s,sweep("B01_ZOUT","PV1"),"B01 Zout")
 
 def b01_h():
-    s=once(base,"ac dec 30 10 100k","ac dec 60 1 1meg","B01 H sweep")
-    return finish(s,h_export("H_B01","v(PV1)/v(GV1)"),"B01 H")
+    return finish(base,h_export("H_B01","v(PV1)/v(GV1)"),"B01 H")
 
 decks=[
 ("AB763_R0.7_B00_ZIN_R0.1.cir",b00_zin),
