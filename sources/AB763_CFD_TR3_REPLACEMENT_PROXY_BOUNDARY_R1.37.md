@@ -55,21 +55,19 @@ The R0.8 model is the more appropriate first-order transformer ratio model for t
 - No undocumented winding capacitance is inserted. Any capacitance sweep must be explicitly labelled an engineering sensitivity range until a primary measurement or manufacturer specification is available.
 
 
-## 5. R0.7 ngspice result
+## 5. Status of R0.7/R0.8 return-ratio runs
 
-The R0.7 raw published-inductance proxy completed in workflow run 76 (ngspice 45.2; run id `46997837234`; artifact id `15668522571`). Using the C12N-derived two-driver load and factory-dot polarity, the return-ratio data gives:
-- unity crossing ≈130.896 kHz, phase ≈−185.45°, phase margin ≈−5.45°;
-- second unity crossing ≈654.700 kHz, phase ≈−254.30°, phase margin ≈−74.30°;
-- phase −180° crossing ≈46.56 kHz, gain margin ≈−0.293 dB.
+The earlier R0.7/R0.8 numerical margins recorded below this section in prior revisions are withdrawn. Those first-pass extractions used an incorrect return-ratio expression and the initial assumed transformer polarity. The canonical decks have since been corrected to:
+- factory C-FD TR3 dot polarity at the named speaker-hot interface;
+- the Middlebrook two-node voltage-injection ratio `T = V_Y/V_X = -V(NFB_SRC)/V(OUT_HOT)`, with `V_Z=V_X+V_Y`;
+- explicit distinction between the 1760W raw 11.46 mH secondary-inductance interpretation (R0.7) and the 9.11 mH nominal-2k:4-ratio interpretation (R0.8).
 
-Thus the raw 11.46 mH secondary-inductance interpretation does **not** pass the small-signal NFB margin test. R0.8 is the ratio-consistent follow-up and must be evaluated separately. These negative margins are properties of the current reduced-order loop model, not proof that the real 125A29A-equipped amplifier oscillates; model fidelity and the exact load remain open.
+The current R0.7/R0.8 workflow artifacts must be inspected before reporting margins. Also verify the voltage-injection impedance condition (output-side impedance sufficiently lower than the feedback-side impedance) over the claimed frequency range. Do not treat the withdrawn first-pass values as stability results.
 
+## 6. Interpretation boundary
 
-## 6. R0.8 ratio-consistent ngspice result
-
-The R0.8 ratio-consistent deck completed in workflow run 77 (ngspice 45.2; run id `46998235586`; artifact id `15669345041`). It retains the nominal 2,000:4 ratio and 4.55 H primary inductance, deriving 9.11 mH secondary inductance. With the same C12N-derived load and factory-dot polarity:
-- unity crossing ≈119.255 kHz, phase ≈−185.57°, phase margin ≈−5.57°;
-- second unity crossing ≈611.306 kHz, phase ≈−255.17°, phase margin ≈−75.17°;
-- phase −180° crossing ≈41.652 kHz, gain margin ≈−0.276 dB.
-
-R0.8 therefore also does **not** pass the current small-signal NFB margin test. The negative high-frequency margins persist after enforcing the nominal 2k:4 ratio. The R0.5 Hammond 1750W model and the integrated R0.5 output stage remain the next comparison, and no physical instability claim is made from these reduced-order models.
+- Factory TR3 identity, primary/secondary connection and NFB polarity remain governed by the Fender C-FD schematic/layout.
+- Hammond 1760W is a compatible replacement proxy only.
+- R0.4's ideal-coupled model and the first-pass K-corner / R0.7 / R0.8 numbers are sensitivity history, not credible assertions about the factory OT's measured stability.
+- A PASS requires the return-ratio response to meet stability margins over a justified OT/load envelope, not merely one replacement proxy.
+- No undocumented winding capacitance is inserted. Any capacitance sweep must be explicitly labelled an engineering sensitivity range until a primary measurement or manufacturer specification is available.
