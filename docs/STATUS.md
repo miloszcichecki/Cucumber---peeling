@@ -1283,3 +1283,12 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - Added direct current-excitation Z-parameter fixtures for B00 and B01, plus independently measured downstream ZL and direct connected H(f). The six datasets use 361 points from 1 Hz to 1 MHz.
 - Purpose: independently cross-check M-012 because B01's Y matrix is poorly conditioned due to the high-impedance triode grid port. The Z method avoids direct inversion of the extracted Y matrix.
 - Workflow [47065750709](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47065750709) was triggered; **M-013: PASS.** Workflow [47065750709 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47065750709), artifact [15698858473](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47065750709/artifacts/15698858473). Direct Z-derived reconstruction max audio-band complex error 0.052049%, RMS 0.026631%, max phase error 0.026433°. Independent Y-vs-Z ABCD comparison agrees to better than 6.8×10⁻⁵% for every B00/B01 parameter; reconstructed H agrees within 3.67×10⁻⁵% and 5.13×10⁻⁶° over 20 Hz–20 kHz. This confirms extraction-method consistency only, not physical model accuracy.
+
+
+## 2026-12-03 — M-014 B00–B03 four-block Z-matrix cascade
+
+- Protocol: [AB763_R0.7_VIBRATO_B00_B03_FOUR_BLOCK_Z_CASCADE_M-014_R0.1.md](../reports/AB763_R0.7_VIBRATO_B00_B03_FOUR_BLOCK_Z_CASCADE_M-014_R0.1.md).
+- Extends independently measured Z-parameter two-ports through B00 input network, B01 V2A, B02 tone stack and B03 V2B. Eight port-excitation decks plus final PV2 downstream-load ZL and direct connected H(PV2/JV1) make ten decks total.
+- Preserves B03 shared cathode node A interaction with factory Normal V1B, consistent with the existing V2B boundary characterization; this is reference-model coupling, not implementation scope expansion.
+- Workflow M-014 is configured to run all ten ngspice decks on a common 361-point 1 Hz–1 MHz grid and compare the four-block ABCD cascade against direct connected H(f).
+- **M-014 remains OPEN pending CI result and artifact review.** No canonical R0.7 source deck or model was modified.
