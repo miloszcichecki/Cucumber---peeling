@@ -148,3 +148,22 @@ The official Figure 2-3 is a maximum-rated SOA plot. Its current axis extends to
 However, do not claim a precise SOA margin from visual graph reading. The datasheet's own warning directly above the curves says the typical graphs are statistical summaries from limited samples and are not tested or guaranteed. Thus the SOA curve is not a guaranteed production limit. Manufacturer clarification and/or qualified physical characterization remain mandatory.
 
 The transfer-characteristic plot is a different issue: its current scale is 0–0.40 A and does not resolve 1.3–1.4 mA. The 10 µA VGS(OFF) test also cannot be substituted for low-milliamp transfer data.
+
+
+## 10. Critical topology correction — the cascode does not see the full 409 V rail
+
+**This correction supersedes the two-device minimum-stack assumption in Sections 3, 5, 6, 7 and 9 wherever that assumption is based only on the 409.014 V supply rail.**
+
+The factory 100 kΩ plate-feed resistor remains between D=409.013943 V and PN1/PN2. The high-voltage cascode transistor sits below the factory plate node and above the low-voltage 2N5088 collector. The prior 2SC4304 common-base review estimated a lower node around 14–15 V and a single high-voltage device drop around 256–262 V.
+
+Using 14.3 V as a provisional lower-node value:
+- PN1: VDS ≈ 256.25 V at 1.384643 mA.
+- PN2: VDS ≈ 262.25 V at 1.324642 mA.
+
+Consequences:
+- One DN2540N5-G per cell is not ruled out by the nominal 409 V rail; its 400 V minimum rating exceeds the estimated 256–262 V cascode drop. Transient margin, SOA and startup conditions remain OPEN.
+- The previous two-DN2540 stack is no longer the default architecture. Retain it only if measured/simulated transients or a revised operating point require a series stack.
+- The original DN2540 low-current transfer gap remains: Figure 2-8 does not resolve 1.3–1.4 mA. The 10 µA VGS(OFF) test is still not a substitute.
+- Preserve the original 100 kΩ resistor and its plate-node function. Do not treat the cascode device as a replacement current source without checking the complete incremental impedance and AC transfer.
+
+The immediate DN2540 comparison should therefore be a **single-device common-gate/cascode cell**, not a two-device stack. The competing LND150 single-device candidate has better low-current typical curve visibility at high VDS and a manufacturer 1 mA current-source application note, but its guaranteed low-current behavior at the actual 256–262 V operating point still needs a qualified bound or physical characterization.
