@@ -588,8 +588,7 @@ meas tran V7_SCREEN AVG v(S7) from=1.0 to=1.05
 meas tran V8_SCREEN AVG v(S8) from=1.0 to=1.05
 meas tran V9_SCREEN AVG v(S9) from=1.0 to=1.05
 meas tran V10_SCREEN AVG v(S10) from=1.0 to=1.05
+wrdata artifacts/AB763_FULL_REFERENCE_R0.6_VIBRATO_SMOKE.dat time v(OUT_HOT) v(A) v(B) v(C) v(D) v(NBIAS) v(PPI_HOT) v(PPI_COLD) v(G7) v(G9)
 quit
 .endc
 .end
-
-wrdata artifacts/AB763_FULL_REFERENCE_R0.6_VIBRATO_SMOKE.dat time v(OUT_HOT) v(A) v(B) v(C) v(D) v(NBIAS) v(PPI_HOT) v(PPI_COLD) v(G7) v(G9)
