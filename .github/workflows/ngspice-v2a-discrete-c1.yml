@@ -32,15 +32,15 @@ jobs:
       - name: Download official vendor models
         run: |
           mkdir -p models vendor_tmp artifacts build/v2a_c1
-          curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5088_CSM.LIB" -o models/2N5088_CSM.LIB
+          curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5088.LIB" -o models/2N5088.LIB
           curl -fL "https://www.ti.com/lit/zip/SBOMC44" -o vendor_tmp/OPA1655.zip
           unzip -q vendor_tmp/OPA1655.zip -d vendor_tmp/opa1655
           OPA_LIB="$(find vendor_tmp/opa1655 -type f \( -iname 'OPA1655.LIB' -o -iname 'OPA1655.lib' \) | head -n 1)"
           test -n "$OPA_LIB"
           cp "$OPA_LIB" models/OPA1655.LIB
-          grep -Eiq '^[[:space:]]*\.model[[:space:]]+[^[:space:]]+[[:space:]]+npn' models/2N5088_CSM.LIB
+          grep -Eiq '^[[:space:]]*\.model[[:space:]]+[^[:space:]]+[[:space:]]+npn' models/2N5088.LIB
           grep -Eiq '^[[:space:]]*\.subckt[[:space:]]+OPA1655([[:space:]]|$)' models/OPA1655.LIB
-          sha256sum models/2N5088_CSM.LIB models/OPA1655.LIB > artifacts/models.sha256
+          sha256sum models/2N5088.LIB models/OPA1655.LIB > artifacts/models.sha256
           echo "Official model files downloaded; hashes recorded. Model files will not be uploaded."
 
       - name: Configure ngspice PSpice compatibility
