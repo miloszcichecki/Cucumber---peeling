@@ -1,0 +1,156 @@
+name: AB763 R0.7 VIBRATO NFB loop return-ratio measurement
+
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-r0.7-nfb-loop.yml"
+      - "scripts/generate_r0_7_nfb_loop_gain.py"
+      - "tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.cir"
+      - "models/12ax7.inc"
+      - "models/12at7.inc"
+      - "models/6l6gc.inc"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nfb-loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Generate series-injection NFB loop deck
+        run: python3 scripts/generate_r0_7_nfb_loop_gain.py artifacts/r0.7-nfb-loop
+      - name: Run NFB loop deck
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/r0.7-nfb-loop/logs artifacts/r0.7-nfb-loop/data
+          deck=artifacts/r0.7-nfb-loop/AB763_R0.7_NFB_LOOP_RETURN_RATIO_R0.1.cir
+          log=artifacts/r0.7-nfb-loop/logs/AB763_R0.7_NFB_LOOP_RETURN_RATIO_R0.1.log
+          ngspice -b "$deck" > "$log" 2>&1
+          grep -Fq "ngspice-45.2 done" "$log"
+          if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|singular matrix|Timestep too small)' "$log"; then
+            cat "$log"
+            exit 1
+          fi
+      - name: Validate return ratio and calculate crossovers and margins
+        run: |
+          python3 - <<'PY'
+          import json, math
+          from pathlib import Path
+
+          root=Path("artifacts/r0.7-nfb-loop")
+          path=root/"data/AB763_R0.7_NFB_LOOP_RETURN_RATIO.dat"
+          if not path.exists():
+              raise SystemExit(f"Missing {path}")
+          raw=[line.split() for line in path.read_text().splitlines() if line.strip()]
+          rows=[]
+          for line in raw[1:]:
+              try: row=[float(x) for x in line]
+              except ValueError: continue
+              if not all(math.isfinite(x) for x in row):
+                  raise SystemExit("Non-finite return-ratio data")
+              rows.append(row)
+          if len(rows)!=361:
+              raise SystemExit(f"Expected 361 points, got {len(rows)}")
+          if any(b[0]<=a[0] for a,b in zip(rows,rows[1:])):
+              raise SystemExit("Frequency axis is not strictly increasing")
+          if any(r[3]<=0 for r in rows):
+              raise SystemExit("Return-ratio magnitude must be positive")
+
+          # The series source is oriented OUT_HOT -> NFB_FB. The raw return
+          # ratio is T=V(OUT_HOT)/V(NFB_FB); L=-T is used for conventional
+          # negative-feedback margin calculations. Report the low-frequency
+          # phase explicitly so the polarity convention can be reviewed.
+          L=[-complex(r[1],r[2]) for r in rows]
+          freq=[r[0] for r in rows]
+          mag_db=[20*math.log10(abs(z)) for z in L]
+          phase=[]
+          for z in L:
+              p=math.degrees(math.atan2(z.imag,z.real))
+              if phase:
+                  while p-phase[-1]>180: p-=360
+                  while p-phase[-1]<-180: p+=360
+              phase.append(p)
+
+          def log_interp(i,alpha):
+              return 10**(math.log10(freq[i])+alpha*(math.log10(freq[i+1])-math.log10(freq[i])))
+
+          gain_cross=[]
+          for i in range(len(rows)-1):
+              a,b=mag_db[i],mag_db[i+1]
+              if a==0:
+                  gain_cross.append({"frequency_hz":freq[i],"phase_deg":phase[i],
+                                     "phase_margin_deg":180+phase[i]})
+              elif (a<0 and b>0) or (a>0 and b<0) or b==0:
+                  if b==a: continue
+                  alpha=(0-a)/(b-a)
+                  f=log_interp(i,alpha)
+                  p=phase[i]+alpha*(phase[i+1]-phase[i])
+                  gain_cross.append({"frequency_hz":f,"phase_deg":p,
+                                     "phase_margin_deg":180+p})
+
+          phase_cross=[]
+          pmin,pmax=min(phase),max(phase)
+          kmin=math.floor((pmin-180)/360)-1
+          kmax=math.ceil((pmax-180)/360)+1
+          targets=[180+360*k for k in range(kmin,kmax+1)]
+          for target in targets:
+              for i in range(len(rows)-1):
+                  a,b=phase[i]-target,phase[i+1]-target
+                  if a==0:
+                      phase_cross.append({"frequency_hz":freq[i],"phase_deg":target,
+                                          "gain_db":mag_db[i],"gain_margin_db":-mag_db[i]})
+                  elif (a<0 and b>0) or (a>0 and b<0) or b==0:
+                      if phase[i+1]==phase[i]: continue
+                      alpha=(target-phase[i])/(phase[i+1]-phase[i])
+                      f=log_interp(i,alpha)
+                      g=mag_db[i]+alpha*(mag_db[i+1]-mag_db[i])
+                      phase_cross.append({"frequency_hz":f,"phase_deg":target,
+                                          "gain_db":g,"gain_margin_db":-g})
+
+          def at(target):
+              r=min(rows,key=lambda x:abs(x[0]-target))
+              z=complex(r[1],r[2])
+              l=-z
+              return {"frequency_hz":r[0],"T_real":z.real,"T_imag":z.imag,
+                      "T_magnitude":abs(z),"T_phase_deg":math.degrees(math.atan2(z.imag,z.real)),
+                      "L_magnitude_db":20*math.log10(abs(l)),
+                      "L_phase_deg":math.degrees(math.atan2(l.imag,l.real))}
+
+          summary={
+            "fixture":"R0.7 VIBRATO series-injection NFB return ratio",
+            "ngspice":"45.2",
+            "sweep_hz":[freq[0],freq[-1]],
+            "points":len(rows),
+            "injection":"V_NFB_LOOP_TEST OUT_HOT NFB_FB DC 0 AC 1",
+            "raw_return_ratio":"T=V(OUT_HOT)/V(NFB_FB)",
+            "margin_convention":"L=-T; PM=180deg+phase(L) at |L|=1; GM=-gain_dB(L) at phase(L)=-180deg+360k",
+            "low_frequency_L_phase_deg":phase[0],
+            "high_frequency_L_phase_deg":phase[-1],
+            "L_gain_db_range":[min(mag_db),max(mag_db)],
+            "gain_crossovers":gain_cross,
+            "phase_crossovers":phase_cross,
+            "at_100Hz":at(100),
+            "at_1kHz":at(1000),
+            "at_10kHz":at(10000),
+            "interpretation":"Execution and numerical data validation only. No project-specific PM/GM acceptance thresholds are imposed."
+          }
+          (root/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+          print(json.dumps(summary,indent=2))
+          print("PASS: NFB series-injection return ratio captured and crossover/margin candidates calculated.")
+          PY
+      - name: Upload deck, log and raw return ratio
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-r0.7-vibrato-nfb-loop-r0.1
+          path: artifacts/r0.7-nfb-loop/
+          if-no-files-found: error
