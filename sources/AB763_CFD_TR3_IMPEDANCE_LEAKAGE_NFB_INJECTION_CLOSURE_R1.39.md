@@ -80,16 +80,15 @@ The 1760W comparison decks R0.7/R0.8 are sensitivity/reference variants only; do
 
 ## 5. Workflow 107 disposition
 
-Run 107 (`47000455725`) is **cancelled**, not still executing. The job log shows:
-- R0.5 NORMAL integrated deck ran for approximately 11 minutes and was flagged because its log contained a parser/vector/file/matrix error;
-- R0.5 VIBRATO started and was cancelled before completion;
-- the artifact was uploaded despite cancellation (artifact `15670666167`).
+Run 107 (`47000455725`) is **cancelled**, not still executing. The job log and the downloaded artifact `15670666167` were inspected. R0.5 NORMAL did not fail at parsing: its transient data were written up to **1.06457297 s** (734,642 rows in each of four output traces), then ngspice stopped with:
+`doAnalyses: TRAN: Timestep too small; time = 1.06457, timestep = 1.25e-17: trouble with node "v_ht_b#branch"`.
+The later RMS/AVG measurement errors are secondary: the requested 2.8–3.0 s interval was never reached. The workflow's generic "parser/vector/file/matrix error" label was triggered by those downstream `Error: measure ... out of interval` messages and is misleading. R0.5 VIBRATO started but was cancelled before completion. The large artifact was uploaded despite cancellation (artifact `15670666167`).
 
-The later dedicated quick tests completed successfully in run 121. The full integrated NORMAL/VIBRATO decks are not thereby validated. The exact R0.5 NORMAL deck error still needs to be extracted from the run-107 artifact log and repaired before full integrated simulation can be claimed.
+The later dedicated quick tests completed successfully in run 121. The full integrated NORMAL/VIBRATO decks are not thereby validated. The next fault to isolate is the high-voltage rectifier/transformer transient around the HT-B source branch; do not misdiagnose this as an NFB or TR3 leakage issue.
 
 ## 6. Next work — resume point
 
-1. Inspect the R0.5 NORMAL error from run-107 artifact `15670666167`; fix only the identified parser/vector/runtime issue and preserve R0.5 decks as restore points.
+1. Isolate the R0.5 NORMAL HT rectifier transient timestep collapse at 1.06457 s on `v_ht_b#branch`. First create a reduced HT/rectifier/reservoir/choke deck with the same diode and source models; test damping, reverse-recovery and solver-tolerance changes independently before modifying the canonical full deck.
 2. Run a focused, expanded-band NFB Nyquist/pole assessment using the now-validated injection impedance condition. Do not collapse the multiple unity crossings into one PM value.
 3. Reconcile the NFB secondary terminal/dot against the factory C-FD drawing and the 125A29A wiring evidence; keep the 1750W replacement phase adaptation explicitly labelled as a proxy.
 4. Only then resume the complete integrated NORMAL and VIBRATO model runs, followed by bias/heater/power and large-signal checks.
