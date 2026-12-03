@@ -62,12 +62,13 @@ jobs:
                       raise SystemExit(f"{name}: malformed row")
                   if port=="SEND":
                       vp=voltage(v[1],v[2]); va=voltage(v[3],v[4])
-                      current=(vp-va)/1000.0\n                      z=va/current
+                      current=(vp-va)/1000.0
+                      z=va/current
                   else:
-                      vp=voltage(v[1],v[2]); vb=voltage(v[3],v[4]); va=voltage(v[5],v[6])
-                      current=(vb-va)/1.0
+                      vp=voltage(v[1],v[2]); vb=voltage(v[3],v[4])
+                      current=(vp-vb)/1000.0
+                      z=vb/current
                   if abs(current)==0: raise SystemExit(f"{name}: zero branch current")
-                  z=vp/current
                   out.append((v[0],20*math.log10(abs(z)),math.degrees(cmath.phase(z))))
               if len(out)!=151: raise SystemExit(f"{name}: expected 151 points, got {len(out)}")
               return out
