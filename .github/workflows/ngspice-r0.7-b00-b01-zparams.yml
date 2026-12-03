@@ -1,0 +1,101 @@
+name: AB763 R0.7 B00 B01 independent two-port Z matrix M-013 R0.1
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-r0.7-b00-b01-zparams.yml"
+      - "scripts/generate_r0_7_b00_b01_zparams.py"
+      - "tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.cir"
+      - "models/12ax7.inc"
+      - "models/12at7.inc"
+      - "models/6l6gc.inc"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  zparams:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Generate independent port-current decks
+        run: python3 scripts/generate_r0_7_b00_b01_zparams.py artifacts/r0.7-b00-b01-zparams
+      - name: Run all AC decks
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/r0.7-b00-b01-zparams/logs artifacts/r0.7-b00-b01-zparams/data
+          for deck in artifacts/r0.7-b00-b01-zparams/*.cir; do
+            name="$(basename "$deck" .cir)"
+            log="artifacts/r0.7-b00-b01-zparams/logs/$name.log"
+            ngspice -b "$deck" > "$log" 2>&1
+            grep -Fq "ngspice-45.2 done" "$log"
+            if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|singular matrix|Timestep too small)' "$log"; then cat "$log"; exit 1; fi
+          done
+      - name: Validate direct Z matrices and connected ABCD reconstruction
+        run: |
+          python3 - <<'PY'
+          import json, math, cmath
+          from pathlib import Path
+          root=Path("artifacts/r0.7-b00-b01-zparams")
+          def read(name,ncols):
+              p=root/"data"/name
+              if not p.exists(): raise SystemExit(f"Missing {p}")
+              rows=[]
+              for line in p.read_text().splitlines()[1:]:
+                  try: v=[float(x) for x in line.split()]
+                  except ValueError: continue
+                  if not all(math.isfinite(x) for x in v): raise SystemExit(f"Nonfinite {name}")
+                  if len(v)!=ncols: raise SystemExit(f"{name}: expected {ncols} columns, got {len(v)}")
+                  rows.append(v)
+              if len(rows)!=361: raise SystemExit(f"{name}: expected 361 points, got {len(rows)}")
+              if any(b[0]<=a[0] for a,b in zip(rows,rows[1:])): raise SystemExit(f"{name}: nonmonotonic frequency")
+              return rows
+          z00a,z00b=read("B00_EX1.dat",5),read("B00_EX2.dat",5)
+          z01a,z01b=read("B01_EX1.dat",5),read("B01_EX2.dat",5)
+          zl,hd=read("DOWNSTREAM_ZL.dat",3),read("H_DIRECT.dat",3)
+          allsets=[z00a,z00b,z01a,z01b,zl,hd]
+          fgrid=[r[0] for r in z00a]
+          if any([r[0] for r in x]!=fgrid for x in allsets[1:]): raise SystemExit("Frequency grids differ")
+          def c(row,i): return complex(row[i],row[i+1])
+          def abcd(ex1,ex2,row):
+              z11,z21=c(ex1[row],1),c(ex1[row],3)
+              z12,z22=c(ex2[row],1),c(ex2[row],3)
+              if abs(z21)<1e-12: raise SystemExit("Z21 too small for ABCD conversion")
+              det=z11*z22-z12*z21
+              return (z11/z21,det/z21,1/z21,z22/z21)
+          residual=[]
+          samples={}
+          for i,f in enumerate(fgrid):
+              A0,B0,C0,D0=abcd(z00a,z00b,i)
+              A1,B1,C1,D1=abcd(z01a,z01b,i)
+              A=A0*A1+B0*C1
+              B=A0*B1+B0*D1
+              load=c(zl[i],1)
+              hcalc=1/(A+B/load)
+              hdir=c(hd[i],1)
+              e=abs(hcalc-hdir)/max(abs(hdir),1e-30)
+              phase=math.degrees(cmath.phase(hcalc/hdir))
+              residual.append((f,e,phase))
+              if f in (100.0,1000.0,10000.0):
+                  samples[str(int(f))]={"H_reconstructed":[hcalc.real,hcalc.imag],"H_direct":[hdir.real,hdir.imag],"relative_error_percent":100*e,"phase_error_deg":phase}
+          audio=[x for x in residual if 20<=x[0]<=20000]
+          mx=max(audio,key=lambda x:x[1])
+          rms=math.sqrt(sum(x[1]**2 for x in audio)/len(audio))
+          maxphase=max(abs(x[2]) for x in audio)
+          summary={"fixture":"R0.7 Vibrato B00+B01 independent Z-parameter extraction","ngspice":"45.2","points":361,"frequency_hz":[fgrid[0],fgrid[-1]],"audio_band_points":len(audio),"max_audio_relative_error_percent":100*mx[1],"rms_audio_relative_error_percent":100*rms,"max_audio_phase_error_deg":maxphase,"spot_checks":samples,"verdict":"PASS" if 100*mx[1]<1 and maxphase<1 else "REVIEW"}
+          (root/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+          print(json.dumps(summary,indent=2))
+          if summary["verdict"]!="PASS": raise SystemExit("Direct Z-matrix connected reconstruction exceeded 1% / 1 degree audio-band screen")
+          PY
+      - name: Upload decks, logs, raw datasets and summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-r0.7-b00-b01-independent-zparams-m013-r0.1
+          path: artifacts/r0.7-b00-b01-zparams/
+          if-no-files-found: error
