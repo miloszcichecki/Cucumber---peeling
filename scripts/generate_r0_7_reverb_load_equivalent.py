@@ -13,7 +13,9 @@ import re
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=Path(sys.argv[2]) if len(sys.argv)>2 else ROOT/"artifacts/reverb-load-equivalent"
+MODE=sys.argv[1] if len(sys.argv)>1 else "baseline"
+OUT_ARG=sys.argv[3] if MODE=="equivalent" and len(sys.argv)>3 else (sys.argv[2] if MODE=="baseline" and len(sys.argv)>2 else None)
+OUT=Path(OUT_ARG) if OUT_ARG else ROOT/"artifacts/reverb-load-equivalent"
 OUT=OUT if OUT.is_absolute() else ROOT/OUT
 DECKS=OUT/"decks"
 DATA=OUT/"data"
@@ -99,7 +101,7 @@ def make_equivalent(log):
     return result
 
 if __name__=="__main__":
-    mode=sys.argv[1] if len(sys.argv)>1 else "baseline"
+    mode=MODE
     if mode=="baseline":
         print(make_base())
     elif mode=="equivalent":
