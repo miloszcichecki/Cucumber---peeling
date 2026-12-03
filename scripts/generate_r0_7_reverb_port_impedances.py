@@ -45,11 +45,11 @@ def build(port,kind):
     if kind=="equivalent":
         t=equivalent(t)
     if port=="SEND":
-        t=once(t,"C_REVERB_SEND VIB_DRY V3G 500p","R_SEND_SENSE VIB_DRY VIB_DRY_SEND 1\nC_REVERB_SEND VIB_DRY_SEND V3G 500p","send sense resistor")
+        t=once(t,"C_REVERB_SEND VIB_DRY V3G 500p","R_SEND_SENSE VIB_DRY VIB_DRY_SEND 1k\nC_REVERB_SEND VIB_DRY_SEND V3G 500p","send sense resistor")
         t=once(t,"V_VIB_IN JV1 0 DC 0 AC 0 SIN(0 0.01 1000)","V_VIB_IN JV1 0 DC 0 AC 0 SIN(0 0.01 1000)\nI_SEND_TEST VIB_DRY 0 DC 0 AC 1","send current injection")
         vectors="vdb(VIB_DRY) vp(VIB_DRY) vdb(VIB_DRY_SEND) vp(VIB_DRY_SEND)"
     else:
-        t=once(t,"R_REVERB_RETURN REV_WIPER V4BG 470k","R_RETURN_SENSE REV_WIPER_SENSE REV_WIPER 1\nR_REVERB_RETURN REV_WIPER_SENSE V4BG 470k","return sense resistor")
+        t=once(t,"R_REVERB_RETURN REV_WIPER V4BG 470k","R_RETURN_SENSE V4BG V4BG_RETURN 1k\nR_REVERB_RETURN REV_WIPER V4BG_RETURN 470k","return sense resistor")
         t=once(t,"V_VIB_IN JV1 0 DC 0 AC 0 SIN(0 0.01 1000)","V_VIB_IN JV1 0 DC 0 AC 0 SIN(0 0.01 1000)\nI_RETURN_TEST V4BG 0 DC 0 AC 1","return current injection")
         vectors="vdb(V4BG) vp(V4BG) vdb(V4BG_RETURN) vp(V4BG_RETURN)"
     t=once(t,"ac dec 30 10 100k","ac dec 50 20 20k","port AC sweep")
