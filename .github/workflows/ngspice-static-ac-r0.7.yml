@@ -30,11 +30,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p artifacts/full-static-ac
+          mkdir -p artifacts/full-static-ac-r0.7
           failures=0
           for channel in NORMAL VIBRATO; do
             deck="tests/AB763_FULL_R0.7_${channel}_AC_DIAG_R0.1.cir"
-            log="artifacts/full-static-ac/AB763_FULL_R0.7_${channel}_AC_DIAG_R0.1.log"
+            log="artifacts/full-static-ac-r0.7/AB763_FULL_R0.7_${channel}_AC_DIAG_R0.1.log"
             echo "=== Running $deck ==="
             ngspice -b "$deck" >"$log" 2>&1 || failures=$((failures+1))
             cat "$log"
@@ -52,7 +52,7 @@ jobs:
             echo "FAIL: $failures full-system AC diagnostic checks did not complete"
             exit 1
           fi
-          python3 - artifacts/full-static-ac <<'PY'
+          python3 - artifacts/full-static-ac-r0.7 <<'PY'
           import re, sys
           from pathlib import Path
           root = Path(sys.argv[1])
@@ -80,5 +80,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ab763-full-connected-static-rail-ac-r0.1
-          path: artifacts/full-static-ac/
+          path: artifacts/full-static-ac-r0.7/
           if-no-files-found: error
