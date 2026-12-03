@@ -17,7 +17,7 @@ R_NLOAD_BTOP = 340000.0
 def model_name(path, kind):
     text = path.read_text(errors="replace")
     match = re.search(
-        r"(?im)^\\s*\\.model\\s+(\\S+)\\s+" + re.escape(kind) + r"\\b",
+        r"(?im)^\s*\.model\s+(\S+)\s+" + re.escape(kind) + r"\b",
         text,
     )
     if not match:
