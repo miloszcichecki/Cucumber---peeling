@@ -11,6 +11,7 @@ on:
       - "tests/AB763_TR3_125A29A_SHORT_LEAKAGE_R0.5.cir"
       - "tests/AB763_NFB_RETURN_RATIO_HAMMOND_1760W_PROXY_R0.7.cir"
       - "tests/AB763_NFB_RETURN_RATIO_HAMMOND_1760W_PROXY_R0.8.cir"
+      - "tests/AB763_NFB_RETURN_RATIO_HAMMOND_1750W_PROXY_R0.9.cir"
       - "tests/AB763_HT_RECTIFIER_STARTUP_R0.1_BASE.cir"
       - "tests/AB763_HT_RECTIFIER_STARTUP_R0.1_R18.cir"
       - "tests/AB763_HT_RECTIFIER_STARTUP_R0.1_TT0P2U.cir"
@@ -18,7 +19,7 @@ on:
   workflow_dispatch:
 concurrency:
   group: ab763-ngspice-quick-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: read
 
@@ -47,6 +48,7 @@ jobs:
             "tests/AB763_TR3_125A29A_SHORT_LEAKAGE_R0.5.cir"
             "tests/AB763_NFB_RETURN_RATIO_HAMMOND_1760W_PROXY_R0.7.cir"
             "tests/AB763_NFB_RETURN_RATIO_HAMMOND_1760W_PROXY_R0.8.cir"
+            "tests/AB763_NFB_RETURN_RATIO_HAMMOND_1750W_PROXY_R0.9.cir"
             "tests/AB763_HT_RECTIFIER_STARTUP_R0.1_BASE.cir"
             "tests/AB763_HT_RECTIFIER_STARTUP_R0.1_R18.cir"
             "tests/AB763_HT_RECTIFIER_STARTUP_R0.1_TT0P2U.cir"
