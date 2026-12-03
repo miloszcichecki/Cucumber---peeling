@@ -59,18 +59,22 @@
 ## 5. Immediate next work
 
 1. **Resolve high-voltage compatibility before any connected V1A/V1B integration.** M-034 factory DC operating points are PN1=270.549640 V, PN2=276.549742 V and D=409.013943 V. The C1 physical cells use Central 2N5088 (VCEO=30 V) and were tested only with a 15 V plate-feed fixture. They must not be directly connected to PN1/PN2.
-2. Design a physical high-voltage cascode/load-stack: the high-voltage device handles the plate node; the 2N5088 low-voltage device is clamped to a conservative VCE. Validate startup/signal transients, voltage margin, dissipation, thermal rise, linear SOA, leakage, bias and AC impedance. DSSHV8560E (600 V NPN, SOT223) is a research candidate only. Its datasheet includes a DC SOA graph; nominal point appears potentially inside by visual inspection, but curve margin, worst-case transient stress and thermal derating still need quantitative verification. A public SPICE model has not yet been located. Do not select it yet.
+2. Design a physical high-voltage cascode/load-stack with THT-first parts. The new screen identifies ST BUX87 (TO-126/SOT-32, THT, VCEO=450 V, published DC SOA) as a candidate for a two-device series/common-base stack per load cell; a single BUX87 across the 409 V rail is rejected for insufficient VCEO margin. First-order intermediate bias targets are 15 V and 140 V only; the topology is unvalidated. Quantify startup/signal stress, voltage sharing, DC SOA, thermal derating, low-current model uncertainty, leakage, base bias and AC impedance. DSSHV8560E (600 V NPN, SOT223) remains SMD comparison-only, not a primary BOM choice. See `docs/AB763_HV_CASCODE_THT_COMPONENT_POLICY_AND_CANDIDATE_SCREEN_R0.1.md`. Do not select any device yet.
 3. Re-run V1A and V1B quantitative acceptance in the actual factory 100 kΩ plate-feed / 409 V environment, using the real factory cathode nodes and physical 47 nF / 220 kΩ Normal MIX branch. Preserve the original Normal tone-stack and three-terminal pots.
 4. Only after both high-voltage-compatible cells pass, integrate them with retained Vibrato shared-node loading, KN1 1.5 kΩ / 25 µF and shared KA 820 Ω / 25 µF. KA current in the production circuit must come from the physical V2B stage, not a fixture source.
 5. Compare the connected MIX magnitude/phase and DC nodes with accepted M-030/M-034 data. Reuse accepted references; do not repeat original tube measurements.
 6. Build a physical reverb load equivalent from accepted M-033 V3/V4A targets, then proceed to the corrected V2B C2 candidate at PV2 → factory 20 nF C_VIB_DRY → connected dry/reverb boundary.
 7. Reuse existing tube two-port and M-036 data. Run only the minimum candidate DC, AC/Zin/Zout, and 100/250 mV large-signal tests needed for decisions. Keep the passive tone stack and its real three-terminal pots unchanged.
 
-## 6. Important invalid-result warning
+## 6. THT assembly/serviceability requirement
+
+The user cannot solder SMD and requires THT mounting for discrete parts wherever practical. Resistors, capacitors, diodes, transistors and other discrete components should be THT. ICs may be SMD only when pre-mounted on adapters with THT pins; do not require direct SMD soldering by the user. Apply this to candidate selection, BOM, footprints and PCB serviceability. The BUX87 candidate is TO-126 THT; DSSHV8560E SOT-223 is not the preferred production choice.
+
+## 7. Important invalid-result warning
 
 The standalone V2B C1 workflow run is an invalid fixture. Do not quote its gain, THD, impedance or headroom numbers as V2B candidate performance. The corrected V2B candidate must be built against the factory PV2/C_VIB_DRY/shared-KA boundary.
 
-## 7. Physical Normal V1B C1 — isolated 15 V characterization PASS; high-voltage use BLOCKED
+## 8. Physical Normal V1B C1 — isolated 15 V characterization PASS; high-voltage use BLOCKED
 
 Design basis: `docs/AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_R0.1.md`  
 Execution evidence: `reports/AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_EXECUTION_STATUS_R0.1.md`
@@ -81,7 +85,7 @@ Execution evidence: `reports/AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_EXECUTION_ST
 - The 100 kH plate feed, I_KA_BIAS, 1 Ω collector sense resistor and differential I_TEST are fixture instruments only, never production PCB components.
 - **V1B isolated 15 V characterization is PASS only.** It is not approved for direct factory plate-node connection.
 
-## 8. Physical Normal V1A C1 — isolated 15 V characterization PASS; high-voltage use BLOCKED
+## 9. Physical Normal V1A C1 — isolated 15 V characterization PASS; high-voltage use BLOCKED
 
 Design basis: `docs/AB763_NORMAL_V1A_PHYSICAL_LOAD_CELL_C1_R0.1.md`  
 Execution evidence: `reports/AB763_NORMAL_V1A_PHYSICAL_LOAD_CELL_C1_EXECUTION_STATUS_R0.1.md`
@@ -93,7 +97,7 @@ Execution evidence: `reports/AB763_NORMAL_V1A_PHYSICAL_LOAD_CELL_C1_EXECUTION_ST
 - **V1A isolated 15 V characterization is PASS only.** It is not approved for direct factory plate-node connection.
 - Next gate is the high-voltage cascode/load-stack design and validation described in `docs/AB763_NORMAL_V1A_V1B_HV_CASCODE_DESIGN_GATE_R0.1.md`. Only after that gate passes may connected Normal/Vibrato integration begin.
 
-## 9. High-voltage compatibility audit — C1 direct connection BLOCKED
+## 10. High-voltage compatibility audit — C1 direct connection BLOCKED
 
 Audit: `reports/AB763_NORMAL_V1A_V1B_HIGH_VOLTAGE_COMPATIBILITY_AUDIT_R0.1.md`  
 Design gate: `docs/AB763_NORMAL_V1A_V1B_HV_CASCODE_DESIGN_GATE_R0.1.md`
