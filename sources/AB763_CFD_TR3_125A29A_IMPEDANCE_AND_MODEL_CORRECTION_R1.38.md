@@ -40,7 +40,22 @@ The mutual coupling sign must retain the factory TR3 dot convention and centre-t
 
 The 0.625 H / 5 mH split is an equivalent lumped coupled-inductor representation. It is not a claim about the original winding geometry. Validate the complete three-winding inductance matrix and short-circuit leakage in a transformer-only deck before integrating it.
 
-## 3. Required R0.5 validation
+## 3. Alternate high-inductance replacement corner: Hammond 1760W
+
+The Hammond 1760W is also listed as a 2 kΩ CT, 4/8/16 Ω, 100 W replacement for Fender Twin Reverb / 125A29A. Its published data give:
+- full-primary open-circuit inductance: 4.55 H;
+- primary leakage inductance: 1.280 mH at 1 kHz, secondary shorted;
+- primary DCR: 13.24 Ω (brown-red) + 14.44 Ω (red-blue);
+- 4 Ω secondary DCR: 0.110 Ω;
+- measured 4 Ω secondary open-circuit inductance: 11.46 mH at 1 kHz.
+
+There is an internal data consistency issue: `sqrt(4.55 H / 11.46 mH) ≈ 19.93:1`, while the nominal 2 kΩ:4 Ω impedance ratio implies 22.36:1 and a ratio-derived secondary inductance of approximately 9.11 mH. Preserve both interpretations:
+- R0.7 keeps the published 11.46 mH secondary inductance as measured;
+- R0.8 uses 9.11 mH derived from the nominal 2 kΩ:4 Ω impedance ratio.
+
+Neither alternate is to silently override the fixed-4 Ω Hammond 1750W R0.5 baseline. Use the R0.7/R0.8 NFB tests as a bounded high-inductance replacement sensitivity comparison, and record the turns-ratio discrepancy rather than forcing the data to agree.
+
+## 4. Required R0.5 validation
 
 1. Transformer-only open-circuit ratio test: primary plate-to-plate voltage vs 4 Ω secondary, verify 22.36:1.
 2. Transformer-only short-circuit test at 1 kHz: verify primary-referred leakage ≈1.31 mH and DCR≈22.8 Ω / 0.410 Ω.
@@ -50,7 +65,7 @@ The 0.625 H / 5 mH split is an equivalent lumped coupled-inductor representation
 5. Sweep bounded leakage/capacitance around the replacement data; do not infer original Fender winding capacitance from the replacement part.
 6. Re-run the complete Normal and Vibrato integrated decks and remeasure output stage current, output voltage, clipping and load power.
 
-## 4. Sources
+## 5. Sources
 
 - Factory C-FD schematic, TR3 identity 125A29A: https://el34world.com/charts/Schematics/Files/Fender/Fender_twin_reverb_ab763.pdf
 - Hammond 1750W replacement specifications and compatibility with Fender 125A29A: https://www.hammfg.com/electronics/transformers/guitar/twin-reverb
