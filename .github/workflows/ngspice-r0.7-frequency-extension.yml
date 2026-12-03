@@ -3,7 +3,6 @@ name: AB763 R0.7 in-situ AC linearization frequency extension
 on:
   push:
     paths:
-      - ".github/workflows/ngspice-r0.7-frequency-extension.yml"
       - "scripts/generate_r0_7_insitu_frequency_extension.py"
       - "tests/AB763_FULL_R0.7_NORMAL_AC_DIAG_R0.2.cir"
       - "tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.cir"
@@ -105,7 +104,7 @@ jobs:
               if not data.exists(): raise SystemExit(f"FAIL: missing {data.name}")
               g_tr,phase_tr,rows=fit(data,item["frequency_hz"])
               g_ac=10**(values["ac_gain_test"]/20)
-              phase_ac=values["ac_phase_test"]
+              phase_ac=math.degrees(values["ac_phase_test"])  # ngspice vp() returns radians
               print(f"{item['channel']} {item['frequency_hz']} Hz: AC gain={g_ac:.6g}, "
                     f"transient fundamental gain={g_tr:.6g}, gain delta={100*(g_tr/g_ac-1):+.4f}%, "
                     f"AC phase={phase_ac:+.4f} deg, transient phase={phase_tr:+.4f} deg, "
