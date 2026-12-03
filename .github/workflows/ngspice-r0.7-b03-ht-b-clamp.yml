@@ -54,10 +54,10 @@ jobs:
               if len(rows)!=361: raise SystemExit(f"{name}: expected 361 points, got {len(rows)}")
               if any(b[0]<=a[0] for a,b in zip(rows,rows[1:])): raise SystemExit(f"{name}: nonmonotonic frequency")
               return rows
-          z1=read("B03_Z_EX1_DCLAMP.dat",5)
-          z2=read("B03_Z_EX2_DCLAMP.dat",5)
-          hd=read("B03_H_LOADED_DCLAMP.dat",3)
-          zl=read("B03_ZL_DCLAMP.dat",3)
+          z1=read("B03_Z_EX1_BCLAMP.dat",5)
+          z2=read("B03_Z_EX2_BCLAMP.dat",5)
+          hd=read("B03_H_LOADED_BCLAMP.dat",3)
+          zl=read("B03_ZL_BCLAMP.dat",3)
           grid=[r[0] for r in z1]
           if any([r[0] for r in x]!=grid for x in (z2,hd,zl)): raise SystemExit("Frequency grids differ")
           def c(r,i): return complex(r[i],r[i+1])
@@ -84,6 +84,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ab763-r0.7-vibrato-b03-ht-b-clamp-m017-r0.1
+          name: ab763-r0.7-vibrato-b03-ht-b-clamp-m023-r0.1
           path: artifacts/r0.7-b03-ht-b-clamp/
           if-no-files-found: error
