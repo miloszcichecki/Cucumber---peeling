@@ -134,3 +134,14 @@ This changes the candidate screen materially:
 The LND150 TO-92 dissipation estimate of ~0.35 W is below the manufacturer's 600 mW AN-D10 recommendation. Using the datasheet power-derating line, approximate package capability is 0.592 W at 50°C ambient and 0.533 W at 60°C. These are first-order thermal screens only; board layout, enclosure ambient, device spread and junction temperature still require validation.
 
 **Updated next action:** build a single-LND150N3-G common-gate/cascode cell above the existing 2N5088, retain the factory 100 kΩ feed, and evaluate the actual lower-node bias, current setpoint, DC SOA, thermal corners and audio-band incremental impedance. Keep a single-DN2540 cell as the competing comparison. Do not build series stacks unless startup/transient voltage excursions or a future rail change demonstrate that they are needed.
+
+
+## 8. MOSFET bias distinction — do not copy the BJT's 14.3 V emitter assumption
+
+The 14.3 V lower-node value above comes from the earlier **BJT** common-base candidate with a nominal 15 V base reference and an assumed 0.7 V VBE. It is not a predicted LND150 source voltage.
+
+For the LND150 common-gate candidate, the source node is determined by the selected gate reference and the actual VGS needed to obtain 1.32–1.38 mA. The typical LND150 curve suggests that the target current lies near VGS≈0 V (the graph is too coarse to freeze an exact setting); with a gate reference near +15 V, the source node may therefore sit close to, or slightly above, +15 V. The exact operating point must be solved from a bounded model and the complete 2N5088 cell.
+
+Unlike the BJT candidate, the MOSFET does not require base current equal to IC/β. The datasheet gives IGSS ≤100 nA at VGS=±20 V and VDS=0 V; this is a useful low-gate-current indication, but it is not a guaranteed leakage specification at the actual high VDS. Measure/model gate leakage separately and verify that the reference remains stiff.
+
+Use the 14.3 V case only as a conservative first-order comparison anchor. For the LND150, sweep the lower node around the 2N5088's demonstrated safe collector-voltage region and solve gate bias, ID and VDS together. Do not copy the BJT bias network unchanged.
