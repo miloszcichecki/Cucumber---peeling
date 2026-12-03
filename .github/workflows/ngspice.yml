@@ -3,6 +3,7 @@ name: AB763 ngspice quick NFB and transformer validation
 on:
   push:
     paths:
+      - ".github/workflows/ngspice.yml"
       - "tests/AB763_NFB_RETURN_RATIO_R0.6.cir"
       - "tests/AB763_NFB_RETURN_RATIO_REVERSED_R0.6.cir"
       - "tests/AB763_TR3_125A29A_OPEN_RATIO_R0.5.cir"
