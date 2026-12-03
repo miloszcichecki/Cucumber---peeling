@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the minimum V2A loaded large-signal amplitude sweep using explicit physical potentiometer models."""
+"""Generate the minimum V2A loaded large-signal sweep using factory HIGH-input jack normalling and physical potentiometer models."""
 from pathlib import Path
 import json
 import sys
@@ -11,7 +11,7 @@ DECKS=OUT/"decks"
 DATA=OUT/"data"
 DECKS.mkdir(parents=True,exist_ok=True)
 DATA.mkdir(parents=True,exist_ok=True)
-BASE=(ROOT/"tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.3_PHYSICAL_POTS.cir").read_text()
+BASE=(ROOT/"tests/AB763_FULL_R0.8_VIBRATO_AC_DIAG_R0.4_PHYSICAL_POTS_HIGH_INPUT.cir").read_text()
 if ".subckt POT3" not in BASE or "X_VIB_TREBLE_POT" not in BASE:
     raise SystemExit("Physical potentiometer fixture missing explicit POT3 model/instances")
 
