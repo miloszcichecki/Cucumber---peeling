@@ -1,4 +1,4 @@
-name: AB763 R0.7 B00 B01 independent two-port Y matrix
+name: AB763 R0.7 B00 B01 independent two-port Y matrix R0.1.1
 on:
   push:
     paths:
