@@ -7,13 +7,13 @@ ROOT = Path(__file__).resolve().parents[1]
 MODEL_DIR = ROOT / "models"
 OUT = ROOT / "build" / "v1r_c5_pnp_rout"
 
-# Load currents are taken from the inspected ngspice-45.2 C5 compliance logs.
-# The same measured current is used as an ideal DC load so the PNP source is
-# tested at its established operating current without the NPN cascode/sink.
+# Load currents are the measured Q_NCAS collector currents from the inspected
+# C5 compliance logs (not Q_PLOAD currents). This reproduces the actual DC load
+# on the PNP source, including the current supplied by the PN1 pull-up resistor.
 CASES = (
-    ("BASELINE", 2870.0, 100000.0, 1.32186078880e-3),
-    ("HEADROOM_1", 2500.0, 124000.0, 1.29116590403e-3),
-    ("HEADROOM_2", 2200.0, 145000.0, 1.28332683664e-3),
+    ("BASELINE", 2870.0, 100000.0, 1.32505508567e-3),
+    ("HEADROOM_1", 2500.0, 124000.0, 1.29995151463e-3),
+    ("HEADROOM_2", 2200.0, 145000.0, 1.29228949879e-3),
 )
 
 
