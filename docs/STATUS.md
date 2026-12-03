@@ -1,3 +1,13 @@
+## 2026-12-03 — Physical Normal V1B load cell C1 in progress
+
+**Design basis:** [AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_R0.1.md](AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_R0.1.md)
+
+- Began converting the accepted M-030 Normal V1B load-only equivalent into a real PCB cell: 2N5088 current sink, physical emitter/bias resistors, 62 kΩ shunt, and the actual shared KA 820 Ω / 25 µF network.
+- The first diagnostic run was invalid because the measurement fixture AC-clamped the port and used unsupported resistor-current vectors. The deck has been corrected; the current workflow run is pending and no physical-cell PASS is claimed.
+- External current sources and AC injection remain test instruments only, never production PCB components.
+
+---
+
 ## 2026-12-03 — Physical-only discrete implementation checkpoint R0.1
 
 **Restore checkpoint:** [AB763_DISCRETE_IMPLEMENTATION_CHECKPOINT_2026-12-03_R0.1.md](AB763_DISCRETE_IMPLEMENTATION_CHECKPOINT_2026-12-03_R0.1.md)  
