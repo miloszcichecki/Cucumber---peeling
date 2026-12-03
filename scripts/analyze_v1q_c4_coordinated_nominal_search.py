@@ -7,7 +7,7 @@ ART = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("artifacts")
 rows = []
 for p in sorted(ART.glob("C4Q_*.log")):
     t = p.read_text(errors="replace")
-    m = re.search(r"C4Q_T(\\d+)_NB(\\d+)_NE(\\d+)_PB(\\d+)_PE(\\d+)", p.name)
+    m = re.search(r"C4Q_T(\d+)_NB(\d+)_NE(\d+)_PB(\d+)_PE(\d+)", p.name)
     if not m:
         raise SystemExit(f"Unrecognized C4 V1Q log filename: {p.name}")
     temp, nb, ne, pb10, pe = map(int, m.groups())
@@ -18,11 +18,11 @@ for p in sorted(ART.glob("C4Q_*.log")):
         "temperature_c": temp, "nload_base_top_ohm": nb*1000,
         "nload_emitter_ohm": ne, "pload_base_top_ohm": pb10*100,
         "pload_emitter_ohm": pe,
-        "nload_ic_a": val(r"@q_nload\\[ic\\]\\s*=\\s*([-+0-9.eE]+)"),
-        "pload_ic_a": val(r"@q_pload\\[ic\\]\\s*=\\s*([-+0-9.eE]+)"),
-        "vce_v": val(r"nload_vce\\s*=\\s*([-+0-9.eE]+)"),
-        "pload_vec_v": val(r"pload_vec\\s*=\\s*([-+0-9.eE]+)"),
-        "zka_1k_ohm": val(r"zka_1k\\s*=\\s*([-+0-9.eE]+)"),
+        "nload_ic_a": val(r"@q_nload\[ic\]\s*=\s*([-+0-9.eE]+)"),
+        "pload_ic_a": val(r"@q_pload\[ic\]\s*=\s*([-+0-9.eE]+)"),
+        "vce_v": val(r"nload_vce\s*=\s*([-+0-9.eE]+)"),
+        "pload_vec_v": val(r"pload_vec\s*=\s*([-+0-9.eE]+)"),
+        "zka_1k_ohm": val(r"zka_1k\s*=\s*([-+0-9.eE]+)"),
     }
     complete = all(row[k] is not None for k in ("nload_ic_a","pload_ic_a","vce_v","pload_vec_v","zka_1k_ohm"))
     if complete:
@@ -49,7 +49,7 @@ if len(rows) != expected:
 fields = list(rows[0])
 with (ART/"C4_V1Q_COORDINATED_NOMINAL.csv").open("w",newline="") as f:
     w=csv.DictWriter(f,fieldnames=fields); w.writeheader(); w.writerows(rows)
-(ART/"C4_V1Q_COORDINATED_NOMINAL.json").write_text(json.dumps(rows,indent=2)+"\\n")
+(ART/"C4_V1Q_COORDINATED_NOMINAL.json").write_text(json.dumps(rows,indent=2)+"\n")
 
 candidates=[]
 for key in sorted({(r["nload_base_top_ohm"],r["nload_emitter_ohm"],r["pload_base_top_ohm"],r["pload_emitter_ohm"]) for r in rows}):
@@ -62,7 +62,7 @@ for key in sorted({(r["nload_base_top_ohm"],r["nload_emitter_ohm"],r["pload_base
           "minimum_margin":min(r["minimum_margin"] for r in subset)}
     candidates.append(item)
 ranked=sorted(candidates,key=lambda x:x["minimum_margin"],reverse=True)
-(ART/"C4_V1Q_RANKED_CANDIDATES.json").write_text(json.dumps(ranked[:30],indent=2)+"\\n")
+(ART/"C4_V1Q_RANKED_CANDIDATES.json").write_text(json.dumps(ranked[:30],indent=2)+"\n")
 passing=[x for x in ranked if x["all_temperature_pass"]]
 print(f"C4_V1Q_ALL_TEMP_PASS={len(passing)}/{len(candidates)}")
 for x in ranked[:15]:
