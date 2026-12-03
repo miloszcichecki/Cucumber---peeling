@@ -1,3 +1,19 @@
+## 2026-12-03 — V2B physical cascade C1 created; factory interaction data reused
+
+**Design note:** [AB763_V2B_DISCRETE_CASCADE_C1_R0.1.md](AB763_V2B_DISCRETE_CASCADE_C1_R0.1.md)  
+**SPICE deck:** [AB763_V2B_CASCADE_C1_2N5088.cir](../tests/AB763_V2B_CASCADE_C1_2N5088.cir)  
+**Workflow:** [ngspice-v2b-cascade-c1.yml](../.github/workflows/ngspice-v2b-cascade-c1.yml)
+
+- Reused the already accepted C2 guitar-equivalent V2B input levels: 3.8882 mVpk (100 mVpk guitar input) and 9.6977 mVpk (250 mVpk guitar input). No original tube measurements were repeated.
+- First physical cascade candidate: 2N5088 Darlington input buffer followed by three 2N5088 common-emitter gain cells. First CE emitter is tied to the physical shared KA node.
+- Added a physical Normal V1B load-only equivalent candidate using a 2N5087 PNP current source, 2N5088 NPN sink and AC shunt; its bias and connected KA impedance are still to be verified.
+- Retained common ±15 V rails, physical 820 Ω / 25 µF KA network, factory 20 nF C_VIB_DRY and the original dry/reverb input branches at VIB_DRY.
+- Initial C1 values are hypotheses only. The deck is a local screening fixture, not a full-connected C2/TMB-to-output PASS.
+- CI workflow and evidence analyzer were committed. The connected Action run has not yet been returned/verified through the available GitHub Actions interface; therefore no simulation PASS is claimed.
+- Next: verify vendor-model download and parser, inspect DC current balance and transistor operating regions, then optimize gain/phase/Zin/Zout and large-signal behaviour before full connected integration.
+
+---
+
 ## 2026-12-03 — Semiconductor product architecture reset: common rail, no tube HT
 
 **Architecture decision:** [AB763_SEMICONDUCTOR_POWER_ARCHITECTURE_DECISION_R0.1.md](AB763_SEMICONDUCTOR_POWER_ARCHITECTURE_DECISION_R0.1.md)  
