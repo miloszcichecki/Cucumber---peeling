@@ -65,7 +65,7 @@ The peaks are broad rather than narrow, and the output phase at the peak is clos
 ## Tone-stack setting context
 
 The R0.6 decks use these fixed control positions:
-- Treble: 200 kΩ / 50 kΩ split of the 250 kΩ pot — approximately 80% wiper position.
+- Treble: 200 kΩ upper / 50 kΩ lower split of the 250 kΩ pot — 20% wiper-voltage fraction from the signal-side for a linear divider, not an 80% mechanical A-taper position.
 - Bass: 125 kΩ lower segment of the 250 kΩ pot — approximately 50%.
 - Middle: 5 kΩ of the 10 kΩ pot — approximately 50%.
 
