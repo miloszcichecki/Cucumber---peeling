@@ -39,10 +39,11 @@ def main():
 
     zout = base.replace("V_IN VIN_SRC 0 DC 0 AC 1 SIN(0 {VIN_PK} 1k)",
                         "V_IN VIN_SRC 0 DC 0 AC 0 SIN(0 {VIN_PK} 1k)")
-    zout = zout.replace("C_VIB_DRY PV2 VIB_DRY 20n", "V_OUT_TEST PV2 0 DC 0 AC 1")
     start = zout.index("* Exact factory output coupling capacitor")
     end = zout.index(".control", start)
-    zout = zout[:start] + zout[end:]
+    # Remove the downstream load block first, then place the AC test source at PV2.
+    # Replacing C_VIB_DRY before slicing would accidentally delete the test source.
+    zout = zout[:start] + "V_OUT_TEST PV2 0 DC 0 AC 1\n\n" + zout[end:]
     cstart = zout.index(".control")
     cend = zout.index(".endc", cstart) + len(".endc")
     control = """.control
