@@ -1,7 +1,7 @@
 # Physical Normal V1B load-equivalent cell C1 — design basis R0.1
 
 **Date:** 2026-12-03  
-**Status:** FIRST PHYSICAL CELL TEST IN PROGRESS; no acceptance yet  
+**Status:** CORRECTED PHYSICAL DECK COMMITTED; corrected official-model execution pending; no acceptance yet  
 **Reference target:** M-030 V1B equivalent, 1.324642 mA DC and 58.194 kΩ incremental plate/cathode resistance.
 
 ## Physical candidate parts
@@ -39,3 +39,14 @@ If the corrected official-model run reaches the target DC current and approximat
 
 
 **Correction after first valid artifact:** the M-030 reference shunt is AC-only (the reference deck used a 1 F blocking capacitor). The first physical-cell artifact used a DC-connected 62 kΩ resistor, which drew 196 µA DC and forced PN2 near the +15 V rail. That topology is not accepted. The revised cell puts a real 100 µF capacitor in series with the 62 kΩ shunt so it carries no DC current and is effectively a 62 kΩ load over the audio band. The revised official-model run is required before accepting the cell.
+
+
+## 8. Execution correction and current gate
+
+See [execution status report](../reports/AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_EXECUTION_STATUS_R0.1.md).
+
+- The two successful historical runs (47143207993 / 47143217080) used the earlier DC-connected 62 kΩ shunt. The artifact's 0.1959 mA DC shunt current proves it is not evidence for the corrected AC-only cell.
+- The current production-cell candidate has a physical 100 µF capacitor in series with the 62 kΩ shunt; the literal escaped newline in the deck was corrected to a real line break.
+- Workflow checks are now strict; no `continue-on-error`.
+- Corrected deck/workflow commits: `e62bac93788f23872ecad57b157866bb5f25f277` / `a1a573d8ed297375f27b066e522cd83ffc15594d`.
+- Corrected official-model run still required. Do not claim PASS or proceed to another V1B topology candidate until its artifact is inspected.
