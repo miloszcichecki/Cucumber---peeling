@@ -1,0 +1,61 @@
+name: AB763 V2B discrete cascade C1 — 2N5088 physical cascade
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tests/AB763_V2B_CASCADE_C1_2N5088.cir"
+      - "scripts/generate_v2b_cascade_c1.py"
+      - "scripts/analyze_v2b_cascade_c1.py"
+      - ".github/workflows/ngspice-v2b-cascade-c1.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ngspice-v2b-cascade-c1
+  cancel-in-progress: false
+
+jobs:
+  v2b-c1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice and analysis tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice python3-numpy curl
+      - name: Download official Central transistor models
+        run: |
+          mkdir -p models artifacts build/v2b_cascade_c1
+          curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5088.LIB" -o models/2N5088.LIB
+          curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5087.LIB" -o models/2N5087.LIB
+          grep -Eiq '^[[:space:]]*\.model[[:space:]]+[^[:space:]]+[[:space:]]+npn' models/2N5088.LIB
+          grep -Eiq '^[[:space:]]*\.model[[:space:]]+[^[:space:]]+[[:space:]]+pnp' models/2N5087.LIB
+          sha256sum models/2N5088.LIB models/2N5087.LIB > artifacts/models.sha256
+      - name: Configure ngspice PSpice compatibility
+        run: |
+          printf "set ngbehavior=ps\nset numdgt=12\n" > .spiceinit
+      - name: Generate candidate decks
+        run: |
+          python3 scripts/generate_v2b_cascade_c1.py models build/v2b_cascade_c1
+      - name: Run 100 mV-equivalent case
+        run: ngspice -b build/v2b_cascade_c1/V2B_C1_100mV.cir -o artifacts/V2B_C1_100mV.log
+      - name: Run 250 mV-equivalent case
+        run: ngspice -b build/v2b_cascade_c1/V2B_C1_250mV.cir -o artifacts/V2B_C1_250mV.log
+      - name: Run output impedance fixture
+        run: ngspice -b build/v2b_cascade_c1/V2B_C1_ZOUT.cir -o artifacts/V2B_C1_ZOUT.log
+      - name: Analyze candidate
+        run: |
+          python3 scripts/analyze_v2b_cascade_c1.py artifacts
+          grep -Ei 'gain_100|gain_1k|gain_10k|zin_100|zin_1k|zin_10k|zout_100|zout_1k|zout_10k' artifacts/*.log
+      - name: Upload evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-v2b-cascade-c1-evidence
+          path: |
+            artifacts/
+            build/v2b_cascade_c1/
+          if-no-files-found: error
