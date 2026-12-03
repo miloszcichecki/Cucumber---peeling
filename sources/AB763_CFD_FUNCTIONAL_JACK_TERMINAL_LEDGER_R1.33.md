@@ -1,3 +1,5 @@
+> **SUPERSEDED FOR INPUT JACK 2 NORMAL CONTACT BY R1.42.** The previous statement that every unplugged jack's NORMAL contact grounds its own TIP is incorrect for Input 2. Input 1 NORMAL grounds TIP1 when unplugged; Input 2 NORMAL connects TIP2 to TIP1 when unplugged. See `sources/AB763_CFD_INPUT_JACK_NORMAL_CONTACT_CORRECTION_R1.42.md` and the R0.7 integrated decks.
+
 # AB763 C-FD functional jack-terminal ledger — R1.33
 
 **Date:** 2026-12-02  
