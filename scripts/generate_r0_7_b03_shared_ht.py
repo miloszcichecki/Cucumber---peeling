@@ -19,7 +19,7 @@ BASE=once(BASE,"ac dec 30 10 100k","ac dec 60 1 1Meg","361 point sweep")
 def common(s):
     s=once(s,"V_VIB_IN JV1 0 DC 0 AC 1 SIN(0 0.01 1000)","V_VIB_IN JV1 0 DC 0 AC 0 SIN(0 0.01 1000)","AC-ground upstream guitar source")
     marker="* ------------------------- Input jacks: VIBRATO ------------------------------"
-    return once(s,marker,"C_M017_D_AC_CLAMP D 0 1F\n\n"+marker,"AC-clamp shared HT node D")
+    return once(s,marker,"C_M017_D_AC_CLAMP D 0 1\n\n"+marker,"AC-clamp shared HT node D")
 
 def controls(s,body,label):
     s=once(s,"meas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100",body+"\nmeas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100",label)
