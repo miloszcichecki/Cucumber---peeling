@@ -33,12 +33,12 @@ With the measured full-primary inductance 2.50 H, the ideal secondary inductance
 L_s=2.50/500=5.00\,\mathrm{mH}
 \]
 
-The model uses two equal 0.625 H primary halves (series-aiding full-primary 2.50 H), 11.4 Ω per half as an equal split of the published 22.8 Ω total primary DCR, and 0.410 Ω secondary DCR. Primary-to-secondary coupling magnitude is calculated from the published primary short-circuit leakage:
+The model uses two equal 0.625 H primary halves (series-aiding full-primary 2.50 H), 11.4 Ω per half as an equal split of the published 22.8 Ω total primary DCR, and 0.410 Ω secondary DCR. The C-FD factory dot convention is retained at the amplifier interface: the coupled-inductor mutual signs are reversed relative to Hammond's standard BRN-dot / BLK-COM-dot drawing when the model nodes are named OUT_HOT (factory speaker hot) and OUT_RETURN (factory return). This is a phase-only adaptation of the replacement proxy; it does not change the 2k:4 impedance ratio or DCR. Primary-to-secondary coupling magnitude is calculated from the published primary short-circuit leakage:
 \[
 k=0.9997981 (calibrated from the 1 kHz short-secondary network with 0.410 Ω secondary DCR)
 \]
 
-The equal split of primary DCR is a modelling convenience; Hammond publishes the full Brown–Blue resistance, not separate half-winding values. The primary-to-secondary coupling coefficient is calibrated as k=0.9997981 in the 1 kHz short-secondary AC network to reproduce the published 1.31 mH primary leakage while retaining the 0.410 Ω secondary DCR and the −0.9999 primary-half mutual coupling. The simpler expression sqrt(1−Lleak/Lprimary) is not sufficient here because the shorted secondary has finite DCR and the split-primary mutual coupling is explicit. This remains a first-order coupled-inductor approximation and does not model winding geometry, core loss, frequency-dependent permeability or distributed capacitance.
+The equal split of primary DCR is a modelling convenience; Hammond publishes the full Brown–Blue resistance, not separate half-winding values. The primary-to-secondary coupling coefficient is calibrated in the 1 kHz short-secondary AC network to reproduce the published 1.31 mH primary leakage while retaining the 0.410 Ω secondary DCR and the −0.9999 primary-half mutual coupling. The final calibrated coefficient is recorded in the R0.5 deck and its dedicated open/short tests. The simpler expression sqrt(1−Lleak/Lprimary) is not sufficient here because the shorted secondary has finite DCR and the split-primary mutual coupling is explicit. This remains a first-order coupled-inductor approximation and does not model winding geometry, core loss, frequency-dependent permeability or distributed capacitance.
 
 ## 3. Canonical R0.5 decks
 
@@ -49,6 +49,6 @@ The equal split of primary DCR is a modelling convenience; Hammond publishes the
 
 R0.5 replaces the earlier 4.2k:4 engineering ratio in R0.4 with the factory-compatible 2k:4 nominal ratio and a Hammond 1750W parameter proxy. R0.4 is retained unchanged as a historical restore point; its output transformer turns ratio is not the selected Twin Reverb reference.
 
-## 4. Boundary
+## 4. Factory phase adaptation and boundary
 
-The Hammond 1750W is a compatible replacement reference, not proof of the exact winding characteristics of every original Fender 125A29A production unit. No winding capacitance is fabricated. Stability must be checked against the R0.5 2k:4 return-ratio deck and the R0.5 integrated output stage, then across defensible speaker and transformer corners. A small-signal NFB PASS is not equivalent to full-power stability or hardware validation.
+The Hammond 1750W is a compatible replacement reference, not proof of the exact winding characteristics of every original Fender 125A29A production unit. The factory C-FD TR3 dot/lead mapping takes precedence over the Hammond replacement's default wire-color phase convention; the model therefore adapts mutual-coupling signs at the named speaker-hot interface. No winding capacitance is fabricated. Stability must be checked against the R0.6 Middlebrook return-ratio decks and the R0.5 integrated output stage, then across defensible speaker and transformer corners. A small-signal NFB PASS is not equivalent to full-power stability or hardware validation.
