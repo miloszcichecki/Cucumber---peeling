@@ -2,7 +2,7 @@
 
 **Repository:** `miloszcichecki/Cucumber---peeling`  
 **Branch:** `main`  
-**Checkpoint status:** V1B physical load-cell gate PASS; connected integration remains OPEN.  
+**Checkpoint status:** V1A and V1B isolated physical load-cell gates PASS; connected Normal/Vibrato integration remains OPEN.  
 **Purpose:** restore the exact current state without repeating closed tube-reference measurements.
 
 ## 1. Binding user requirements
@@ -58,14 +58,13 @@
 
 ## 5. Immediate next work
 
-1. Complete the physical Normal V1B load-cell measurement using a true differential PN2-to-KA AC injection and direct collector-current measurement.
-2. Verify V1B DC current, differential impedance at 100 Hz / 1 kHz / 10 kHz, and collector-emitter headroom against M-030.
-3. Only after V1B is accepted, design the analogous physical Normal V1A loading from M-030 targets.
-4. Integrate both physical Normal load cells with the physical 47 nF / 220 kΩ MIX branch and retained Vibrato shared-node network.
-5. Design the physical reverb load equivalent from M-033 targets (V3/V4A), preserving dry-path loading while omitting the wet tank transfer.
-6. Only then build the V2B discrete candidate into the accepted full-connected R0.8 Vibrato fixture with factory 20 nF C_VIB_DRY and physical downstream dry/reverb load.
-7. Reuse existing tube two-port and M-036 data. Run only minimum candidate DC, AC/Zin/Zout, and 100/250 mV large-signal tests needed for the decision.
-8. Keep the passive tone stack and its real pots unchanged.
+1. Build the connected physical Normal load-only fixture using the accepted V1A and V1B cells. Preserve the original passive tone-stack topology and physical three-terminal Bass, Treble, Mid and Volume pots; preserve the V1A-to-V1B loading and the 47 nF / 220 kΩ MIX branch.
+2. Preserve the separate KN1 1.5 kΩ / 25 µF network and shared KA 820 Ω / 25 µF network. The V1B load cell's shared KA DC current must ultimately be supplied by the physical V2B stage; external sources are allowed only in separate measurement fixtures.
+3. Compare the connected MIX impedance magnitude and phase against accepted M-030/M-034 data. Reuse the reference artifacts; do not repeat original tube measurements.
+4. Build a physical reverb load equivalent from accepted M-033 V3/V4A targets, preserving the Vibrato dry-path loading while omitting the wet tank transfer.
+5. Only after the connected physical Normal/reverb loading is validated, build the V2B discrete C2 candidate against the factory PV2 → 20 nF C_VIB_DRY → connected dry/reverb boundary.
+6. Reuse existing tube two-port and M-036 data. Run only the minimum candidate DC, AC/Zin/Zout, and 100/250 mV large-signal tests needed for decisions.
+7. Keep the passive tone stack and its real three-terminal pots unchanged.
 
 ## 6. Important invalid-result warning
 
@@ -78,8 +77,18 @@ Execution evidence: `reports/AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_EXECUTION_ST
 
 - Accepted physical parts: Central 2N5088, R_BIAS_TOP 249 kΩ, R_BIAS_BOTTOM 100 kΩ, R_BASE_SER 10 kΩ, C_BIAS_BYP 10 µF, R_E 1 kΩ, C_RP_AC 100 µF + R_RP 59.6 kΩ, shared KA 820 Ω / 25 µF.
 - Quantitative run [47148999131](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47148999131) passed on the official Central 2N5088 model. Collector current 1.328539 mA (+0.294% vs 1.324642 mA); |Z| 58.1379 kΩ at 100 Hz, 58.1331 kΩ at 1 kHz, 57.9449 kΩ at 10 kHz; phase +0.000097°, −0.007845°, −0.079153°; VCE 11.4922 V.
-- Workflow now enforces current ±1.0%, impedance ±0.5%, phase ±0.1° and VCE >= 2.0 V. All criteria passed.
+- Workflow enforces current ±1.0%, impedance ±0.5%, phase ±0.1° and VCE >= 2.0 V. All criteria passed.
 - The 100 kH plate feed, I_KA_BIAS, 1 Ω collector sense resistor and differential I_TEST are fixture instruments only, never production PCB components.
 - **V1B isolated physical load cell is CLOSED / PASS.** This does not yet validate the complete connected Normal-load / Vibrato circuit.
-- Next: design the analogous physical Normal V1A load cell using M-030 targets 1.384643 mA and 56.958 kΩ, preserve KN1 1.5 kΩ / 25 µF and the 47 nF / 220 kΩ MIX branch. Reuse accepted reference data; do not repeat M-030.
-- After V1A passes, integrate both physical Normal load cells with the retained Vibrato shared-node network and validate the connected MIX boundary before proceeding to V2B.
+
+## 8. Physical Normal V1A load cell — isolated cell PASS; integration OPEN
+
+Design basis: `docs/AB763_NORMAL_V1A_PHYSICAL_LOAD_CELL_C1_R0.1.md`  
+Execution evidence: `reports/AB763_NORMAL_V1A_PHYSICAL_LOAD_CELL_C1_EXECUTION_STATUS_R0.1.md`
+
+- Accepted physical parts: Central 2N5088, R_BIAS_TOP 252 kΩ, R_BIAS_BOTTOM 100 kΩ, R_BASE_SER 10 kΩ, C_BIAS_BYP 10 µF, R_E 1 kΩ, C_RP_AC 100 µF + R_RP 58.4 kΩ, original KN1 1.5 kΩ / 25 µF.
+- Quantitative run [47149451419](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47149451419) passed on the official Central 2N5088 model. Collector current 1.383072 mA (−0.114% vs 1.384643 mA); |Z| 56.9691 kΩ at 100 Hz, 56.9644 kΩ at 1 kHz, 56.7874 kΩ at 10 kHz; phase +0.000092°, −0.007684°, −0.077532°; VCE 11.5371 V.
+- Workflow enforces current ±1.0%, impedance ±0.5%, phase ±0.1° and VCE >= 2.0 V. All criteria passed.
+- The 100 kH plate feed, 1 Ω collector sense resistor and differential I_TEST are fixture instruments only, never production PCB components.
+- **V1A isolated physical load cell is CLOSED / PASS.** This does not yet validate the complete connected Normal-load / Vibrato circuit.
+- Next gate is the connected physical Normal load-only fixture with both cells, the original passive tone stack and physical pots, 47 nF / 220 kΩ MIX branch, and retained Vibrato shared-node loading. Reuse M-030/M-034 data; do not repeat closed tube-reference measurements.
