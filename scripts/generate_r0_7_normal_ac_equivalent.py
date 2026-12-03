@@ -33,9 +33,9 @@ def make(name,equivalent=False):
         t=once(t,"X_V1A PN1 GN1 KN1 12AX7","* REMOVED: X_V1A PN1 GN1 KN1 12AX7",name+" remove V1A")
         t=once(t,"X_V1B PN2 GN2 KA 12AX7","* REMOVED: X_V1B PN2 GN2 KA 12AX7",name+" remove V1B")
         t=once(t,"R_V1A_CATH KN1 0 1.5k",
-               "R_V1A_CATH KN1 0 1.5k\nI_EQ_V1A PN1 KN1 DC 1.38464302m AC 0\nC_EQ_V1A_AC PN1 EQ_V1A_AC 1\nR_EQ_V1A_AC EQ_V1A_AC KN1 56.9580357k",name+" V1A equivalent")
+               "R_V1A_CATH KN1 0 1.5k\nI_EQ_V1A PN1 KN1 DC 1.38464302m AC 0\nC_EQ_V1A_AC PN1 EQ_V1A_AC 1\nR_EQ_V1A_AC EQ_V1A_AC KN1 56.9580357k\nC_EQ_V1A_GK GN1 KN1 1.6p\nC_EQ_V1A_GP GN1 PN1 1.7p\nC_EQ_V1A_PK PN1 KN1 0.46p",name+" V1A equivalent")
         t=once(t,"R_V1B_GRID GN2 0 1meg",
-               "R_V1B_GRID GN2 0 1meg\nI_EQ_V1B PN2 KA DC 1.32464201m AC 0\nC_EQ_V1B_AC PN2 EQ_V1B_AC 1\nR_EQ_V1B_AC EQ_V1B_AC KA 58.1939178k",name+" V1B equivalent")
+               "R_V1B_GRID GN2 0 1meg\nI_EQ_V1B PN2 KA DC 1.32464201m AC 0\nC_EQ_V1B_AC PN2 EQ_V1B_AC 1\nR_EQ_V1B_AC EQ_V1B_AC KA 58.1939178k\nC_EQ_V1B_GK GN2 KA 1.6p\nC_EQ_V1B_GP GN2 PN2 1.7p\nC_EQ_V1B_PK PN2 KA 0.46p",name+" V1B equivalent")
     t=once(t,"ac dec 30 10 100k","ac dec 50 20 20k",name+" sweep")
     anchor="ac dec 50 20 20k"
     measures="""\nmeas ac MIXZDB_100HZ FIND vdb(MIX) AT=100
