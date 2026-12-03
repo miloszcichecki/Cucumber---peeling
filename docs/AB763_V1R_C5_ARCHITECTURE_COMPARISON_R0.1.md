@@ -184,6 +184,17 @@ PNP mirror output/reference mismatch was 0.387–0.396%; NPN mirror output/refer
 
 **Sensitivity warning:** the 50 °C current error is only 0.036 percentage points inside the +1% limit, while the 0 °C PNP VEC/VBC margins are 1.607/0.720 V. This is not a robust design claim. The next test must perturb the two mirror set resistors independently by ±1% before any production decision.
 
+## 3I. Candidate-D independent mirror-set ±1% corners — FAIL
+
+The two current-setting resistors were independently perturbed by ±1% at 0/27/50 °C (12 cases total), with all other candidate-D values held at nominal.
+
+- Workflow [47193981377 — strict gate FAILURE](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47193981377), artifact [15768714585](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47193981377/artifacts/15768714585).
+- Only **1/12** cases passed all unchanged gates. The all-nominal 0/27/50 °C point remains valid, but independent mirror-set tolerance is not.
+- The high NPN mirror-set corner drives the PNP source close to saturation; the low PNP mirror-set corner causes the PNP source compliance to collapse in combination with the NPN mirror. The worst failures are not merely small current errors: they include loss of PNP VEC/VBC and collapse of ZKA.
+- This is enough to reject candidate D as a fixed 1% resistor implementation; a full 8-resistor corner matrix is not justified until the two independent set-current paths are made less sensitive.
+
+**Disposition:** candidate D is nominally promising but not robust. The next isolated topology is a three-transistor Wilson NPN sink, which uses local current feedback to improve output resistance and reduce mirror base-current error without stacking a conventional cascode. This is candidate E; it must still pass the same DC headroom, current, ZKA, temperature and tolerance gates. Wilson topology background: university analog-design notes describe its feedback-based output-resistance improvement and the associated compliance trade-off ([Purdue lecture](https://www.physics.purdue.edu/~jones105/phys53600_Spring2020/lectures/Phys53600_Lecture12.pdf), [Pisa BJT-mirror slides](https://docenti.ing.unipi.it/~a008309/mat_stud/PSM/2023/Slides/pdf/13_BJT_Mirrors_V2.pdf)).
+
 ## 4. Mandatory simultaneous DC compliance budget
 
 For every operating point, report signed terminal voltages and currents, not only node voltages.
