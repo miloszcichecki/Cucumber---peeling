@@ -1102,3 +1102,22 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - Strong high-frequency peaks are present in the tank/transformer surrogate transfer; these are model/fixture observations only. Do not treat them as physical-amplifier response acceptance. Exact 7025, tank, transformer, dynamic reverb and large-signal behavior remain OPEN.
 - Canonical R0.7 circuits and earlier accepted artifacts remain unchanged.
 - **Next:** characterize the V6 long-tailed-pair PI boundary, including the MIX feed, PPI_G7 input and differential PPI_HOT/PPI_COLD outputs. Preserve the NFB return and both PI branches; keep the output-tube/OT/speaker boundary explicit.
+
+
+## 2026-12-03 — VIBRATO V6 phase-inverter boundary paired-port results R0.1
+
+**Protocol:** [AB763_R0.7_VIBRATO_PI_BOUNDARY_R0.1.md](AB763_R0.7_VIBRATO_PI_BOUNDARY_R0.1.md)  
+**Generator:** [generate_r0_7_pi_boundary.py](../scripts/generate_r0_7_pi_boundary.py)  
+**Workflow:** [ngspice-r0.7-pi-boundary.yml](../.github/workflows/ngspice-r0.7-pi-boundary.yml)  
+**Authoritative run:** [47049648877 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47049648877)  
+**Artifact:** [15692096863](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47049648877/artifacts/15692096863)
+
+- Five decks and nine 361-point complex datasets passed ngspice 45.2 validation from 1 Hz to 1 MHz.
+- The Normal mixer feed is isolated in all derivatives and its disconnected NORM_DRY node receives a 1 GΩ DC reference. The Vibrato input path, both PI legs, output quartet, OT/speaker proxy and NFB return are retained in the loaded measurements.
+- At 100 Hz / 1 kHz / 10 kHz, |Zin(MIX)| = 2.168 / 3.291 / 3.436 MΩ. Loaded |Zout HOT| = 37.579 / 33.100 / 29.629 kΩ; loaded |Zout COLD| = 47.002 / 37.409 / 33.809 kΩ; loaded differential |Zout| = 32.705 / 16.526 / 4.170 kΩ.
+- Loaded |H_DIFF| = 30.009 / 20.373 / 5.107 V/V and |H_TOTAL| = 33.714 / 20.359 / 5.099 V/V at the same frequencies. At 1 kHz, hot/cold plate-leg phases are approximately 2.7469 / −0.3932 rad (approximately 180° apart).
+- Complex closure errors: H_DIFF versus H_HOT−H_COLD ≤ 4.7218e-9; H_TOTAL versus H_GRID×H_DIFF ≤ 7.2809e-9.
+- Differential transfer has a broad low-frequency maximum near 7.36 Hz (~39.05 V/V) and falls by about 12.02 dB from 1 kHz to 10 kHz. These are full-connected model observations; dedicated low-frequency closed-loop response/stability review remains OPEN.
+- Loaded Zout includes the output-tube grid loads, output stage, OT/speaker proxy and NFB loop; it is not an unloaded V6-only output impedance. Exact 12AT7, NFB margins, OT, speaker and large-signal behavior remain OPEN.
+- Canonical R0.7 circuits and earlier accepted artifacts remain unchanged.
+- **Next:** characterize the 6L6GC output quartet / OT / speaker boundary, retaining both primary halves, hot/cold phase relationship, frequency-dependent speaker impedance and factory NFB path.
