@@ -1,0 +1,56 @@
+name: AB763 V1B C4 physical load-cell headroom sweep
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tests/AB763_V2B_CASCADE_C3_2N5088.cir"
+      - "scripts/generate_v1b_c4_headroom_sweep.py"
+      - "scripts/analyze_v1b_c4_headroom_sweep.py"
+      - ".github/workflows/ngspice-v1b-c4-headroom-sweep.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ngspice-v1b-c4-headroom-sweep
+  cancel-in-progress: false
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice curl python3
+      - name: Download official Central transistor models
+        run: |
+          mkdir -p models artifacts
+          curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5088.LIB" -o models/2N5088.LIB
+          curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5087.LIB" -o models/2N5087.LIB
+          sha256sum models/2N5088.LIB models/2N5087.LIB > artifacts/models.sha256
+      - name: Generate 15 isolated C4 diagnostic decks
+        run: python3 scripts/generate_v1b_c4_headroom_sweep.py
+      - name: Run all C4 cases
+        run: |
+          printf "set ngbehavior=ps\\nset numdgt=12\\n" > .spiceinit
+          set +e
+          for deck in build/v1b_c4/*.cir; do
+            name="$(basename "$deck" .cir)"
+            ngspice -b "$deck" -o "artifacts/$name.log"
+            code=$?
+            if [ $code -ne 0 ]; then echo "ngspice failed for $name"; exit $code; fi
+          done
+      - name: Analyze and report sweep
+        run: python3 scripts/analyze_v1b_c4_headroom_sweep.py artifacts
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-v1b-c4-headroom-sweep
+          path: artifacts/
+          if-no-files-found: warn
