@@ -1121,3 +1121,23 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - Loaded Zout includes the output-tube grid loads, output stage, OT/speaker proxy and NFB loop; it is not an unloaded V6-only output impedance. Exact 12AT7, NFB margins, OT, speaker and large-signal behavior remain OPEN.
 - Canonical R0.7 circuits and earlier accepted artifacts remain unchanged.
 - **Next:** characterize the 6L6GC output quartet / OT / speaker boundary, retaining both primary halves, hot/cold phase relationship, frequency-dependent speaker impedance and factory NFB path.
+
+
+## 2026-12-03 — VIBRATO output quartet / OT / speaker boundary results R0.1
+
+**Protocol:** [AB763_R0.7_VIBRATO_OUTPUT_BOUNDARY_R0.1.md](AB763_R0.7_VIBRATO_OUTPUT_BOUNDARY_R0.1.md)  
+**Generator:** [generate_r0_7_output_boundary.py](../scripts/generate_r0_7_output_boundary.py)  
+**Workflow:** [ngspice-r0.7-output-boundary.yml](../.github/workflows/ngspice-r0.7-output-boundary.yml)  
+**Authoritative run:** [47049845460 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47049845460)  
+**Artifact:** [15691957388](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47049845460/artifacts/15691957388)
+
+- Five decks and eight 361-point complex datasets passed ngspice 45.2 validation from 1 Hz to 1 MHz.
+- The Normal mixer feed is isolated; the Vibrato path, output quartet, both OT primary halves, NFB and frequency-dependent two-speaker proxy are retained where specified.
+- At 100 Hz / 1 kHz / 10 kHz, differential output-grid |Zin| = 440.275 / 442.568 / 806.141 kΩ; loaded differential primary |Zout| = 1.485 / 1.165 / 2.095 kΩ.
+- Secondary |Zout| with speaker disconnected = 3.950 / 4.194 / 4.501 Ω; loaded terminal impedance = 2.918 / 2.133 / 4.168 Ω.
+- Loaded |H_POWER| = 3.854 / 5.904 / 39.188 V/V; loaded in-situ |H_OT| = 0.04353 / 0.04090 / 0.04444; |H_TOTAL| = 0.1673 / 0.2414 / 1.7410 V/V.
+- The 1–10 kHz rise is mainly before the OT boundary: H_POWER rises +16.44 dB, while H_OT changes only +0.72 dB. H_TOTAL rises about +17.16 dB. The output-quartet/primary transfer has a broad model maximum near 112.2 kHz (~588.8 V/V); this is not physical response acceptance.
+- Maximum relative complex closure error for H_TOTAL = H_GRID×H_POWER×H_OT is 5.6788e-9.
+- Open-secondary output impedance retains the NFB divider and is not an infinite-impedance condition; loaded-secondary impedance is amplifier plus speaker in parallel.
+- Exact 6L6GC behavior, original OT winding data, speaker bounds, large-signal behavior and NFB phase/gain margins remain OPEN. Canonical R0.7 circuits remain unchanged.
+- **Next:** measure NFB loop gain/phase at a defined loop break with the output stage and speaker proxy retained. Record injection polarity, return ratio, gain/phase crossover and margins; do not infer margins from closed-loop H(f).
