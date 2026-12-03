@@ -44,6 +44,18 @@ Retain a two-device NPN sink only if the upper device receives a bias/reference 
 
 Record both devices' VCE, VCB, collector currents and dissipation. Both NPNs must remain forward-active simultaneously with the PNP source.
 
+## 3A. Existing C4 single-sink reference for candidate B
+
+The project already has a useful non-cascode comparison point; do not rebuild or overwrite it. C4 V1O selected the following **nominal-only** reference after 165 simulations:
+
+- PNP base-feed top: 38.6 kΩ; PNP emitter: 2.80 kΩ.
+- NPN base-feed top: 360 kΩ; NPN emitter: 515 Ω.
+- PNP pull-up: 1.30 MΩ; AC shunt: 65.1 kΩ.
+- One diode-connected 2N5088 in the PNP upper feed and one in the NPN lower-divider return.
+- Nominal 0/27/50 °C: current error −0.255/+0.083/+0.352%; NPN VCE 4.477/3.878/3.255 V; PNP VEC 3.980/4.566/5.179 V; ZKA 58.293/58.179/58.069 kΩ.
+
+This is a useful candidate-B control because it uses a single NPN sink rather than the failed upper cascode. It is **not** accepted as robust or production-ready: the separate C4 V1P independent ±1% resistor/temperature corner run is still required. Keep its source, report and evidence immutable. The earlier V1M 8/192 corner result is not erased by V1O's improved nominal point.
+
 ## 4. Mandatory simultaneous DC compliance budget
 
 For every operating point, report signed terminal voltages and currents, not only node voltages.
