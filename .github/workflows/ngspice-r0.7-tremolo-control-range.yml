@@ -22,7 +22,7 @@ jobs:
       - name: Install ngspice
         run: |
           sudo apt-get update
-          sudo apt-get install -y ngspice
+          sudo apt-get install -y ngspice python3-numpy
           ngspice --version
       - name: Generate five minimum control-point fixtures
         run: |
@@ -86,6 +86,7 @@ jobs:
               f1=frequency(t,x["v5ap"]); f2=frequency(t,x["tosc3"])
               lamp_v=x["lamp_feed"]-x["v5bp"]
               lamp_state=x["lamp_state"]
+              lamp_i=lamp_v/10e6 + lamp_state*(150e-6/(1+np.exp(-(lamp_v-58))) + 0.5*((lamp_v-58)+np.sqrt((lamp_v-58)**2+0.01))/100e3)
               ldr=x["ldr_state"]
               result["cases"][name]={
                 "oscillator_frequency_hz_v5ap":f1,
@@ -93,6 +94,7 @@ jobs:
                 "lamp_state_min_max":[float(lamp_state[t>=2].min()),float(lamp_state[t>=2].max())],
                 "ldr_resistance_ohm_min_max":[float(ldr[t>=2].min()),float(ldr[t>=2].max())],
                 "lamp_voltage_v_min_max":[float(lamp_v[t>=2].min()),float(lamp_v[t>=2].max())],
+                "lamp_current_a_min_max":[float(lamp_i[t>=2].min()),float(lamp_i[t>=2].max())],
                 "envelope_modulation_percent_20ms_windows":{
                   "before_intensity_int_top":modulation(t,x["int_top"]),
                   "after_intensity_ldr_wiper":modulation(t,x["int_wiper"]),
