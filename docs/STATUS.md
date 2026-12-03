@@ -1,3 +1,12 @@
+## 2026-12-03 — V2B C2 first execution; output-impedance fixture corrected
+
+- C2 workflow [47161902828 — FAILURE at analyzer gate](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47161902828). All three ngspice decks completed, but the analyzer correctly stopped because the Zout fixture still returned 0 Ω. This is a test-fixture failure, not a transistor-circuit failure; no C2 Zout or overall PASS is claimed.
+- The C2 workflow's first operating-point grep was over-escaped and did not expose the log contents. The workflow is being corrected to print the complete ngspice logs for direct inspection.
+- Replace the faulty current-injection extraction with a 1 V AC reverse-drive source at PV2 and calculate Zout as the inverse source current. Keep the strict nonzero Zout analyzer gate.
+- C2's 10 kΩ V2B2 collector-resistor change remains a candidate only; the new run must confirm gain, transient output, transistor operating regions and the corrected Zout before further tuning.
+
+---
+
 ## 2026-12-03 — V2B C2 gain-redistribution iteration created; C1 evidence reviewed
 
 **Design note:** [AB763_V2B_DISCRETE_CASCADE_C2_R0.1.md](AB763_V2B_DISCRETE_CASCADE_C2_R0.1.md)  
