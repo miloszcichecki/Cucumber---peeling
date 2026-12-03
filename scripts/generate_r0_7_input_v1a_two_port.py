@@ -94,6 +94,9 @@ def b01_zout():
 def b01_h():
     return finish(base,h_export("H_B01","v(PV1)/v(GV1)"),"B01 H",keep_output_measurements=True)
 
+def b00_b01_connected_h():
+    return finish(base,h_export("H_B00_B01","v(PV1)/v(JV1)"),"B00 to B01 connected H",keep_output_measurements=True)
+
 decks=[
 ("AB763_R0.7_B00_ZIN_R0.1.cir",b00_zin),
 ("AB763_R0.7_B00_ZOUT_R0.1.cir",b00_zout),
@@ -101,6 +104,7 @@ decks=[
 ("AB763_R0.7_B01_ZIN_R0.1.cir",b01_zin),
 ("AB763_R0.7_B01_ZOUT_R0.1.cir",b01_zout),
 ("AB763_R0.7_B01_H_R0.1.cir",b01_h),
+("AB763_R0.7_B00_B01_CONNECTED_H_R0.1.cir",b00_b01_connected_h),
 ]
 for name,fn in decks:
     p=OUT/name
