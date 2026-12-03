@@ -1342,3 +1342,5 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - M-018 known 1 MΩ load result: measured ZL agrees with 1 MΩ to 0.0001%, but the Z-cascade transfer differs from direct H by 1.90143% max / 0.14545° (worst near 19.95 kHz). The issue is not unique to the reverb load.
 - M-019 directly validates the EX2 column Z12/Z22 by reverse-driving PV2 with a 1 V AC voltage source and measuring the delivered source current. This closes the missing independent check of the second Z-matrix column.
 - **M-019 OPEN pending CI result and artifact review.**
+
+- M-019 first run [47068338840](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47068338840) was invalid: reverse-drive voltage source `V_B03_REV PV2 0 DC 0 AC 1` forced the tube plate to 0 V DC and changed the operating point. Replaced with 1 F series AC injection to preserve PV2 DC bias; fix commit `53dbe27844dcdd5ba7cedfc3f6229d07cc5ba4a9`; corrected rerun pending. Do not treat first-run 98.66% Z-column discrepancy as valid evidence.
