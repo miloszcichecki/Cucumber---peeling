@@ -185,3 +185,18 @@ These are useful reference constraints for later integrated blocks. They do not 
 - A 1 kΩ-step sweep of R_PLOAD_BBOT from 115 kΩ through 124 kΩ has been added to locate the transition more precisely.
 - Workflow run: `47182713672`; at checkpoint time it was still running. Inspect the artifact before making any operating-point decision.
 - Required simultaneous checks remain: PNP VEC with meaningful margin above saturation, both NPN devices forward-active with positive VCB/VCE margin, and ZKA approaching the measured 58.194 kΩ reference. Matching impedance alone is insufficient.
+
+
+### Fine PNP/NPN load-line crossover — completed
+- Workflow run: `47182713672`; artifact: `15763675791`; ngspice 45.2.
+- R_PLOAD_BBOT was swept in 1 kΩ steps from 115 kΩ to 124 kΩ.
+- The 115–120 kΩ side places both NPN devices in forward-active operation, but the PNP source is near saturation: PNP VEC ≈ 0.317–0.417 V. ZKA @ 1 kHz rises from 2.89 kΩ to 20.34 kΩ.
+- The 121–124 kΩ side restores PNP compliance (VEC ≈ 7.30–8.19 V), but Q_NCAS becomes saturated: VCE ≈ 0.142 V at 121 kΩ and ≈0.051 V at 124 kΩ; VCB is negative.
+- At 120 kΩ, Q_NLOAD and Q_NCAS are active, but PNP VEC is only 0.417 V and ZKA is 20.34 kΩ.
+- At 121 kΩ, PNP VEC improves to 7.30 V, but Q_NCAS VCE falls to 0.142 V and VCB becomes -0.487 V.
+- There is no acceptable overlap in this 1 kΩ sweep: the PNP source loses compliance before the upper NPN cascode gains adequate headroom. The measured 58.194 kΩ reference is not approached with simultaneous valid operating points.
+
+### Engineering disposition after crossover
+Stop resistor-only trimming of the current C5 PNP/NPN cascode arrangement. The limiting condition is the source/sink load-line intersection and insufficient simultaneous compliance, not a fine tolerance choice. Preserve all generated sweeps as diagnostic evidence; do not promote any swept value into the canonical deck.
+
+Next design action: create a fresh, isolated current-source/current-sink architecture comparison with explicit DC compliance budgets for both polarities and separate AC Rout measurement only after the DC gates pass. Candidate architectures may include a rebiased high-side PNP source with adequate base drive, a simpler single-NPN sink, and a redesigned cascode with an independent reference/bias source. These are candidates for comparison, not selected solutions. Keep C3/C4 immutable and keep C5 FAIL until a valid DC operating point, AC impedance, transient behavior, and corner sweep all pass.
