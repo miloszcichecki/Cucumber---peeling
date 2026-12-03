@@ -38,9 +38,14 @@ def controls(s,body,label):
 
 def zdeck(block,excite):
     s=BASE
-    s=once(s,"V_VIB_IN JV1 0 DC 0 AC 1 SIN(0 0.01 1000)",
-           "* Original guitar source removed; ideal port current sources define the Z test.",
-           "remove guitar source")
+    if block=="B00":
+        s=once(s,"V_VIB_IN JV1 0 DC 0 AC 1 SIN(0 0.01 1000)",
+               "* Original guitar source removed; ideal port current sources define the B00 Z test.",
+               "remove guitar source at B00 input port")
+    else:
+        s=once(s,"V_VIB_IN JV1 0 DC 0 AC 1 SIN(0 0.01 1000)",
+               "V_VIB_IN JV1 0 DC 0 AC 0 SIN(0 0.01 1000)",
+               "terminate upstream Vibrato source at AC ground")
     if block=="B00":
         s=once(s,"X_V2A PV1 GV1 KV1 12AX7",
                "* B00 Z fixture: isolate the input network from V2A.\nR_B00_PORT2_DCREF GV1 0 1G",
