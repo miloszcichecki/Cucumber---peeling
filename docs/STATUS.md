@@ -1,3 +1,14 @@
+## 2026-12-03 — C4 V1L PNP temperature tracking: nominal all-temperature gate PASS
+
+**Report:** [AB763_V2B_C4_V1L_PNP_TEMPERATURE_TRACKING_RESULTS_R0.1.md](../reports/AB763_V2B_C4_V1L_PNP_TEMPERATURE_TRACKING_RESULTS_R0.1.md)
+
+- V1L CI [47171832333 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47171832333), artifact [15757687883](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47171832333/artifacts/15757687883). All 150 simulations and the strict analyzer completed; the corrected workflow gate passed.
+- One diode-connected 2N5088 in the PNP upper divider feed with R_PLOAD_BTOP=39.0 kOhm and R_PLOAD_E=2.80 kOhm passed all three nominal temperatures. NPN current error +0.313/+0.659/+0.935%; NPN VCE 6.954/6.343/5.703 V; PNP VEC 1.473/2.071/2.701 V; ZKA 58.328/58.231/58.134 kOhm.
+- The two-junction option did not produce an all-temperature pass in the tested matrix. One-junction values are provisional nominal candidates only; 50 C current margin is narrow.
+- **Next:** V1M independent ±1% corners of six bias/impedance resistors at 0/27/50 C (192 cases). Require every corner to pass before device spread or connected M-030/M-034 integration. No production BOM or complete V2B PASS.
+
+---
+
 ## 2026-12-03 — C4 V1K paired PNP bias sweep: no all-temperature resistor pair
 
 **Report:** [AB763_V2B_C4_V1K_PNP_BIAS_SWEEP_RESULTS_R0.1.md](../reports/AB763_V2B_C4_V1K_PNP_BIAS_SWEEP_RESULTS_R0.1.md)
