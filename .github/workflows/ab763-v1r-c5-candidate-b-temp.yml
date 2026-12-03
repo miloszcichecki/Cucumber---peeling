@@ -1,0 +1,62 @@
+name: AB763 V1R C5 candidate-B selected point temperature validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/generate_v1r_c5_candidate_b_temp.py"
+      - "scripts/analyze_v1r_c5_candidate_b_temp.py"
+      - "tests/AB763_V2B_CASCADE_C3_2N5088.cir"
+      - ".github/workflows/ab763-v1r-c5-candidate-b-temp.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  candidate-b-temperature:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice curl python3
+      - name: Download official Central transistor models
+        run: |
+          mkdir -p models artifacts
+          curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5088.LIB" -o models/2N5088.LIB
+          curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5087.LIB" -o models/2N5087.LIB
+          printf "b1c2a377017142e78dc7d2c3318c888617c82341055f91227471782ec4e6a7c0  models/2N5088.LIB\n" | sha256sum -c -
+          printf "d8bc7b1771d656a0971c894515b070459a28289930c44edd7c17603d579fab09  models/2N5087.LIB\n" | sha256sum -c -
+      - name: Validate scripts
+        run: |
+          python3 -m py_compile scripts/generate_v1r_c5_candidate_b_temp.py scripts/analyze_v1r_c5_candidate_b_temp.py
+      - name: Generate selected-point temperature decks
+        run: python3 scripts/generate_v1r_c5_candidate_b_temp.py
+      - name: Run three-temperature ngspice AC/DC checks
+        run: |
+          set -euo pipefail
+          printf "set ngbehavior=ps\nset numdgt=12\n" > .spiceinit
+          for deck in build/v1r_c5_candidate_b_temp/*.cir; do
+            name="$(basename "$deck" .cir)"
+            ngspice -b "$deck" -o "artifacts/$name.log"
+          done
+      - name: Analyze unchanged electrical and mirror gates
+        id: analyze
+        continue-on-error: true
+        run: python3 scripts/analyze_v1r_c5_candidate_b_temp.py artifacts
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-v1r-c5-candidate-b-temp
+          path: artifacts/
+          if-no-files-found: warn
+      - name: Preserve strict three-temperature gate
+        if: always()
+        run: |
+          if [ "${{ steps.analyze.outcome }}" != "success" ]; then
+            echo "Candidate-B selected point failed temperature validation; evidence preserved."
+            exit 1
+          fi
