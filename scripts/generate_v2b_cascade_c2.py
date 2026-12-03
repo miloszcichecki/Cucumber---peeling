@@ -39,7 +39,7 @@ def main():
 
     zout = base.replace("V_IN VIN_SRC 0 DC 0 AC 1 SIN(0 {VIN_PK} 1k)",
                         "V_IN VIN_SRC 0 DC 0 AC 0 SIN(0 {VIN_PK} 1k)")
-    zout = zout.replace("C_VIB_DRY PV2 VIB_DRY 20n", "I_OUT_TEST PV2 0 DC 0 AC 1m")
+    zout = zout.replace("C_VIB_DRY PV2 VIB_DRY 20n", "V_OUT_TEST PV2 0 DC 0 AC 1")
     start = zout.index("* Exact factory output coupling capacitor")
     end = zout.index(".control", start)
     zout = zout[:start] + zout[end:]
@@ -49,14 +49,14 @@ def main():
 set noaskquit
 op
 ac dec 100 10 100k
-let zout_vec = -v(PV2)/1m
+let zout_vec = -1/i(V_OUT_TEST)
 let zout_mag = mag(zout_vec)
 let zout_phase = ph(zout_vec)
 meas ac ZOUT_100 FIND zout_mag AT=100
 meas ac ZOUT_1K FIND zout_mag AT=1k
 meas ac ZOUT_1K_PHASE FIND zout_phase AT=1k
 meas ac ZOUT_10K FIND zout_mag AT=10k
-print v(PV2) i(I_OUT_TEST)
+print v(PV2) i(V_OUT_TEST)
 quit
 .endc"""
     zout = zout[:cstart] + control + zout[cend:]
