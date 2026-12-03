@@ -1,52 +1,68 @@
-# Physical Normal V1B load-equivalent cell C1 — design basis R0.1
+# Physical Normal V1B load-equivalent cell C1 — design basis R0.2
 
 **Date:** 2026-12-03  
-**Status:** CORRECTED PHYSICAL DECK COMMITTED; corrected official-model execution pending; no acceptance yet  
-**Reference target:** M-030 V1B equivalent, 1.324642 mA DC and 58.194 kΩ incremental plate/cathode resistance.
+**Branch:** `main`  
+**Status:** PASS — isolated physical load-cell acceptance; full connected integration remains OPEN.
 
-## Physical candidate parts
+## Reference target
 
-- Q_LOAD: Central 2N5088 NPN, official Central SPICE model.
-- R_BIAS_TOP: 247 kΩ from +15 V to base-bias node.
-- R_BIAS_BOTTOM: 100 kΩ from base-bias node to ground.
-- R_BASE_SER: 10 kΩ from divider node to transistor base.
+Accepted M-030 Normal V1B reference:
+- DC collector current PN2 → KA: 1.324642 mA.
+- Incremental plate-to-cathode resistance: 58.1939178 kΩ.
+- Shared cathode network: physical 820 Ω / 25 µF.
+- Retain the original 12AX7 interelectrode-capacitance effects in any full connected comparison. The reference behavioural current source and AC shunt are measurement-only analysis devices, not production components.
+
+## Accepted physical candidate
+
+- Q_LOAD: Central Semiconductor 2N5088, official vendor model used for validation.
+- R_BIAS_TOP: 249 kΩ from +15 V to base-bias node QB.
+- R_BIAS_BOTTOM: 100 kΩ from QB to ground.
+- R_BASE_SER: 10 kΩ from QB to transistor base.
+- C_BIAS_BYP: 10 µF from QB to ground; physical capacitor, improves AC stiffness and impedance flatness.
 - R_E: 1.0 kΩ from emitter to shared KA.
-- C_RP_AC: 100 µF physical coupling capacitor in series with R_RP=62 kΩ from PN2 to KA; this reproduces the M-030 AC-only shunt without adding DC current.
-- Shared cathode network: R_KA=820 Ω and C_KA=25 µF, retained as physical parts.
+- C_RP_AC: 100 µF physical capacitor in series with R_RP.
+- R_RP: 59.6 kΩ from the coupling-capacitor node to KA.
+- Shared KA: physical 820 Ω / 25 µF.
 
-The 2N5088 current sink supplies the DC component; the physical 100 µF + 62 kΩ series branch establishes the AC incremental plate/cathode resistance without disturbing the DC operating point. The transistor's intrinsic output resistance and capacitances are included by the official model. No ideal current source, controlled source or dummy device is in the candidate load cell.
+The 59.6 kΩ shunt is intentionally below the reference 58.194 kΩ because the real transistor current sink contributes finite output conductance in parallel. The complete measured port, not the shunt resistor alone, is matched to M-030.
 
 ## Measurement fixture only
 
-- I_KA_BIAS is an external DC test source representing the omitted V2B current that also flows through the shared KA network.
-- I_PLATE_BIAS and the 10 MΩ plate feed set the load cell's DC operating point.
-- I_TEST injects 1 A AC for the output-impedance measurement.
-- These are external test instruments and are not PCB components. The final physical circuit must obtain the shared KA current from its real V2B stage and physical Normal-load branch.
+- I_KA_BIAS represents the omitted V2B DC current sharing KA.
+- L_PLATE_FEED = 100 kH supplies DC to PN2 and presents high AC impedance, placing the 2N5088 in forward-active operation for this isolated test.
+- R_C_SENSE = 1 Ω measures collector current from its voltage drop.
+- I_TEST injects 1 A AC directly between KA and PN2.
+- These fixture elements are not production PCB components. The final connected circuit must obtain its bias/current from the real surrounding physical stages.
 
-## Decision targets
+## Validated result
 
-- Total current from PN2 to KA: 1.324642 mA.
-- Shared KA operating voltage in the combined reference condition: approximately 2.17 V.
-- Incremental PN2-to-KA impedance: 58.194 kΩ at 1 kHz, with the original M-030 frequency-dependent load as the reference.
+Run [47148999131](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47148999131), using the official Central 2N5088 model. Quantitative workflow acceptance passed.
 
-The first diagnostic run (47142752646) exposed a fixture error: AC-zero ideal voltage clamps shorted the output port, and ngspice did not provide i(R) vectors for the chosen resistor-current print syntax. That run produced no valid impedance result.
+| Measurement | Result | Reference | Error |
+|---|---:|---:|---:|
+| Collector current PN2 → KA | 1.328539 mA | 1.324642 mA | +0.294% |
+| |Z| at 100 Hz | 58.1379 kΩ | 58.1939 kΩ | −0.096% |
+| |Z| at 1 kHz | 58.1331 kΩ | 58.1939 kΩ | −0.105% |
+| |Z| at 10 kHz | 57.9449 kΩ | 58.1939 kΩ | −0.428% |
 
-The corrected deck uses the physical 820 Ω / 25 µF KA network, high-impedance plate bias, DC test currents isolated from AC, and voltage-derived resistor currents. The corrected workflow run is pending; do not mark this cell PASS until its artifact is inspected.
+Phase: +0.000097° at 100 Hz, −0.007845° at 1 kHz, −0.079153° at 10 kHz.  
+Operating point: V(KA) = 2.177269 V; V(PN2) = 15.000 V; V(Q_E) = 3.507833 V; VCE = 11.492167 V.
 
-## Next decision
+## Quantitative acceptance limits
 
-If the corrected official-model run reaches the target DC current and approximately 58.194 kΩ output resistance without unacceptable frequency-dependent deviation, retain this cell as the V1B Normal-load candidate. Then build the analogous V1A cell and integrate both with the physical 47 nF / 220 kΩ MIX branch and the retained Vibrato shared-node network.
+The workflow now enforces:
+- Collector current error <= 1.0%.
+- |Z| error <= 0.5% at 100 Hz, 1 kHz and 10 kHz.
+- Absolute phase <= 0.1° at those points.
+- VCE >= 2.0 V.
 
+All four gates passed on run 47148999131. This is a **PASS for the isolated physical V1B load cell only**, not for the complete connected Normal-load / Vibrato integration.
 
-**Correction after first valid artifact:** the M-030 reference shunt is AC-only (the reference deck used a 1 F blocking capacitor). The first physical-cell artifact used a DC-connected 62 kΩ resistor, which drew 196 µA DC and forced PN2 near the +15 V rail. That topology is not accepted. The revised cell puts a real 100 µF capacitor in series with the 62 kΩ shunt so it carries no DC current and is effectively a 62 kΩ load over the audio band. The revised official-model run is required before accepting the cell.
+## Next step
 
+Design the analogous physical Normal V1A load cell from the already accepted M-030 target:
+- DC collector current PN1 → KN1: 1.384643 mA.
+- Incremental plate-to-cathode resistance: 56.958 kΩ.
+- Preserve the original physical KN1 cathode network (1.5 kΩ / 25 µF) and the existing 47 nF / 220 kΩ Normal MIX branch.
 
-## 8. Execution correction and current gate
-
-See [execution status report](../reports/AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_EXECUTION_STATUS_R0.1.md).
-
-- The two successful historical runs (47143207993 / 47143217080) used the earlier DC-connected 62 kΩ shunt. The artifact's 0.1959 mA DC shunt current proves it is not evidence for the corrected AC-only cell.
-- The current production-cell candidate has a physical 100 µF capacitor in series with the 62 kΩ shunt; the literal escaped newline in the deck was corrected to a real line break.
-- Workflow checks are now strict; no `continue-on-error`.
-- Corrected deck/workflow commits: `e62bac93788f23872ecad57b157866bb5f25f277` / `a1a573d8ed297375f27b066e522cd83ffc15594d`.
-- Corrected official-model run still required. Do not claim PASS or proceed to another V1B topology candidate until its artifact is inspected.
+Do not repeat M-030 reference measurements. After V1A is independently validated, integrate both physical Normal load cells with the retained Vibrato shared-node network and compare the connected MIX response against the accepted M-030/M-034 reference.
