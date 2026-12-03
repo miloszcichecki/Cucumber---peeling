@@ -3,6 +3,8 @@
 Date: 2026-12-03  
 Canonical repository: `miloszcichecki/Cucumber---peeling`, branch `main`.
 
+> **SUPERSEDED BY R1.41 FOR NFB POLARITY.** The preliminary R1.39 suspicion that omitted 6L6GC grid current was the primary cause was not confirmed. Controlled closed-loop/open-loop/reversed-secondary tests and corrected Middlebrook analysis show that the old TR3 secondary phase creates positive feedback; the opposite phase is the NFB-stable functional candidate. See `sources/AB763_CFD_NFB_POLARITY_MIDDLEBROOK_CORRECTION_R1.41.md`. The no-grid-current model limitation still matters for large-signal clipping/blocking accuracy, but it does not explain the polarity-dependent runaway observed here.
+
 ## Restore point
 
 Before this diagnostic split, the exact main tip was `52379abda51ede9627f62cca7de5bbebab810b50`. A restore branch was created:
