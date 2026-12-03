@@ -1,0 +1,73 @@
+name: AB763 input-jack AC and idle-stability diagnostics
+
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-input-diagnostic.yml"
+      - "tests/AB763_INPUT_*_R0.1.cir"
+  workflow_dispatch:
+
+concurrency:
+  group: ab763-input-diagnostic-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  input-diagnostics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Run integrated input AC and idle tests
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p artifacts/input-diagnostic/logs
+          decks=(
+            "tests/AB763_INPUT_NORMAL_IN1_AC_R0.1.cir"
+            "tests/AB763_INPUT_NORMAL_IN2_AC_R0.1.cir"
+            "tests/AB763_INPUT_VIBRATO_IN1_AC_R0.1.cir"
+            "tests/AB763_INPUT_VIBRATO_IN2_AC_R0.1.cir"
+            "tests/AB763_INPUT_IDLE_NORMAL_R0.1.cir"
+            "tests/AB763_INPUT_IDLE_VIBRATO_R0.1.cir"
+          )
+          failures=0
+          for deck in "${decks[@]}"; do
+            name=$(basename "$deck" .cir)
+            log="artifacts/input-diagnostic/logs/$name.log"
+            data="artifacts/${name}.dat"
+            echo "=== Running $deck ==="
+            set +e
+            timeout 8m ngspice -b "$deck" >"$log" 2>&1
+            rc=$?
+            set -e
+            if [ "$rc" -ne 0 ] || grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix|Timestep too small|TRAN:.*aborted)' "$log" || ! grep -Fq 'ngspice-45.2 done' "$log" || [ ! -s "$data" ]; then
+              echo "FAIL: $deck (ngspice rc=$rc)"
+              failures=$((failures + 1))
+              continue
+            fi
+            if [[ "$name" == *"IDLE"* ]] && ! grep -Eiq 'out_rms[[:space:]]*=' "$log"; then
+              echo "FAIL: idle output RMS missing for $deck"
+              failures=$((failures + 1))
+              continue
+            fi
+            echo "PASS: $deck"
+          done
+          if [ "$failures" -gt 0 ]; then exit 1; fi
+      - name: Upload input diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-input-jack-ac-idle-diagnostics
+          path: |
+            artifacts/input-diagnostic/
+            artifacts/AB763_INPUT_*.dat
+          if-no-files-found: warn
