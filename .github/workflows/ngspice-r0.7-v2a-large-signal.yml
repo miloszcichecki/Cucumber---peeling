@@ -6,6 +6,7 @@ on:
       - ".github/workflows/ngspice-r0.7-v2a-large-signal.yml"
       - "scripts/generate_r0_7_v2a_large_signal_sweep.py"
       - "tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.cir"
+      - "tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.3_PHYSICAL_POTS.cir"
       - "models/12ax7.inc"
   workflow_dispatch:
 
