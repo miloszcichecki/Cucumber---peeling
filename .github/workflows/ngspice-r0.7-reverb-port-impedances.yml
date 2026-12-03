@@ -1,0 +1,102 @@
+name: AB763 R0.7 reverb send and return port impedance extraction
+
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-r0.7-reverb-port-impedances.yml"
+      - "scripts/generate_r0_7_reverb_port_impedances.py"
+      - "tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.cir"
+      - "models/12ax7.inc"
+      - "models/12at7.inc"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reverb-port-impedances:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Generate four minimal port fixtures
+        run: |
+          set -euo pipefail
+          python3 scripts/generate_r0_7_reverb_port_impedances.py artifacts/reverb-port-impedances
+      - name: Run send and return impedance fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/reverb-port-impedances/logs artifacts/reverb-port-impedances/data
+          for deck in artifacts/reverb-port-impedances/decks/*.cir; do
+            name="$(basename "$deck" .cir)"
+            log="artifacts/reverb-port-impedances/logs/$name.log"
+            timeout 5m ngspice -b "$deck" >"$log" 2>&1
+            grep -Fq "ngspice-45.2 done" "$log"
+            if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|singular matrix|Timestep too small)' "$log"; then
+              cat "$log"
+              exit 1
+            fi
+          done
+      - name: Derive branch impedance curves from sense-resistor drops
+        run: |
+          python3 - <<'PY'
+          import cmath, json, math
+          from pathlib import Path
+          root=Path("artifacts/reverb-port-impedances")
+          def voltage(db,phase):
+              return 10**(db/20)*cmath.exp(1j*math.radians(phase))
+          def rows(name,port):
+              p=root/"data"/(name+".dat")
+              out=[]
+              for line in p.read_text(errors="replace").splitlines()[1:]:
+                  try: v=[float(x) for x in line.split()]
+                  except ValueError: continue
+                  need=5 if port=="SEND" else 7
+                  if len(v)<need or not all(math.isfinite(x) for x in v[:need]):
+                      raise SystemExit(f"{name}: malformed row")
+                  if port=="SEND":
+                      vp=voltage(v[1],v[2]); va=voltage(v[3],v[4])
+                      current=(vp-va)/1.0
+                  else:
+                      vp=voltage(v[1],v[2]); vb=voltage(v[3],v[4]); va=voltage(v[5],v[6])
+                      current=(vb-va)/1.0
+                  if abs(current)==0: raise SystemExit(f"{name}: zero branch current")
+                  z=vp/current
+                  out.append((v[0],20*math.log10(abs(z)),math.degrees(cmath.phase(z))))
+              if len(out)!=151: raise SystemExit(f"{name}: expected 151 points, got {len(out)}")
+              return out
+          result={"ngspice":"45.2","execution_verdict":"PASS","sense_resistor_ohm":1.0,"sweep_hz":[20,20000],"ports":{},"acceptance_limits":{"max_abs_impedance_delta_dB":0.25,"max_abs_phase_delta_deg":0.1}}
+          for port in ("SEND","RETURN"):
+              base=rows(f"{port}_BASELINE",port)
+              eq=rows(f"{port}_EQUIVALENT",port)
+              if [x[0] for x in base]!=[x[0] for x in eq]: raise SystemExit(f"{port}: frequency grids differ")
+              dbd=[(y[0],y[1]-x[1]) for x,y in zip(base,eq)]
+              phd=[(y[0],((y[2]-x[2]+180)%360)-180) for x,y in zip(base,eq)]
+              mxdb=max(dbd,key=lambda z:abs(z[1])); mxph=max(phd,key=lambda z:abs(z[1]))
+              def nearest(curve,f): return min(curve,key=lambda z:abs(z[0]-f))
+              result["ports"][port]={
+                "baseline_impedance_dBohm_at_100Hz_1kHz_10kHz":[nearest(base,f)[1] for f in (100,1000,10000)],
+                "baseline_phase_deg_at_100Hz_1kHz_10kHz":[nearest(base,f)[2] for f in (100,1000,10000)],
+                "max_abs_delta_dB":{"value":mxdb[1],"frequency_hz":mxdb[0]},
+                "rms_delta_dB":math.sqrt(sum(v*v for _,v in dbd)/len(dbd)),
+                "max_abs_phase_delta_deg":{"value":mxph[1],"frequency_hz":mxph[0]},
+                "points":len(base)
+              }
+          result["equivalent_match_verdict"]="PASS" if all(abs(x["max_abs_delta_dB"]["value"])<=0.25 and abs(x["max_abs_phase_delta_deg"]["value"])<=0.1 for x in result["ports"].values()) else "REVIEW"
+          (root/"summary.json").write_text(json.dumps(result,indent=2)+"\n")
+          print(json.dumps(result,indent=2))
+          print("\nPASS: both interface impedances were extracted from four 151-point fixtures. Match verdict is reported separately.")
+          PY
+      - name: Upload decks, logs, raw AC data and impedance summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-r0.7-reverb-port-impedances-r0.1
+          path: artifacts/reverb-port-impedances/
+          if-no-files-found: error
