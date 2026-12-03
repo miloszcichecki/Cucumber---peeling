@@ -1,0 +1,88 @@
+name: AB763 R0.7 VIBRATO B03 local transfer and shared-neighbour crossfeed M-015 R0.1
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-r0.7-b03-crossfeed.yml"
+      - "scripts/generate_r0_7_b03_crossfeed.py"
+      - "tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.cir"
+      - "models/12ax7.inc"
+      - "models/12at7.inc"
+      - "models/6l6gc.inc"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  b03-crossfeed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Generate local and crossfeed fixtures
+        run: python3 scripts/generate_r0_7_b03_crossfeed.py artifacts/r0.7-b03-crossfeed
+      - name: Run three AC fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/r0.7-b03-crossfeed/logs artifacts/r0.7-b03-crossfeed/data
+          for deck in artifacts/r0.7-b03-crossfeed/*.cir; do
+            name="$(basename "$deck" .cir)"
+            log="artifacts/r0.7-b03-crossfeed/logs/$name.log"
+            ngspice -b "$deck" > "$log" 2>&1
+            grep -Fq "ngspice-45.2 done" "$log"
+            if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|singular matrix|Timestep too small)' "$log"; then cat "$log"; exit 1; fi
+          done
+      - name: Validate B03 superposition and quantify crossfeed
+        run: |
+          python3 - <<'PY'
+          import json, math, cmath
+          from pathlib import Path
+          root=Path("artifacts/r0.7-b03-crossfeed")
+          def read(name,ncols):
+              p=root/"data"/name
+              if not p.exists(): raise SystemExit(f"Missing {p}")
+              rows=[]
+              for line in p.read_text().splitlines()[1:]:
+                  try: v=[float(x) for x in line.split()]
+                  except ValueError: continue
+                  if len(v)!=ncols or not all(math.isfinite(x) for x in v): raise SystemExit(f"Invalid row in {name}")
+                  rows.append(v)
+              if len(rows)!=361: raise SystemExit(f"{name}: expected 361 points, got {len(rows)}")
+              if any(b[0]<=a[0] for a,b in zip(rows,rows[1:])): raise SystemExit(f"{name}: nonmonotonic frequency")
+              return rows
+          local=read("B03_LOCAL_H.dat",3)
+          cross=read("B03_CROSSFEED.dat",3)
+          full=read("B03_FULL.dat",5)
+          fgrid=[r[0] for r in local]
+          if any([r[0] for r in x]!=fgrid for x in (cross,full)): raise SystemExit("Frequency grids differ")
+          def c(r,i): return complex(r[i],r[i+1])
+          residual=[]; ratios=[]
+          for i,f in enumerate(fgrid):
+              hlocal=c(local[i],1)
+              hcross=c(cross[i],1)
+              hfull=c(full[i],1)
+              hinput=c(full[i],3)
+              hsuper=hlocal*hinput+hcross
+              e=abs(hsuper-hfull)/max(abs(hfull),1e-30)
+              phase=math.degrees(cmath.phase(hsuper/hfull))
+              ratios.append((f,abs(hcross)/max(abs(hfull),1e-30)))
+              residual.append((f,e,phase))
+          audio=[x for x in residual if 20<=x[0]<=20000]
+          xfeed=[x for x in ratios if 20<=x[0]<=20000]
+          mx=max(audio,key=lambda x:x[1])
+          summary={"fixture":"B03 local transfer plus upstream shared-neighbour crossfeed superposition","ngspice":"45.2","points":361,"frequency_hz":[fgrid[0],fgrid[-1]],"audio_band_points":len(audio),"max_superposition_relative_error_percent":100*mx[1],"rms_superposition_relative_error_percent":100*math.sqrt(sum(x[1]**2 for x in audio)/len(audio)),"max_superposition_phase_error_deg":max(abs(x[2]) for x in audio),"max_crossfeed_fraction_percent":100*max(x[1] for x in xfeed),"rms_crossfeed_fraction_percent":100*math.sqrt(sum(x[1]**2 for x in xfeed)/len(xfeed)),"crossfeed_peak_frequency_hz":max(xfeed,key=lambda x:x[1])[0],"verdict":"PASS" if 100*mx[1]<0.001 and max(abs(x[2]) for x in audio)<0.001 else "REVIEW"}
+          (root/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+          print(json.dumps(summary,indent=2))
+          if summary["verdict"]!="PASS": raise SystemExit("B03 linear superposition check exceeded 0.001% / 0.001 degree")
+          PY
+      - name: Upload decks, logs, raw datasets and summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-r0.7-vibrato-b03-crossfeed-m015-r0.1
+          path: artifacts/r0.7-b03-crossfeed/
+          if-no-files-found: error
