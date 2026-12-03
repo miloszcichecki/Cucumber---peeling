@@ -24,6 +24,7 @@ The isolated fixture uses a DC source only to hold the already-measured KA bias 
 | C4 V1D | 7 | 0 PASS | Increasing PN1 pull-up from 1.0 MOhm to 1.3 MOhm raised Z only to 55.520 kOhm |
 | C4 V1E | 7 | 3 PASS | AC shunt R_RP around 65 kOhm reached the 58.194 kOhm target while leaving DC bias unchanged |
 | C4 V1F | 3 | 3 PASS | Nearby bias pair improved current error while retaining VCE headroom and the 1 kHz impedance match |
+| C4 V1G | 5 | 3 PASS | Emitter-resistor refinement shows 513–515 Ohm passing; 511–512 Ohm approach saturation |
 | C4 V1F | 3 | 3 PASS | Nearby bias pair improved current error while retaining VCE headroom and the 1 kHz impedance match |
 
 ### V1E measured result
@@ -63,6 +64,22 @@ All three cases used R_NLOAD_BTOP = 309 kOhm, R_NLOAD_E = 515 Ohm and R_PN1_PULL
 | 65.1 kOhm | 58.13966 kOhm | -0.0932% | PASS |
 
 V1F CI run [47168241806 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47168241806), artifact [15757405907](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47168241806/artifacts/15757405907). The strict physical gate passed 3/3 cases. The best nominal match in this small sweep is R_RP = 65.1 kOhm; this is a provisional diagnostic value, not a frozen production BOM selection.
+
+
+### V1G emitter-resistor refinement
+
+Fixed values: R_NLOAD_BTOP = 309 kOhm, R_PN1_PULLUP = 1.30 MOhm and R_RP = 65.1 kOhm. The emitter sweep shows a clear headroom boundary:
+
+| R_NLOAD_E | I_C error | VCE | ZKA at 1 kHz | Screen |
+|---:|---:|---:|---:|---|
+| 511 Ohm | -0.5942% | 0.2472 V | 35.500 kOhm | FAIL |
+| 512 Ohm | -0.5977% | 0.2955 V | 51.169 kOhm | FAIL |
+| 513 Ohm | -0.6218% | 0.6378 V | 58.062 kOhm | PASS |
+| 514 Ohm | -0.6547% | 1.1059 V | 58.108 kOhm | PASS |
+| 515 Ohm | -0.6879% | 1.5770 V | 58.140 kOhm | PASS |
+
+V1G CI run [47168666814 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47168666814), artifact [15756809188](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47168666814/artifacts/15756809188). The strict physical gate passed 3/5 cases. The 511–512 Ohm values are rejected because VCE is below the 0.5 V screening floor and the impedance collapses.
+
 
 ## Interpretation and limitations
 
