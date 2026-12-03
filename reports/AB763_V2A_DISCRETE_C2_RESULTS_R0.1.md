@@ -74,7 +74,7 @@ The original V2B two-port reference is already measured and must be reused:
 - Zin at 1 kHz: 824.629 kΩ, phase −32.94°;
 - Zout at 1 kHz: 36.622 kΩ, phase −3.54°.
 
-To recover the original V2B plate signal after C2, the following physical stage needs approximately **271.9 V/V loaded gain at 1 kHz** (4.548 × the original V2B gain). The 1 MΩ + 105 pF input interface is already represented in C2. The following stage must reproduce the V2B output impedance and the factory 100 nF coupling / 220 kΩ PI input load.
+To recover the original V2B plate signal after C2, the following physical stage needs approximately **271.9 V/V loaded gain at 1 kHz** (4.548 × the original V2B gain). The 1 MΩ + 105 pF input interface is already represented in C2. The following stage must reproduce the V2B output impedance and drive the factory 20 nF C_VIB_DRY coupling into the complete connected Vibrato dry/reverb network.
 
 ## 6. Decision
 
@@ -84,7 +84,7 @@ C2 is a viable pre-TMB gain-redistribution candidate:
 - it has input/output impedance magnitudes close to the tube V2A reference;
 - it is substantially more linear and has more headroom than C1 at 100 mV and 250 mV.
 
-It is **not** a complete V2A one-to-one replacement. The 13.2 dB gain reduction must be recovered by the following physical V2B replacement. The next design task is therefore a real V2B gain stage with approximately 271.9 V/V loaded gain, 824.6 kΩ // 105 pF input, approximately 36.6 kΩ output impedance, and the original 100 nF / 220 kΩ PI interface.
+It is **not** a complete V2A one-to-one replacement. The 13.2 dB gain reduction must be recovered by the following physical V2B replacement. The next design task is therefore a real V2B gain stage with approximately 271.9 V/V loaded gain, 824.6 kΩ // 105 pF input, approximately 36.6 kΩ output impedance, and the factory 20 nF C_VIB_DRY / complete downstream dry-reverb interface.
 
 No ideal gain block, dummy load, fixed-pot substitute or non-PCB helper element is authorized in that next stage.
 
