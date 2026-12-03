@@ -21,7 +21,7 @@ L_PLATE_FEED VP PN2 100kH
 
 * Physical NPN current sink referenced to the shared KA node.
 * Base divider is referenced to ground, not KA, to avoid injecting divider current into KA.
-R_BIAS_TOP VP QB 247k
+R_BIAS_TOP VP QB 248.3k
 R_BIAS_BOTTOM QB 0 100k
 R_BASE_SER QB Q_BASE 10k
 C_BIAS_BYP QB 0 10u
@@ -31,7 +31,7 @@ Q_LOAD Q_COLLECTOR Q_BASE Q_E 2N5088
 
 * Physical AC-only shunt; the series capacitor prevents DC current through the 62 kOhm branch.
 C_RP_AC PN2 RP_MID 100u
-R_RP RP_MID KA 62k
+R_RP RP_MID KA 59.6k
 
 * True differential 1 A AC injection directly across the PN2-to-KA port.
 I_TEST KA PN2 DC 0 AC 1
