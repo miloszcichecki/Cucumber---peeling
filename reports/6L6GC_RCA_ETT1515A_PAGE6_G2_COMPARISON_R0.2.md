@@ -8,7 +8,7 @@ Canonical baseline: `models/6l6gc.inc` — unchanged
 
 The best single source page for the next G2 investigation is **page 6**, not merely the page-4/page-7 fixed-screen plate-characteristic graphs.
 
-Primary source: GE/RCA 6L6-GC, ET-T1515A, 3-59, scan:
+Primary source: GE 6L6-GC, ET-T1515A, 3-59, scan:
 https://frank.pocnet.net/sheets/093/6/6L6GC.pdf
 
 Page 6 contains two distinct graphs:
@@ -20,7 +20,7 @@ This is a direct manufacturer-published family for (I_{g2}(V_a\mid V_{g1}=0,V_{g
 
 The page-4 K-55611-TD58-2 graph remains useful at Ec2=250 V, with separate plate-current and dashed screen-current families indexed by Vg1. Page 7 lower graph K-55611-TD58-9 similarly supplies a screen-current family at Ec2=400 V. Page 7 upper graph is a different plate/grid-current plot and must not be mistaken for the G2 graph.
 
-Important provenance qualification: ET-T1515A is a GE/RCA-era manufacturer sheet and is not an independent-vendor validation source relative to the RCA 8-60 DATA 6 sheet.
+Important provenance qualification: ET-T1515A is a GE manufacturer manufacturer sheet and is not an independent-vendor validation source relative to the RCA 8-60 DATA 6 sheet.
 
 ## Canonical model prediction grid
 
