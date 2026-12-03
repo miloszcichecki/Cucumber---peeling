@@ -4,7 +4,7 @@
 
 - Canonical repository: `miloszcichecki/Cucumber---peeling`
 - Canonical branch: `main`
-- Main tip when checkpoint written: `edef2d78466a85520637cc69033af9b4ef494b5a`
+- Main code/test tip when checkpoint written: `0120fb79c11a4861e9466afd1e4414802be3991a`
 - Current canonical circuits:
   - `circuits/AB763_FACTORY_REFERENCE_FULL_R0.7_NORMAL.cir`
   - `circuits/AB763_FACTORY_REFERENCE_FULL_R0.7_VIBRATO.cir`
@@ -24,6 +24,7 @@ The canonical transient circuits retain dynamic voltage-controlled switch models
 4. **R0.2 full-connected in-situ comparison:** 0.5, 1 and 5 mV peak at 1 kHz; AC/transient output gain difference 0.144–0.160%. Run [47034337554](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47034337554), artifact 15684993742.
 5. **R0.2 stage localization:** input grids, preamp stages, PI, output tubes, OT primary and output measured; output difference 0.144% NORMAL / 0.156% VIBRATO. Run [47034337556](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47034337556), artifact 15686105960.
 6. Existing isolated 12AX7/12AT7 and 6L6GC AC derivative tests remain completed; do not repeat them.
+7. **100 Hz / 1 kHz / 10 kHz frequency extension:** full-connected AC/transient gain agrees within 0.192%; phase agrees within 0.620°. Run [47034953875](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47034953875), artifact 15685044868. The workflow parser was corrected to convert ngspice `vp()` radians to degrees in commit `0120fb79c11a4861e9466afd1e4414802be3991a`; raw data were re-evaluated, and the simulation was not repeated.
 
 ## Critical correction history
 
@@ -36,16 +37,16 @@ The canonical transient circuits retain dynamic voltage-controlled switch models
 
 - Full R0.7 transient execution: PASS.
 - R0.2 full-speaker and 4 Ω static AC execution: PASS.
-- Full-connected AC/transient comparison at 1 kHz: strong diagnostic agreement, but **AC tube-model linearization acceptance remains OPEN**. Do not mark it PASS.
+- Full-connected AC/transient comparison at 100 Hz, 1 kHz and 10 kHz: strong diagnostic agreement (gain delta <0.192%, phase delta <0.620°), but **AC tube-model linearization acceptance remains OPEN**. Do not mark it PASS.
 - Full-band phase/AC-transient agreement, dynamic tremolo, large-signal grid current/clipping/blocking, output power/THD and production corners remain OPEN.
 - Do not claim hardware readiness.
 
 ## Exact next work
 
-1. Extend the fixed-switch, frozen-LDR in-situ AC/transient comparison to 100 Hz and 10 kHz at a small input amplitude; compare gain and phase. Do not repeat the completed 1 kHz amplitude sweep.
-2. Reassess NFB loop response with the corrected R0.7 tone-stack and load fixture. The historical R0.6 Middlebrook result is not automatically an R0.7 acceptance.
-3. Validate dynamic LDR/tremolo and reverb behaviour separately from the frozen-LDR small-signal fixture.
-4. Only then proceed to large-signal clipping, blocking/recovery, output power/THD and evidence-backed production corners.
+1. Review the completed 100 Hz / 1 kHz / 10 kHz gain-and-phase evidence; do not rerun those spot tests or the earlier FFT/RMS assessment.
+2. Carry forward the completed R0.6 Middlebrook result without rerunning it: the R0.7 tone-stack correction and AC-only switch-state fixture do not alter the NFB return path, output stage, OT or speaker network. Revisit only if one of those loop elements changes.
+3. Validate dynamic LDR/tremolo and any in-scope reverb behaviour separately from the frozen-LDR small-signal fixture.
+4. Proceed to large-signal clipping, blocking/recovery, output power/THD and evidence-backed production corners.
 
 ## Restore instructions
 
