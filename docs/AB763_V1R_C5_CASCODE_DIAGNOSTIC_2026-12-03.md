@@ -164,3 +164,24 @@ These are useful reference constraints for later integrated blocks. They do not 
 - C5 remains FAIL; no final component values selected.
 - The latest evidence makes it inappropriate to continue blind resistor tweaking around the existing two-NPN cascode. First establish a valid current-source/current-sink balance and active-region DC headroom; only then measure port impedance.
 - Keep the 58.194 kΩ target as a reference measurement, not a knob to fit by altering topology or acceptance gates.
+
+
+### PNP base-divider current sweep
+- Workflow run: `47182466171`; artifact: `15761489738`.
+- Unlike the ineffective emitter-resistor trim, changing R_PLOAD_BBOT from 124 kΩ to 115 kΩ changes the PNP collector current from about 1.291 mA to 1.322 mA and moves PN1 from 3.58 V to about 11.36 V.
+- At R_PLOAD_BBOT=115 kΩ:
+  - Q_PLOAD VEC ≈ 0.317 V (PNP is near saturation / insufficient high-side compliance).
+  - Q_NLOAD VCE ≈ 1.300 V and VCB ≈ +0.672 V.
+  - Q_NCAS VCE ≈ 7.068 V and VCB ≈ +6.441 V.
+  - ZKA @ 1 kHz ≈ 2.886 kΩ.
+- At R_PLOAD_BBOT=124 kΩ:
+  - Q_PLOAD VEC ≈ 8.190 V.
+  - Q_NLOAD VCB ≈ -0.096 V.
+  - Q_NCAS VCE ≈ 0.051 V and VCB ≈ -0.581 V.
+  - ZKA @ 1 kHz ≈ 21.689 kΩ.
+- The PNP base divider is therefore a real control of the load-line balance. The coarse sweep shows a sharp transition between PNP compliance loss and NPN cascode saturation; neither endpoint is acceptable. No value selected.
+
+### Current fine crossover experiment
+- A 1 kΩ-step sweep of R_PLOAD_BBOT from 115 kΩ through 124 kΩ has been added to locate the transition more precisely.
+- Workflow run: `47182713672`; at checkpoint time it was still running. Inspect the artifact before making any operating-point decision.
+- Required simultaneous checks remain: PNP VEC with meaningful margin above saturation, both NPN devices forward-active with positive VCB/VCE margin, and ZKA approaching the measured 58.194 kΩ reference. Matching impedance alone is insufficient.
