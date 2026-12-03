@@ -253,8 +253,10 @@ K_OT_COLD L_OT_COLD L_OT_SECONDARY 0.9997981
 
 * Global NFB: speaker hot -> 820R -> NFB node; 100R to ground.
 * Loop is open at the series injection plane for independent Z2 and Z1 measurements.
-I_Z2 OUT_HOT OUT_RETURN DC 0 AC 1
-I_Z1 NFB_SRC 0 DC 0 AC 1
+V_Z2_TEST OUT_HOT Z2_SENSE DC 0 AC 1
+V_Z2_SENSE Z2_SENSE OUT_RETURN DC 0
+V_Z1_TEST NFB_SRC Z1_SENSE DC 0 AC 1
+V_Z1_SENSE Z1_SENSE 0 DC 0
 R_NFB_820 NFB_SRC NFB 820
 R_NFB_100 NFB 0 100
 
@@ -285,8 +287,8 @@ ac dec 60 1 10meg
 * Measure the two impedances at the actual series-injection plane independently.
 * Z2 looks back into the amplifier output plus its connected speaker load.
 * Z1 looks forward into the feedback divider, tail path and PI grid branch.
-let Z2 = v(OUT_HOT,OUT_RETURN)
-let Z1 = v(NFB_SRC)
+let Z2 = 1/i(V_Z2_TEST)
+let Z1 = 1/i(V_Z1_TEST)
 let Z_RATIO = Z2/Z1
 let Z1_MAG = mag(Z1)
 let Z2_MAG = mag(Z2)
