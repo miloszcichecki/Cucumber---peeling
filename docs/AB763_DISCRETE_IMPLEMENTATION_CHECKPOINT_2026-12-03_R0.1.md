@@ -70,7 +70,7 @@
 
 The standalone V2B C1 workflow run is an invalid fixture. Do not quote its gain, THD, impedance or headroom numbers as V2B candidate performance. The corrected V2B candidate must be built against the factory PV2/C_VIB_DRY/shared-KA boundary.
 
-## 7. Physical Normal V1B load cell — isolated cell PASS; integration OPEN
+## 7. Physical Normal V1B C1 — isolated 15 V characterization PASS; high-voltage use BLOCKED
 
 Design basis: `docs/AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_R0.1.md`  
 Execution evidence: `reports/AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_EXECUTION_STATUS_R0.1.md`
@@ -79,9 +79,9 @@ Execution evidence: `reports/AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_EXECUTION_ST
 - Quantitative run [47148999131](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47148999131) passed on the official Central 2N5088 model. Collector current 1.328539 mA (+0.294% vs 1.324642 mA); |Z| 58.1379 kΩ at 100 Hz, 58.1331 kΩ at 1 kHz, 57.9449 kΩ at 10 kHz; phase +0.000097°, −0.007845°, −0.079153°; VCE 11.4922 V.
 - Workflow enforces current ±1.0%, impedance ±0.5%, phase ±0.1° and VCE >= 2.0 V. All criteria passed.
 - The 100 kH plate feed, I_KA_BIAS, 1 Ω collector sense resistor and differential I_TEST are fixture instruments only, never production PCB components.
-- **V1B isolated physical load cell is CLOSED / PASS.** This does not yet validate the complete connected Normal-load / Vibrato circuit.
+- **V1B isolated 15 V characterization is PASS only.** It is not approved for direct factory plate-node connection.
 
-## 8. Physical Normal V1A load cell — isolated cell PASS; integration OPEN
+## 8. Physical Normal V1A C1 — isolated 15 V characterization PASS; high-voltage use BLOCKED
 
 Design basis: `docs/AB763_NORMAL_V1A_PHYSICAL_LOAD_CELL_C1_R0.1.md`  
 Execution evidence: `reports/AB763_NORMAL_V1A_PHYSICAL_LOAD_CELL_C1_EXECUTION_STATUS_R0.1.md`
@@ -90,12 +90,13 @@ Execution evidence: `reports/AB763_NORMAL_V1A_PHYSICAL_LOAD_CELL_C1_EXECUTION_ST
 - Quantitative run [47149451419](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47149451419) passed on the official Central 2N5088 model. Collector current 1.383072 mA (−0.114% vs 1.384643 mA); |Z| 56.9691 kΩ at 100 Hz, 56.9644 kΩ at 1 kHz, 56.7874 kΩ at 10 kHz; phase +0.000092°, −0.007684°, −0.077532°; VCE 11.5371 V.
 - Workflow enforces current ±1.0%, impedance ±0.5%, phase ±0.1° and VCE >= 2.0 V. All criteria passed.
 - The 100 kH plate feed, 1 Ω collector sense resistor and differential I_TEST are fixture instruments only, never production PCB components.
-- **V1A isolated physical load cell is CLOSED / PASS.** This does not yet validate the complete connected Normal-load / Vibrato circuit.
-- Next gate is the connected physical Normal load-only fixture with both cells, the original passive tone stack and physical pots, 47 nF / 220 kΩ MIX branch, and retained Vibrato shared-node loading. Reuse M-030/M-034 data; do not repeat closed tube-reference measurements.
+- **V1A isolated 15 V characterization is PASS only.** It is not approved for direct factory plate-node connection.
+- Next gate is the high-voltage cascode/load-stack design and validation described in `docs/AB763_NORMAL_V1A_V1B_HV_CASCODE_DESIGN_GATE_R0.1.md`. Only after that gate passes may connected Normal/Vibrato integration begin.
 
 ## 9. High-voltage compatibility audit — C1 direct connection BLOCKED
 
-Audit: `reports/AB763_NORMAL_V1A_V1B_HIGH_VOLTAGE_COMPATIBILITY_AUDIT_R0.1.md`
+Audit: `reports/AB763_NORMAL_V1A_V1B_HIGH_VOLTAGE_COMPATIBILITY_AUDIT_R0.1.md`  
+Design gate: `docs/AB763_NORMAL_V1A_V1B_HV_CASCODE_DESIGN_GATE_R0.1.md`
 
 - Accepted M-034 baseline run [47122762275](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47122762275), artifact 15729138129, was downloaded and inspected. It confirms PN1=270.549640 V, PN2=276.549742 V, KN1=2.076965 V, KA=2.172413 V and rail D=409.013943 V.
 - Central 2N5088 used in both C1 cells is rated VCEO=30 V. C1 standalone tests use a 15 V plate feed and local VCE≈11.5 V. They cannot qualify direct connection to PN1/PN2.
