@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare canonical 6L6GC G2 branch against RCA ET-T1515A page-6 chart grid."""
+"""Compare canonical 6L6GC G2 branch against GE ET-T1515A page-6 chart grid."""
 from pathlib import Path
 import re
 import subprocess
@@ -28,7 +28,7 @@ for ec2 in EC2S:
     ref = vals[0]
     for va, current in zip(VAS, vals):
         delta = 100.0 * (current / ref - 1.0) if ref else 0.0
-        rows.append(f"GE/RCA ET-T1515A,K-55611-TD58-7,0,{ec2},{va},0,{current:.9f},{delta:.9f}")
+        rows.append(f"GE/GE ET-T1515A,K-55611-TD58-7,0,{ec2},{va},0,{current:.9f},{delta:.9f}")
     spread = max(vals) - min(vals)
     if spread > 1e-8:
         raise SystemExit(f"Expected Va-independent canonical branch; Ec2={ec2}, spread={spread}")
@@ -45,4 +45,4 @@ summary = [
     "physical_curve_digitization=NOT_INCLUDED",
 ]
 (OUT / "disposition.txt").write_text("\n".join(summary) + "\n")
-print("RCA page-6 G2 comparison fixture: PASS; 48 model operating points captured; physical graph digitization remains separate.")
+print("GE page-6 G2 comparison fixture: PASS; 48 model operating points captured; physical graph digitization remains separate.")
