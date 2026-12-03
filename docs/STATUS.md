@@ -1,3 +1,15 @@
+## 2026-12-03 — Candidate-B temperature follow-up corrected
+
+**Initial selected-point run:** [47190852979 — FAILURE](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47190852979), artifact [15768795906](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47190852979/artifacts/15768795906).  
+**Corrective fine calibration:** [47191563843](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47191563843).
+
+- The first temperature generator omitted the AC current-injection source, so ngspice returned ZKA=0 at all frequencies. Its AC result is invalid and must not be used.
+- Its DC operating points are still usable: all three temperatures passed the PNP/NPN active-region and current-balance checks, but at 50 °C the NPN current error was +1.027%, just outside the ±1% gate. 0/27 °C errors were +0.318/+0.700%; source/sink mismatch 0.584–0.647%; VCE 3.342–4.241 V; VCB 2.757–3.564 V; PNP VEC 4.466–5.340 V and VBC 3.580–4.536 V.
+- Corrective test adds the missing DC=0 / AC=1 mA KA injection and sweeps only the existing NPN base-feed top resistor 340–344 kΩ in 1 kΩ steps, at 0/27/50 °C (15 cases). All current, balance, mirror, active-region and 1 kHz impedance gates remain unchanged.
+- No temperature or tolerance PASS is claimed until the corrected run completes and the CSV/JSON artifact is inspected.
+
+---
+
 ## 2026-12-03 — Candidate-B PNP mirror: 27 °C nominal gate recovered
 
 **27 °C search:** [47190602029 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47190602029), artifact [15765908703](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47190602029/artifacts/15765908703).  
