@@ -1,12 +1,12 @@
-## 2026-12-03 — C4 isolated load-cell screening: V1E nominal gate passed
+## 2026-12-03 — C4 isolated load-cell screening: V1F nominal gate passed
 
 **Diagnostic review:** [AB763_V2B_C4_LOAD_CELL_DIAGNOSTIC_REVIEW_R0.1.md](../reports/AB763_V2B_C4_LOAD_CELL_DIAGNOSTIC_REVIEW_R0.1.md)
 
-- Latest inspected C4 sequence: V1B coarse RB/RE sweep 0/15; V1C fine RB/RE sweep 0/99; V1D collector pull-up sweep 0/7; V1E AC-shunt sweep 3/7.
+- Latest inspected C4 sequence: V1B coarse RB/RE sweep 0/15; V1C fine RB/RE sweep 0/99; V1D collector pull-up sweep 0/7; V1E AC-shunt sweep 3/7; V1F combined bias/shunt verification 3/3.
 - V1E run [47167936372 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47167936372), artifact [15755354150](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47167936372/artifacts/15755354150).
 - Local nominal C4 gate passed for R_RP=64.9/65.0/65.1 kOhm. At 64.9 kOhm: I_C=1.312551 mA (-0.9231%), VCE=4.913555 V, ZKA(1 kHz)=58.09495 kOhm (-0.1701% vs target). This is an isolated fixture result, not a production or connected-cascade PASS.
-- Current error remains too close to the ±1% screening boundary. V1F tests a nearby bias pair (R_NLOAD_BTOP=309 kOhm, R_NLOAD_E=515 Ohm) while retaining 1.30 MOhm collector pull-up and the 64.9/65.0/65.1 kOhm AC-shunt candidates.
-- Preserve the original C3 failure disposition. Do not freeze production values or claim full V2B acceptance until connected M-030/M-034 boundaries and tolerance/temperature corners pass.
+- V1F run [47168241806 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47168241806), artifact [15757405907](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47168241806/artifacts/15757405907). At R_NLOAD_BTOP=309 kOhm, R_NLOAD_E=515 Ohm, R_PN1_PULLUP=1.30 MOhm and R_RP=65.1 kOhm: I_C=1.315667 mA (-0.6879%), VCE=1.577029 V, ZKA(1 kHz)=58.13966 kOhm (-0.0932%). The three tested shunts 64.9/65.0/65.1 kOhm all passed the local nominal gate.
+- Carry the V1F values forward only as provisional diagnostic candidates. Next: resistor/device/temperature corners and frequency-dependent impedance, then connected M-030/M-034 boundary validation. Preserve the original C3 failure disposition; do not claim full V2B acceptance.
 
 ---
 
