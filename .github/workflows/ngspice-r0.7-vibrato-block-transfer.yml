@@ -1,0 +1,77 @@
+name: AB763 R0.7 VIBRATO block-boundary complex transfer
+
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-r0.7-vibrato-block-transfer.yml"
+      - "scripts/generate_r0_7_vibrato_block_transfer.py"
+      - "tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.cir"
+      - "models/12ax7.inc"
+      - "models/12at7.inc"
+      - "models/6l6gc.inc"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  block-transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Generate diagnostic-only deck
+        run: python3 scripts/generate_r0_7_vibrato_block_transfer.py artifacts/r0.7-vibrato-block-transfer/decks
+      - name: Run and validate complex transfer matrix
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/r0.7-vibrato-block-transfer/logs artifacts/r0.7-vibrato-block-transfer/data
+          deck=artifacts/r0.7-vibrato-block-transfer/decks/AB763_R0.7_VIBRATO_BLOCK_TRANSFER_R0.1.cir
+          log=artifacts/r0.7-vibrato-block-transfer/logs/AB763_R0.7_VIBRATO_BLOCK_TRANSFER_R0.1.log
+          timeout 5m ngspice -b "$deck" >"$log" 2>&1
+          grep -Fq "ngspice-45.2 done" "$log"
+          if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|singular matrix|Timestep too small)' "$log"; then
+            tail -n 100 "$log"; exit 1
+          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          import math
+          root=Path("artifacts/r0.7-vibrato-block-transfer")
+          log=(root/"logs/AB763_R0.7_VIBRATO_BLOCK_TRANSFER_R0.1.log").read_text(errors="replace").lower()
+          blocks=("jack_to_grid","v1a","tone_stack","v1b","vibrato_dry_coupling",
+                  "mix_and_intensity","pi_hot","pi_cold","output_hot_half",
+                  "output_cold_half","output_transformer","complete_audio_path")
+          for b in blocks:
+              for metric in ("mag","ph"):
+                  for f in ("100hz","1khz","10khz"):
+                      key=f"{metric}_{b}_{f}"
+                      line=next((x for x in log.splitlines() if x.strip().startswith(key+" ")),None)
+                      if line is None or "=" not in line:
+                          raise SystemExit(f"Missing measurement {key}")
+                      value=float(line.split("=",1)[1].strip().split()[0])
+                      if not math.isfinite(value):
+                          raise SystemExit(f"Non-finite measurement {key}")
+                      print(f"{key}={value:.8g}")
+          data=root/"data/AB763_R0.7_VIBRATO_BLOCK_TRANSFER.dat"
+          if not data.exists(): raise SystemExit("Missing raw complex-transfer matrix")
+          rows=[]
+          for line in data.read_text().splitlines()[1:]:
+              try: rows.append([float(x) for x in line.split()])
+              except ValueError: pass
+          if len(rows)!=361: raise SystemExit(f"Expected 361 AC points, got {len(rows)}")
+          if len(rows[0])!=25: raise SystemExit(f"Expected frequency + 24 transfer columns, got {len(rows[0])}")
+          print(f"PASS: {len(blocks)} boundaries, 72 spot measurements, {len(rows)} complex AC points.")
+          PY
+      - name: Upload decks, logs and raw matrix
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-r0.7-vibrato-block-transfer-r0.1
+          path: artifacts/r0.7-vibrato-block-transfer/
+          if-no-files-found: error
