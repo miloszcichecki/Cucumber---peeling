@@ -873,3 +873,20 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - **PASS applies to device-model derivative consistency at the extracted bias conditions.** V5 oscillator/roach driver remains excluded from static fixtures because it is actively oscillating.
 - Together with the 6L6GC measured-bias R0.2 test, all three tube-model families used by R0.6 have now passed isolated-device AC/DC derivative checks.
 - **Complete connected, loaded AB763 in-situ AC response remains OPEN.** Next gate: build a non-invasive full-system AC fixture around a defensible settled operating condition, without changing the canonical R0.6 transient decks.
+
+
+## 2026-12-03 — complete connected R0.6 static-rail AC diagnostic R0.1
+
+**Evidence:** [AB763_FULL_CONNECTED_STATIC_RAIL_AC_DIAGNOSTIC_R0.1.md](../sources/AB763_FULL_CONNECTED_STATIC_RAIL_AC_DIAGNOSTIC_R0.1.md)  
+**Decks:** `tests/AB763_FULL_R0.6_NORMAL_AC_DIAG_R0.1.cir`, `tests/AB763_FULL_R0.6_VIBRATO_AC_DIAG_R0.1.cir`  
+**Workflow:** [ngspice-full-static-ac.yml](../.github/workflows/ngspice-full-static-ac.yml)  
+**Run:** [47029292801 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47029292801)
+
+- Both complete connected R0.6 channel variants converged to static DC operating points and completed 121-point AC sweeps from 10 Hz to 100 kHz in ngspice 45.2.
+- Static HT rails A/B/C/D: 460.1454 / 459.3162 / 446.9329 / 409.0139 V; loaded bias bus NBIAS: −52.0103 V. These closely match retained R0.6 transient-window means.
+- NORMAL output dBV at 100 Hz / 1 kHz / 10 kHz: 13.7064 / 32.0534 / 43.7499; phase at 1 kHz +1.591°.
+- VIBRATO output dBV at 100 Hz / 1 kHz / 10 kHz: 18.8033 / 50.6413 / 65.7113; phase at 1 kHz +2.283°.
+- **PASS applies to static-rail DC convergence and complete connected AC analysis execution.** HT/bias sources are DC equivalents in these diagnostic copies; the original R0.6 transient decks remain untouched.
+- Frequency-response shape remains **OPEN**: the measured gain rises strongly from 1 kHz to 10 kHz. Investigate the output transformer/speaker surrogate and omitted high-frequency parasitics before accepting the response.
+- Static LDR state does not represent time-varying tremolo; supply ripple and dynamic tremolo remain outside this AC fixture.
+- All three tube-model families have separately passed AC-vs-DC finite-difference gm consistency checks at measured bias conditions. The next task is to explain the 1–10 kHz rise without altering canonical R0.6 until its cause is isolated.
