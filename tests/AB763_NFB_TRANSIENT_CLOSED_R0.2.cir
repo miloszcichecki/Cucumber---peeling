@@ -283,10 +283,10 @@ op
 * measured in the separate R0.6/R0.8 AC decks.
 tran 50n 500u 0 50n
 meas tran OUT_RMS RMS v(OUT_HOT) from=100u to=500u
-meas tran OUT_MIN MIN v(OUT_HOT) from=0.2 to=0.25
-meas tran OUT_MAX MAX v(OUT_HOT) from=0.2 to=0.25
+meas tran OUT_MIN MIN v(OUT_HOT) from=100u to=500u
+meas tran OUT_MAX MAX v(OUT_HOT) from=100u to=500u
 wrdata artifacts/AB763_NFB_TRANSIENT_CLOSED_R0.2.dat time v(OUT_HOT) v(PPI_HOT) v(PPI_COLD) v(NFB) v(G7) v(G8) v(G9) v(G10)
-print v(OUT_HOT) v(NFB_SRC) v(NFB) v(PPI_G2) v(JPI) i(V_NFB_INJ) T_RETURN_MAG T_RETURN_PHASE
+print v(OUT_HOT) v(NFB_SRC) v(NFB) v(PPI_G2) v(JPI)
 quit
 .endc
 .end

@@ -49,7 +49,7 @@ S_VIB2_NORMAL JV2 0 VIB2_CTRL 0 SWPED
 * First triode: factory socket pins 1/2/3.
 R_V1A_PLATE D PN1 100k
 X_V1A PN1 GN1 KN1 12AX7
-R_V1A_CATH KN1 0 10k
+R_V1A_CATH KN1 0 1.5k
 C_V1A_BYP KN1 0 25u
 
 * Factory Normal three-knob tone stack and switched Bright/Volume.
@@ -80,7 +80,7 @@ R_NORM_MIX NORM_DRY MIX 220k
 * First triode: factory socket pins 1/2/3.
 R_V2A_PLATE D PV1 100k
 X_V2A PV1 GV1 KV1 12AX7
-R_V2A_CATH KV1 0 10k
+R_V2A_CATH KV1 0 1.5k
 C_V2A_BYP KV1 0 25u
 
 * Factory Vibrato three-knob tone stack and switched Bright/Volume.
@@ -283,10 +283,10 @@ op
 * measured in the separate R0.6/R0.8 AC decks.
 tran 50n 500u 0 50n
 meas tran OUT_RMS RMS v(OUT_HOT) from=100u to=500u
-meas tran OUT_MIN MIN v(OUT_HOT) from=0.2 to=0.25
-meas tran OUT_MAX MAX v(OUT_HOT) from=0.2 to=0.25
+meas tran OUT_MIN MIN v(OUT_HOT) from=100u to=500u
+meas tran OUT_MAX MAX v(OUT_HOT) from=100u to=500u
 wrdata artifacts/AB763_NFB_TRANSIENT_GRIDSTOPPER_10K_R0.2.dat time v(OUT_HOT) v(PPI_HOT) v(PPI_COLD) v(NFB) v(G7) v(G8) v(G9) v(G10)
-print v(OUT_HOT) v(NFB_SRC) v(NFB) v(PPI_G2) v(JPI) i(V_NFB_INJ) T_RETURN_MAG T_RETURN_PHASE
+print v(OUT_HOT) v(NFB_SRC) v(NFB) v(PPI_G2) v(JPI)
 quit
 .endc
 .end
