@@ -62,7 +62,7 @@ jobs:
                       raise SystemExit(f"{name}: malformed row")
                   if port=="SEND":
                       vp=voltage(v[1],v[2]); va=voltage(v[3],v[4])
-                      current=(vp-va)/1.0
+                      current=(vp-va)/1000.0\n                      z=va/current
                   else:
                       vp=voltage(v[1],v[2]); vb=voltage(v[3],v[4]); va=voltage(v[5],v[6])
                       current=(vb-va)/1.0
@@ -71,7 +71,7 @@ jobs:
                   out.append((v[0],20*math.log10(abs(z)),math.degrees(cmath.phase(z))))
               if len(out)!=151: raise SystemExit(f"{name}: expected 151 points, got {len(out)}")
               return out
-          result={"ngspice":"45.2","execution_verdict":"PASS","sense_resistor_ohm":1.0,"sweep_hz":[20,20000],"ports":{},"acceptance_limits":{"max_abs_impedance_delta_dB":0.25,"max_abs_phase_delta_deg":0.1}}
+          result={"ngspice":"45.2","execution_verdict":"PASS","sense_resistor_ohm":1000.0,"sweep_hz":[20,20000],"ports":{},"acceptance_limits":{"max_abs_impedance_delta_dB":0.25,"max_abs_phase_delta_deg":0.1}}
           for port in ("SEND","RETURN"):
               base=rows(f"{port}_BASELINE",port)
               eq=rows(f"{port}_EQUIVALENT",port)
