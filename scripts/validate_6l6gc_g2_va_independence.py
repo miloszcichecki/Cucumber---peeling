@@ -16,9 +16,9 @@ if p.returncode:
     raise SystemExit(p.stdout)
 
 def value(name):
-    match = re.search(rf"(?im)^\\s*{name}\\s*=\\s*([-+0-9.eE]+)", p.stdout)
+    match = re.search(rf"(?im)^\s*{name}\s*=\s*([-+0-9.eE]+)", p.stdout)
     if not match:
-        raise SystemExit(f"Missing {name} in ngspice output\\n{p.stdout}")
+        raise SystemExit(f"Missing {name} in ngspice output\n{p.stdout}")
     return float(match.group(1))
 
 vas = [100, 200, 300, 400, 500]
@@ -34,10 +34,10 @@ if "ngspice-45.2 done" not in p.stdout:
     raise SystemExit("ngspice-45.2 completion marker missing")
 status = "PLATE_INDEPENDENT" if spread_percent < 0.001 else "PLATE_DEPENDENT"
 rows.extend([f"spread_mA={spread:.9f}", f"spread_percent={spread_percent:.9f}", f"structural_result={status}"])
-(out / "summary.csv").write_text("\\n".join(rows) + "\\n")
+(out / "summary.csv").write_text("\n".join(rows) + "\n")
 (out / "disposition.txt").write_text(
-    "This is a structural model diagnostic, not a physical-tube validation.\\n"
-    f"At fixed Vg2=250V and Vg1=-14V, changing Va from 100V to 500V changed Ig2 by {spread_percent:.9f}%.\\n"
-    f"Result: {status}.\\n"
+    "This is a structural model diagnostic, not a physical-tube validation.\n"
+    f"At fixed Vg2=250V and Vg1=-14V, changing Va from 100V to 500V changed Ig2 by {spread_percent:.9f}%.\n"
+    f"Result: {status}.\n"
 )
 print(f"G2 Va-dependence diagnostic: {status}; spread={spread_percent:.9f}%")
