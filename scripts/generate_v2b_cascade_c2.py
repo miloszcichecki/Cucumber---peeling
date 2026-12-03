@@ -43,21 +43,21 @@ def main():
     end = zout.index(".control", start)
     # Remove the downstream load block first, then place the AC test source at PV2.
     # Replacing C_VIB_DRY before slicing would accidentally delete the test source.
-    zout = zout[:start] + "V_OUT_TEST PV2 0 DC 0 AC 1\n\n" + zout[end:]
+    zout = zout[:start] + "I_OUT_TEST PV2 0 DC 0 AC 1m\n\n" + zout[end:]
     cstart = zout.index(".control")
     cend = zout.index(".endc", cstart) + len(".endc")
     control = """.control
 set noaskquit
 op
 ac dec 100 10 100k
-let zout_vec = -1/i(V_OUT_TEST)
+let zout_vec = -v(PV2)/1m
 let zout_mag = mag(zout_vec)
 let zout_phase = ph(zout_vec)
 meas ac ZOUT_100 FIND zout_mag AT=100
 meas ac ZOUT_1K FIND zout_mag AT=1k
 meas ac ZOUT_1K_PHASE FIND zout_phase AT=1k
 meas ac ZOUT_10K FIND zout_mag AT=10k
-print v(PV2) i(V_OUT_TEST)
+print v(PV2) i(I_OUT_TEST)
 quit
 .endc"""
     zout = zout[:cstart] + control + zout[cend:]
