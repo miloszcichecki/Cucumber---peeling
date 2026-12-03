@@ -1,3 +1,14 @@
+## 2026-12-03 — C4 V1N THT trim calibration: no improvement over V1L nominal point
+
+**Report:** [AB763_V2B_C4_V1N_THT_TRIM_CALIBRATION_RESULTS_R0.1.md](../reports/AB763_V2B_C4_V1N_THT_TRIM_CALIBRATION_RESULTS_R0.1.md)
+
+- V1N CI [47172604325 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47172604325), artifact [15759123979](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47172604325/artifacts/15759123979). All 363 decks completed.
+- Only one fixed trimmer pair passed 0/27/50 C: NPN trim 10 kOhm (effective 360 kOhm) and PNP trim 3 kOhm (effective 39 kOhm). This is exactly the V1L nominal point; the trim search did not improve adjustment latitude.
+- V1N is a nominal screen only and does not overturn V1M's 8/192 independent ±1% corner failure. Do not add the two trim pots to the production BOM on this evidence.
+- **Next:** V1O fine sweep around the PNP divider's sensitive -1% region (approximately 38.6–38.8 kOhm) with coordinated PNP emitter resistance, then rerun independent resistor/temperature corners. No production BOM or connected V2B PASS.
+
+---
+
 ## 2026-12-03 — C4 V1M independent ±1% corners reject the V1L fixed-resistor candidate
 
 **Report:** [AB763_V2B_C4_V1M_TOLERANCE_CORNER_RESULTS_R0.1.md](../reports/AB763_V2B_C4_V1M_TOLERANCE_CORNER_RESULTS_R0.1.md)
