@@ -47,8 +47,8 @@ Diodes Incorporated DSSHV8560E:
 - Official datasheet states 600 V VCEO/V CES, 0.5 A continuous IC, SOT223.
 - Thermal ratings depend on PCB copper: 2 W at 25 mm × 25 mm 2 oz copper; 0.88 W on the minimum recommended pad layout.
 - Datasheet gives Cobo about 6.5 pF and Cibo about 420 pF under its stated test conditions.
-- The public manufacturer product page exposes the datasheet but no public SPICE model download. Additional technical documents are available by request.
-- No adequate linear-mode DC SOA evidence/model has yet been confirmed for the proposed 250–400 V, approximately 1.3 mA operating region.
+- A targeted search has not yet located a public DSSHV8560E SPICE model; the manufacturer page says additional technical documents are available by request. Confirm model availability with the vendor before relying on a device-specific simulation.
+- The official datasheet includes a DC SOA graph. First visual inspection suggests the nominal 1.32–1.38 mA at approximately 257–263 V may lie inside the DC curve, but exact curve read-off, worst-case transient voltage/current and temperature derating still require quantitative verification. Do not infer safety from the headline VCEO alone.
 
 Therefore DSSHV8560E is a **research candidate only**. Do not put it in a BOM or label the cascode safe based only on 600 V VCEO and nominal dissipation.
 
