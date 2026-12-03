@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-03  
 **Scope:** isolated Normal V1B load-cell equivalent only; not full V2B cascade integration  
-**Disposition:** C4 V1E local screening PASS at selected resistor values; production/connected acceptance remains OPEN
+**Disposition:** C4 V1F local nominal screening PASS; tolerance and connected acceptance remain OPEN
 
 ## Governing reference targets
 
@@ -23,6 +23,7 @@ The isolated fixture uses a DC source only to hold the already-measured KA bias 
 | C4 V1C | 99 | 0 PASS | Fine RB/RE sweep; no candidate met current, VCE and Z gates together |
 | C4 V1D | 7 | 0 PASS | Increasing PN1 pull-up from 1.0 MOhm to 1.3 MOhm raised Z only to 55.520 kOhm |
 | C4 V1E | 7 | 3 PASS | AC shunt R_RP around 65 kOhm reached the 58.194 kOhm target while leaving DC bias unchanged |
+| C4 V1F | 3 | 3 PASS | Nearby bias pair improved current error while retaining VCE headroom and the 1 kHz impedance match |
 
 ### V1E measured result
 
@@ -45,17 +46,32 @@ All seven cases used the same DC bias point:
 
 V1E CI run [47167936372 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47167936372), artifact [15755354150](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47167936372/artifacts/15755354150). The strict physical gate passed 3/7 cases.
 
+
+### V1F combined bias / AC-shunt verification
+
+All three cases used R_NLOAD_BTOP = 309 kOhm, R_NLOAD_E = 515 Ohm and R_PN1_PULLUP = 1.30 MOhm. The measured operating point was unchanged by the AC-shunt variation:
+
+- I_C(Q_NLOAD) = 1.315667 mA, error = -0.6879%.
+- NLOAD VCE = 1.577029 V.
+- KA = 2.172600 V.
+
+| R_RP | ZKA at 1 kHz | Error vs 58.1939 kOhm | Screen |
+|---:|---:|---:|---|
+| 64.9 kOhm | 57.98026 kOhm | -0.3671% | PASS |
+| 65.0 kOhm | 58.05997 kOhm | -0.2302% | PASS |
+| 65.1 kOhm | 58.13966 kOhm | -0.0932% | PASS |
+
+V1F CI run [47168241806 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47168241806), artifact [15757405907](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47168241806/artifacts/15757405907). The strict physical gate passed 3/3 cases. The best nominal match in this small sweep is R_RP = 65.1 kOhm; this is a provisional diagnostic value, not a frozen production BOM selection.
+
 ## Interpretation and limitations
 
 1. C4 V1E demonstrates that the local small-signal impedance target can be met without disturbing the chosen DC bias point: the 100 uF coupling capacitor isolates the R_RP change at DC.
 2. 64.9 kOhm is the preferred provisional THT 1% nominal because it is a standard E96 value and measured -0.1701% from the target. 65.0 and 65.1 kOhm also passed this one nominal run.
-3. The current error of -0.9231% is close to the ±1% screening boundary. It is not a robust bias margin and must be improved before freezing the resistor pair.
+3. V1F improves current error to -0.6879% and retains 1.577 V VCE. This is a better nominal margin than V1E, but it still requires tolerance and temperature-corner validation.
 4. The pass is only a local, nominal, 27 C ngspice screen. It does not establish tolerance-corner robustness, temperature stability, connected loading, frequency-dependent impedance, or full V2B cascade performance.
 5. The original C3 candidate remains NOT ACCEPTED. The V2B cascade still needs the complete M-030 interelectrode capacitances and 47 nF / 220 kOhm MIX branch, and the M-034 connected dry-path boundary.
 6. No production BOM values are frozen by this review.
 
 ## Next gate
 
-V1F is testing a nearby bias point (R_NLOAD_BTOP = 309 kOhm, R_NLOAD_E = 515 Ohm) with R_PN1_PULLUP = 1.30 MOhm and R_RP = 64.9 / 65.0 / 65.1 kOhm. The purpose is to improve current error while retaining VCE headroom and the 1 kHz impedance match.
-
-If V1F passes, proceed to nominal-vs-corner checks for the load-cell model, then integrate the accepted physical load cell into the connected V2B cascade. Do not mark the complete C3/V2B replacement as PASS based on this isolated fixture.
+V1F passed all three nominal cases. Carry R_NLOAD_BTOP = 309 kOhm, R_NLOAD_E = 515 Ohm, R_PN1_PULLUP = 1.30 MOhm and R_RP = 65.1 kOhm forward only as a provisional diagnostic candidate. Next, run resistor/device/temperature corners and inspect the frequency-dependent impedance. Then integrate the candidate into the connected V2B cascade with the complete M-030 and M-034 boundaries. Do not mark the complete C3/V2B replacement as PASS based on this isolated fixture.
