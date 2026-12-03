@@ -17,7 +17,7 @@ def common(s):
     return once(s,"V_VIB_IN JV1 0 DC 0 AC 1 SIN(0 0.01 1000)","V_VIB_IN JV1 0 DC 0 AC 0 SIN(0 0.01 1000)","AC-ground upstream input")
 def input_source(s):
     return once(s,"* ------------------------- Input jacks: VIBRATO ------------------------------",
-                "V_B03_IN_SRC B03_IN_SRC 0 DC 0 AC 1\nC_B03_IN_AC B03_IN_SRC GV2 1F\n\n* ------------------------- Input jacks: VIBRATO ------------------------------",
+                "V_B03_IN_SRC B03_IN_SRC 0 DC 0 AC 1\nC_B03_IN_AC B03_IN_SRC GV2 1\n\n* ------------------------- Input jacks: VIBRATO ------------------------------",
                 "insert DC-preserving input AC source")
 def output(name,exprs):
     lines=[]
@@ -46,7 +46,7 @@ def zdeck(ex):
 def direct():
     s=common(BASE)
     s=once(s,"R_VIB_VOL_TO_GRID VVOLW GV2 1","* B03 direct fixture: isolate upstream tone stack.","disconnect tone stack")
-    s=once(s,"C_VIB_DRY PV2 VIB_DRY 0.02u","C_TEST_LOAD PV2 LOAD_NODE 1F\nR_TEST_LOAD LOAD_NODE 0 1Meg","replace dry load with DC-blocked 1 MOhm test load")
+    s=once(s,"C_VIB_DRY PV2 VIB_DRY 0.02u","C_TEST_LOAD PV2 LOAD_NODE 1\nR_TEST_LOAD LOAD_NODE 0 1Meg","replace dry load with DC-blocked 1 MOhm test load")
     s=input_source(s)
     return controls(s,output("B03_H_1M_AC_COUPLED",[("H","v(PV2)/v(GV2)")]),"direct H with AC-coupled 1 MOhm load")
 def load():
@@ -55,7 +55,7 @@ def load():
     s=once(s,"R_V2B_PLATE D PV2 100k\nX_V2B PV2 GV2 KA 12AX7\nR_V2B_GRID GV2 0 1meg",
            "R_LOAD_DCREF PV2 0 1T\nI_LOAD 0 PV2 DC 0 AC 1n",
            "remove V2B and inject into downstream load")
-    s=once(s,"C_VIB_DRY PV2 VIB_DRY 0.02u","C_TEST_LOAD PV2 LOAD_NODE 1F\nR_TEST_LOAD LOAD_NODE 0 1Meg","replace reverb load with DC-blocked 1 MOhm test load")
+    s=once(s,"C_VIB_DRY PV2 VIB_DRY 0.02u","C_TEST_LOAD PV2 LOAD_NODE 1\nR_TEST_LOAD LOAD_NODE 0 1Meg","replace reverb load with DC-blocked 1 MOhm test load")
     return controls(s,output("B03_ZL_1M_AC_COUPLED",[("ZL","v(PV2)/1e-9")]),"measure AC-coupled 1 MOhm load")
 decks={"AB763_R0.7_B03_Z_EX1_M022_R0.1.cir":zdeck(1),"AB763_R0.7_B03_Z_EX2_M022_R0.1.cir":zdeck(2),"AB763_R0.7_B03_H_1M_AC_COUPLED_M022_R0.1.cir":direct(),"AB763_R0.7_B03_ZL_1M_AC_COUPLED_M022_R0.1.cir":load()}
 for n,c in decks.items(): (OUT/n).write_text(c)
