@@ -1250,3 +1250,20 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - Direct connected H(f) versus H_B00 × H_B01: maximum relative complex residual 5.2596e-7 %, maximum phase residual 1.7941e-7 degrees. **Transfer factorization consistency PASS**, same-model/internal check only.
 - **Open:** full loaded two-port ABCD/Y/Z reconstruction and independent comparison; B02/B03 connected reconstruction; dry-only B04/B06 boundary; M-008 NFB stability; M-009 tube-model AC linearization. No block replacement or hardware readiness is accepted.
 - Preserve the first failed runs as traceability evidence. Canonical full-connected R0.7 deck and earlier raw measurement artifacts remain unchanged.
+
+
+## 2026-12-03 — M-012 independent B00/B01 Y-matrix reconstruction (OPEN)
+
+**Method report:** [AB763 R0.7 VIBRATO B00/B01 Y-matrix reconstruction M-012 R0.1](../reports/AB763_R0.7_VIBRATO_B00_B01_Y_MATRIX_RECONSTRUCTION_M-012_R0.1.md)  
+**Measurement register:** [AB763 R0.7 VIBRATO measurement register R0.1](../reports/AB763_R0.7_VIBRATO_MEASUREMENT_REGISTER_R0.1.md)  
+**Generator:** `scripts/generate_r0_7_b00_b01_yparams.py`  
+**Workflow:** `.github/workflows/ngspice-r0.7-b00-b01-yparams.yml`
+
+- Added independent two-port voltage excitations for B00 and B01, allowing Y11/Y12/Y21/Y22 to be identified under one consistent port convention.
+- Added a downstream-load measurement at PV1 and direct full-connected H(f) reference so the B00·B01 ABCD cascade can be compared against the connected reference.
+- Initial workflow attempt 47064813949 failed in deck generation because the AC vector expressions were placed before the AC sweep. No M-012 measurements were produced.
+- Corrected the generator to evaluate the expressions after the AC analysis and committed the method, generator and workflow.
+- **M-012 remains OPEN:** corrected ngspice execution and raw artifact have not yet been verified. No two-port PASS is claimed.
+- M-010 paired-port measurements and M-011 transfer-factorization check remain valid within their stated limitations. Canonical R0.7 reference and tube models remain unchanged.
+- Next: complete M-012 execution and validate the loaded ABCD cascade against direct complex H(f); only then proceed to B02/B03.
+
