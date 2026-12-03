@@ -26,8 +26,9 @@ R_BASE_SER QB Q_BASE 10k
 R_E Q_E KA 1k
 Q_LOAD PN2 Q_BASE Q_E 2N5088
 
-* Physical shunt resistance establishes the required incremental plate/cathode load.
-C_RP_AC PN2 RP_MID 100u\nR_RP RP_MID KA 62k
+* Physical AC-only shunt; the series capacitor prevents DC current through the 62 kOhm branch.
+C_RP_AC PN2 RP_MID 100u
+R_RP RP_MID KA 62k
 
 * External 1 A AC injection at the PN2/KA port; KA is AC-grounded by physical C_KA.
 I_TEST 0 PN2 DC 0 AC 1
