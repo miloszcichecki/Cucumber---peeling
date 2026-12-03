@@ -60,7 +60,7 @@ Correction: the values in this table are computed from the actual expression abo
 ## Status
 
 - Original manufacturer page-6 G2-versus-Va family identified and visually inspected: COMPLETE.
-- 48-point canonical ngspice output grid: implemented in companion test/workflow; CI result pending.
+- 48-point canonical ngspice output grid: PASS in GitHub Actions run 47060484376 (ngspice 45.2); 48 model operating points captured.
 - Physical page-6 curve digitization with pixel provenance: OPEN.
 - Residual/error assessment against GE graph: OPEN.
 - Independent non-GE/RCA multi-condition source: OPEN.
