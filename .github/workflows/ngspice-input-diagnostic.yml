@@ -4,7 +4,7 @@ on:
   push:
     paths:
       - ".github/workflows/ngspice-input-diagnostic.yml"
-      - "tests/AB763_INPUT_*_R0.1.cir"
+      - "tests/AB763_INPUT_*_R0.2.cir"
   workflow_dispatch:
 
 concurrency:
@@ -17,7 +17,7 @@ permissions:
 jobs:
   input-diagnostics:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -32,12 +32,12 @@ jobs:
           set -uo pipefail
           mkdir -p artifacts/input-diagnostic/logs
           decks=(
-            "tests/AB763_INPUT_NORMAL_IN1_AC_R0.1.cir"
-            "tests/AB763_INPUT_NORMAL_IN2_AC_R0.1.cir"
-            "tests/AB763_INPUT_VIBRATO_IN1_AC_R0.1.cir"
-            "tests/AB763_INPUT_VIBRATO_IN2_AC_R0.1.cir"
-            "tests/AB763_INPUT_IDLE_NORMAL_R0.1.cir"
-            "tests/AB763_INPUT_IDLE_VIBRATO_R0.1.cir"
+            "tests/AB763_INPUT_NORMAL_IN1_AC_R0.2.cir"
+            "tests/AB763_INPUT_NORMAL_IN2_AC_R0.2.cir"
+            "tests/AB763_INPUT_VIBRATO_IN1_AC_R0.2.cir"
+            "tests/AB763_INPUT_VIBRATO_IN2_AC_R0.2.cir"
+            "tests/AB763_INPUT_IDLE_NORMAL_R0.2.cir"
+            "tests/AB763_INPUT_IDLE_VIBRATO_R0.2.cir"
           )
           failures=0
           for deck in "${decks[@]}"; do
@@ -46,7 +46,7 @@ jobs:
             data="artifacts/${name}.dat"
             echo "=== Running $deck ==="
             set +e
-            timeout 8m ngspice -b "$deck" >"$log" 2>&1
+            timeout 18m ngspice -b "$deck" >"$log" 2>&1
             rc=$?
             set -e
             if [ "$rc" -ne 0 ] || grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix|Timestep too small|TRAN:.*aborted)' "$log" || ! grep -Fq 'ngspice-45.2 done' "$log" || [ ! -s "$data" ]; then
@@ -59,6 +59,14 @@ jobs:
               failures=$((failures + 1))
               continue
             fi
+            if [[ "$name" == *"IDLE"* ]]; then
+              last_time=$(tail -n 1 "$data" | awk '{print $1}')
+              if ! awk -v t="$last_time" 'BEGIN { exit !(t >= 2.999) }'; then
+                echo "FAIL: idle deck did not reach 3.0 s (last time=$last_time)"
+                failures=$((failures + 1))
+                continue
+              fi
+            fi
             echo "PASS: $deck"
           done
           if [ "$failures" -gt 0 ]; then exit 1; fi
@@ -66,7 +74,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ab763-input-jack-ac-idle-diagnostics
+          name: ab763-input-jack-ac-idle-diagnostics-r0.2
           path: |
             artifacts/input-diagnostic/
             artifacts/AB763_INPUT_*.dat
