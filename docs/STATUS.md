@@ -858,3 +858,18 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - All four AC/DC derivative mismatches are below 0.001%; **PASS for 6L6GC model-level small-signal linearization at the measured bias points**.
 - R0.6 checkpoint output-tube transient mean currents were corrected from the raw logs. These are transient means, not quiescent DC values.
 - Complete connected in-situ AC linearization remains **OPEN**. Next: derive equivalent bias-point checks for the 12AX7/7025 and 12AT7 stages, then assess connected-system AC behavior without altering the canonical decks.
+
+
+## 2026-12-03 — 12AX7 / 12AT7 measured-bias AC derivative validation R0.1
+
+**Evidence:** [AB763_TRIODE_INTEGRATED_BIAS_AC_LINEARIZATION_R0.1.md](../sources/AB763_TRIODE_INTEGRATED_BIAS_AC_LINEARIZATION_R0.1.md)  
+**Deck:** `tests/AB763_TRIODES_INTEGRATED_BIAS_AC_R0.1.cir`  
+**Workflow:** [ngspice-triode-integrated-bias-ac.yml](../.github/workflows/ngspice-triode-integrated-bias-ac.yml)  
+**Run:** [47028651216 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47028651216)
+
+- Seven representative 12AX7/12AT7 bias points were derived from the retained R0.6 NORMAL transient evidence and stage resistor topology.
+- Central DC finite-difference gm and 1 kHz AC gm agree within 0.0002% at all seven points.
+- The model DC currents also reproduce the measured transient-window means to approximately 0.1% for the listed audio stages.
+- **PASS applies to device-model derivative consistency at the extracted bias conditions.** V5 oscillator/roach driver remains excluded from static fixtures because it is actively oscillating.
+- Together with the 6L6GC measured-bias R0.2 test, all three tube-model families used by R0.6 have now passed isolated-device AC/DC derivative checks.
+- **Complete connected, loaded AB763 in-situ AC response remains OPEN.** Next gate: build a non-invasive full-system AC fixture around a defensible settled operating condition, without changing the canonical R0.6 transient decks.
