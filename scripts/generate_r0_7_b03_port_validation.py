@@ -67,7 +67,7 @@ def load():
     s=common(BASE)
     s=once(s,"R_VIB_VOL_TO_GRID VVOLW GV2 1","* B03 load fixture: isolate tone-stack output.","disconnect tone stack")
     s=once(s,"R_V2B_PLATE D PV2 100k\nX_V2B PV2 GV2 KA 12AX7\nR_V2B_GRID GV2 0 1meg",
-           "R_LOAD_DCREF PV2 0 1G\nI_LOAD 0 PV2 DC 0 AC 1n",
+           "R_LOAD_DCREF PV2 0 1T\nI_LOAD 0 PV2 DC 0 AC 1n",
            "remove V2B and inject 1 nA into downstream load")
     body=output("B03_ZL",[("ZL","v(PV2)/1e-9")])
     return controls(s,body,"B03 downstream load")
