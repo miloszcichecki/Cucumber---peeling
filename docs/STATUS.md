@@ -1,3 +1,17 @@
+## 2026-12-03 — C5 Central transistor model provenance verified
+
+**CI:** [47189085075 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47189085075)  
+**Audit artifact:** [15766996489](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47189085075/artifacts/15766996489)  
+**Comparison plan:** [AB763_V1R_C5_ARCHITECTURE_COMPARISON_R0.1.md](AB763_V1R_C5_ARCHITECTURE_COMPARISON_R0.1.md)
+
+- The official Central Semiconductor 2N5088 and 2N5087 libraries were downloaded in CI; both SHA-256 hashes exactly match the libraries used by the completed C5 crossover experiment.
+- The selected model declarations were parsed successfully: 2N5088 NPN (BF=599.06, VAF=100 V, RC=0.23381 Ω, RB=9.7439 Ω) and 2N5087 PNP (BF=1.135 k, VAF=139 V, RC=42.6 Ω, RB=426 Ω).
+- Preserve the 2N5087's substantial modeled series resistances in all candidates. Do not silently substitute generic models.
+- This is a model provenance/parameter audit only; no topology or circuit has passed.
+- **Next:** create isolated DC-only A/B/C fixtures using these exact libraries and the fixed comparison boundary. Apply simultaneous PNP/NPN active-region, current-balance and dissipation gates before any AC impedance analysis.
+
+---
+
 ## 2026-12-03 — C5 PNP/NPN load-line crossover closed; architecture comparison opened
 
 **Design plan:** [AB763_V1R_C5_ARCHITECTURE_COMPARISON_R0.1.md](AB763_V1R_C5_ARCHITECTURE_COMPARISON_R0.1.md)  
