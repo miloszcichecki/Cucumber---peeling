@@ -26,6 +26,7 @@ def main():
     replacements = {
         "R_NLOAD_BTOP VP NLOAD_B 230k": "* R_NLOAD_BTOP removed: physical NPN current mirror",
         "R_NLOAD_BBOT NLOAD_B 0 100k": "* R_NLOAD_BBOT removed: physical NPN current mirror",
+        "C_NLOAD_BIAS NLOAD_B 0 10u": "* C_NLOAD_BIAS removed: no floating legacy divider node",
         "R_NLOAD_E NLOAD_E KA 1k": "R_NLOAD_E NLOAD_E KA 620",
         "R_PLOAD_E VP PLOAD_E 3.95k": "R_PLOAD_E VP PLOAD_E 2490",
         "R_PLOAD_BTOP VP PLOAD_B 68k": "* R_PLOAD_BTOP removed: PNP current mirror drive",
