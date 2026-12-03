@@ -100,3 +100,38 @@ Added:
 - Updated `docs/AB763_DN2540_TWO_DEVICE_LOCAL_BIAS_EQUALIZATION_STUDY_R0.1.md` with the SOA interpretation refinement.
 
 No vendor request was submitted and no physical measurement was performed. The next actionable gate is to submit the prepared questions to Microchip or obtain qualified multi-sample characterization. Do not claim DN2540 low-current transfer, SOA, thermal, startup, stack sharing, or safety PASS. Keep production selection and connected Normal/Vibrato integration blocked.
+
+
+
+## Alternative-device research update — LND150 (2026-12-03)
+
+A broader candidate screen was completed rather than forcing the DN2540 path.
+
+New report: `docs/AB763_ALTERNATIVE_HV_CASCODE_LND150_RESEARCH_R0.1.md`.
+
+Key finding:
+- Microchip LND150N3-G is a THT TO-92, 500 V depletion-mode DMOS, currently In Production.
+- Unlike DN2540, its manufacturer typical output/transfer curves include VDS=400 V and low-milliamp current, directly around the 1.3–1.4 mA factory operating region.
+- Microchip AN-D10 documents an LND150 high-voltage adjustable 1.0 mA constant-current application, including trim for IDSS/VGS(OFF) lot spread and a 600 mW recommended TO-92 dissipation ceiling.
+- A single LND150 dissipating about 0.55 W at the project current and nearly 400 V would be thermally marginal in a warm rack. A two-LND150 series stack has a much better first-order thermal point (~0.28 W/device at ~200 V/device), but voltage sharing is not yet demonstrated.
+- The LND150 transfer plots are typical, explicitly not guaranteed. A fitted model must remain provisional; no manufacturer SPICE model has been confirmed.
+
+Alternative dispositions:
+- Keep two DN2540 as a competing path, not the sole path.
+- Two MPSA42 devices are not advanced because the manufacturer's SOA plot begins at 10 mA, well above the project current.
+- 2SC4304 remains low priority due to its previously documented low-current SOA/model evidence gap.
+- A single LND150 is a thermal benchmark only, not the preferred production arrangement.
+
+Private repository inspection:
+- Inspected `miloszcichecki/Fender-Twin-Reverb-simulator-`, branch `tube-head/ab763-reference-r0.6`, including README, R45 archive, A2 DC transfer report and T1 candidate review.
+- Reusable material is the A2 1:10 sensing/OPA1656/BC550C control-and-measurement pattern and rigorous candidate comparison/release gates. These are ±15 V blocks, not a directly reusable 409 V cascode.
+- No ready-made high-voltage cascode/load-cell topology was found in the private material inspected.
+
+Next action:
+1. Build an isolated two-LND150N3-G fixture and a curve-fitted/typical behavioral model from Microchip curves.
+2. Compare the same operating point against two DN2540 devices.
+3. Preserve the original 100 kΩ plate-load small-signal behavior; do not replace it with an ideal constant-current source.
+4. Evaluate voltage sharing, startup/shutdown/faults, SOA and thermal corners before any connected AC test.
+5. Keep all physical HV tests within a qualified enclosed/interlocked laboratory fixture.
+
+No physical measurement, vendor support request, production selection, or connected amplifier integration has been performed or authorized.
