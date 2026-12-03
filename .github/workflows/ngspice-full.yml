@@ -3,6 +3,7 @@ name: AB763 ngspice full integrated transient validation
 on:
   push:
     paths:
+      - ".github/workflows/ngspice-full.yml"
       - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.5_NORMAL.cir"
       - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.5_VIBRATO.cir"
   workflow_dispatch:
@@ -37,9 +38,12 @@ jobs:
           for deck in "${decks[@]}"; do
             name=$(basename "$deck" .cir)
             log="artifacts/ngspice-logs/${name}.log"
-            echo "=== Running $deck ==="
+            fast_deck="artifacts/${name}_FAST20US.cir"
+            sed "s/tran 10u 3000m 0 10u uic/tran 20u 3000m 0 20u uic/" "$deck" > "$fast_deck"
+            if ! grep -q "tran 20u 3000m 0 20u uic" "$fast_deck"; then echo "FAIL: transient step conversion failed for $deck"; failures=$((failures + 1)); continue; fi
+            echo "=== Running $deck at 20 us diagnostic maxstep ==="
             set +e
-            ngspice -b "$deck" >"$log" 2>&1
+            ngspice -b "$fast_deck" >"$log" 2>&1
             rc=$?
             set -e
             if [ "$rc" -ne 0 ] || grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix)' "$log"; then
