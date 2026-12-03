@@ -7,14 +7,14 @@
 ## Physical candidate parts
 
 - Q_LOAD: Central 2N5088 NPN, official Central SPICE model.
-- R_BIAS_TOP: 270 kΩ from +15 V to base-bias node.
+- R_BIAS_TOP: 247 kΩ from +15 V to base-bias node.
 - R_BIAS_BOTTOM: 100 kΩ from base-bias node to ground.
 - R_BASE_SER: 10 kΩ from divider node to transistor base.
-- R_E: 988 Ω from emitter to shared KA.
-- R_RP: 62 kΩ from plate-equivalent node PN2 to KA.
+- R_E: 1.0 kΩ from emitter to shared KA.
+- C_RP_AC: 100 µF physical coupling capacitor in series with R_RP=62 kΩ from PN2 to KA; this reproduces the M-030 AC-only shunt without adding DC current.
 - Shared cathode network: R_KA=820 Ω and C_KA=25 µF, retained as physical parts.
 
-The 2N5088 current sink supplies the DC component; the physical 62 kΩ shunt establishes the approximate incremental plate/cathode resistance. The transistor's intrinsic output resistance and capacitances are included by the official model. No ideal current source, controlled source or dummy device is in the candidate load cell.
+The 2N5088 current sink supplies the DC component; the physical 100 µF + 62 kΩ series branch establishes the AC incremental plate/cathode resistance without disturbing the DC operating point. The transistor's intrinsic output resistance and capacitances are included by the official model. No ideal current source, controlled source or dummy device is in the candidate load cell.
 
 ## Measurement fixture only
 
@@ -36,3 +36,6 @@ The corrected deck uses the physical 820 Ω / 25 µF KA network, high-impedance 
 ## Next decision
 
 If the corrected official-model run reaches the target DC current and approximately 58.194 kΩ output resistance without unacceptable frequency-dependent deviation, retain this cell as the V1B Normal-load candidate. Then build the analogous V1A cell and integrate both with the physical 47 nF / 220 kΩ MIX branch and the retained Vibrato shared-node network.
+
+
+**Correction after first valid artifact:** the M-030 reference shunt is AC-only (the reference deck used a 1 F blocking capacitor). The first physical-cell artifact used a DC-connected 62 kΩ resistor, which drew 196 µA DC and forced PN2 near the +15 V rail. That topology is not accepted. The revised cell puts a real 100 µF capacitor in series with the 62 kΩ shunt so it carries no DC current and is effectively a 62 kΩ load over the audio band. The revised official-model run is required before accepting the cell.
