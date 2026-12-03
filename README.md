@@ -34,6 +34,8 @@ A fixed 4-ohm resistor is a diagnostic load only; speaker-fidelity claims requir
 - `docs/STATUS.md` — verified progress and blockers
 - `docs/FULL_FACTORY_REFERENCE_SCOPE_DECISION_R0.1.md` — scope-change record
 - `docs/VALIDATION_PROTOCOL.md` — verification sequence
+- `docs/AB763_SEMICONDUCTOR_POWER_ARCHITECTURE_DECISION_R0.1.md` — tube-free product power architecture and common-rail selection rules
+- `docs/AB763_V2B_CASCADE_DESIGN_BRIEF_R0.1.md` — cascaded V2B replacement targets and validation gates
 - `circuits/`, `models/`, `tests/`, `reports/`, `sources/` — implementation and evidence
 
 ## Safety
