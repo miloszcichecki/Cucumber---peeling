@@ -1,13 +1,14 @@
-* Fender Twin Reverb AB763 C-FD — complete factory-reference integrated deck R0.6 — AC diagnostic derivative VIBRATO
+* Fender Twin Reverb AB763 C-FD — complete connected R0.6 AC diagnostic — AC diagnostic derivative VIBRATO
 * Authority: factory C-FD schematic + matching C-FD layout.
 * Supplemental: CC0 tube models in ../models, RCA tube basing, bounded tank/OT/speaker surrogates.
 * Canonical R0.6 integration deck; paired Normal deck is run separately by CI.
 * Canonical R0.6 full-reference deck using the corrected 2k:4 TR3 surrogate from R1.38.
 * Latest canonical run is serialized by the AB763 workflow concurrency group.
-* This deck integrates the full C-FD audio path, HT rectifier/filter, bias rectifier,
-* heater buses, tremolo, reverb, PI, output quartet, OT and speaker load. 50 Hz
-* mains/export operation is used; factory secondary winding DCR and transformer
-* transfer parameters remain bounded engineering surrogates where not printed.
+* Diagnostic-only AC fixture derived from the canonical complete R0.6 deck.
+* All audio, reverb, tremolo, PI, output, OT, NFB and speaker blocks remain
+* connected. HT and bias sine sources are replaced by DC equivalents so ngspice
+* can solve a static operating point before AC linearization. This does not model
+* rectifier ripple or supply dynamics and is not a replacement for the R0.6 transient.
 *
 * Tube-model limitations: no grid current in these CC0 v0 models; no heater
 * physics; 6L6GC screen-current model is approximate. Large-signal blocking and
@@ -20,9 +21,9 @@
 .include models/6l6gc.inc
 
 * ------------------------- TR1 HT supply, rectifier and filters ---------------
-* 340-0-340 VAC C-FD secondary, 50 Hz export/mains-frequency model.
-* 12 ohm half-winding source resistance is a provisional transformer-regulation
-* parameter; the factory drawing does not specify winding DCR.
+* Static-rail diagnostic input: ±463 V DC equivalent at the rectifier source
+* nodes, with the original diode strings and 12 ohm half-winding resistances kept.
+* The source level is a test-fixture parameter, not a new transformer specification.
 V_HT_A HT_A_SRC 0 DC 463
 V_HT_B HT_B_SRC 0 DC -463
 L_HT_A_LEAK HT_A_SRC HT_A_L 5mH
@@ -36,7 +37,7 @@ D_HT_A3 HT_A2 BRAW DRECT
 D_HT_B1 HT_B HT_B1 DRECT
 D_HT_B2 HT_B1 HT_B2 DRECT
 D_HT_B3 HT_B2 BRAW DRECT
-* Standby opens the rectifier-to-reservoir path until 200 ms; bias is already up.
+* Static-rail AC diagnostic: standby is closed so the HT supply reaches the rails.
 V_STBY STBY_CTRL 0 DC 1
 S_STANDBY BRAW A STBY_CTRL 0 SW_STBY
 .model SW_STBY SW(Ron=0.1 Roff=1e9 Vt=0.5 Vh=0.05)
@@ -55,8 +56,9 @@ R_FILTER_CD C D 4.7k
 C_FILTER_D D 0 20u
 
 * ------------------------- TR1 fixed-bias supply ------------------------------
-* 48 VAC is a provisional tap value; C-FD labels the negative bias output -52 V.
-* Negative half-wave rectification: diode anode at BIAS_RAW, cathode at AC lead.
+* Static-rail diagnostic bias source: -60.3 V DC equivalent, chosen to reproduce
+* the measured approximately -52 V loaded output-grid bias bus. The original
+* rectifier, 470 ohm resistor, filter and bias divider remain connected.
 V_BIAS_AC BIAS_AC 0 DC -60.3
 R_BIAS_470 BIAS_AC BIAS_AC_SER 470
 D_BIAS BIAS_RAW BIAS_AC_SER DRECT
