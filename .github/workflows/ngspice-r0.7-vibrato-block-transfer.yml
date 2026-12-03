@@ -51,7 +51,7 @@ jobs:
               for metric in ("mag","ph"):
                   for f in ("100hz","1khz","10khz"):
                       key=f"{metric}_{b}_{f}"
-                      line=next((x for x in log.splitlines() if x.strip().startswith(key+" ")),None)
+                      line=next((x for x in log.splitlines() if x.strip().startswith(key)),None)
                       if line is None or "=" not in line:
                           raise SystemExit(f"Missing measurement {key}")
                       value=float(line.split("=",1)[1].strip().split()[0])
