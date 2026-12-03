@@ -1,3 +1,15 @@
+## 2026-12-03 — GE G2 cross-page source audit R0.1
+
+**Audit:** [GE_ETT1515A_G2_CROSS_PAGE_SOURCE_AUDIT_R0.1.md](../reports/GE_ETT1515A_G2_CROSS_PAGE_SOURCE_AUDIT_R0.1.md)
+
+- Visually inspected the independent GE page-4 (Ec2=250 V) and page-7 (Ec2=400 V) panels against page 6.
+- Correct comparison trace on pages 4 and 7 is the dashed `Ic2 @ Ec1 = 0 VOLTS` curve; both pages require their own axis calibration. Page 7 uses a 0–100 mA right axis, unlike the 0–50 mA scale on pages 4 and 6.
+- This is source mapping only: no new numeric points or pixel coordinates have been claimed. High-resolution raster acquisition and point-coordinate digitization remain OPEN.
+- Page-6 provisional 48-point CSV, R0.2 residual report, canonical `models/6l6gc.inc` / `KG2`, and canonical R0.7/R0.8 data remain unchanged.
+- **Next:** acquire retained high-resolution rasters for pages 4, 6, and 7; independently calibrate and digitize the `Ec1=0 V` curves; quantify page-to-page consistency before any experimental model branch.
+
+---
+
 ## 2026-12-03 — GE 6L6GC G2 page-6 residual screen R0.2 (latest G2 continuation)
 
 **Latest G2 report:** [GE_ETT1515A_PAGE6_G2_RESIDUAL_SCREEN_R0.2.md](../reports/GE_ETT1515A_PAGE6_G2_RESIDUAL_SCREEN_R0.2.md)  
