@@ -825,3 +825,20 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - Bias topology is present across the factory schematic/layout. Only the exact filter-can marking/revision conflict and any truly illegible lug endpoint remain unresolved, not the entire bias block.
 - Global NFB topology is explicitly drawn. Remaining polarity work is a complete loop-phase verification and consistent OT polarity convention, not discovery of an absent feedback path.
 - This is a correction to evidence grading and does not claim that the complete terminal transcription, connected netlist or full ngspice validation is finished.
+
+
+---
+
+## 2026-12-03 — tube-model AC small-signal diagnostic R0.1
+
+**Evidence:** [AB763_TUBE_MODEL_AC_LINEARIZATION_R0.1.md](../sources/AB763_TUBE_MODEL_AC_LINEARIZATION_R0.1.md)  
+**Diagnostic deck:** `tests/AB763_TUBE_MODEL_AC_LINEARIZATION_R0.1.cir`  
+**Workflow:** [ngspice tube-model AC linearization](../.github/workflows/ngspice-tube-ac-linearization.yml)  
+**Validation run:** [47027694996 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47027694996)  
+**Validation commit:** `993dcb9d3a25b54c539fb0511aff889ae8a7f874`
+
+- ngspice 45.2 solved the documented DC calibration anchors for 12AX7, 12AT7 and 6L6GC.
+- 1 kHz AC transconductance: 12AX7 1.600001 mS; 12AT7 5.499998 mS; 6L6GC 6.000019 mS.
+- DC currents: 12AX7 1.19999993 mA; 12AT7 9.99999397 mA; 6L6GC plate 72.0002249 mA and screen 5.00000913 mA.
+- **PASS applies only to device-model anchor checks.** It does not close the complete amplifier's loaded DC/AC operating-point validation.
+- Complete-reference in-situ AC linearization remains **OPEN**. The next step is to extract settled tube-section DC conditions from the existing R0.6 full-system evidence and assess small-signal behaviour without disconnecting the factory-connected circuit.
