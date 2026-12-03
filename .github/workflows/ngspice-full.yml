@@ -1,0 +1,61 @@
+name: AB763 ngspice full integrated transient validation
+
+on:
+  push:
+    paths:
+      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.5_NORMAL.cir"
+      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.5_VIBRATO.cir"
+  workflow_dispatch:
+concurrency:
+  group: ab763-ngspice-full-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+
+jobs:
+  ngspice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Execute full integrated decks
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p artifacts/ngspice-logs
+          decks=(
+            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.5_NORMAL.cir"
+            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.5_VIBRATO.cir"
+          )
+          failures=0
+          for deck in "${decks[@]}"; do
+            name=$(basename "$deck" .cir)
+            log="artifacts/ngspice-logs/${name}.log"
+            echo "=== Running $deck ==="
+            set +e
+            ngspice -b "$deck" >"$log" 2>&1
+            rc=$?
+            set -e
+            if [ "$rc" -ne 0 ] || grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix)' "$log"; then
+              echo "FAIL: $deck"
+              failures=$((failures + 1))
+            else
+              echo "PASS: $deck"
+            fi
+          done
+          if [ "$failures" -gt 0 ]; then exit 1; fi
+      - name: Upload integrated transient results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-ngspice-full-results
+          path: |
+            artifacts/ngspice-logs/
+            artifacts/*.dat
+          if-no-files-found: warn
