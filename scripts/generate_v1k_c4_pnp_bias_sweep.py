@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Generate V1K paired PNP bias sweep with diode-compensated NPN divider."""
+# Revision trigger: ensure the newly added V1K workflow runs on the default branch.
 from pathlib import Path
 import re
 import sys
