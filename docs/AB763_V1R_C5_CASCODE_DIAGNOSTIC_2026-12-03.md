@@ -66,3 +66,51 @@ All five corrected-fixture nominal cases completed at 27 °C:
 3. Include a same-fixture baseline point and reject any point that only raises ZKA by moving the KA operating point or materially unbalancing source/sink current.
 4. If increased PNP compliance does not restore ZKA, isolate the 61.7 kΩ AC shunt/reference definition and measure the PNP source output impedance separately before changing topology.
 5. Run 0 °C / 50 °C corners only after a physically acceptable nominal point exists.
+
+
+## Follow-up diagnosis — current continuation (2026-12-03)
+
+The PNP compliance experiment was extended with isolated measurements and controlled one-variable sweeps. C3 and C4 remain unchanged and immutable.
+
+### PNP compliance result
+- Workflow run: `47179648250`; evidence artifact: `15761133279`; ngspice 45.2.
+- The isolated PNP-side case `HEADROOM_1` uses R_PLOAD_E = 2.5 kΩ and R_PLOAD_BBOT = 124 kΩ while retaining the 100 kΩ / 49.9 kΩ NPN cascode divider.
+- At that point: Q_PLOAD VEC = 8.1897 V, Q_NCAS VCE = 0.05094 V, Q_NLOAD VCE = 0.5323 V, ZKA @ 1 kHz = 21.6885 kΩ.
+- The PNP compliance problem is relieved, but the NPN cascode remains saturated. C5 is still FAIL against the 58.194 kΩ port-impedance reference.
+- The exploratory 46 kΩ / 47 kΩ / 48 kΩ variants also changed the NPN cascode divider; they are not clean PNP-only comparisons and must not be used to select a final value.
+
+### Isolated PNP source output impedance
+- Corrected workflow run: `47180862447`; evidence artifact: `15761649504`.
+- The DC load was corrected to use the measured Q_NCAS collector current, not the Q_PLOAD current. The earlier isolated artifact `15761333596` used the wrong DC load current and is invalid for operating-point comparison.
+- With the corrected load, the isolated PNP source gives:
+  - BASELINE: 4.846 kΩ @ 1 kHz, with PNP VEC = 0.3461 V.
+  - HEADROOM_1: 969.6 kΩ @ 1 kHz, with PNP VEC = 8.1897 V.
+  - HEADROOM_2: 932.8 kΩ @ 1 kHz, with PNP VEC = 8.8249 V.
+- This establishes that the PNP source itself has high output impedance once its compliance is corrected. The low full-port ZKA is therefore not explained by PNP source Rout alone.
+
+### PN1 pull-up allocation sweep
+- Workflow run: `47181123413`; evidence artifact: `15762738701`.
+- R_PN1_PULLUP was swept from 680 kΩ to 1.3 MΩ with the PNP HEADROOM_1 network and NPN bias held fixed.
+- ZKA @ 1 kHz remained 21.557–21.689 kΩ.
+- Q_NCAS VCE remained only 0.047–0.059 V; Q_PLOAD VEC remained approximately 7.95–8.19 V.
+- Decision: the pull-up resistor alone does not recover the cascode's active-region headroom. No value selected.
+
+### Fine PNP current trim
+- Workflow run: `47181278821`; evidence artifact: `15763316327`.
+- R_PLOAD_E was swept from 2.475 kΩ to 2.510 kΩ in 5 Ω steps, with the NPN sink and cascode bias held fixed.
+- ZKA @ 1 kHz remained 21.557–22.117 kΩ.
+- Q_NCAS VCE remained only 0.047–0.066 V. PNP VEC remained approximately 7.81–8.34 V.
+- Decision: fine PNP current trim does not resolve the NPN cascode saturation. No value selected.
+
+### Current test in progress
+- A fine NPN sink-bias trim has been added in `scripts/generate_v1r_c5_npn_current_trim.py` and workflow `.github/workflows/ab763-v1r-c5-npn-current-trim.yml`.
+- It sweeps R_NLOAD_BTOP from 339.5 kΩ to 340.5 kΩ while holding the PNP HEADROOM_1 network, R_PN1_PULLUP = 1.3 MΩ and the 100 kΩ / 49.9 kΩ cascode divider fixed.
+- Workflow run `47181497034` was in progress when this checkpoint was written. Do not infer a PASS or use any uninspected result.
+
+## Updated decision and resume point
+- C3 canonical deck: unchanged.
+- C4: FAIL; prior evidence remains unchanged.
+- C5: FAIL; no final component values selected and no acceptance gates relaxed.
+- PNP high-side compliance is no longer the leading unresolved issue after the corrected isolated Rout measurement.
+- The dominant observed fault remains Q_NCAS saturation (VCE approximately 0.05 V) and low full-port ZKA.
+- Resume by inspecting the actual logs/artifact for workflow run `47181497034`. If the fine NPN bias trim does not move Q_NCAS into forward-active operation while preserving Q_NLOAD and Q_PLOAD headroom and the 58.194 kΩ impedance target, stop resistor-only trimming and diagnose the NPN cascode topology / bias reference as a whole. Do not modify C3 or C4 and do not call C5 PASS without the complete measured gates.
