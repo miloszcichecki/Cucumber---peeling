@@ -86,13 +86,13 @@ A first executable candidate-C deck and generator have been added:
 - Generated deck path: `build/v1r_c5_tracking_cascode/C5_C_TRACKING_CASCODE.cir`
 
 The fixed cascode divider has been replaced by a PNP 2N5087 emitter follower:
-- Q_PCAS_TRACK: emitter = NCAS_B, base = NLOAD_C, collector = PCAS_C;
+- Q_PCAS_TRACK: collector = PCAS_C, base = NLOAD_C, emitter = NCAS_B (SPICE order C-B-E);
 - R_PCAS_E = 47 kΩ from +15 V to the emitter;
 - R_PCAS_C = 47 kΩ from collector to −15 V;
 - Q_NCAS remains the upper 2N5088, with emitter at NLOAD_C and base driven by NCAS_B.
 
 This creates a physical tracking bias of approximately one PNP base-emitter drop above the lower NPN collector, subject to actual device current, beta, Early effect and loading. It is not an ideal bias source. The two 47 kΩ values are exploratory starting values only, not selected production values.
 
-The generator was checked after correcting its manufacturer-model name parser. The workflow installs ngspice, downloads the same Central 2N5088/2N5087 models, records their SHA-256 hashes, generates the deck, runs OP/AC/transient analyses and uploads logs. At this checkpoint, no workflow run result or simulation log has been retrieved. Therefore candidate C is **IMPLEMENTED — SIMULATION PENDING**, not PASS.
+The generator was checked after correcting its manufacturer-model name parser. The workflow installs ngspice, downloads the same Central 2N5088/2N5087 models, records their SHA-256 hashes, generates the deck, runs OP/AC/transient analyses and uploads logs. The first review found that the initial generator had the PNP collector/emitter pins reversed in SPICE's C-B-E instance order. This was corrected in a follow-up commit before treating any simulation as valid. The corrected push should trigger CI; candidate C remains **SIMULATION PENDING**, not PASS, until the corrected deck's log is inspected.
 
-Next gate: inspect the CI ngspice log, first checking model parsing and DC operation. If Q_PCAS_TRACK, Q_NCAS, Q_NLOAD or Q_PLOAD is saturated/cut off, do not interpret ZKA as a valid result. Only a valid DC point permits evaluation of ZKA and transient settling.
+Next gate: inspect the CI ngspice log from the corrected generator, first checking model parsing and DC operation. If Q_PCAS_TRACK, Q_NCAS, Q_NLOAD or Q_PLOAD is saturated/cut off, do not interpret ZKA as a valid result. Only a valid DC point permits evaluation of ZKA and transient settling.
