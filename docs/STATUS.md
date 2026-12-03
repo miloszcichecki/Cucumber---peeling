@@ -7,7 +7,7 @@
 **CI workflow:** [test-ge-g2-digitizer.yml](../.github/workflows/test-ge-g2-digitizer.yml)
 
 - Added a page-specific pixel-to-electrical-value converter with raster SHA-256 verification, pixel-bound checks, retained raw coordinates, and separate pixel-placement uncertainty columns.
-- Added synthetic unit tests for inverted image-y calibration, coordinate conversion, and raster hash mismatch rejection.
+- Added synthetic unit tests for inverted image-y calibration, coordinate conversion, and raster hash mismatch rejection. **GitHub Actions run 47062379221: SUCCESS** (checkout, Python setup, digitizer unit-test step all completed successfully).
 - Confirmed source chart mapping against rendered PDF pages: printed page 4 / drawing K-55611-TD58-2 uses the upper panel and right-hand 0–50 mA Ic2 axis; page 6 / K-55611-TD58-7 uses the lower direct screen-current panel, 0–50 mA; page 7 / K-55611-TD58-9 uses the lower panel and right-hand 0–100 mA Ic2 axis. The target page-4/page-7 dashed trace is `Ic2 @ Ec1 = 0 VOLTS`.
 - **No new numeric picks claimed:** retained high-resolution source rasters and raw pixel picks are still required. Browser-rendered page images were used only to verify panel/axis mapping, not as a substitute for the retained source raster.
 - Existing page-6 48-point provisional CSV, R0.2 residual report, canonical `models/6l6gc.inc` / `KG2`, and canonical R0.7/R0.8 data remain unchanged.
