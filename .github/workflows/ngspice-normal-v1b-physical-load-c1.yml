@@ -35,12 +35,14 @@ jobs:
         run: printf "set ngbehavior=ps\nset numdgt=12\n" > .spiceinit
       - name: Run physical V1B load cell
         run: ngspice -b tests/AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1.cir -o artifacts/V1B_CELL_C1.log
-      - name: Check that operating point and impedance measurements completed
-        continue-on-error: true
+      - name: Verify simulator completion and required measurements
         run: |
+          grep -q 'ngspice-45.2 done' artifacts/V1B_CELL_C1.log
           grep -Eiq 'Z_100[[:space:]]*=' artifacts/V1B_CELL_C1.log
           grep -Eiq 'Z_1K[[:space:]]*=' artifacts/V1B_CELL_C1.log
           grep -Eiq 'Z_10K[[:space:]]*=' artifacts/V1B_CELL_C1.log
+          grep -Eiq 'I_TOTAL[[:space:]]*=' artifacts/V1B_CELL_C1.log
+          ! grep -Eiq 'fatal error|unknown parameter|syntax error' artifacts/V1B_CELL_C1.log
       - name: Upload evidence (vendor model excluded)
         if: always()
         uses: actions/upload-artifact@v4
