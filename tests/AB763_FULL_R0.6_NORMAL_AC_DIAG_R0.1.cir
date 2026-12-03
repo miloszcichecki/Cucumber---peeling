@@ -22,8 +22,8 @@
 * Static-rail diagnostic input: ±463 V DC equivalent at the rectifier source
 * nodes, with the original diode strings and 12 ohm half-winding resistances kept.
 * The source level is a test-fixture parameter, not a new transformer specification.
-V_HT_A HT_A_SRC 0 DC 463
-V_HT_B HT_B_SRC 0 DC -463
+V_HT_A HT_A_SRC 0 DC 464.48
+V_HT_B HT_B_SRC 0 DC -464.48
 L_HT_A_LEAK HT_A_SRC HT_A_L 5mH
 R_HT_A HT_A_L HT_A 12
 L_HT_B_LEAK HT_B_SRC HT_B_L 5mH
@@ -57,7 +57,7 @@ C_FILTER_D D 0 20u
 * Static-rail diagnostic bias source: -60.3 V DC equivalent, chosen to reproduce
 * the measured approximately -52 V loaded output-grid bias bus. The original
 * rectifier, 470 ohm resistor, filter and bias divider remain connected.
-V_BIAS_AC BIAS_AC 0 DC -60.3
+V_BIAS_AC BIAS_AC 0 DC -60.94
 R_BIAS_470 BIAS_AC BIAS_AC_SER 470
 D_BIAS BIAS_RAW BIAS_AC_SER DRECT
 C_BIAS 0 BIAS_RAW 50u
