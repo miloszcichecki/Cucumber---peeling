@@ -29,12 +29,20 @@ def harmonic_fit(t, y, f0=1000.0, nh=10):
     return amps[0], thd
 
 def load_wave(path: Path):
+    header = path.read_text(errors="replace").splitlines()[0].split()
+    names = [name.strip().lower() for name in header]
     arr = np.loadtxt(path, skiprows=1)
-    if arr.ndim != 2 or arr.shape[1] < 3:
-        raise SystemExit(f"Unexpected wrdata shape in {path}: {arr.shape}")
-    t = arr[:, 0]
-    vin = arr[:, 1]
-    vout = arr[:, 2]
+    if arr.ndim != 2 or arr.shape[1] != len(names):
+        raise SystemExit(f"Unexpected wrdata shape/header in {path}: {arr.shape} / {names}")
+    try:
+        ti = names.index("time")
+        vi = names.index("v(v2a_grid)")
+        vo = names.index("v(q1_c)")
+    except ValueError as exc:
+        raise SystemExit(f"Required transient vectors missing in {path}: {names}") from exc
+    t = arr[:, ti]
+    vin = arr[:, vi]
+    vout = arr[:, vo]
     mask = (t >= 0.05) & (t < 0.1)
     if int(mask.sum()) < 10000:
         raise SystemExit(f"{path}: expected >=10000 samples in 50-100 ms, got {int(mask.sum())}")
