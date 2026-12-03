@@ -50,7 +50,7 @@ jobs:
           from pathlib import Path
           root=Path("artifacts/r0.7-tone-v-two-port")
           summary={"fixture":"R0.7 VIBRATO tone-stack paired two-port","ngspice":"45.2","sweep_hz":[1,1000000],"points_per_deck":361,"results":{}}
-          for kind in ("ZIN","ZOUT"):
+          for kind in ("ZIN","ZOUT","H"):
               p=root/"data"/f"AB763_R0.7_TONE_V_{kind}.dat"
               if not p.exists(): raise SystemExit(f"Missing {p}")
               lines=[x.split() for x in p.read_text().splitlines() if x.strip()]
@@ -65,12 +65,12 @@ jobs:
               freqs=[r[0] for r in rows]
               if any(b<=a for a,b in zip(freqs,freqs[1:])): raise SystemExit(f"{kind}: frequency axis not strictly increasing")
               # wrdata columns: frequency, real(Z), imag(Z), |Z|, phase(rad)
-              if any(r[3]<=0 for r in rows): raise SystemExit(f"{kind}: non-positive impedance magnitude")
+              if any(r[3]<=0 for r in rows): raise SystemExit(f"{kind}: non-positive magnitude")
               def at(freq):
                   row=min(rows,key=lambda r:abs(r[0]-freq))
                   return {"frequency_hz":row[0],"real":row[1],"imag":row[2],"mag":row[3],"phase_rad":row[4]}
               summary["results"][kind]={"points":len(rows),"f_start_hz":freqs[0],"f_stop_hz":freqs[-1],
-                 "Z_100Hz_ohm":at(100),"Z_1kHz_ohm":at(1000),"Z_10kHz_ohm":at(10000)}
+                 "at_100Hz":at(100),"at_1kHz":at(1000),"at_10kHz":at(10000)}
           (root/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
           print(json.dumps(summary,indent=2))
           print("PASS: both paired tone-stack port impedance sweeps completed and validated.")
