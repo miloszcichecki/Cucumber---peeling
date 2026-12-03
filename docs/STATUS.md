@@ -1366,3 +1366,11 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - **M-021 OPEN pending CI result and artifact review.**
 
 - M-021 [47069228651 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47069228651), artifact [15700352593](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47069228651/artifacts/15700352593): DC-preserving GV2 AC injection did not change results (1 MΩ case 1.90143%; original reverb 0.94131%). GV2 source DC clamp is not the cause. The known-1 MΩ subtest was itself invalid because it replaced the coupling capacitor with a resistor directly on the V2B plate, changing its DC operating point. M-022 will put the 1 MΩ resistor behind a DC-blocking capacitor. Original reverb-load discrepancy remains unresolved.
+
+
+## 2026-12-03 — M-022 DC-blocked 1 MΩ load validation
+
+- Protocol: [AB763_R0.7_VIBRATO_B03_AC_COUPLED_LOAD_M-022_R0.1.md](../reports/AB763_R0.7_VIBRATO_B03_AC_COUPLED_LOAD_M-022_R0.1.md).
+- M-021 shows AC-coupling the input source does not change the result. Its 1 MΩ load subtest was invalid because the resistor replaced C_VIB_DRY and directly loaded the V2B plate at DC.
+- M-022 uses the same 1 F series output capacitor + 1 MΩ resistor in both direct-H and ZL fixtures, preserving the plate DC operating point. This is the valid independent-load test for the B03 ABCD reconstruction.
+- **M-022 OPEN pending CI result and artifact review.**
