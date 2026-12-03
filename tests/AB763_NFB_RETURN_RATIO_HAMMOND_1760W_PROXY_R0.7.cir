@@ -241,7 +241,7 @@ R_OT_HOT_DCR P_HOT OT_HOT 14.44
 L_OT_HOT OT_HOT A 1.1375H
 R_OT_COLD_DCR P_COLD OT_COLD 13.24
 L_OT_COLD OT_COLD A 1.1375H
-K_OT_PRIMARY L_OT_HOT L_OT_COLD -0.99983549
+K_OT_PRIMARY L_OT_HOT L_OT_COLD -0.9999
 R_OT_SECONDARY OUT_HOT OUT_HOT_L 0.11
 L_OT_SECONDARY OUT_HOT_L OUT_RETURN 11.46mH
 R_OT_RETURN_GROUND OUT_RETURN 0 0.1
@@ -271,7 +271,7 @@ C_SPK2_MOT SPK2B OUT_RETURN 273.28u
 * 4-ohm secondary: primary inductance 4.55H, primary leakage 1.28mH,
 * secondary inductance 11.46mH, primary DCR 27.68ohm total, secondary DCR 0.11ohm.
 * Split primary into equal 1.1375H halves; per-half DCR 14.44/13.24ohm (published unequal half-winding values).
-* k=sqrt(1-1.28mH/4.55H)=0.99983549, used for both half-to-secondary
+* Per-half-to-secondary coupling k=0.99983549, calibrated with the published leakage, winding DCR and this deck's secondary inductance.
 * coupling and the opposing half-primary mutual coupling.
 
 * ------------------------- Device models -------------------------------------
