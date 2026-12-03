@@ -1,0 +1,78 @@
+# AB763 V1R C5 — isolated architecture comparison R0.1
+
+Date: 2026-12-03
+Branch: `work/c5-architecture-comparison-r0.1`
+Parent: `4adcb92884ed8f692a6de03a269f5e6487e98d10`
+
+## Purpose and scope
+
+This is a new, isolated experiment plan following the completed C5 PNP/NPN load-line crossover. It does not modify the canonical C3 deck, C4 evidence, or any prior C5 sweep. No component value from a failed sweep is promoted.
+
+The measured port-impedance reference remains 58.194 kΩ. The fixed comparison fixture must preserve the same KA bias, current-test direction/magnitude, transistor models, temperature, AC measurement method, and physical port definition used by the corrected C4/C5 runs. A candidate is not comparable if its KA operating point or source/sink current balance changes materially.
+
+**Important project boundary:** this V1R/C5 discrete cascade experiment is not the complete factory Fender Twin Reverb AB763 reference. The private reference repository's R1.15 restore point requires the full C-FD tube topology, both channels, reverb, optical tremolo, PI, 4×6L6GC, OT/speaker, complete PSU, heaters and physical wiring. Do not describe this C5 experiment as completion or validation of that full reference. Keep the two workstreams clearly separated.
+
+## Evidence that closes the previous experiment
+
+The 1 kΩ R_PLOAD_BBOT sweep (115–124 kΩ) found no simultaneous acceptable operating point:
+- 115–120 kΩ: both NPN devices can remain forward-active, but the PNP source has only about 0.317–0.417 V VEC and is near saturation.
+- 121–124 kΩ: PNP compliance recovers, but Q_NCAS is saturated; at 121 kΩ VCE is about 0.142 V and VCB is negative.
+- At 120 kΩ ZKA is 20.34 kΩ, still well below 58.194 kΩ.
+- The PNP source's isolated Rout rises to about 0.93–0.97 MΩ when its compliance is restored. The full-port limitation therefore cannot be attributed to PNP source Rout alone.
+
+Disposition: stop resistor-only trimming of the existing fixed-divider PNP/NPN cascode. Preserve all old sweeps as diagnostic evidence. C5 remains FAIL.
+
+## Candidate architectures — hypotheses only, not selected solutions
+
+| ID | Architecture | What it is intended to test | Principal risks |
+|---|---|---|---|
+| A | High-side PNP source with a single NPN sink; remove the upper NPN cascode | Establish the simplest valid source/sink load line and determine whether the single sink has sufficient intrinsic Rout and headroom | May not reach 58.194 kΩ; source/sink interaction and Early-effect dependence |
+| B | High-side PNP source with buffered/rebiased base drive, feeding a single NPN sink | Separate PNP base-divider loading from source current and check whether source compliance can be maintained without forcing a cascode | Added driver current, extra poles, bias drift and additional component spread |
+| C | Two-NPN sink cascode with an independent, tracking cascode-bias reference; retain a compliant PNP source | Test a cascode whose base bias tracks the lower device's collector/emitter boundary instead of relying on the failed fixed divider | Bias-reference loading, tracking error, startup/temperature behavior and loss of headroom |
+
+These are comparison candidates only. Do not choose nominal resistor values by fitting ZKA. Any reference/bias element must be represented by a physically realizable circuit and included in current, loading, startup and corner checks; no ideal behavioral source may conceal a missing bias circuit.
+
+## Fixed fixture and required observations
+
+For each candidate, record:
+- `V(KA)`, `V(PN1)`, all source/sink transistor terminal voltages and currents;
+- PNP `VEC` and `VCB`; each NPN `VCE` and `VCB`;
+- PNP source current, NPN sink current, absolute mismatch and percentage mismatch;
+- all bias-reference currents and loading;
+- complex `ZKA` (magnitude and phase) at 100 Hz, 1 kHz and 10 kHz;
+- the same-fixture baseline result alongside every candidate result.
+
+Do not infer a transistor's operating region from VCE alone. Check collector-base polarity and the model's actual terminal currents as well.
+
+## Sequential acceptance gates
+
+1. **Fixture equivalence:** same KA bias, port polarity, test current, models, temperature and measurement definition as the corrected baseline.
+2. **DC operating point:** all source and sink devices in forward-active operation with positive collector-base margin and meaningful collector-emitter headroom; no saturation or cutoff.
+3. **Current balance:** source/sink mismatch recorded and within the previously established comparison tolerance; do not hide mismatch by changing the KA bias.
+4. **AC port impedance:** only after gates 1–3 pass, measure complex ZKA at all three frequencies. Compare against 58.194 kΩ without changing the acceptance target.
+5. **Transient behavior:** startup and settling must reach the same valid operating region without latch-up, rail pinning or unacceptable overshoot.
+6. **Corners:** only after a physically valid nominal candidate exists, run temperature and device-parameter corners. Keep the prior 0 °C / 50 °C plan unless the project source explicitly changes it.
+
+A successful CI run means only that the deck executed. It is not a circuit PASS. A candidate passes only when every required DC, current-balance, AC, transient and corner gate is supported by retained logs/artifacts.
+
+## Implementation order
+
+1. Create a separate generator and deck for each architecture; do not edit the C3 source deck or overwrite previous C4/C5 files.
+2. Build candidate A first as the minimum-topology control. If its DC operating point is invalid, diagnose the source/sink load line before measuring AC.
+3. Build candidate B only after candidate A's fixture and measurement outputs are verified.
+4. Build candidate C with an explicit tracking-bias network and its own loading/startup checks; do not reuse the failed fixed 100 kΩ / 49.9 kΩ divider as if it were a valid bias reference.
+5. Run identical CI/ngspice checks and retain per-candidate decks, logs, measurements, model hashes and workflow metadata.
+6. Select no architecture until the evidence table contains a simultaneous valid DC operating point and the subsequent AC/transient/corner results.
+
+## Protected baselines and source-of-truth rules
+
+- Canonical C3: `tests/AB763_V2B_CASCADE_C3_2N5088.cir` — immutable.
+- C4: FAIL; preserve prior evidence unchanged.
+- C5 fixed-divider cascode: FAIL; preserve all sweep artifacts unchanged.
+- Keep the 58.194 kΩ measured reference and all acceptance gates unchanged.
+- Use the private `Fender-Twin-Reverb-simulator-` repository's `tube-head/ab763-reference-r0.6` R1.15 transcription register for factory AB763 boundaries only. Do not transplant values into this discrete test fixture without a matching circuit boundary.
+- The full factory AB763 reference remains incomplete and must continue independently from the C-FD component/node/pin transcription register.
+
+## Status
+
+R0.1 records the controlled comparison protocol and candidate hypotheses. It is not a simulation result and does not change C5 from FAIL.
