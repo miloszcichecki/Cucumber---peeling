@@ -20,7 +20,7 @@ def once(t,o,n,label):
 
 cases=[]
 for name,amp in (("VIN_10mV","0.01"),("VIN_50mV","0.05"),("VIN_100mV","0.1"),("VIN_250mV","0.25"),("VIN_500mV","0.5"),("VIN_1V","1.0")):
-    t=BASE
+    t=BASE.replace("v(KV2)","v(KA)")
     t=once(t,"V_VIB_IN JV1 0 DC 0 AC 1 SIN(0 0.01 1000)",f"V_VIB_IN JV1 0 DC 0 AC 1 SIN(0 {amp} 1000)",name+" input amplitude")
     t=once(t,"V_NORM_IN JN1 0 DC 0 AC 0 SIN(0 0.01 1000)","V_NORM_IN JN1 0 DC 0 AC 0 SIN(0 0 1000)",name+" isolate Vibrato")
     t=once(t,"R_VIBRATO_ENABLE_CLOSED TFOOT 0 0.1","R_VIBRATO_ENABLE_OPEN TFOOT 0 1G",name+" disable tremolo")
