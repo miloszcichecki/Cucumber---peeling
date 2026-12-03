@@ -50,4 +50,4 @@ The canonical transient circuits retain dynamic voltage-controlled switch models
 
 ## Restore instructions
 
-Resume from this checkpoint and the main tip above. Preserve the completed R0.7 transient, R0.2 static AC, 4 Ω control, 1 kHz amplitude sweep and stage-localization evidence. Do not restart old FFT/RMS work, repeat isolated tube-model derivative tests, overwrite R0.6 historical files, or change canonical R0.7 topology without isolating and documenting a demonstrated discrepancy.
+Resume from this checkpoint and the main code/test tip above. Preserve the completed R0.7 transient, R0.2 static AC, 4 Ω control, 1 kHz amplitude sweep, stage-localization and 100 Hz / 1 kHz / 10 kHz gain-and-phase evidence. Do not restart old FFT/RMS work, repeat isolated tube-model derivative tests or completed spot-frequency tests, rerun the unchanged Middlebrook analysis, overwrite R0.6 historical files, or change canonical R0.7 topology without isolating and documenting a demonstrated discrepancy.
