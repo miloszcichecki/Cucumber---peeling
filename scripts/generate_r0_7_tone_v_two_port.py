@@ -84,7 +84,7 @@ def make_h():
         "wrdata artifacts/r0.7-tone-v-two-port/data/AB763_R0.7_TONE_V_H.dat H_TONE_V_REAL H_TONE_V_IMAG H_TONE_V_MAG H_TONE_V_PHASE"
     ]
     anchor="meas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100"
-    s=once(s,anchor,"\\n".join(lines)+"\\n"+anchor,"loaded H measurements")
+    s=once(s,anchor,"\n".join(lines)+"\n"+anchor,"loaded H measurements")
     s=once(s,"wrdata artifacts/full-static-ac-r0.7-switchfix/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.dat vdb(OUT_HOT) vp(OUT_HOT)",
            "* Original full-path export omitted; loaded tone-stack H exported separately.","loaded H export")
     return s
