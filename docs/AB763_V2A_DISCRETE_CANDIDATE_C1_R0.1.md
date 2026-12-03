@@ -38,10 +38,10 @@ The official model files are downloaded at CI runtime and are not copied into th
 - R_U1_SER: 100 Ω physical series resistor at U1 output.
 - C_Q1_IN: 10 µF physical coupling capacitor from U1 output to Q1 base; positive terminal toward the biased base.
 - Q1: Central 2N5088 NPN, actual manufacturer model.
-- R_C: 30 kΩ collector load to +15 V.
-- R_E1: 410 Ω unbypassed emitter degeneration.
+- R_C: 27 kΩ collector load to +15 V.
+- R_E1: 360 Ω unbypassed emitter degeneration.
 - R_E2: 1.0 kΩ emitter bias resistor, bypassed by C_E=100 µF.
-- R_BIAS_TOP: 680 kΩ from +15 V to Q1 base.
+- R_BIAS_TOP: 780 kΩ from +15 V to Q1 base.
 - R_BIAS_BOTTOM: 56 kΩ from Q1 base to 0 V.
 - C_OUT: 47 nF film coupling capacitor from Q1 collector to the original TMB input. This preserves the factory V2A-to-TMB coupling value; do not substitute 2.2 µF.
 - The original 100 kΩ slope resistor, 250 pF Treble cap, 100 nF Bass cap, 47 nF Mid cap, 250 kΩ-A Bass/Treble pots, 10 kΩ-A Mid pot, 1 MΩ-A Volume pot, 120 pF Bright cap and physical Bright switch are retained.
@@ -52,13 +52,13 @@ All TMB/Volume controls are three-terminal POT3 physical-component models using 
 ## 4. First-order DC / gain estimate — not a simulation result
 
 Using β=350 and VBE=0.65 V only as a hand-calculation point:
-- Base-divider Thevenin voltage ≈1.141 V.
-- Base-divider Thevenin resistance ≈51.75 kΩ.
-- Estimated IC ≈0.315 mA with the 410 Ω + 1 kΩ DC emitter resistance.
-- Estimated emitter voltage ≈0.444 V.
-- Estimated collector voltage ≈5.55 V with RC=30 kΩ.
-- Estimated gm ≈12.2 mS.
-- With a nominal 87 kΩ TMB input load, RC||RL≈22.4 kΩ; the first-order loaded gain estimate is approximately 45.5 V/V.
+- Base-divider Thevenin voltage ≈1.005 V.
+- Base-divider Thevenin resistance ≈52.2 kΩ.
+- Estimated IC ≈0.284 mA with the 360 Ω + 1 kΩ DC emitter resistance.
+- Estimated emitter voltage ≈0.387 V.
+- Estimated collector voltage ≈7.33 V with RC=27 kΩ.
+- Estimated gm ≈11.0 mS.
+- With a nominal 87 kΩ TMB input load, RC||RL≈20.6 kΩ; the first-order loaded gain estimate is approximately 45.7 V/V.
 - The first-order unloaded output resistance is expected near RC||ro and must be obtained from the official 2N5088 model; the 26.45 kΩ target is not assumed to be met.
 
 These calculations only select a starting point for the physical candidate deck. They do not replace the manufacturer model or close the DC, AC or large-signal gates.
