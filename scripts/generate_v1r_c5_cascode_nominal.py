@@ -22,6 +22,20 @@ def main():
     pnp = model_name(MODEL_DIR / "2N5087.LIB", "pnp")
     prefix = base[:base.index("* V2B input boundary")]
     prefix = prefix.replace("__NPN_MODEL__", npn).replace("__PNP_MODEL__", pnp)
+    # Match the C4 selected-nominal test fixture exactly before adding the cascode.
+    replacements = {
+        "R_NLOAD_BTOP VP NLOAD_B 230k": "R_NLOAD_BTOP VP NLOAD_B 340k",
+        "R_NLOAD_BBOT NLOAD_B 0 100k": "R_NLOAD_BBOT NLOAD_B NLOAD_BCOMP 100k",
+        "R_NLOAD_E NLOAD_E KA 1k": "R_NLOAD_E NLOAD_E KA 620",
+        "R_PLOAD_BTOP VP PLOAD_B 68k": "R_PLOAD_BTOP PLOAD_FEED PLOAD_B 40.5k",
+        "R_PN1_PULLUP VP PN1 1meg": "R_PN1_PULLUP VP PN1 1.3meg",
+        "R_RP RP_MID KA 61.7k": "R_RP RP_MID KA 65.1k",
+    }
+    for old_line, new_line in replacements.items():
+        if old_line not in prefix:
+            raise SystemExit(f"Missing expected C3 fixture line: {old_line}")
+        prefix = prefix.replace(old_line, new_line)
+    prefix = prefix.replace("__NPN_MODEL__", npn).replace("__PNP_MODEL__", pnp)
     # Isolate the original NPN sink collector from PN1 and insert a common-base cascode.
     prefix = prefix.replace(
         "Q_NLOAD PN1 NLOAD_BASE NLOAD_E " + npn,
@@ -29,10 +43,14 @@ def main():
     )
     if "Q_NLOAD NLOAD_C" not in prefix:
         raise SystemExit("Could not locate original Q_NLOAD line; refusing to emit a changed deck")
+    prefix += f"""
+Q_PLOAD_COMP1 VP VP PLOAD_FEED {npn}
+Q_NLOAD_COMP NLOAD_BCOMP NLOAD_BCOMP 0 {npn}
+"""
     OUT.mkdir(parents=True, exist_ok=True)
     for rpe in R_PLOAD_E_VALUES:
-        deck = prefix.replace("R_PLOAD_E VP PLOAD_E 3.95k",
                               f"R_PLOAD_E VP PLOAD_E {rpe:.1f}")
+        deck = deck.replace("R_PLOAD_E VP PLOAD_E 3.95k", f"R_PLOAD_E VP PLOAD_E {rpe:.1f}")
         deck += f"""
 * V1R C5 diagnostic: common-base cascode isolates Q_NLOAD from PN1.
 * The divider sets Q_NCAS base near 4.8 V; the emitter sits near 4.1 V.
