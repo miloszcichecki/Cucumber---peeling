@@ -125,3 +125,17 @@ D. Physical gate
 | Production BOM / PCB selection | NOT AUTHORIZED |
 
 **Next action:** derive a bounded DN2540 low-current model from the official transfer and SOA plots, then use it in a separate two-device fixture. Do not integrate the pair into the connected Normal/Vibrato circuit yet.
+
+
+## 8. Critical low-current transfer-curve limitation
+
+Inspection of the official datasheet's Figure 2-8 (page 5) shows the transfer-current axis spanning 0–0.40 A. The plotted typical curves do not provide a useful guaranteed bound at 1.3–1.4 mA. The specified VGS(OFF) range is measured at 10 µA, roughly two orders of magnitude below the required load current, and is not a substitute for an ID-versus-VGS limit at the target current.
+
+Consequences:
+- Do not derive a guaranteed RS value from Figure 2-8 or VGS(OFF).
+- A provisional SPICE fit at 1.3 mA would be extrapolation and must be labelled as such; it cannot establish production current corners.
+- The model should carry a deliberately broad low-current threshold/transconductance uncertainty, but a numerical bound must not be invented from the graph.
+- Obtain written manufacturer clarification or characterize multiple physical DN2540N5-G samples at the intended VDS, ID, VGS and temperature range before accepting the part.
+- A per-device trim may help set nominal current, but it does not by itself prove temperature drift, startup behavior, aging or production spread.
+
+This is now a blocking evidence gap for any DN2540 production decision. The candidate remains preferred for further research only, not selected.
