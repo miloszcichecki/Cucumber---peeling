@@ -7,7 +7,7 @@ ART = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("artifacts")
 rows = []
 for p in sorted(ART.glob("C4J_*.log")):
     t = p.read_text(errors="replace")
-    m = re.search(r"C4J_T(\\d+)_RB(\\d+)", p.name)
+    m = re.search(r"C4J_T(\d+)_RB(\d+)", p.name)
     if not m:
         raise SystemExit(f"Unrecognized C4 V1J log filename: {p.name}")
     temp, rb = map(int, m.groups())
@@ -18,24 +18,24 @@ for p in sorted(ART.glob("C4J_*.log")):
         "temperature_c": temp, "r_nload_base_top_kohm": rb,
         "r_nload_emitter_ohm": 515, "r_pn1_pullup_mohm": 1.30,
         "r_rp_shunt_kohm": 65.1,
-        "ka_v": val(r"v\\(ka\\)\\s*=\\s*([-+0-9.eE]+)"),
-        "pn1_v": val(r"v\\(pn1\\)\\s*=\\s*([-+0-9.eE]+)"),
-        "pload_b_v": val(r"v\\(pload_b\\)\\s*=\\s*([-+0-9.eE]+)"),
-        "pload_e_v": val(r"v\\(pload_e\\)\\s*=\\s*([-+0-9.eE]+)"),
-        "nload_bias_v": val(r"v\\(nload_b\\)\\s*=\\s*([-+0-9.eE]+)"),
-        "nload_base_v": val(r"v\\(nload_base\\)\\s*=\\s*([-+0-9.eE]+)"),
-        "nload_e_v": val(r"v\\(nload_e\\)\\s*=\\s*([-+0-9.eE]+)"),
-        "nload_comp_v": val(r"v\\(nload_bcomp\\)\\s*=\\s*([-+0-9.eE]+)"),
-        "nload_ic_a": val(r"@q_nload\\[ic\\]\\s*=\\s*([-+0-9.eE]+)"),
-        "pload_ic_a": val(r"@q_pload\\[ic\\]\\s*=\\s*([-+0-9.eE]+)"),
-        "nload_comp_ic_a": val(r"@q_nload_comp\\[ic\\]\\s*=\\s*([-+0-9.eE]+)"),
-        "vce_v": val(r"nload_vce\\s*=\\s*([-+0-9.eE]+)"),
-        "pload_vec_v": val(r"pload_vec\\s*=\\s*([-+0-9.eE]+)"),
-        "zka_100_ohm": val(r"zka_100\\s*=\\s*([-+0-9.eE]+)"),
-        "zka_1k_ohm": val(r"zka_1k\\s*=\\s*([-+0-9.eE]+)"),
-        "zka_1k_phase_rad": val(r"zka_1k_phase\\s*=\\s*([-+0-9.eE]+)"),
-        "zka_10k_ohm": val(r"zka_10k\\s*=\\s*([-+0-9.eE]+)"),
-        "zka_10k_phase_rad": val(r"zka_10k_phase\\s*=\\s*([-+0-9.eE]+)"),
+        "ka_v": val(r"v\(ka\)\s*=\s*([-+0-9.eE]+)"),
+        "pn1_v": val(r"v\(pn1\)\s*=\s*([-+0-9.eE]+)"),
+        "pload_b_v": val(r"v\(pload_b\)\s*=\s*([-+0-9.eE]+)"),
+        "pload_e_v": val(r"v\(pload_e\)\s*=\s*([-+0-9.eE]+)"),
+        "nload_bias_v": val(r"v\(nload_b\)\s*=\s*([-+0-9.eE]+)"),
+        "nload_base_v": val(r"v\(nload_base\)\s*=\s*([-+0-9.eE]+)"),
+        "nload_e_v": val(r"v\(nload_e\)\s*=\s*([-+0-9.eE]+)"),
+        "nload_comp_v": val(r"v\(nload_bcomp\)\s*=\s*([-+0-9.eE]+)"),
+        "nload_ic_a": val(r"@q_nload\[ic\]\s*=\s*([-+0-9.eE]+)"),
+        "pload_ic_a": val(r"@q_pload\[ic\]\s*=\s*([-+0-9.eE]+)"),
+        "nload_comp_ic_a": val(r"@q_nload_comp\[ic\]\s*=\s*([-+0-9.eE]+)"),
+        "vce_v": val(r"nload_vce\s*=\s*([-+0-9.eE]+)"),
+        "pload_vec_v": val(r"pload_vec\s*=\s*([-+0-9.eE]+)"),
+        "zka_100_ohm": val(r"zka_100\s*=\s*([-+0-9.eE]+)"),
+        "zka_1k_ohm": val(r"zka_1k\s*=\s*([-+0-9.eE]+)"),
+        "zka_1k_phase_rad": val(r"zka_1k_phase\s*=\s*([-+0-9.eE]+)"),
+        "zka_10k_ohm": val(r"zka_10k\s*=\s*([-+0-9.eE]+)"),
+        "zka_10k_phase_rad": val(r"zka_10k_phase\s*=\s*([-+0-9.eE]+)"),
     }
     complete = all(row[k] is not None for k in ("nload_ic_a", "vce_v", "pload_vec_v", "zka_1k_ohm"))
     if complete:
@@ -56,7 +56,7 @@ if len(rows) != 21:
 fields = list(rows[0])
 with (ART / "C4_V1J_TEMP_COMP_SWEEP.csv").open("w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(rows)
-(ART / "C4_V1J_TEMP_COMP_SWEEP.json").write_text(json.dumps(rows, indent=2) + "\\n")
+(ART / "C4_V1J_TEMP_COMP_SWEEP.json").write_text(json.dumps(rows, indent=2) + "\n")
 passed_rbs = []
 for rb in sorted({r["r_nload_base_top_kohm"] for r in rows}):
     subset = [r for r in rows if r["r_nload_base_top_kohm"] == rb]
