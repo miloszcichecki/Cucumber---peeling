@@ -1,0 +1,47 @@
+name: AB763 physical Normal V1B load cell C1
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tests/AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1.cir"
+      - ".github/workflows/ngspice-normal-v1b-physical-load-c1.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ngspice-normal-v1b-physical-load-c1
+  cancel-in-progress: false
+
+jobs:
+  load-cell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice curl
+      - name: Download official Central 2N5088 model
+        run: |
+          mkdir -p models artifacts
+          curl -fL "https://central.aeminc.com/docs/ENGINEERING/CSM/2N5088.LIB" -o models/2N5088.LIB
+          grep -Eiq '^[[:space:]]*\.model[[:space:]]+[^[:space:]]+[[:space:]]+npn' models/2N5088.LIB
+          sha256sum models/2N5088.LIB > artifacts/model.sha256
+      - name: Configure ngspice
+        run: printf "set ngbehavior=ps\nset numdgt=12\n" > .spiceinit
+      - name: Run physical V1B load cell
+        run: ngspice -b tests/AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1.cir -o artifacts/V1B_CELL_C1.log
+      - name: Check that operating point and impedance measurements completed
+        run: |
+          grep -Ei 'Z_100 =|Z_1K =|Z_10K =' artifacts/V1B_CELL_C1.log
+          grep -q 'I_TOTAL' artifacts/V1B_CELL_C1.log
+      - name: Upload evidence (vendor model excluded)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-normal-v1b-physical-load-cell-c1
+          path: artifacts/
+          if-no-files-found: error
