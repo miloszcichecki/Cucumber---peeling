@@ -49,26 +49,18 @@ jobs:
           import cmath, json, math
           from pathlib import Path
           root=Path("artifacts/reverb-port-impedances")
-          def voltage(db,phase):
-              return 10**(db/20)*cmath.exp(1j*math.radians(phase))
           def rows(name,port):
               p=root/"data"/(name+".dat")
               out=[]
               for line in p.read_text(errors="replace").splitlines()[1:]:
                   try: v=[float(x) for x in line.split()]
                   except ValueError: continue
-                  need=5
-                  if len(v)<need or not all(math.isfinite(x) for x in v[:need]):
-                      raise SystemExit(f"{name}: malformed row")
-                  if port=="SEND":
-                      vp=voltage(v[1],v[2]); va=voltage(v[3],v[4])
-                      current=(vp-va)/1000.0
-                      z=va/current
-                  else:
-                      vp=voltage(v[1],v[2]); vb=voltage(v[3],v[4])
-                      current=(vp-vb)/1000.0
-                      z=vb/current
+                  if len(v)<5 or not all(math.isfinite(x) for x in v[:5]):
+                      raise SystemExit(f"{name}: malformed raw-complex row")
+                  vp=complex(v[1],v[2]); va=complex(v[3],v[4])
+                  current=(vp-va)/1000.0
                   if abs(current)==0: raise SystemExit(f"{name}: zero branch current")
+                  z=va/current
                   out.append((v[0],20*math.log10(abs(z)),math.degrees(cmath.phase(z))))
               if len(out)!=151: raise SystemExit(f"{name}: expected 151 points, got {len(out)}")
               return out
