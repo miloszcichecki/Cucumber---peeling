@@ -1082,3 +1082,23 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 
 - [AB763_R0.7_VIBRATO_V2B_TWO_PORT_RESULTS_R0.1.md](AB763_R0.7_VIBRATO_V2B_TWO_PORT_RESULTS_R0.1.md), run [47048038686 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47048038686), artifact [15691207183](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47048038686/artifacts/15691207183).
 - Next block to characterize: Vibrato dry-feed / reverb-return summing node around V4B grid V4BG, preserving the parallel V3/tank/V4A return path and measuring the reverb pedal/mute state explicitly. Do not mistakenly label Normal V1B as part of the Vibrato signal path; its shared cathode connection remains a factory reference loading condition only.
+
+
+## 2026-12-03 — VIBRATO V4B dry/wet mix-node paired two-port results R0.1
+
+**Protocol:** [AB763_R0.7_VIBRATO_V4B_MIX_TWO_PORT_R0.1.md](AB763_R0.7_VIBRATO_V4B_MIX_TWO_PORT_R0.1.md)  
+**Generator:** [generate_r0_7_v4b_mix_two_port.py](../scripts/generate_r0_7_v4b_mix_two_port.py)  
+**Workflow:** [ngspice-r0.7-v4b-mix-two-port.yml](../.github/workflows/ngspice-r0.7-v4b-mix-two-port.yml)  
+**Authoritative run:** [47049272451 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47049272451)  
+**Artifact:** [15690824551](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47049272451/artifacts/15690824551)
+
+- Six paired-port decks passed; ten raw complex datasets (Zin, Zout, H_GRID, H_STAGE and H_TOTAL for MUTED/ACTIVE states) each contain 361 finite, monotonic points from 1 Hz to 1 MHz.
+- The AC fixture's footswitch is represented explicitly by a shunt: 0.1 Ω CLOSED-to-ground (MUTED) and 1 GΩ OPEN (ACTIVE). The unused V_REVERB_PEDAL control source was not treated as the static AC state control.
+- The V4BG Zin fixture disconnects both parallel dry-feed components (3.3 MΩ and 10 pF) and the 470 kΩ wet-return feed; a 1 GΩ DC reference prevents the isolated VIB_DRY node from floating. V4B, shared cathode node E and downstream plate loading remain.
+- At 100 Hz / 1 kHz / 10 kHz, |Zin| = 219.869 / 219.030 / 165.364 kΩ. |Zout| = 32.601 / 36.175 / 25.096 kΩ MUTED and 32.604 / 36.185 / 25.131 kΩ ACTIVE.
+- Loaded |H_GRID| = 0.8454 / 0.2393 / 4.0883 V/V MUTED and 1.6925 / 2.3751 / 36.6892 V/V ACTIVE. Loaded |H_STAGE| remains about 35.25 V/V at 1–10 kHz in both states. |H_TOTAL| = 30.369 / 8.434 / 144.077 V/V MUTED and 60.226 / 83.715 / 1293.059 V/V ACTIVE.
+- ACTIVE relative to MUTED changes |H_GRID| by +6.03 / +19.94 / +19.06 dB at 100 Hz / 1 kHz / 10 kHz. This locates the major pedal-state effect at the dry/wet summing node, not in V4B's intrinsic stage gain.
+- Maximum relative complex closure error for H_TOTAL = H_GRID × H_STAGE is 5.6443e-9. Maximum relative Zin state delta is 8.2304e-7.
+- Strong high-frequency peaks are present in the tank/transformer surrogate transfer; these are model/fixture observations only. Do not treat them as physical-amplifier response acceptance. Exact 7025, tank, transformer, dynamic reverb and large-signal behavior remain OPEN.
+- Canonical R0.7 circuits and earlier accepted artifacts remain unchanged.
+- **Next:** characterize the V6 long-tailed-pair PI boundary, including the MIX feed, PPI_G7 input and differential PPI_HOT/PPI_COLD outputs. Preserve the NFB return and both PI branches; keep the output-tube/OT/speaker boundary explicit.
