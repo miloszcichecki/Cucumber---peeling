@@ -43,7 +43,7 @@ def zdeck(ex):
 def reverse():
     s=common(BASE)
     s=once(s,"* ------------------------- Input jacks: VIBRATO ------------------------------",
-           "V_B03_REV_SRC REV_SRC 0 DC 0 AC 1\nC_B03_REV_AC REV_SRC PV2 1F\n\n* ------------------------- Input jacks: VIBRATO ------------------------------",
+           "V_B03_REV_SRC REV_SRC 0 DC 0 AC 1\nC_B03_REV_AC REV_SRC PV2 1\n\n* ------------------------- Input jacks: VIBRATO ------------------------------",
            "insert reverse port voltage source")
     return controls(s,out("B03_H_REVERSE",[("HREV","v(GV2)/v(PV2)"),("I2REV","-i(V_B03_REV_SRC)"),("Z12REV","v(GV2)/(-i(V_B03_REV_SRC))"),("Z22REV","v(PV2)/(-i(V_B03_REV_SRC))")]),"direct reverse transfer and Z-column check")
 decks={"AB763_R0.7_B03_Z_EX1_M019_R0.1.cir":zdeck(1),"AB763_R0.7_B03_Z_EX2_M019_R0.1.cir":zdeck(2),"AB763_R0.7_B03_H_REVERSE_M019_R0.1.cir":reverse()}
