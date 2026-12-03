@@ -1,20 +1,42 @@
 # AB763 R0.7 current simulation status — 2026-12-03
 
+**Canonical repository/branch:** `miloszcichecki/Cucumber---peeling` / `main`  
+**Canonical circuits:** `circuits/AB763_FACTORY_REFERENCE_FULL_R0.7_NORMAL.cir`, `circuits/AB763_FACTORY_REFERENCE_FULL_R0.7_VIBRATO.cir`  
 **Current restore checkpoint:** [AB763_RESTORE_CHECKPOINT_2026-12-03_R0.7_FACTORY_REFERENCE.md](AB763_RESTORE_CHECKPOINT_2026-12-03_R0.7_FACTORY_REFERENCE.md)  
-**Factory-reference validation:** [AB763_R0.7_FACTORY_REFERENCE_VALIDATION_R0.1.md](AB763_R0.7_FACTORY_REFERENCE_VALIDATION_R0.1.md)  
-**Circuit/test state commit:** `0120fb79c11a4861e9466afd1e4414802be3991a` (documentation-only commit follows)
+**R0.8 settled electrode report:** [AB763_R0.8_SETTLED_ELECTRODE_MEASURED_RESULTS_R0.1.md](AB763_R0.8_SETTLED_ELECTRODE_MEASURED_RESULTS_R0.1.md)  
+**R0.7 tremolo diagnostics:** [AB763_R0.7_DYNAMIC_TREMOLO_CROSSTALK_DIAGNOSTIC_R0.1.md](AB763_R0.7_DYNAMIC_TREMOLO_CROSSTALK_DIAGNOSTIC_R0.1.md)
 
-## Latest R0.7 work
+## Latest R0.7/R0.8 measurement work
 
-- Canonical NORMAL and VIBRATO circuits completed the full 3.000 s transient run in ngspice 45.2: [run 47032494171](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47032494171).
-- Corrected R0.2 static AC fixtures use fixed Ron/Roff equivalents for mechanical switch states; full-speaker and 4 Ω control sweeps completed: [run 47034242747](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47034242747), [run 47034242746](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47034242746).
-- Full-connected 1 kHz AC/transient comparison across 0.5/1/5 mV peak agrees within 0.161% at the output: [run 47034337554](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47034337554).
-- Stage localization confirms the same agreement through the preamp, PI, output tubes and OT: [run 47034337556](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47034337556).
-- Three-frequency AC/transient comparison at 100 Hz, 1 kHz and 10 kHz agrees within 0.192% gain and 0.620° phase: [run 47034953875](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47034953875).
+- **R0.7 full transient and static AC:** NORMAL/VIBRATO full transients, full-speaker AC and 4 Ω diagnostic-control AC remain completed. Do not rerun these baselines.
+- **R0.7 in-situ AC/transient:** 1 kHz amplitude comparison, stage localization, and 100 Hz / 1 kHz / 10 kHz gain/phase comparisons are complete. Maximum three-frequency gain delta is 0.192%; maximum phase delta is 0.620°. This is diagnostic evidence, not formal linearization acceptance.
+- **R0.7 dynamic tremolo:** 8 s full-connected diagnostic completed; oscillator 4.36925 Hz, lamp state 0–0.9872, dynamic LDR state 61.6 kΩ–3.1805 MΩ. The 20 ms RMS-window modulation is 8.625% after the intensity/LDR element and 7.834% at the combined mix.
+- **R0.7 tremolo supply/crosstalk:** active/disabled full-connected comparison completed. In 100 ms RMS windows the NORMAL branch envelope modulation is 1.051% active versus 0.129% disabled; speaker output is 3.222% versus 0.898%. Active B/C/D rail ripple is 1.842/0.739/0.493 Vpp. This is a crosstalk flag for localization, not a confirmed circuit defect or acceptance PASS.
+- **R0.8 settled electrode audit:** corrected GitHub Actions run [47042917015 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47042917015). All four R0.7/R0.8 NORMAL/VIBRATO decks completed to 3.000 s. The R0.8 ledger contains 52 electrode-to-ground averages and 208 AVG/MIN/MAX/RMS electrode-current values per channel. Instrumentation perturbation is negligible in the tested 2.8–3.0 s window. R0.7 canonical decks remain unchanged.
 
-**Acceptance boundary:** full-connected tube-model AC linearization remains **OPEN**. The three-frequency results are strong diagnostic evidence, not a PASS. Do not repeat the already completed FFT/RMS assessment or isolated tube-model derivative tests.
+## Acceptance boundary — still OPEN
 
-**Next task:** review the three-frequency evidence, then continue dynamic LDR/tremolo and large-signal validation. Do not repeat the unchanged historical Middlebrook analysis.
+- Full-connected tube-model AC linearization is **OPEN**; do not promote the three-frequency spot checks to PASS.
+- Exact 7025 model validation is OPEN; V1/V2/V4 currently use a 12AX7 behavioural proxy.
+- Positive control-grid G1 conduction is not implemented for 7025/12AX7/12AT7/6L6GC. G1 current, grid clipping, blocking and recovery are therefore **NOT VALIDATED**.
+- 6L6GC screen-current model remains approximate.
+- Dynamic lamp/LDR behaviour is a behavioural surrogate, not validated factory roach/LDR data.
+- Complete block-boundary complex transfer, Zin and Zout matrix is OPEN.
+- Output-stage/OT large-signal power and THD, production tube/component corners, and original transformer/speaker variant bounds remain OPEN.
+- No discrete block replacement or hardware readiness is accepted.
+
+## Current next measurement
+
+A new R0.7-specific workflow has been added: [ngspice-r0.7-tone-speaker-corners.yml](../.github/workflows/ngspice-r0.7-tone-speaker-corners.yml). It generates 18 separate full-connected AC diagnostic decks from the corrected R0.7 R0.2 fixtures:
+- Treble electrical resistor positions 225k/25k, 125k/125k, 50k/200k and 25k/225k;
+- Bass rheostat 25k and 225k;
+- Middle rheostat 1k and 9k;
+- two-speaker C12N-derived proxy with Rm 42.5 Ω and 38.8 Ω per driver.
+
+The control corners use a constant 4 Ω diagnostic load to isolate the tone network; speaker corners use the full two-speaker proxy. These are electrical sensitivity cases, **not mechanical knob-angle claims**. The workflow preserves canonical R0.7 circuits and the earlier R0.6 corner report remains superseded.
+
+After this matrix, continue the block-by-block complex transfer / input-impedance / output-impedance characterization, then model-qualified large-signal tests. Do not repeat the completed FFT/RMS assessment, isolated tube derivative tests, three spot-frequency comparisons, or unchanged historical Middlebrook analysis.
+
 
 ---
 
