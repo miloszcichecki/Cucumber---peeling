@@ -30,6 +30,7 @@ A fixed 4-ohm resistor is a diagnostic load only; speaker-fidelity claims requir
 ## Repository map
 
 - `docs/PROJECT_BRIEF.md` — complete reference scope and deliverables
+- `docs/AB763_ANALOG_RACK_BEHAVIORAL_ARCHITECTURE_DECISION_R0.1.md` — accepted hybrid analog rack behavioral-replica strategy
 - `docs/DECISIONS.md` — binding decisions
 - `docs/STATUS.md` — verified progress and blockers
 - `docs/FULL_FACTORY_REFERENCE_SCOPE_DECISION_R0.1.md` — scope-change record
