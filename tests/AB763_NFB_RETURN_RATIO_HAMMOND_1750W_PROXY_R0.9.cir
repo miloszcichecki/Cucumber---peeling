@@ -267,17 +267,17 @@ R_SPK2_MOT SPK2B OUT_RETURN 42.5
 L_SPK2_MOT SPK2B OUT_RETURN 7.221mH
 C_SPK2_MOT SPK2B OUT_RETURN 273.28u
 
-* Hammond 1750W reference proxy data (not factory 125A29A data):
-* 4-ohm secondary: primary inductance 2.50H, primary leakage 1.28mH,
-* secondary inductance 5.00mH, primary DCR 22.8ohm total, secondary DCR 0.410ohm.
-* Split primary into equal 0.625H halves; per-half DCR 11.4/11.4ohm (published unequal half-winding values).
-* Per-half-to-secondary coupling k=0.9997981, calibrated with the published leakage, winding DCR and this deck's secondary inductance.
-* coupling and the opposing half-primary mutual coupling.
-
-* Ratio-consistent translation: nominal 2000:4 impedance ratio gives N=sqrt(500)=22.3607. (R0.9 rerun after workflow registration.)
-* With Lp(full)=2.50H, ideal Ls=Lp/N^2=9.10mH (5mH rounded).
-* Manufacturer's separately tabulated 5.00mH secondary OC inductance is not
-* mutually consistent with 2.50H and 2000:4; it is not forced into this model.
+* Hammond 1750W manufacturer proxy data (not factory 125A29A winding data):
+* Nominal 2,000-ohm CT : 4-ohm secondary, 100W push-pull.
+* Published full-primary DCR 22.8ohm; secondary DCR 0.410ohm.
+* Published full-primary open-circuit inductance 2.50H at 1kHz, 1V.
+* Published primary leakage inductance 1.31mH at 1kHz with secondary shorted.
+* Ratio-derived secondary inductance: 2.50H/(2000/4)=5.00mH.
+* Split primary into equal 0.625H halves and 11.4ohm DCR halves. Equal DCR
+* split is a modelling convenience; Hammond publishes the full winding value.
+* Per-half-to-secondary k=0.9997981 is AC-calibrated with 0.410ohm secondary
+* DCR and opposing half-primary mutual coupling -0.9999 to reproduce 1.31mH.
+* This is a replacement proxy, not a measured original Fender 125A29A model.
 
 * ------------------------- Device models -------------------------------------
 .model SWPED SW(Ron=0.1 Roff=1e9 Vt=0.5 Vh=0.05)
