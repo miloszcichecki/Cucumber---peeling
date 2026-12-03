@@ -7,7 +7,7 @@
 * Treble lower end connects to the Bass-cap node; Bass rheostat connects Bass-cap to Middle-cap node;
 * Middle rheostat returns to ground. The R0.6 simplified-to-ground topology is preserved only in R0.6.
 * Control positions are represented by explicit three-terminal physical potentiometer models.
-* Treble: 250k-A, 50% travel; Bass: 1M-A, 34.7% travel; Mid: 10k-B, 10% travel;
+* Treble: 250k-A, 50% travel; Bass: 1M-A, 32.94% travel; Mid: 10k-B, 10% travel;
 * Volume: 1M-A, 50% travel. A-taper uses the CTS 450G 10%-at-50% reference curve.
 * These are nominal component models; exact vendor order codes/tolerances remain BOM selection items.
 * Fender Twin Reverb AB763 C-FD — complete connected R0.7 AC diagnostic — AC diagnostic derivative VIBRATO
@@ -125,7 +125,7 @@ R_NORM_SLOPE NTONE_IN NSLOPE 100k
 C_NORM_TREBLE NTONE_IN NTREBLE 250p
 C_NORM_BASS NSLOPE NBASS 0.1u
 C_NORM_MID NSLOPE NMID 0.047u
-X_NORM_BASS_POT NBASS NBASS_END NMID POT3 params: RT=1meg POS=0.347 EXP=3.321928
+X_NORM_BASS_POT NBASS NBASS_END NMID POT3 params: RT=1meg POS=0.32940628 EXP=3.321928
 X_NORM_MID_POT NMID NMID_END 0 POT3 params: RT=10k POS=0.1 EXP=1
 X_NORM_TREBLE_POT NBASS NTREBLE NTRW POT3 params: RT=250k POS=0.5 EXP=3.321928
 X_NORM_VOL_POT 0 NTRW NVOLW POT3 params: RT=1meg POS=0.5 EXP=3.321928
@@ -154,7 +154,7 @@ R_VIB_SLOPE VTONE_IN VSLOPE 100k
 C_VIB_TREBLE VTONE_IN VTREBLE 250p
 C_VIB_BASS VSLOPE VBASS 0.1u
 C_VIB_MID VSLOPE VMID 0.047u
-X_VIB_BASS_POT VBASS VBASS_END VMID POT3 params: RT=1meg POS=0.347 EXP=3.321928
+X_VIB_BASS_POT VBASS VBASS_END VMID POT3 params: RT=1meg POS=0.32940628 EXP=3.321928
 X_VIB_MID_POT VMID VMID_END 0 POT3 params: RT=10k POS=0.1 EXP=1
 X_VIB_TREBLE_POT VBASS VTREBLE VTRW POT3 params: RT=250k POS=0.5 EXP=3.321928
 X_VIB_VOL_POT 0 VTRW VVOLW POT3 params: RT=1meg POS=0.5 EXP=3.321928
