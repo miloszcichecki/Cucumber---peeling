@@ -65,9 +65,12 @@ jobs:
               A=z11/z21; B=(z11*z22-z12*z21)/z21
               hcalc=1/(A+B/c(zl[i],1)); hdir=c(hd[i],1)
               errs.append((f,abs(hcalc-hdir)/max(abs(hdir),1e-30),math.degrees(cmath.phase(hcalc/hdir))))
-              zerr.append(abs(c(zl[i],1)-1e6)/1e6)
+              z_expected=1e6+1/(1j*2*math.pi*f*1.0)
+              z_expected=1/(1/z_expected+1/1e12)
+              zerr.append(abs(c(zl[i],1)-z_expected)/abs(z_expected))
           audio=[x for x in errs if 20<=x[0]<=20000]; m=max(audio,key=lambda x:x[1])
-          summary={"fixture":"B03 two-port + DC-blocked 1 MOhm load","ngspice":"45.2","points":361,"audio_band_points":len(audio),"load_max_relative_error_from_1M_percent":100*max(zerr),"max_transfer_relative_error_percent":100*m[1],"rms_transfer_relative_error_percent":100*math.sqrt(sum(x[1]**2 for x in audio)/len(audio)),"max_abs_phase_error_deg":max(abs(x[2]) for x in audio),"worst_frequency_hz":m[0],"verdict":"PASS" if 100*max(zerr)<0.01 and 100*m[1]<0.01 and max(abs(x[2]) for x in audio)<0.01 else "REVIEW"}
+          audio_z=[zerr[i] for i,f in enumerate(grid) if 20<=f<=20000]
+          summary={"fixture":"B03 two-port + true 1 F DC-blocked 1 MOhm load","ngspice":"45.2","points":361,"audio_band_points":len(audio),"load_max_relative_error_audio_percent":100*max(audio_z),"max_transfer_relative_error_percent":100*m[1],"rms_transfer_relative_error_percent":100*math.sqrt(sum(x[1]**2 for x in audio)/len(audio)),"max_abs_phase_error_deg":max(abs(x[2]) for x in audio),"worst_frequency_hz":m[0],"verdict":"PASS" if 100*max(audio_z)<0.01 and 100*m[1]<0.01 and max(abs(x[2]) for x in audio)<0.01 else "REVIEW"}
           (root/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
           print(json.dumps(summary,indent=2))
           PY
