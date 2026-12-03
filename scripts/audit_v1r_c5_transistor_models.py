@@ -39,10 +39,10 @@ def logical_lines(source):
 def parse_models(path):
     models = []
     pattern = re.compile(
-        r"^\\.model\\s+(\\S+)\\s+(NPN|PNP)\\b\\s*\\((.*)\\)\\s*$",
+        r"^\.model\s+(\S+)\s+(NPN|PNP)\b\s*\((.*)\)\s*$",
         re.IGNORECASE,
     )
-    parameter = re.compile(r"([A-Za-z][A-Za-z0-9_]*)\\s*=\\s*([^\\s)]+)")
+    parameter = re.compile(r"([A-Za-z][A-Za-z0-9_]*)\s*=\s*([^\s)]+)")
     for line in logical_lines(path.read_text(errors="replace")):
         match = pattern.match(line)
         if not match:
@@ -113,7 +113,7 @@ def main():
         "",
     ]
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text("\\n".join(report))
+    OUT.write_text("\n".join(report))
     print(OUT.read_text())
     if failed:
         sys.exit(1)
