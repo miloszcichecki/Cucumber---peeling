@@ -75,3 +75,13 @@ Results: [AB763_V2A_DISCRETE_C2_RESULTS_R0.1.md](../reports/AB763_V2A_DISCRETE_C
 ## 6. Important invalid-result warning
 
 The standalone V2B C1 workflow run is an invalid fixture. Do not quote its gain, THD, impedance or headroom numbers as V2B candidate performance. The corrected physical V2B candidate must be built against the factory PV2/C_VIB_DRY/shared-KA boundary.
+
+
+## 7. Physical Normal V1B load-cell test — in progress
+
+Design basis: [AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_R0.1.md](AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_R0.1.md)
+
+- Physical candidate: Central 2N5088 current sink, 988 Ω emitter resistor, 270 kΩ / 100 kΩ base divider, 10 kΩ base series resistor, 62 kΩ physical shunt, and the physical shared KA 820 Ω / 25 µF network.
+- External DC current sources and 1 A AC injection are measurement-fixture instruments only; they are not in the production cell.
+- First diagnostic run 47142752646 failed as a measurement-fixture error: AC-zero ideal voltage clamps shorted the output port and ngspice did not support the chosen resistor-current vector syntax. No result was accepted.
+- Corrected deck now uses the physical KA network, high-impedance plate bias and voltage-derived resistor currents. Corrected runs 47143207993 / 47143217080 are still pending at the last check. Do not mark the cell PASS until the artifact is inspected.
