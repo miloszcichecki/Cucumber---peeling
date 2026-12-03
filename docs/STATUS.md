@@ -1,10 +1,14 @@
-## 2026-12-03 — Physical Normal V1B load cell C1 in progress
+## 2026-12-03 — V1B physical load cell C1 corrected deck committed; execution pending
 
-**Design basis:** [AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_R0.1.md](AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_R0.1.md)
+**Design basis:** [AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_R0.1.md](AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_R0.1.md)  
+**Execution note:** [AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_EXECUTION_STATUS_R0.1.md](../reports/AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_EXECUTION_STATUS_R0.1.md)
 
-- Began converting the accepted M-030 Normal V1B load-only equivalent into a real PCB cell: 2N5088 current sink, physical emitter/bias resistors, 62 kΩ shunt, and the actual shared KA 820 Ω / 25 µF network.
-- The first diagnostic run was invalid because the measurement fixture AC-clamped the port and used unsupported resistor-current vectors. The deck has been corrected; the current workflow run is pending and no physical-cell PASS is claimed.
-- External current sources and AC injection remain test instruments only, never production PCB components.
+- Current physical cell uses official Central 2N5088, 247 kΩ / 100 kΩ bias divider, 10 kΩ base resistor, 1 kΩ emitter resistor, and a physical 100 µF + 62 kΩ series AC shunt; shared KA remains 820 Ω / 25 µF.
+- The previous successful artifact is stale: it tested the earlier DC-connected 62 kΩ shunt (0.1959 mA DC through that resistor), not the corrected AC-only branch. Its impedance values are not accepted.
+- Fixed a literal escaped newline in the SPICE deck and made the workflow's completion/measurement checks strict (removed continue-on-error).
+- Corrected deck commit: `e62bac93788f23872ecad57b157866bb5f25f277`; strict workflow commit: `a1a573d8ed297375f27b066e522cd83ffc15594d`.
+- No corrected-deck Actions run is currently available. **No V1B physical-cell PASS is claimed.** Do not create another V1B candidate before the corrected official-model run is inspected.
+- External DC bias and AC injection sources remain test-fixture instruments only, not production PCB parts.
 
 ---
 
