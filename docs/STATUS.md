@@ -1,3 +1,20 @@
+## 2026-12-03 — V2B C3 candidate committed; latest CI queued
+
+**C1 review:** [AB763_V2B_CASCADE_C1_FIRST_RUN_REVIEW_R0.1.md](../reports/AB763_V2B_CASCADE_C1_FIRST_RUN_REVIEW_R0.1.md)  
+**C2 corrected results:** [AB763_V2B_CASCADE_C2_RESULTS_R0.1.md](../reports/AB763_V2B_CASCADE_C2_RESULTS_R0.1.md)  
+**C3 design:** [AB763_V2B_DISCRETE_CASCADE_C3_R0.1.md](AB763_V2B_DISCRETE_CASCADE_C3_R0.1.md)  
+**C3 deck:** [AB763_V2B_CASCADE_C3_2N5088.cir](../tests/AB763_V2B_CASCADE_C3_2N5088.cir)
+
+- C2 corrected run [47162954458 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47162954458), artifact [15754356842](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47162954458/artifacts/15754356842). This run uses the DC=0 AC current-injection Zout fixture and preserves the output-stage bias. C2 gain remains 297.1249 V/V vs271.9 target; Zin is 824.662 kΩ / −33.654°; output amplitude is 1.15524 / 2.88078 Vpk vs1.05772 /2.63916 targets.
+- C2 shared-node/load bias is not accepted: KA=2.148968 V vs2.1726 V reference; Normal load current1.161233mA vs1.32478mA; V2B1 current1.452689mA vs1.32478mA; QNLOAD VCE=0.103663V (near saturation).
+- C3 adds the 1MΩ PN1 pull-up for collector headroom, adjusts the PNP/NPN bias network and V2B1 emitter resistor to target the measured KA/current conditions, and changes V2B2 collector resistor to9.15kΩ to target271.9 V/V.
+- C3 adds separate Zout and KA differential-impedance fixtures using AC current sources with DC=0. Its analyzer parses operating-point values and fails if any transistor is at or near saturation.
+- Latest C3 workflow run [47163038125](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47163038125) is queued; older C3 diagnostic run [47162872323](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47162872323) was created before the final test-source correction. Do not treat either as a PASS until the latest run completes and logs are reviewed.
+- The complete M-030 interelectrode capacitances and 47nF /220kΩ MIX branch, plus M-034 connected dry/reverb downstream boundary, remain integration requirements. No original reference measurements are repeated.
+- No C1/C2/C3 circuit PASS is claimed.
+
+---
+
 ## 2026-12-03 — V2B C2 measured; C3 bias/headroom/gain correction prepared
 
 **C2 report:** [AB763_V2B_CASCADE_C2_RESULTS_R0.1.md](../reports/AB763_V2B_CASCADE_C2_RESULTS_R0.1.md)  
