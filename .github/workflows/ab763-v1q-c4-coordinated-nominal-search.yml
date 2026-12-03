@@ -32,7 +32,7 @@ jobs:
         run: python3 scripts/generate_v1q_c4_coordinated_nominal_search.py
       - name: Run all C4 cases
         run: |
-          printf "set ngbehavior=ps\\nset numdgt=12\\n" > .spiceinit
+          printf "set ngbehavior=ps\nset numdgt=12\n" > .spiceinit
           for deck in build/v1q_c4/*.cir; do
             name="$(basename "$deck" .cir)"
             ngspice -b "$deck" -o "artifacts/$name.log"
