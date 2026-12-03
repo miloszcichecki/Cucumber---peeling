@@ -1,58 +1,70 @@
-# Physical Normal V1B load-equivalent cell C1 — execution status R0.2
+# Physical Normal V1B load-equivalent cell C1 — execution status R0.3
 
 **Date:** 2026-12-03  
 **Branch:** `main`  
-**Current disposition:** CORRECTED DIFFERENTIAL MEASUREMENT DECK COMMITTED; EXECUTION PENDING
+**Current disposition:** ACTIVE-REGION BIAS TEST PASSED; BIAS/CURRENT AND HIGH-FREQUENCY MATCH STILL OPEN
 
 ## Reference target
 
 Accepted M-030 reference-only load target:
-- DC current PN2 → KA: 1.324642 mA.
+- DC collector current PN2 → KA: 1.324642 mA.
 - Incremental plate-to-cathode resistance at 1 kHz: 58.194 kΩ.
 - Shared KA network: physical 820 Ω / 25 µF.
-- Original reference equivalent retains the tube-model interelectrode capacitances. Its behavioural current source and AC shunt are reference-analysis devices, not production components.
+- Original reference equivalent retains tube-model interelectrode capacitances. Its behavioural current source and AC shunt are reference-analysis devices, not production components.
 
-## Physical candidate currently under test
+## Physical candidate
 
-- Central Semiconductor 2N5088 with the official vendor model.
-- Physical bias network: 247 kΩ / 100 kΩ divider and 10 kΩ base series resistor.
-- Physical 1 kΩ emitter resistor referenced to shared KA.
-- Physical 100 µF coupling capacitor in series with the 62 kΩ PN2-to-KA AC shunt, so the shunt carries no DC current.
+- Central Semiconductor 2N5088 with official vendor model.
+- 247 kΩ / 100 kΩ base divider, 10 kΩ base series resistor, 1 kΩ emitter resistor.
+- Physical 100 µF capacitor in series with 62 kΩ PN2-to-KA AC shunt.
 - Physical shared KA network: 820 Ω / 25 µF.
-- External DC current sources, plate feed and AC injection are measurement-fixture instruments only, never production PCB components.
+- The 10 kΩ series base resistor and 62 kΩ shunt remain the candidate values at this checkpoint.
+- Test-only elements: I_KA_BIAS, differential I_TEST, 1 Ω collector sense resistor, and high-impedance plate-bias feed. They are not production PCB components.
 
-## Corrected-deck execution history
+## Measurement-fixture corrections and evidence
 
-The strict workflow completed successfully on run [47144728925](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47144728925), commit `a1a573d8ed297375f27b066e522cd83ffc15594d`. However, inspection of its artifact found a second measurement-fixture defect:
+Run [47144728925](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47144728925) completed, but its artifact used ground-referenced AC injection and calculated emitter current instead of collector current. It is not valid acceptance evidence.
 
-- The deck injected 1 A AC from ground into PN2 and measured `V(PN2)`, although the required quantity is the differential PN2-to-KA port impedance.
-- `I_TOTAL` was calculated from the emitter resistor, so it measured emitter current rather than the specified collector current PN2 → KA.
-- The recorded operating point had `V(PN2,Q_E)=0.18997 V`; this is a low collector-emitter headroom condition and must be reassessed with the corrected measurement.
+The corrected deck at commit `9082bbf7865d587641db2ef6401157e3f9886df9`:
+- Injects 1 A AC directly between KA and PN2.
+- Measures `V(PN2,KA)`.
+- Measures collector current through a 1 Ω fixture sense resistor.
+- Reports emitter current separately and prints VCE.
 
-The previous artifact's 4.075 kΩ at 1 kHz and 1.327402 mA emitter-current result are **not accepted as the V1B differential impedance/current measurements**. The workflow's earlier green status checked only that output strings existed; it did not establish electrical acceptance.
+Run [47147983919](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47147983919) succeeded with the corrected differential measurement. Results:
+- Collector current: 1.325031 mA (+0.0293% vs 1.324642 mA).
+- Emitter current: 1.327402 mA.
+- VCE: 0.1913 V.
+- |Z|: 56.604 kΩ at 100 Hz; 56.522 kΩ at 1 kHz; 49.959 kΩ at 10 kHz.
+- Phase: −0.0045° at 100 Hz; −0.0519° at 1 kHz; −0.4768° at 10 kHz.
 
-## Latest measurement-fixture correction
+This run confirmed the low impedance was real for the measured topology, and exposed inadequate collector-emitter headroom (near saturation). Do not accept this operating point.
 
-Commit: `1df77b0eeed127585bf1baa4b8fbe41951531c4f`
+## Active-region bias experiment
 
-The deck now:
-1. Injects 1 A AC directly between KA and PN2 (`I_TEST KA PN2`).
-2. Measures differential impedance as `V(PN2,KA)`.
-3. Adds a 1 Ω collector sense resistor in the separate test fixture and measures collector current from its voltage drop.
-4. Reports emitter current separately and prints collector-emitter voltage for headroom review.
+Commit `9733120e7a3cb724d056f35716ba5997ae007e59` replaced the 10 MΩ plate-feed/current-source fixture with a 100 kH DC feed inductor. This is a measurement fixture only: it biases the collector at the +15 V rail while presenting high AC impedance.
 
-This is a measurement-fixture correction, not a new production topology. The updated deck has not yet produced a verified Actions artifact.
+Run [47148217512](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47148217512) completed successfully:
+- V(PN2) = 15.000 V; V(Q_E) = 3.5311 V; VCE = 11.4689 V.
+- Collector current = 1.341287 mA (+1.256% vs target).
+- Emitter current = 1.343332 mA.
+- |Z| = 56.604 kΩ at 100 Hz; 56.522 kΩ at 1 kHz; 49.958 kΩ at 10 kHz.
+- Phase = −0.0045° at 100 Hz; −0.0519° at 1 kHz; −0.4768° at 10 kHz.
 
-## Acceptance gate
+The high-headroom experiment confirms the transistor can present approximately 56.5 kΩ at 1 kHz, but the collector current is 1.26% high and the 10 kHz impedance is about 14.2% below the 58.194 kΩ reference. **This is not a PASS.**
 
-Do not claim PASS until one run of the latest deck is inspected and all of the following are satisfied:
-- Collector current PN2 → KA is compared with 1.324642 mA (not emitter current).
-- Differential `|Z(PN2,KA)|` and phase are compared with the M-030 reference at 100 Hz, 1 kHz and 10 kHz.
-- The transistor has adequate collector-emitter headroom and is not operating in saturation.
-- The full sweep is inspected only if one of those points indicates a frequency-dependent mismatch.
+## Current next experiment
 
-Do not repeat the original M-030 reference measurements, and do not build another V1B candidate or proceed to the analogous V1A cell before this corrected result is available.
+Commit `3bfc8b437b6e8dc8bd3d92b4af38891902917ca1` adds a physical 10 µF bypass capacitor from the base-divider node QB to ground. The intent is to reduce AC movement of the bias node and improve the current sink's output-impedance flatness. This is a test candidate only; the Actions run is pending at this checkpoint.
+
+Inspect the resulting artifact for:
+- collector current against 1.324642 mA;
+- differential |Z| and phase at 100 Hz, 1 kHz and 10 kHz;
+- VCE/headroom;
+- whether the added capacitor improves high-frequency impedance without destabilizing the DC operating point.
+
+Do not tune the shunt value or create another V1B topology until this result is assessed. Do not proceed to V1A before V1B is accepted.
 
 ## Historical artifact disposition
 
-Runs 47143207993 / 47143217080 are stale for the corrected AC-only shunt topology: their artifact includes 0.1959 mA DC through the old DC-connected 62 kΩ shunt. Run 47144728925 uses the corrected physical capacitor/shunt topology but has the measurement-fixture defects documented above. Neither artifact is acceptance evidence.
+Runs 47143207993 / 47143217080 are stale for the corrected AC-only shunt topology: their artifact includes 0.1959 mA DC through the old DC-connected 62 kΩ shunt. Run 47144728925 has the wrong AC measurement reference and current metric. Runs 47147983919 and 47148217512 are valid diagnostic evidence but fail at least one electrical target.
