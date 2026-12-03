@@ -53,12 +53,12 @@ def make_case(name, remove):
         name + " AC sweep",
     )
     anchor = "ac dec 50 20 20k"
-    measurements = """\nmeas ac MIXZ_100HZ FIND mag(v(MIX)) AT=100
-meas ac MIXZ_1KHZ FIND mag(v(MIX)) AT=1k
-meas ac MIXZ_10KHZ FIND mag(v(MIX)) AT=10k
-meas ac MIXZPH_100HZ FIND vp(v(MIX)) AT=100
-meas ac MIXZPH_1KHZ FIND vp(v(MIX)) AT=1k
-meas ac MIXZPH_10KHZ FIND vp(v(MIX)) AT=10k"""
+    measurements = """\nmeas ac MIXZDB_100HZ FIND vdb(MIX) AT=100
+meas ac MIXZDB_1KHZ FIND vdb(MIX) AT=1k
+meas ac MIXZDB_10KHZ FIND vdb(MIX) AT=10k
+meas ac MIXZPH_100HZ FIND vp(MIX) AT=100
+meas ac MIXZPH_1KHZ FIND vp(MIX) AT=1k
+meas ac MIXZPH_10KHZ FIND vp(MIX) AT=10k"""
     text = replace_once(text, anchor, anchor + measurements, name + " MIX impedance measures")
     old_wr = "wrdata artifacts/full-static-ac-r0.7-switchfix/AB763_FULL_R0.7_NORMAL_AC_DIAG_R0.2.dat vdb(OUT_HOT) vp(OUT_HOT)"
     text = replace_once(
