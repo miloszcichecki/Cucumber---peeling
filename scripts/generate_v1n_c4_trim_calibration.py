@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Evaluate two THT trim elements for fixed 27 C calibration and 0/27/50 C stability."""
+# Revision trigger: launch the first V1N trim-calibration CI matrix.
 from pathlib import Path
 import re
 import sys
