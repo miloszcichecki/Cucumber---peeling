@@ -132,3 +132,12 @@ The first two removal gates are now closed by measurements, not by assumption:
 3. **Later stages:** defer their nonlinear sweeps until each stage is selected for replacement. G2 validation, power-stage clipping/power/THD, OT/speaker and NFB stability remain required only when the output chain is reached.
 
 This addendum supersedes the earlier "next work" line in the original audit. It does not change the frozen canonical factory-reference circuits or promote the full-connected AC-linearization label to PASS.
+
+
+### Addendum — M-035 tremolo control range
+
+M-035 completed the minimum five-point control set. The nominal behavioural model gives 3.656–10.475 Hz across the 3 MΩ Speed control and confirms the Intensity electrical endpoints. No further nominal control-point measurements are needed to begin a semiconductor tremolo prototype. Lamp/neon current and CdS response remain model-only; they are not physical driver specifications. If the design keeps the original roach/LDR, physical hardware measurements are required; if it uses the intended semiconductor shunt, the model envelope is a starting target and can be calibrated on the prototype.
+
+### Current replacement gate — V2A
+
+M-036 is the first large-signal test for a retained signal stage. It reuses the already completed V2A DC/AC/paired-port evidence and measures only the missing loaded amplitude response at 1 kHz (10 mV to 1 V peak), with tremolo off, Normal input zero and wet reverb disabled. The test records V2A grid-to-cathode voltage, plate swing, gain compression and harmonics. The present 12AX7 Koren model has no qualified positive-G1 current law; results are valid only up to the onset of positive grid voltage. Do not repeat the completed small-signal or DC tests.
