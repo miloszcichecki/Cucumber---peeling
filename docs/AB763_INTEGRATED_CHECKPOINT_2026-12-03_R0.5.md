@@ -25,21 +25,22 @@
 
 R0.4 is the first successful complete-path integrated transient reference. The R0.4 checkpoint records both channels, reverb send/return, self-running optical tremolo, heater, HT, bias, PI, 4×6L6GC output stage, TR3 and frequency-dependent two-driver load. The verified run and operating-point values are recorded in R0.4 above; these remain model results, not hardware measurements.
 
-## NFB return-ratio findings
+## NFB return-ratio findings — corrected method
 
-The factory-dot transformer polarity gives the negative-feedback sign; the reversed-secondary deck gives the opposite sign. The measured series-injection return ratio uses:
-`V_TEST = V(OUT_HOT)-V(NFB_SRC)` and `T = -V(OUT_HOT)/V_TEST`.
+The earlier R0.4/R0.5 first-pass return-ratio values in previous checkpoint revisions are withdrawn. The old expression `-V(OUT_HOT)/V_TEST` is not the Middlebrook return ratio.
 
-Using the exported ngspice data and log tables from successful run 73:
-| OT coupling test | Unity crossing 1 | PM 1 | Unity crossing 2 | PM 2 | Minimum GM |
-|---|---:|---:|---:|---:|---:|
-| R0.4, k=0.999 | 98.321 kHz | −7.95° | 453.160 kHz | −90.81° | 0.241 dB |
-| R0.5, k=0.995 | 87.455 kHz | −10.19° | 348.250 kHz | −122.42° | −0.275 dB |
-| R0.6, k=0.990 | 87.278 kHz | −14.78° | 262.459 kHz | −110.33° | −0.319 dB |
+The canonical R0.6 tests now use:
+`T = V_Y/V_X = -V(NFB_SRC)/V(OUT_HOT)`, with `V_Z=V_X+V_Y=V(OUT_HOT)-V(NFB_SRC)`. The factory C-FD TR3 dot polarity is encoded in R0.6; the reversed-secondary deck is retained as a positive-feedback control.
 
-Phase-crossing gain margins for the k=0.995 test are approximately −2.03 dB at 129.55 Hz, −5.21 dB at 200.11 Hz, and −0.275 dB at 21.79 kHz. For k=0.990 they are approximately −2.03 dB at 129.52 Hz, −5.23 dB at 200.48 Hz, and −0.319 dB at 18.37 kHz.
+**Preliminary run 109** (ngspice 45.2; artifact id `15670128081`) used the then-current per-half coupling coefficient 0.9998231. It produced:
+- factory-dot R0.6 minimum phase margin ≈39.32° (unity crossing ≈176.83 Hz); gain margin ≈29.45 dB (phase-180 crossing ≈42.33 kHz);
+- reversed-secondary control: gain margin ≈−39.67 dB at ≈11.66 Hz and ≈−29.25 dB at ≈4.61 MHz, consistent with the wrong feedback sign;
+- 1750W transformer open-circuit ratio ≈22.3635:1 and primary inductance ≈2.499875 H;
+- short-circuit leakage measured only ≈1.185 mH, below the Hammond 1750W published 1.31 mH target.
 
-**Interpretation:** changing ideal coupling to k=0.995 or 0.990 does not establish stability; it worsens the measured minimum margins. These tests are sensitivity points only, not a physical assertion about the factory 125A29A. NFB stability remains **OPEN / NOT PASS**.
+The last result exposed a per-half/effective-coupling confusion. The 1750W three-winding matrix requires **per-half** `Kps=0.9997981` with `Kpp=-0.9999`; the effective full-primary-to-secondary coupling is ≈0.9998231. All R0.5/R0.6 1750W decks have now been corrected to the per-half value. The 1760W R0.7/R0.8 decks use per-half `Kps=0.99983549` and `0.99983617`, respectively. The corrected quick-test rerun is pending.
+
+Do not use the preliminary run-109 margins as final. NFB stability remains **OPEN** until the corrected leakage-calibrated R0.6/R0.7/R0.8 artifacts are inspected and the voltage-injection impedance condition is checked over the reported frequency range.
 
 ## TR3 replacement proxy test
 
