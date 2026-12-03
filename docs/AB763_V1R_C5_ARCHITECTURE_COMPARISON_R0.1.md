@@ -84,6 +84,38 @@ The project already has a useful non-cascode comparison point; do not rebuild or
 
 This is a useful candidate-B control because it uses a single NPN sink rather than the failed upper cascode. It is **not** accepted as robust or production-ready: the separate C4 V1P independent ±1% resistor/temperature corner run is still required. Keep its source, report and evidence immutable. The earlier V1M 8/192 corner result is not erased by V1O's improved nominal point.
 
+## 3B. Physical PNP mirror + single-NPN sink — measured 27 °C comparison
+
+A separate candidate-B branch was tested before this document was opened. It uses a matched physical 2N5087 PNP current mirror as the high-side source and a single 2N5088 NPN sink; the upper NPN cascode is absent. This is the concrete independent-base-drive implementation for the source side, paired with the single-sink architecture.
+
+Evidence from the earlier screens:
+- Workflow [47187668796](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47187668796), artifact [15764479975](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47187668796/artifacts/15764479975): R_SET sweep. The first artifact has a filename-collision defect and retains only the final log; do not use it as complete evidence.
+- Workflow [47188013295](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47188013295), artifact [15766093302](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47188013295/artifacts/15766093302): corrected combined artifact with the full R_SET sweep, output-emitter sweep and candidate-C tracking-cascode sweep.
+- At R_SET=8.20 kΩ and output PNP R_E=2.49–2.50 kΩ, the single-NPN sink remains forward active and ZKA is approximately 58.89–58.94 kΩ, 1.20–1.28% above the 58.1939 kΩ target. At R_E=2.51 kΩ, NPN VCE falls to 0.514 V and VCB becomes −0.114 V; this is rejected despite a closer impedance.
+- A 50-case local paired R_SET / output-emitter sweep (R_SET=8.200–8.245 kΩ in 5 Ω steps; R_E=2.490–2.510 kΩ in 5 Ω steps) produced **0/50** points passing all simultaneous current, balance, VCE, VCB, PNP VEC/VBC and ZKA gates. Closest ZKA match was 58.242 kΩ (+0.083%), but the NPN was saturated/near saturation: VCE=0.381 V and VCB=−0.248 V. Best DC-compliant point still missed ZKA by +1.126%. Workflow [47190310151](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47190310151), artifact [15768351026](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47190310151/artifacts/15768351026). This confirms that coordinated R_SET / output-emitter trimming alone does not close the gate.
+
+### 3C. Candidate-C PNP-tracking cascode — rejected nominal screen
+
+The physical PNP emitter-follower tracker was screened across NPN sink emitter resistance values at 27 °C. It did not produce a simultaneous valid operating point:
+- At R_NLOAD_E=620 Ω, Q_NCAS VCE≈0.039 V and VCB≈−0.597 V; ZKA≈30.66 kΩ.
+- At 660 Ω, Q_NCAS VCE≈0.502 V but VCB≈−0.125 V, PNP source VEC≈0.337 V and ZKA≈3.90 kΩ.
+- At 820 Ω, Q_NCAS VCE≈0.638 V and VCB≈+0.016 V, but PNP VEC≈0.235 V, current falls to ≈1.071 mA and ZKA≈2.47 kΩ.
+- The tracker therefore moves the upper-device bias but does not solve the simultaneous PNP-source / NPN-cascode compliance problem. Candidate C remains rejected; no AC or corner promotion is justified.
+
+The CI workflows reported success because the ngspice decks executed; the above electrical outcomes are failures against the unchanged gates.
+
+## 3D. Candidate-B physical pull-up local search — 27 °C nominal PASS
+
+The next controlled variable was the **existing physical PN1 pull-up to the common +15 V rail**, not an added AC shunt. With the PNP mirror and single NPN sink held intact, a 28-case screen varied R_PN1_PULLUP=1.00–1.30 MΩ and output PNP R_E=2.490–2.505 kΩ.
+
+- Workflow [47190602029 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47190602029), artifact [15765908703](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47190602029/artifacts/15765908703).
+- **21/28** points passed the strict 27 °C nominal gates: NPN current ±1%, PNP/NPN current balance ±1%, NPN VCE≥0.5 V, NPN VCB≥0.2 V, PNP VEC≥1.0 V, PNP VBC≥0.2 V, and ZKA(1 kHz) ±1%.
+- Best-margin candidate carried forward for temperature validation: R_PN1_PULLUP=1.00 MΩ, R_PLOAD_SET=8.20 kΩ, output PNP R_E=2.490 kΩ; NPN sink R_BTOP=340 kΩ and R_E=620 Ω; PNP mirror reference R_E=2.50 kΩ; physical R_RP=65.1 kΩ.
+- At 27 °C: I_NPN=1.334054 mA (+0.700%); I_PNP=1.325829 mA; source/sink mismatch=0.617%; PNP mirror reference current=1.320418 mA; NPN VCE=3.774 V, VCB=3.147 V; PNP VEC=4.920 V, VBC=4.078 V; PNP/NPN collector-emitter dissipation estimates=6.52/5.03 mW.
+- ZKA: 58.177 kΩ at 100 Hz, 58.165 kΩ at 1 kHz (−0.050% vs target), and 56.950 kΩ at 10 kHz. Phase at 1 kHz≈−1.18°. Only the 1 kHz impedance target is currently a strict numeric gate; retain the full frequency response for later comparison.
+
+**Disposition:** this is a promising 27 °C nominal candidate, not a selected production value. The three-temperature check at 0/27/50 °C is running separately. If it passes, the next gate is independent resistor/device corners and mirror mismatch/spread—not BOM freeze.
+
 ## 4. Mandatory simultaneous DC compliance budget
 
 For every operating point, report signed terminal voltages and currents, not only node voltages.
