@@ -1,0 +1,114 @@
+name: AB763 R0.7 tremolo speed and intensity control-range diagnostic
+
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-r0.7-tremolo-control-range.yml"
+      - "scripts/generate_r0_7_tremolo_control_range.py"
+      - "tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.cir"
+      - "models/12ax7.inc"
+      - "models/12at7.inc"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tremolo-control-range:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Generate five minimum control-point fixtures
+        run: |
+          set -euo pipefail
+          python3 scripts/generate_r0_7_tremolo_control_range.py artifacts/tremolo-control-range
+      - name: Run 8-second full-connected transients
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/tremolo-control-range/logs artifacts/tremolo-control-range/data
+          for deck in artifacts/tremolo-control-range/decks/*.cir; do
+            name="$(basename "$deck" .cir)"
+            log="artifacts/tremolo-control-range/logs/$name.log"
+            timeout 10m ngspice -b "$deck" >"$log" 2>&1
+            grep -Fq "ngspice-45.2 done" "$log"
+            if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|singular matrix|Timestep too small)' "$log"; then
+              cat "$log"
+              exit 1
+            fi
+          done
+      - name: Extract oscillator, lamp/LDR and output envelope ranges
+        run: |
+          python3 - <<'PY'
+          import json, math
+          from pathlib import Path
+          import numpy as np
+          root=Path("artifacts/tremolo-control-range")
+          manifest=json.loads((root/"manifest.json").read_text())
+          names=[x["name"] for x in manifest]
+          cols={"v5ap":1,"tosc1":2,"tosc3":3,"lamp_state":4,"ldr_state":5,"int_top":6,"int_wiper":7,"vib_dry":8,"mix":9,"out_hot":10,"b":11,"c":12,"d":13,"lamp_feed":14,"v5bp":15}
+          def frequency(t,x):
+              mask=t>=2.0
+              tt=t[mask]; xx=x[mask]
+              xx=xx-np.mean(xx)
+              crossings=[]
+              for i in range(len(xx)-1):
+                  if xx[i]<=0 and xx[i+1]>0:
+                      frac=-xx[i]/(xx[i+1]-xx[i])
+                      crossings.append(tt[i]+frac*(tt[i+1]-tt[i]))
+              if len(crossings)<3: return None
+              periods=np.diff(crossings)
+              periods=periods[(periods>0.05)&(periods<3.0)]
+              return float(1/np.median(periods)) if len(periods)>=2 else None
+          def modulation(t,x):
+              mask=(t>=2.0)&(t<=8.0)
+              xx=x[mask]
+              win=200
+              n=(len(xx)//win)*win
+              xx=xx[:n].reshape(-1,win)
+              rms=np.sqrt(np.mean(xx*xx,axis=1))
+              if len(rms)==0 or (rms.max()+rms.min())==0: return 0.0
+              return float(100*(rms.max()-rms.min())/(rms.max()+rms.min()))
+          result={"ngspice":"45.2","execution_verdict":"PASS","transient_duration_s":8.0,"analysis_window_s":[2.0,8.0],"sample_step_s":0.0001,"cases":{},"limitations":["Lamp/neon and CdS LDR remain behavioural surrogates; their resistance law and response times are not factory-validated.","This is a nominal control-range diagnostic, not component-corner or hardware acceptance."]}
+          for name in names:
+              p=root/"data"/(name+".dat")
+              data=np.loadtxt(p,skiprows=1)
+              if data.ndim!=2 or data.shape[1]<16: raise SystemExit(f"{name}: expected >=16 columns, got {data.shape if data.ndim==2 else data.ndim}")
+              t=data[:,0]
+              if len(t)<70000 or not np.all(np.diff(t)>0): raise SystemExit(f"{name}: incomplete/nonmonotonic transient")
+              x={k:data[:,v] for k,v in cols.items()}
+              f1=frequency(t,x["v5ap"]); f2=frequency(t,x["tosc3"])
+              lamp_v=x["lamp_feed"]-x["v5bp"]
+              lamp_state=x["lamp_state"]
+              ldr=x["ldr_state"]
+              result["cases"][name]={
+                "oscillator_frequency_hz_v5ap":f1,
+                "oscillator_frequency_hz_tosc3":f2,
+                "lamp_state_min_max":[float(lamp_state[t>=2].min()),float(lamp_state[t>=2].max())],
+                "ldr_resistance_ohm_min_max":[float(ldr[t>=2].min()),float(ldr[t>=2].max())],
+                "lamp_voltage_v_min_max":[float(lamp_v[t>=2].min()),float(lamp_v[t>=2].max())],
+                "envelope_modulation_percent_20ms_windows":{
+                  "before_intensity_int_top":modulation(t,x["int_top"]),
+                  "after_intensity_ldr_wiper":modulation(t,x["int_wiper"]),
+                  "combined_mix":modulation(t,x["mix"]),
+                  "speaker_output":modulation(t,x["out_hot"])},
+                "rail_ripple_vpp":{"B":float(x["b"][t>=2].max()-x["b"][t>=2].min()),"C":float(x["c"][t>=2].max()-x["c"][t>=2].min()),"D":float(x["d"][t>=2].max()-x["d"][t>=2].min())},
+                "samples":int(len(t))
+              }
+          (root/"summary.json").write_text(json.dumps(result,indent=2)+"\n")
+          print(json.dumps(result,indent=2))
+          print("\nPASS: five nominal control-point transients completed. Results remain conditional on the lamp/LDR behavioural model.")
+          PY
+      - name: Upload decks, logs, transient data and summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-r0.7-tremolo-control-range-r0.1
+          path: artifacts/tremolo-control-range/
+          if-no-files-found: error
