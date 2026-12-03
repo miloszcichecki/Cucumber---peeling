@@ -25,8 +25,10 @@
 * parameter; the factory drawing does not specify winding DCR.
 V_HT_A HT_A_SRC 0 SIN(0 480.832 50)
 V_HT_B HT_B_SRC 0 SIN(0 480.832 50 0 0 180)
-R_HT_A HT_A_SRC HT_A 12
-R_HT_B HT_B_SRC HT_B 12
+L_HT_A_LEAK HT_A_SRC HT_A_L 5mH
+R_HT_A HT_A_L HT_A 12
+L_HT_B_LEAK HT_B_SRC HT_B_L 5mH
+R_HT_B HT_B_L HT_B 12
 .model DRECT D(Is=5n Rs=0.5 N=1.8 Cjo=15p M=0.33 Vj=0.7 Bv=1000 Ibv=1u Tt=2u)
 D_HT_A1 HT_A HT_A1 DRECT
 D_HT_A2 HT_A1 HT_A2 DRECT
