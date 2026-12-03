@@ -37,8 +37,8 @@ def measurements(kind,node,source):
               f"wrdata artifacts/r0.7-tone-v-two-port/data/AB763_R0.7_TONE_V_{kind}.dat {z}_REAL {z}_IMAG {z}_MAG {z}_PHASE"]
     return "\n".join(lines)
 
-def make_zin():
-    s=base
+def make_zin(source=base):
+    s=source
     s=once(s,"V_VIB_IN JV1 0 DC 0 AC 1 SIN(0 0.01 1000)",
            "V_VIB_IN JV1 0 DC 0 AC 0 SIN(0 0.01 1000)","zero normal stimulus")
     s=once(s,"R_V2A_PLATE D PV1 100k\nX_V2A PV1 GV1 KV1 12AX7",
@@ -54,8 +54,8 @@ def make_zin():
            "* Original full-path export omitted in the ZIN port fixture.","ZIN export")
     return s
 
-def make_zout():
-    s=base
+def make_zout(source=base):
+    s=source
     s=once(s,"V_VIB_IN JV1 0 DC 0 AC 1 SIN(0 0.01 1000)",
            "V_VIB_IN JV1 0 DC 0 AC 0 SIN(0 0.01 1000)","zero normal stimulus")
     s=once(s,"X_V2B PV2 GV2 KA 12AX7\nR_V2B_GRID GV2 0 1meg",
@@ -71,8 +71,8 @@ def make_zout():
            "* Original full-path export omitted in the ZOUT port fixture.","ZOUT export")
     return s
 
-def make_h():
-    s=base
+def make_h(source=base):
+    s=source
     s=once(s,"ac dec 30 10 100k","ac dec 60 1 1meg","loaded H sweep")
     lines=[
         "let H_TONE_V = v(GV2)/v(PV1)",
@@ -89,9 +89,27 @@ def make_h():
            "* Original full-path export omitted; loaded tone-stack H exported separately.","loaded H export")
     return s
 
-for name,fn in (("AB763_R0.7_TONE_V_ZIN_R0.1.cir",make_zin),
-                ("AB763_R0.7_TONE_V_ZOUT_R0.1.cir",make_zout),
-                ("AB763_R0.7_TONE_V_H_R0.1.cir",make_h)):
+# The canonical AC fixture has Bright ON: its contact is represented by 0.1 ohm.
+# Bright OFF is the same circuit and every same control setting, with only this
+# mechanical contact opened to 1 Gohm. Do not alter the 120 pF capacitor.
+bright_off_base=once(base,
+    "R_VIB_BRIGHT_CLOSED VBRIGHT VVOLW 0.1",
+    "R_VIB_BRIGHT_CLOSED VBRIGHT VVOLW 1G",
+    "Bright OFF contact")
+def make_off(fn, kind):
+    deck=fn(bright_off_base)
+    return deck.replace(
+        f"AB763_R0.7_TONE_V_{kind}.dat",
+        f"AB763_R0.7_TONE_V_{kind}_BRIGHT_OFF.dat")
+    
+for name,fn in (
+    ("AB763_R0.7_TONE_V_ZIN_R0.1.cir",make_zin),
+    ("AB763_R0.7_TONE_V_ZOUT_R0.1.cir",make_zout),
+    ("AB763_R0.7_TONE_V_H_R0.1.cir",make_h),
+    ("AB763_R0.7_TONE_V_ZIN_BRIGHT_OFF_R0.1.cir",lambda:make_off(make_zin,"ZIN")),
+    ("AB763_R0.7_TONE_V_ZOUT_BRIGHT_OFF_R0.1.cir",lambda:make_off(make_zout,"ZOUT")),
+    ("AB763_R0.7_TONE_V_H_BRIGHT_OFF_R0.1.cir",lambda:make_off(make_h,"H")),
+):
     p=OUT/name
     p.write_text("* Paired diagnostic derivative; canonical R0.7 source is unchanged.\n"+fn())
     print(p)
