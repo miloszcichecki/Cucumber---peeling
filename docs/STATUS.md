@@ -1376,3 +1376,11 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - **M-022 OPEN pending CI result and artifact review.**
 
 - M-019 corrected rerun [47068710563 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47068710563), artifact [15701830679](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47068710563/artifacts/15701830679): EX2 Z12/Z22 each match independent reverse-drive measurements at 0.0% reported error; HREV ratio max relative error 4.7795e-7%, max phase error 1.7543e-7°. **M-019 PASS.** This validates the EX2 column but does not explain the M-018 loaded forward-transfer residual. Next: unified EX1/EX2/load boundary/sign cross-check, canonical source remains untouched.
+
+
+## Correction — ngspice capacitor suffix semantics (2026-12-03)
+
+- Critical fixture-unit error found during M-022 artifact inspection: in SPICE/ngspice, suffix `F` means femto (10⁻¹⁵), not farad. A capacitor written `1F` is therefore 1 fF, not 1 F.
+- The 1 F capacitors in the M-017 shared-HT clamp and M-019/M-020/M-021/M-022 AC-coupled fixtures were effectively open circuits in the audio band. Those test conclusions are **WITHDRAWN / INVALID pending corrected reruns**. In particular, M-017 did not AC-clamp node D; M-019/M-020 direct voltage drives were not strongly AC-coupled; M-021/M-022 DC-blocked load fixtures did not implement the intended AC path.
+- Generator scripts corrected to use bare numeric `1` (1 farad in SPICE) instead of `1F`: `generate_r0_7_b03_shared_ht.py`, `generate_r0_7_b03_reverse_port.py`, `generate_r0_7_b03_forward_port.py`, `generate_r0_7_b03_dc_preserving_load.py`, `generate_r0_7_b03_ac_coupled_load.py`.
+- Corrected workflows are triggered by the generator commits; no canonical circuit/model deck has been modified. Treat previous M-017/M-019/M-020/M-021/M-022 PASS/REVIEW values as provisional and do not use them to close B03 validation until corrected artifacts are inspected.
