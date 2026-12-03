@@ -1,0 +1,103 @@
+name: AB763 R0.7 V2A loaded large-signal sweep
+
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-r0.7-v2a-large-signal.yml"
+      - "scripts/generate_r0_7_v2a_large_signal_sweep.py"
+      - "tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.cir"
+      - "models/12ax7.inc"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  v2a-large-signal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice and numpy
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice python3-numpy
+          ngspice --version
+      - name: Generate six V2A input-amplitude fixtures
+        run: |
+          set -euo pipefail
+          python3 scripts/generate_r0_7_v2a_large_signal_sweep.py artifacts/v2a-large-signal
+      - name: Run 100 ms loaded transients
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/v2a-large-signal/logs artifacts/v2a-large-signal/data
+          for deck in artifacts/v2a-large-signal/decks/*.cir; do
+            name="$(basename "$deck" .cir)"
+            log="artifacts/v2a-large-signal/logs/$name.log"
+            timeout 5m ngspice -b "$deck" >"$log" 2>&1
+            grep -Fq "ngspice-45.2 done" "$log"
+            if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|singular matrix|Timestep too small)' "$log"; then
+              cat "$log"
+              exit 1
+            fi
+          done
+      - name: Extract V2A gain, compression, distortion and grid-voltage limit
+        run: |
+          python3 - <<'PY'
+          import json, math
+          from pathlib import Path
+          import numpy as np
+          root=Path("artifacts/v2a-large-signal")
+          manifest=json.loads((root/"manifest.json").read_text())
+          results={}
+          def fundamental(x,dt):
+              y=x-np.mean(x)
+              n=len(y); X=np.fft.rfft(y)
+              k=round(1000*n*dt)
+              amps={h:float(2*abs(X[h*k])/n) for h in range(1,11)}
+              thd=math.sqrt(sum(amps[h]**2 for h in range(2,11)))/max(amps[1],1e-30)
+              return amps[1],thd,amps
+          for case in manifest:
+              name=case["name"]; p=root/"data"/(name+".dat")
+              a=np.loadtxt(p,skiprows=1)
+              if a.ndim!=2 or a.shape[1]<8 or len(a)<19000: raise SystemExit(f"{name}: incomplete data shape {a.shape}")
+              t=a[:,0]
+              if not np.all(np.diff(t)>0): raise SystemExit(f"{name}: nonmonotonic time")
+              mask=(t>=0.05)&(t<=0.1)
+              w=a[mask]
+              if len(w)!=10000: raise SystemExit(f"{name}: expected 10000 analysis samples, got {len(w)}")
+              dt=float(np.median(np.diff(w[:,0])))
+              vgk=w[:,1]-w[:,2]
+              pv1=w[:,3]; gv2=w[:,4]; d=w[:,7]
+              ap,thdp,hp=fundamental(pv1,dt)
+              ag,thdg,hg=fundamental(gv2,dt)
+              ain=case["input_peak_V"]
+              gain_pv1=20*math.log10(max(ap,1e-30)/ain)
+              gain_gv2=20*math.log10(max(ag,1e-30)/ain)
+              results[name]={
+                "input_peak_V":ain,
+                "v2a_grid_to_cathode_peak_V_min_max":[float(vgk.min()),float(vgk.max())],
+                "positive_grid_voltage_seen":bool(vgk.max()>=0),
+                "plate_voltage_PV1_min_max":[float(pv1.min()),float(pv1.max())],
+                "plate_current_mA_min_max":[float(((d-pv1)/100000).min()*1000),float(((d-pv1)/100000).max()*1000)],
+                "PV1_fundamental_peak_V":ap,"PV1_gain_dB_from_source":gain_pv1,"PV1_THD_2nd_to_10th_percent":100*thdp,
+                "GV2_fundamental_peak_V":ag,"GV2_gain_dB_from_source":gain_gv2,"GV2_THD_2nd_to_10th_percent":100*thdg,
+                "PV1_harmonic_peaks_V":hp,"GV2_harmonic_peaks_V":hg,
+                "samples_in_analysis_window":int(len(w))
+              }
+          ref=results["VIN_10mV"]["PV1_gain_dB_from_source"]
+          for x in results.values():
+              x["PV1_gain_compression_vs_10mV_dB"]=x["PV1_gain_dB_from_source"]-ref
+          result={"ngspice":"45.2","scope":"V2A with original tone-stack load; tremolo disabled; Normal input zero; wet reverb disabled","analysis_window_s":[0.05,0.1],"input_frequency_hz":1000,"results":results,"model_limit":"12AX7 Koren model has no validated positive G1 grid-current law. Any row with positive Vgk is not accepted for grid-current/clipping/recovery behaviour."}
+          (root/"summary.json").write_text(json.dumps(result,indent=2)+"\n")
+          print(json.dumps(result,indent=2))
+          print("\nPASS: V2A amplitude sweep completed. Positive-grid rows, if any, are explicitly outside model validity.")
+          PY
+      - name: Upload decks, logs, transient data and summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-r0.7-v2a-large-signal-r0.1
+          path: artifacts/v2a-large-signal/
+          if-no-files-found: error
