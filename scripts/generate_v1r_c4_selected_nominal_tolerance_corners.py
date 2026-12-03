@@ -10,17 +10,13 @@ MODEL_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "models"
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "build" / "v1r_c4"
 BASE = ROOT / "tests" / "AB763_V2B_CASCADE_C3_2N5088.cir"
 TEMPS = (0, 27, 50)
-# Best V1Q coordinated nominal candidate; each resistor is independently +/-1%.
-NPN_BASE_TOP = 340_000.0
-NPN_EMITTER = 620.0
-PNP_BASE_TOP = 40_500.0
-PNP_EMITTER = 2_900.0
-PN1_PULLUP = 1_300_000.0
-AC_SHUNT = 65_100.0
+NPN_BASE_TOP, NPN_EMITTER = 340_000.0, 620.0
+PNP_BASE_TOP, PNP_EMITTER = 40_500.0, 2_900.0
+PN1_PULLUP, AC_SHUNT = 1_300_000.0, 65_100.0
 
 def model_name(path, kind):
     txt = path.read_text(errors="replace")
-    m = re.search(rf"(?im)^\\s*\\.model\\s+(\\S+)\\s+{kind}\\b", txt)
+    m = re.search(rf"(?im)^\s*\.model\s+(\S+)\s+{kind}\b", txt)
     if not m:
         raise SystemExit(f"Missing {kind} model in {path}")
     return m.group(1)
