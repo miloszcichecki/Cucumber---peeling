@@ -1,0 +1,46 @@
+name: AB763 R0.7 tremolo supply-crosstalk diagnostic
+on:
+  push:
+    paths:
+      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.7_VIBRATO.cir"
+      - "scripts/generate_r0_7_tremolo_crosstalk.py"
+      - "scripts/analyze_r0_7_tremolo_crosstalk.py"
+      - ".github/workflows/ngspice-r0.7-tremolo-crosstalk.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  crosstalk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice and generate fixtures
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          python3 scripts/generate_r0_7_tremolo_crosstalk.py
+      - name: Run active and disabled full-connected cases
+        run: |
+          set -e
+          for mode in ACTIVE DISABLED; do
+            deck="artifacts/tremolo-crosstalk/AB763_R0.7_TREMOLO_CROSSTALK_${mode}.cir"
+            timeout 25m ngspice -b "$deck" > "artifacts/tremolo-crosstalk/${mode,,}.log" 2>&1
+            grep -Fq "ngspice-45.2 done" "artifacts/tremolo-crosstalk/${mode,,}.log"
+            test -s "artifacts/tremolo-crosstalk/${mode,,}.dat"
+          done
+      - name: Analyze rails and channel envelopes
+        run: python3 scripts/analyze_r0_7_tremolo_crosstalk.py
+      - name: Publish summary
+        if: always()
+        run: |
+          if [ -f artifacts/tremolo-crosstalk/summary.json ]; then
+            { echo "## AB763 R0.7 tremolo supply-crosstalk diagnostic"; echo; cat artifacts/tremolo-crosstalk/summary.json; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ab763-r0.7-tremolo-crosstalk-r0.1
+          path: artifacts/tremolo-crosstalk/
+          if-no-files-found: warn
+          compression-level: 6
