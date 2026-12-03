@@ -1,0 +1,74 @@
+# AB763 restore checkpoint — 2026-12-03, R0.6 full 3-second pass
+
+## Repository and restore
+
+- Canonical repository: `miloszcichecki/Cucumber---peeling`
+- Canonical branch: `main`
+- Main tip when checkpoint written: `f8e0dda4cf1f30e50569f56521ca81f33009436a`
+- Restore branch: `restore/AB763-R0.6-full-3s-NFB-stable-20261203`
+- Preserve R0.5 as the historical opposite-NFB-polarity restore; do not overwrite it.
+
+## Canonical integrated files
+
+- `circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_NORMAL.cir`
+- `circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_VIBRATO.cir`
+
+Both include the complete C-FD Normal/Vibrato reference: HT supply and filters, bias, heaters, both channel preamps, reverb send/driver/tank/recovery/mix, optical tremolo, PI, four 6L6GC output tubes, TR3 and two-speaker load. R0.6 uses the NFB-stable functional TR3 secondary phase candidate:
+- `K_OT_HOT = +0.9997981`
+- `K_OT_COLD = -0.9997981`
+- `K_OT_PRIMARY = -0.9999`
+
+The factory C-FD drawing does not explicitly mark winding dots. This is the electrically required negative-feedback phase inferred from AC and transient validation, not a claim that the drawing specifies the transformer lead-colour convention.
+
+## Completed validations
+
+1. **Full integrated 3.0 s / 10 µs transient PASS**
+   - GitHub Actions run: `47009606308` (final run 2)
+   - Commit: `7b5ad9ce50886e2ab360d32b43fb7b2c90b51b20`
+   - Artifact: `15673905729`
+   - Both Normal and Vibrato reached exactly 3.000000 s, produced data and measurements, and completed ngspice 45.2 without timestep abort.
+   - Output RMS (2.8–3.0 s): Normal 0.179864 V; Vibrato 1.40332 V. Input is 10 mV peak at 1 kHz; channel control settings/topologies differ, so these are not equal-gain tests.
+   - BRAW: Normal 460.262 V; Vibrato 459.938 V.
+   - D rail: Normal 409.133 V; Vibrato 408.830 V.
+   - Heater bus: 6.2893 V RMS.
+   - Output tube cathode current: Normal V7/V8 31.880 mA each, V9/V10 31.591 mA each; Vibrato V7/V8 31.880 mA each, V9/V10 31.594 mA each. Pair mismatch about 0.29 mA.
+   - Reverb/tremolo paths active; see R1.41 for measured tank and LDR/lamp details.
+
+2. **Corrected Middlebrook AC NFB PASS**
+   - GitHub Actions run: `47009864140` (quick run 131)
+   - Commit: `1324199b3c18e4f424d319f50a5e499882308787`
+   - Corrected complex impedance-ratio post-processing script: `scripts/analyze_nfb_middlebrook_r1.py`
+   - Stable polarity minimum PM 52.91°, minimum GM +38.19 dB.
+   - Wrong-dot control GM −29.49 dB.
+   - Script combines measured complex `Tv` and `r=Z2/Z1` using Middlebrook correction `T=(Tv-r)/(1+r)`.
+
+3. **Isolated transient polarity controls PASS**
+   - GitHub Actions run: `47009864196` (transient run 5)
+   - Commit: `1324199b3c18e4f424d319f50a5e499882308787`
+   - Stable secondary polarity: output RMS 0.179938 V, min −0.244884 V, max +0.209675 V.
+   - Wrong-dot control: output RMS 130.416 V, min −1317.404 V, max +906.830 V.
+   - Open-loop control: output RMS 0.327451 V.
+   - 10 kΩ grid stopper did not cure wrong-dot runaway.
+
+4. **Full integrated R0.6 smoke PASS**
+   - GitHub Actions run: `47008756851`
+   - Both channels completed the 1.2 s smoke interval.
+
+## Key documents
+
+- `sources/AB763_CFD_NFB_POLARITY_MIDDLEBROOK_CORRECTION_R1.41.md` — authoritative NFB polarity, Middlebrook correction and integrated results.
+- `sources/AB763_CFD_TR3_1750W_PROXY_BOUNDARY_R1.38.md` — Hammond 1750W 2k:4 replacement proxy boundaries.
+- `sources/AB763_CFD_OUTPUT_OSCILLATION_DIAGNOSTIC_R1.39.md` — historical diagnosis, marked superseded for NFB polarity by R1.41.
+- `sources/AB763_CFD_NFB_MIDDLEBROOK_VALIDATION_R1.39.md` — historical analysis, marked superseded by R1.41.
+- `scripts/analyze_nfb_middlebrook_r1.py` — reproducible AC loop-gain post-processor.
+
+## Do not claim final hardware readiness
+
+The integrated 3-second SPICE reference is running and stable in its present operating point, but remaining validation is required:
+- the CC0 6L6GC model omits G1 grid current; large-signal clipping, blocking and recovery are not yet validated;
+- output power, THD, clipping symmetry and frequency response under power need tests;
+- input-jack HIGH/LOW loading and normal-contact states need complete AC/transient/corner validation;
+- speaker, OT, HT and reverb tank/transformer parameter corners must be swept;
+- original Fender 125A29A winding impedance/capacitance are not published; Hammond 1750W is a documented replacement proxy, not original winding measurements.
+
+Resume from this checkpoint without restarting the completed full R0.6 run, Middlebrook analysis or polarity controls.
