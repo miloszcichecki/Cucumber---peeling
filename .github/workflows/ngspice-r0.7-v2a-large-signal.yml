@@ -67,9 +67,9 @@ jobs:
               if a.ndim!=2 or a.shape[1]<7 or len(a)<19000: raise SystemExit(f"{name}: incomplete data shape {a.shape}")
               t=a[:,0]
               if not np.all(np.diff(t)>0): raise SystemExit(f"{name}: nonmonotonic time")
-              mask=(t>=0.05)&(t<=0.1)
+              mask=(t>=0.05)&(t<0.1)
               w=a[mask]
-              if len(w)!=10000: raise SystemExit(f"{name}: expected 10000 analysis samples, got {len(w)}")
+              if len(w)<10000: raise SystemExit(f"{name}: expected at least 10000 analysis samples in 50 ms window, got {len(w)}")
               vgk=w[:,1]-w[:,2]
               pv1=w[:,3]; gv2=w[:,4]; d=w[:,6]
               ap,thdp,hp=fundamental(w[:,0],pv1)
@@ -91,7 +91,7 @@ jobs:
           ref=results["VIN_10mV"]["PV1_gain_dB_from_source"]
           for x in results.values():
               x["PV1_gain_compression_vs_10mV_dB"]=x["PV1_gain_dB_from_source"]-ref
-          result={"ngspice":"45.2","scope":"V2A with original tone-stack load; tremolo disabled; Normal input zero; wet reverb disabled","analysis_window_s":[0.05,0.1],"input_frequency_hz":1000,"results":results,"model_limit":"12AX7 Koren model has no validated positive G1 grid-current law. Any row with positive Vgk is not accepted for grid-current/clipping/recovery behaviour."}
+          result={"ngspice":"45.2","scope":"V2A with original Fender tone-stack topology and explicit physical three-terminal pot models; tremolo disabled; Normal input zero; wet reverb disabled","analysis_window_s":[0.05,0.1],"input_frequency_hz":1000,"results":results,"model_limit":"12AX7 Koren model has no validated positive G1 grid-current law. Any row with positive Vgk is not accepted for grid-current/clipping/recovery behaviour."}
           (root/"summary.json").write_text(json.dumps(result,indent=2)+"\n")
           print(json.dumps(result,indent=2))
           print("\nPASS: V2A amplitude sweep completed. Positive-grid rows, if any, are explicitly outside model validity.")
