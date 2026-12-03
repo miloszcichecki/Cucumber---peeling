@@ -1141,3 +1141,23 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - Open-secondary output impedance retains the NFB divider and is not an infinite-impedance condition; loaded-secondary impedance is amplifier plus speaker in parallel.
 - Exact 6L6GC behavior, original OT winding data, speaker bounds, large-signal behavior and NFB phase/gain margins remain OPEN. Canonical R0.7 circuits remain unchanged.
 - **Next:** measure NFB loop gain/phase at a defined loop break with the output stage and speaker proxy retained. Record injection polarity, return ratio, gain/phase crossover and margins; do not infer margins from closed-loop H(f).
+
+
+## 2026-12-03 — NFB loop return-ratio R0.3 (measurement PASS, stability OPEN)
+
+**Protocol:** [AB763_R0.7_VIBRATO_NFB_LOOP_R0.3.md](AB763_R0.7_VIBRATO_NFB_LOOP_R0.3.md)  
+**Results:** [AB763_R0.7_VIBRATO_NFB_LOOP_RESULTS_R0.3.md](AB763_R0.7_VIBRATO_NFB_LOOP_RESULTS_R0.3.md)  
+**Generator:** [generate_r0_7_nfb_loop_gain_r0_3.py](../scripts/generate_r0_7_nfb_loop_gain_r0_3.py)  
+**Workflow:** [ngspice-r0.7-nfb-loop-r0.3.yml](../.github/workflows/ngspice-r0.7-nfb-loop-r0.3.yml)  
+**Authoritative run:** [47050561302 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47050561302)  
+**Artifact:** [15692737528](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47050561302/artifacts/15692737528)
+
+- Matched TREM_OFF/TREM_ON series-injection decks passed; each has 481 points from 1 Hz to 100 MHz.
+- Loop break: OUT_HOT immediately before R_NFB_820; source V_NFB_LOOP_TEST OUT_HOT NFB_FB DC 0 AC 1. Raw T=V(OUT_HOT)/V(NFB_FB), L=−T.
+- TREM_OFF and TREM_ON differ by only about 0.0105 dB maximum magnitude and 0.19% maximum complex return ratio over their shared 1 Hz–10 MHz band; tremolo state does not explain the loop response.
+- Gain crossings: 126.393 Hz (PM candidate −78.28°), 174.230 Hz (−141.07°), 1.3129 kHz (−126.47°), 429.255 kHz (−298.59°), 82.623 MHz (−449.45°).
+- Phase crossings: −180° at 11.538 Hz, GM candidate +39.775 dB; −540° at 4.43175 MHz, GM candidate +29.911 dB.
+- At 100 MHz, |L|=1.2127 (+1.675 dB); the high-frequency tail is not closed. The endpoint-closed Nyquist winding estimate of zero is explicitly flagged unreliable. Open-loop RHP pole count remains unknown.
+- The additional 82.6 MHz unity crossing is outside the physical validity of the current OT proxy, which has no explicit interwinding, winding-to-core or layout capacitances. Negative PM candidates are warnings, not a definitive instability verdict.
+- **NFB stability is NOT CLOSED / NOT ACCEPTED.** Do not change NFB values or canonical circuit based on these results.
+- **Next:** add bounded, credible high-frequency parasitic ranges for OT and feedback wiring; run corner sweeps and repeat the NFB return-ratio measurement. Establish the open-loop RHP pole count before assigning stability.
