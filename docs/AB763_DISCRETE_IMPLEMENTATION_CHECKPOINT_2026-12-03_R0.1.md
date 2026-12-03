@@ -2,7 +2,7 @@
 
 **Repository:** `miloszcichecki/Cucumber---peeling`  
 **Branch:** `main`  
-**Current HEAD:** `1df77b0eeed127585bf1baa4b8fbe41951531c4f`  
+**Checkpoint status:** V1B physical load-cell gate PASS; connected integration remains OPEN.  
 **Purpose:** restore the exact current state without repeating closed tube-reference measurements.
 
 ## 1. Binding user requirements
@@ -71,14 +71,15 @@
 
 The standalone V2B C1 workflow run is an invalid fixture. Do not quote its gain, THD, impedance or headroom numbers as V2B candidate performance. The corrected V2B candidate must be built against the factory PV2/C_VIB_DRY/shared-KA boundary.
 
-## 7. Physical Normal V1B load cell — active-region bias and impedance flatness OPEN
+## 7. Physical Normal V1B load cell — isolated cell PASS; integration OPEN
 
 Design basis: `docs/AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_R0.1.md`  
-Execution note: `reports/AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_EXECUTION_STATUS_R0.1.md`
+Execution evidence: `reports/AB763_NORMAL_V1B_PHYSICAL_LOAD_CELL_C1_EXECUTION_STATUS_R0.1.md`
 
-- Candidate production parts: Central 2N5088, 247 kΩ / 100 kΩ base divider, 10 kΩ base series resistor, 1 kΩ emitter resistor, physical 100 µF series capacitor + 62 kΩ AC shunt, physical shared KA 820 Ω / 25 µF.
-- Run 47147983919 (commit 9082bbf) corrected the measurement to differential PN2-to-KA AC injection and direct collector-current sensing. It measured 1.325031 mA collector current, VCE 0.1913 V, |Z| 56.522 kΩ at 1 kHz and 49.959 kΩ at 10 kHz. Low VCE means this is not accepted.
-- Run 47148217512 (commit 9733120) used a 100 kH DC-only plate-bias feed fixture to force high collector headroom. It measured VCE 11.4689 V, collector current 1.341287 mA, |Z| 56.522 kΩ at 1 kHz and 49.958 kΩ at 10 kHz. This confirms high headroom but current is +1.256% and 10 kHz impedance is about 14.2% below the 58.194 kΩ reference. Not PASS.
-- Latest test commit: `3bfc8b437b6e8dc8bd3d92b4af38891902917ca1`. It adds a physical 10 µF bypass capacitor from QB to ground to test bias-node AC stiffness and impedance flatness. Actions run 47148481457 was pending at the last inspection; inspect its artifact before further changes.
-- The 100 kH feed, 1 Ω collector sense resistor, I_KA_BIAS and I_TEST are measurement-fixture instruments only, never production PCB components.
-- **V1B remains OPEN.** Do not tune the shunt or build the V1A cell until the base-bypass result is inspected and the V1B electrical targets are met.
+- Accepted physical parts: Central 2N5088, R_BIAS_TOP 249 kΩ, R_BIAS_BOTTOM 100 kΩ, R_BASE_SER 10 kΩ, C_BIAS_BYP 10 µF, R_E 1 kΩ, C_RP_AC 100 µF + R_RP 59.6 kΩ, shared KA 820 Ω / 25 µF.
+- Quantitative run [47148999131](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47148999131) passed on the official Central 2N5088 model. Collector current 1.328539 mA (+0.294% vs 1.324642 mA); |Z| 58.1379 kΩ at 100 Hz, 58.1331 kΩ at 1 kHz, 57.9449 kΩ at 10 kHz; phase +0.000097°, −0.007845°, −0.079153°; VCE 11.4922 V.
+- Workflow now enforces current ±1.0%, impedance ±0.5%, phase ±0.1° and VCE >= 2.0 V. All criteria passed.
+- The 100 kH plate feed, I_KA_BIAS, 1 Ω collector sense resistor and differential I_TEST are fixture instruments only, never production PCB components.
+- **V1B isolated physical load cell is CLOSED / PASS.** This does not yet validate the complete connected Normal-load / Vibrato circuit.
+- Next: design the analogous physical Normal V1A load cell using M-030 targets 1.384643 mA and 56.958 kΩ, preserve KN1 1.5 kΩ / 25 µF and the 47 nF / 220 kΩ MIX branch. Reuse accepted reference data; do not repeat M-030.
+- After V1A passes, integrate both physical Normal load cells with the retained Vibrato shared-node network and validate the connected MIX boundary before proceeding to V2B.
