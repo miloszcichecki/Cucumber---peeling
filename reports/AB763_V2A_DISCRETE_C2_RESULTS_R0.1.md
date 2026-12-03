@@ -90,3 +90,10 @@ No ideal gain block, dummy load, fixed-pot substitute or non-PCB helper element 
 
 
 **Boundary clarification (2026-12-03):** the V2B tube reference is not a phase-inverter input stage. Its plate drives the factory 20 nF C_VIB_DRY capacitor and the connected Vibrato dry/reverb network. The measured V2B H(f) includes that downstream network; the V2B Zout fixture disconnects only C_VIB_DRY/downstream loading. Any next-stage design must use that boundary. The 100 nF / 220 kΩ PI load mentioned in the initial draft was an incorrect carry-over from a different circuit and is withdrawn.
+
+
+## 7. Scope qualification — local port result, not full-connected PASS
+
+The C2 deck is a physical local V2A/TMB candidate test with a 1 MΩ resistor and 105 pF C0G component representing the measured V2B input load at 1 kHz. It does not yet include the complete physical downstream dry/reverb loading or the physical Normal V1B shared-node load. The 1 kHz TMB transfer comparison is therefore a local port-boundary result, not a full-connected system PASS.
+
+The 105 pF component is a real intended PCB part; it is not an ideal/dummy element. Before accepting C2 in the full amplifier, integrate it with the physically implemented V2B stage and physical equivalents for omitted Normal/reverb loading. Preserve the factory 20 nF C_VIB_DRY interface and the shared KA network. The current report's gain, distortion and impedance results remain valid for the stated local test fixture only.
