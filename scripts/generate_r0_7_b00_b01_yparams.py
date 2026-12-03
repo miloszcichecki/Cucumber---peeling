@@ -12,7 +12,7 @@ def once(s,old,new,label):
     if n!=1: raise ValueError(f"{label}: expected exactly one occurrence, got {n}")
     return s.replace(old,new,1)
 def controls(s, body, label):
-    s=once(s,"ac dec 60 1 1meg",body+"\nac dec 60 1 1meg",label+" AC body")
+    s=once(s,"meas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100",body+"\nmeas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100",label+" AC body")
     for line in ("meas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100\n","meas ac OUT_1KHZ FIND vdb(OUT_HOT) AT=1k\n","meas ac OUT_10KHZ FIND vdb(OUT_HOT) AT=10k\n","meas ac PHASE_1KHZ FIND vp(OUT_HOT) AT=1k\n","print OUT_100HZ OUT_1KHZ OUT_10KHZ PHASE_1KHZ\n"):
         s=s.replace(line,"")
     s=once(s,"wrdata artifacts/full-static-ac-r0.7-switchfix/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.dat vdb(OUT_HOT) vp(OUT_HOT)","* Full-output export omitted in isolated two-port fixture.","output export")
