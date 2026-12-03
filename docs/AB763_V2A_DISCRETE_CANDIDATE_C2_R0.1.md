@@ -24,7 +24,7 @@ This is deliberately not a one-to-one V2A gain replacement. The tube reference's
 - Input-capacitance compensation: 78.7 pF C0G.
 - Factory Q1 collector-to-TMB coupling: 47 nF.
 - Original passive TMB/Volume topology, CTS three-terminal pot models, 120 pF Bright capacitor and closed Bright switch retained.
-- 1 MΩ V2B input load retained at Volume wiper.
+- 1 MΩ V2B input load retained at Volume wiper, with a physical 105 pF C0G input-capacitance component to reproduce the original V2B Zin at 1 kHz (824.6 kΩ, −32.94°).
 - External ±15 V supplies and grid stimulus are test equipment; all signal-path devices and passives are physical candidate parts.
 
 ## 3. First-order estimate
@@ -57,3 +57,10 @@ C2 is not expected to match the tube V2A local gain. It is viable only if:
 - the resulting lower signal level can be restored by a realizable following stage after the passive tone stack, without ideal buffers or dummy loads.
 
 If C2 distortion is still too high, do not continue sweeping the same topology. Change the physical gain-cell topology or active-device arrangement.
+
+
+## 6. Downstream V2B interface load correction
+
+The original V2B two-port result is 824.629 kΩ at −32.94° at 1 kHz, not a purely resistive 1 MΩ. The equivalent input is approximately 1 MΩ in parallel with 105 pF. C2 therefore includes a physical 105 pF C0G capacitor in parallel with the 1 MΩ grid-return resistor at the Volume wiper. This is a real input component in the next-stage interface, not a dummy load.
+
+The corrected C2 workflow must be used for any accepted TMB transfer or following-stage gain calculation. The earlier C2 artifact without this capacitance is retained as a pre-correction diagnostic only.
