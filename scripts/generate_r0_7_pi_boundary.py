@@ -25,7 +25,7 @@ def once(text, old, new, label):
 
 def no_normal_feed(text, label):
     return once(text, "R_NORM_MIX NORM_DRY MIX 220k",
-                "* PI diagnostic: Normal-channel mixer feed isolated; Vibrato only.\\nR_PI_NORM_DCREF NORM_DRY 0 1G",
+                "* PI diagnostic: Normal-channel mixer feed isolated; Vibrato only.\nR_PI_NORM_DCREF NORM_DRY 0 1G",
                 f"isolate Normal mixer feed and DC-reference its floating output ({label})")
 
 def zero_input(text, label):
