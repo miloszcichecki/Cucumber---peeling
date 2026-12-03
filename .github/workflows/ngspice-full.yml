@@ -4,12 +4,12 @@ on:
   push:
     paths:
       - ".github/workflows/ngspice-full.yml"
-      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.5_NORMAL.cir"
-      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.5_VIBRATO.cir"
+      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.7_NORMAL.cir"
+      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.7_VIBRATO.cir"
   workflow_dispatch:
 concurrency:
   group: ab763-ngspice-full-fast-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: read
 
@@ -31,8 +31,8 @@ jobs:
           set -uo pipefail
           mkdir -p artifacts/ngspice-logs
           decks=(
-            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.5_NORMAL.cir"
-            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.5_VIBRATO.cir"
+            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.7_NORMAL.cir"
+            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.7_VIBRATO.cir"
           )
           failures=0
           for deck in "${decks[@]}"; do
@@ -46,7 +46,7 @@ jobs:
             ngspice -b "$fast_deck" >"$log" 2>&1
             rc=$?
             set -e
-            data="artifacts/AB763_FULL_REFERENCE_TRAN_R0.5_${name##*_}.dat"
+            data="artifacts/AB763_FULL_REFERENCE_TRAN_R0.7_${name##*_}.dat"
             last_time=$(tail -n 1 "$data" 2>/dev/null | awk '{print $1}')
             if [ "$rc" -ne 0 ] || grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix|Timestep too small|TRAN:.*aborted|Error: measure.*out of interval)' "$log" || ! grep -q 'ngspice-45.2 done' "$log" || ! awk -v t="$last_time" 'BEGIN {exit !(t >= 1.599)}'; then
               echo "FAIL: $deck (last simulated time: ${last_time:-missing})"
