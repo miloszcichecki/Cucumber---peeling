@@ -1471,3 +1471,10 @@ Conclusion: the B03 Z matrix and loaded-transfer formula are now independently v
 - Protocol: [AB763_R0.7_VIBRATO_B03_ZL_CROSSCHECK_M-025_R0.1.md](../reports/AB763_R0.7_VIBRATO_B03_ZL_CROSSCHECK_M-025_R0.1.md).
 - M-024 [47071114988](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47071114988): direct-H and ZL DC operating points are identical, but loaded transfer residual remains 0.92620% max / 0.47683° max phase. B/C/D rails are AC-clamped; this does not resolve the discrepancy.
 - M-025 independently compares downstream ZL at VIB_DRY using 1 nA current injection and 1 V reverse drive through 100 µF, with V2B retained and identical DC operating point. **OPEN pending CI.**
+
+
+## Result — 2026-12-03
+
+Run [47071491717 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47071491717), artifact [15702250610](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47071491717/artifacts/15702250610). The direct-H and ZL fixtures now have **exactly identical DC operating points** at all eight monitored nodes (A/B/C/D, KA, V3P, V4AP, V4BP; max difference 0 V). However, loaded-transfer residual remains 0.941193% max / 0.646492% RMS / 0.538672° max phase. **DC operating-point mismatch is ruled out as the cause.**
+
+The downstream network is therefore still not behaving as an independent one-port at the B03 boundary. M-027 will AC-clamp INT_TOP (the reverb mix output into the main signal path) in all four fixtures to test whether that second signal-path connection is the missing cross-boundary coupling.
