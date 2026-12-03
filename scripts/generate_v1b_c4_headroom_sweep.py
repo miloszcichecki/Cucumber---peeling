@@ -11,7 +11,7 @@ BASE = ROOT / "tests" / "AB763_V2B_CASCADE_C3_2N5088.cir"
 
 def model_name(path, kind):
     txt = path.read_text(errors="replace")
-    m = re.search(rf"(?im)^\\s*\\.model\\s+(\\S+)\\s+{kind}\\b", txt)
+    m = re.search(rf"(?im)^\s*\.model\s+(\S+)\s+{kind}\b", txt)
     if not m:
         raise SystemExit(f"Missing {kind} model in {path}")
     return m.group(1)
