@@ -1,3 +1,17 @@
+## 2026-12-03 — Candidate-B PNP mirror / single-NPN: nominal 0/27/50 °C PASS
+
+**Temperature calibration:** [47191563843 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47191563843), artifact [15768891027](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47191563843/artifacts/15768891027).  
+**Independent resistor corners:** [47191954020](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47191954020) — in progress.
+
+- Fixed NPN base-feed resistor R_NLOAD_BTOP=341 kΩ passes all nominal 0/27/50 °C gates. 340 kΩ fails the hot current gate narrowly (+1.027%); 342 kΩ and above drive the PNP source close to saturation and collapse ZKA.
+- At 0/27/50 °C, NPN current error is +0.102/+0.486/+0.815%; source/sink mismatch 0.388/0.424/0.457%; mirror output/reference mismatch 0.389–0.396%.
+- NPN VCE=6.855/6.355/5.895 V; NPN VCB=6.178/5.729/5.311 V; PNP VEC=1.855/2.341/2.790 V; PNP VBC=0.969/1.498/1.985 V.
+- ZKA at 1 kHz=58.386/58.249/58.130 kΩ (errors +0.329/+0.094/−0.110%). At 100 Hz=58.397/58.260/58.141 kΩ; at 10 kHz=57.315/57.177/57.071 kΩ.
+- This is a **nominal temperature PASS**, not a tolerance/device-spread PASS. The fixed point carried forward is PNP mirror R_SET=8.20 kΩ, reference R_E=2.50 kΩ, output R_E=2.490 kΩ; NPN sink R_BTOP=341 kΩ / R_E=620 Ω; PN1 pull-up=1.00 MΩ; R_RP=65.1 kΩ.
+- The next workflow tests 8 independent ±1% resistors across 0/27/50 °C (768 cases): NPN base-feed top/bottom and emitter; PNP output/reference emitter and mirror set; PN1 pull-up; AC shunt. No BOM freeze before every corner and transistor spread pass.
+
+---
+
 ## 2026-12-03 — Candidate-B temperature follow-up corrected
 
 **Initial selected-point run:** [47190852979 — FAILURE](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47190852979), artifact [15768795906](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47190852979/artifacts/15768795906).  
