@@ -283,8 +283,8 @@ ac dec 60 1 10meg
 * Canonical R0.6 return-ratio deck; uses Middlebrook's two-node voltage-injection ratio.
 * Middlebrook voltage-injection ratio. Source polarity is + at OUT_HOT, - at
 * NFB_SRC, so Vz=Vx+Vy with Vx=V(OUT_HOT), Vy=-V(NFB_SRC).
-* T' = Vy/Vx = -V(NFB_SRC)/V(OUT_HOT). Output impedance is low vs the 920-ohm
-* feedback input, satisfying the voltage-injection impedance condition.
+* T' = Vy/Vx = -V(NFB_SRC)/V(OUT_HOT). The required Z2/Z1 condition is
+* checked independently in AB763_NFB_INJECTION_IMPEDANCE_R0.7.cir.
 let V_X = v(OUT_HOT)
 let V_Y = -v(NFB_SRC)
 let T_RETURN = V_Y/V_X
