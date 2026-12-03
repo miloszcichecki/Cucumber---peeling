@@ -31,14 +31,16 @@ def main():
         for ntrim in NPN_TRIM_KOHM:
             for ptrim in PNP_TRIM_KOHM:
                 deck = prefix.replace(".temp 27", f".temp {temp}")
+                ntrim_r = max(ntrim, 0.001)
+                ptrim_r = max(ptrim, 0.001)
                 deck = deck.replace("R_NLOAD_BTOP VP NLOAD_B 230k",
-                                    f"R_NLOAD_BFIX VP NLOAD_BTRIM 350k\nR_NLOAD_BTRIM NLOAD_BTRIM NLOAD_B {ntrim}k")
+                                    f"R_NLOAD_BFIX VP NLOAD_BTRIM 350k\nR_NLOAD_BTRIM NLOAD_BTRIM NLOAD_B {ntrim_r:.3f}k")
                 deck = deck.replace("R_NLOAD_BBOT NLOAD_B 0 100k",
                                     "R_NLOAD_BBOT NLOAD_B NLOAD_BCOMP 100k")
                 deck = deck.replace("R_NLOAD_E NLOAD_E KA 1k",
                                     "R_NLOAD_E NLOAD_E KA 515")
                 deck = deck.replace("R_PLOAD_BTOP VP PLOAD_B 68k",
-                                    f"R_PLOAD_BFIX PLOAD_FEED PLOAD_BTRIM 36k\nR_PLOAD_BTRIM PLOAD_BTRIM PLOAD_B {ptrim}k")
+                                    f"R_PLOAD_BFIX PLOAD_FEED PLOAD_BTRIM 36k\nR_PLOAD_BTRIM PLOAD_BTRIM PLOAD_B {ptrim_r:.3f}k")
                 deck = deck.replace("R_PLOAD_E VP PLOAD_E 3.95k",
                                     "R_PLOAD_E VP PLOAD_E 2800")
                 deck = deck.replace("R_PN1_PULLUP VP PN1 1meg",
