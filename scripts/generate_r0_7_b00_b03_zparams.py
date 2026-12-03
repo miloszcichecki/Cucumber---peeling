@@ -54,7 +54,7 @@ def zdeck(block,excite):
         p1,p2="GV1","PV1"
     elif block=="B02":
         s=once(s,"R_V2A_PLATE D PV1 100k\nX_V2A PV1 GV1 KV1 12AX7",
-               "* B02 Z fixture: disconnect the V2A source at the tone-stack input.\nR_B02_PORT1_DCREF PV1 0 1G",
+               "* B02 Z fixture: disconnect the V2A source at the tone-stack input.\nR_B02_PORT1_DCREF PV1 0 1G\nR_B02_UNUSED_PV2_DCREF PV2 0 1G",
                "isolate V2A from B02")
         s=once(s,"R_V2B_PLATE D PV2 100k\nX_V2B PV2 GV2 KA 12AX7\nR_V2B_GRID GV2 0 1meg",
                "* B02 Z fixture: disconnect V2B and its 1 MOhm grid load from the tone-stack output.",
