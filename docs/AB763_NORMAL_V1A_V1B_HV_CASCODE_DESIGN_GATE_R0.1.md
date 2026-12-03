@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-03  
 **Branch:** `main`  
-**Status:** architecture candidate defined; no device selection or circuit PASS yet.
+**Status:** architecture candidate defined; no device selection or circuit PASS yet. THT serviceability requirement and candidate screen are documented in `docs/AB763_HV_CASCODE_THT_COMPONENT_POLICY_AND_CANDIDATE_SCREEN_R0.1.md`.
 
 ## 1. Design objective
 
@@ -41,7 +41,19 @@ If Q_MID is approximately 14 V:
 
 At rail D = 409.01 V, startup and transient excursions can increase the device stress substantially. The first-order values are only a nominal operating estimate. The final design must calculate worst-case VCE, IC, PD and junction temperature from the full connected DC/transient simulation and use the datasheet SOA, not just headline voltage and power ratings.
 
-## 5. High-voltage device research candidate — not selected
+## 5. High-voltage device research candidates — none selected
+
+### THT-first candidate: ST BUX87 (TO-126 / SOT-32)
+
+- Through-hole package; official ST datasheet gives VCEO=450 V, VCES=1000 V only at VBE=0, IC=0.5 A and a forward-bias SOA graph with a DC-operation boundary.
+- A single BUX87 directly across the 409 V factory rail is rejected for insufficient VCEO margin (about 41 V nominal before startup/transient allowance).
+- Next topology to investigate: two BUX87 devices in series/common-base cascode per load cell, with first-order intermediate bias targets around 15 V and 140 V. These are starting values only; no circuit or SOA pass is implied.
+- Low-current model quality is unresolved: published hFE test points are well above the ~1.3–1.4 mA operating current. Build a datasheet-bounded model and keep SOA as a separate datasheet/thermal gate.
+- See `docs/AB763_HV_CASCODE_THT_COMPONENT_POLICY_AND_CANDIDATE_SCREEN_R0.1.md`.
+
+### SMD comparison candidate: DSSHV8560E — not a primary implementation choice
+
+
 
 Diodes Incorporated DSSHV8560E:
 - Official datasheet states 600 V VCEO/V CES, 0.5 A continuous IC, SOT223.
@@ -50,7 +62,7 @@ Diodes Incorporated DSSHV8560E:
 - A targeted search has not yet located a public DSSHV8560E SPICE model; the manufacturer page says additional technical documents are available by request. Confirm model availability with the vendor before relying on a device-specific simulation.
 - The official datasheet includes a DC SOA graph. First visual inspection suggests the nominal 1.32–1.38 mA at approximately 257–263 V may lie inside the DC curve, but exact curve read-off, worst-case transient voltage/current and temperature derating still require quantitative verification. Do not infer safety from the headline VCEO alone.
 
-Therefore DSSHV8560E is a **research candidate only**. Do not put it in a BOM or label the cascode safe based only on 600 V VCEO and nominal dissipation.
+Therefore DSSHV8560E is an **SMD comparison candidate only** under the user's THT-first serviceability requirement. Do not put it in the production BOM or label the cascode safe based only on 600 V VCEO and nominal dissipation.
 
 ## 6. Mandatory validation gates
 
