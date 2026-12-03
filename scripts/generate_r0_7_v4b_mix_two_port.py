@@ -81,8 +81,12 @@ def make_zin(state):
         f"disconnect wet summing feed ({state})")
     text = once(text,
         "R_V4B_DRY  VIB_DRY V4BG 3.3meg",
-        "* ZIN fixture: disconnect the dry feed at V4BG.\nR_ZIN_DRY_DCREF VIB_DRY 0 1G\nI_ZIN 0 V4BG DC 0 AC 1",
-        f"disconnect dry feed and inject normalized 1 A at V4BG ({state})")
+        "* ZIN fixture: disconnect the dry-feed resistor at V4BG.",
+        f"disconnect dry resistor ({state})")
+    text = once(text,
+        "C_V4B_DRY  VIB_DRY V4BG 10p",
+        "* ZIN fixture: disconnect the parallel dry-feed capacitor at V4BG.\nR_ZIN_DRY_DCREF VIB_DRY 0 1G\nI_ZIN 0 V4BG DC 0 AC 1",
+        f"disconnect dry capacitor, add DC reference and inject normalized 1 A at V4BG ({state})")
     text = add_complex_measurements(text, "ZIN", "v(V4BG)", state)
     return text
 
