@@ -188,3 +188,22 @@ However, ZKA at 1 kHz is +1.459% (8.06 kΩ) and +1.200% (8.20 kΩ) above the 58.
 The 8.06 kΩ point is the best current-balance candidate; 8.20 kΩ has more PNP compliance but less NPN headroom. Neither is promoted to production. No temperature corners are started because the nominal AC gate is not yet met.
 
 Disposition: **CANDIDATE B — NOMINAL DC PASS AT 8.06/8.20 kΩ; AC ZKA FAIL BY 1.20–1.46%; NO CORNER PASS.** This is the first topology in the comparison to produce a simultaneous nominal active-region point with acceptable current balance. The next controlled task is to inspect the small-signal model/port contribution to the remaining 1–1.5% impedance error without changing the fixed fixture or fitting component values blindly.
+
+
+## Candidate B — output mirror-ratio refinement (workflow run #6)
+
+Workflow run: [47188013295](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47188013295)
+Generator: `scripts/generate_v1r_c5_candidate_b_output_ratio.py`
+Fixed comparison point: R_PLOAD_SET = 8.20 kΩ; reference PNP emitter resistor = 2.5 kΩ; single-NPN sink and all other fixture/model settings unchanged. The output PNP emitter resistor was varied from 2.47 to 2.53 kΩ to adjust the mirror ratio/current balance, not to fit impedance.
+
+| Output PNP R_E | PNP VEC | PNP VBC | NPN VCE | NPN VCB | source/sink mismatch | ZKA @1 kHz |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2.47 kΩ | 2.581 V | 1.738 V | 6.111 V | 5.484 V | 0.337% | 59.023 kΩ |
+| 2.48 kΩ | 4.030 V | 3.188 V | 4.663 V | 4.036 V | 0.422% | 58.982 kΩ |
+| 2.49 kΩ | 5.447 V | 4.605 V | 3.248 V | 2.620 V | 0.505% | 58.939 kΩ |
+| 2.50 kΩ | 6.831 V | 5.990 V | 1.865 V | 1.237 V | 0.587% | 58.892 kΩ |
+| 2.51 kΩ | 8.184 V | 7.344 V | 0.514 V | -0.114 V | 0.329% | 58.805 kΩ |
+
+At 2.52 kΩ and 2.53 kΩ, the NPN sink is clearly saturated. At 2.51 kΩ, NPN VCB is already negative, so that point is rejected despite its VCE being close to 0.5 V. The four lower-resistance points are DC-valid, but their ZKA values remain +1.20% to +1.42% above the 58.194 kΩ reference. Lowering the output emitter resistor improves current balance but does not close the AC impedance gate; raising it consumes NPN compliance and eventually saturates the sink.
+
+Disposition: output mirror-ratio refinement does not produce a complete candidate-B PASS. The best current-balance point is 2.47 kΩ (0.337% mismatch) with positive device margins, but ZKA is +1.42%. The 2.50 kΩ baseline has more PNP headroom and remains DC-valid, with ZKA +1.20%. Do not promote either value or start corners. Candidate B remains **NOMINAL DC VALID / AC IMPEDANCE FAIL**.
