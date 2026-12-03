@@ -37,13 +37,32 @@ jobs:
             echo "FAIL: ngspice diagnostic reported an execution error"
             exit 1
           fi
-          for marker in "ID_12AX7" "ID_12AT7" "ID_6L6GC" "GM_12AX7_1K" "GM_12AT7_1K" "GM_6L6GC_1K" "END TUBE MODEL AC LINEARIZATION DIAGNOSTIC"; do
-            if ! grep -Fq "$marker" "$log"; then
-              echo "FAIL: missing diagnostic result $marker"
-              exit 1
-            fi
-          done
-          echo "PASS: all three tube models produced DC operating-point and 1 kHz AC gm results."
+          python3 - "$log" <<'PY'
+          import re, sys
+          from pathlib import Path
+          s = Path(sys.argv[1]).read_text(errors="replace").lower()
+          expected = {
+              "id_12ax7": (1.2e-3, 0.01),
+              "id_12at7": (10.0e-3, 0.01),
+              "id_6l6gc": (72.0e-3, 0.01),
+              "ig2_6l6gc": (5.0e-3, 0.01),
+              "gm_12ax7_1k": (1.6e-3, 0.01),
+              "gm_12at7_1k": (5.5e-3, 0.01),
+              "gm_6l6gc_1k": (6.0e-3, 0.01),
+          }
+          for name, (target, tol) in expected.items():
+              m = re.search(rf"(?m)^\\s*{name}\\s*=\\s*([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?)", s)
+              if not m:
+                  raise SystemExit(f"FAIL: missing numeric result {name}")
+              value = float(m.group(1))
+              err = abs(value - target) / target
+              print(f"{name}: {value:.9g} (target {target:.9g}, relative error {err:.3%})")
+              if err > tol:
+                  raise SystemExit(f"FAIL: {name} outside ±{tol:.1%}")
+          if "end tube model ac linearization diagnostic" not in s or "ngspice-45.2 done" not in s:
+              raise SystemExit("FAIL: missing ngspice completion markers")
+          print("PASS: all three tube models meet anchored DC and 1 kHz AC gm checks.")
+          PY
       - name: Upload raw ngspice evidence
         if: always()
         uses: actions/upload-artifact@v4
