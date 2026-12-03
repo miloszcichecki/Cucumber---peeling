@@ -1401,3 +1401,11 @@ The fixture correction replaced SPICE `1F` (1 fF) with bare `1` (1 F). The follo
 - M-022 corrected final run [47070391072 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47070391072): true 1 F output coupling + 1 MΩ resistor; measured load differs from analytical complex load by 0.0014552% max in 20 Hz–20 kHz. Z-derived versus direct loaded H residual 4.2515e-5% max / 2.4261e-5° phase. **M-022 PASS**. This validates the B03 two-port/ABCD calculation for an independent AC-coupled load.
 
 Conclusion: the B03 Z matrix and loaded-transfer formula are now independently validated. The remaining ~0.94% discrepancy is specific to the original reverb-network boundary, not the general two-port math or a simple independent resistor load. Netlist inspection shows the reverb driver plate supply is on shared HT node B (through R_TR4_DCR), while V2B and reverb recovery plates use node D. M-023 will test node B AC coupling/clamping separately; canonical circuit remains unchanged.
+
+
+## 2026-12-03 — M-023 shared HT node B AC-clamp diagnostic
+
+- Protocol: [AB763_R0.7_VIBRATO_B03_HT_B_CLAMP_M-023_R0.1.md](../reports/AB763_R0.7_VIBRATO_B03_HT_B_CLAMP_M-023_R0.1.md).
+- Corrected M-022 validates the two-port/ABCD calculation for an independent AC-coupled 1 MΩ load; original reverb-load discrepancy remains ~0.94%.
+- Netlist inspection shows the reverb driver V3 plate is supplied from HT node B through R_TR4_DCR and L_TR4_PRIMARY. Corrected M-017 clamped D only and did not collapse the residual.
+- M-023 clamps node B in AC with a true 1 F capacitor (bare numeric `1`, preserving DC) and repeats the four B03 fixtures. **OPEN pending CI and artifact review.**
