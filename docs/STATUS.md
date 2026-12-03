@@ -1,3 +1,16 @@
+## 2026-12-03 — Candidate-D complementary current mirrors: 27 °C nominal PASS
+
+**Paired nominal search:** [47193157313 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47193157313), artifact [15768047301](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47193157313/artifacts/15768047301).  
+**Temperature validation:** [47193388382](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47193388382) — in progress.
+
+- Candidate D uses a physical diode-connected 2N5088 reference + 2N5088 output sink, paired with the existing 2N5087 PNP source mirror. The legacy NPN passive divider and its unused nodes are removed in the isolated candidate deck; canonical C3/C4 remain untouched.
+- 13/99 paired 27 °C cases passed all unchanged nominal gates.
+- Carried point: R_NLOAD_SET=8.50 kΩ, R_PN1_PULLUP=750 kΩ; NPN reference/output emitter=620 Ω; PNP output emitter=2.490 kΩ; PNP reference emitter=2.50 kΩ; PNP mirror set=8.20 kΩ; R_RP=65.1 kΩ.
+- At 27 °C: current error +0.784%; PNP/NPN balance 0.707%; PNP mirror mismatch 0.402%; NPN mirror mismatch 0.135%; NPN VCE/VCB=4.916/4.289 V; PNP VEC/VBC=3.777/2.935 V; ZKA=58.065 kΩ at 1 kHz (−0.222%).
+- This is nominal only. Wait for 0/27/50 °C validation before running independent resistor corners and model/device spread. No BOM/PCB.
+
+---
+
 ## 2026-12-03 — Candidate-B independent resistor corners rejected; candidate D opened
 
 **Candidate-B corners:** [47191954020 — FAILURE](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47191954020), artifact [15768477608](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47191954020/artifacts/15768477608).  
