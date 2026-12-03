@@ -55,9 +55,14 @@ def waveform(path):
     }
 
 def printed(log, key):
-    txt = Path(log).read_text(errors="replace")
-    m = re.search(rf"(?im)^\\s*{re.escape(key)}\\s*=\\s*([-+0-9.eE]+)", txt)
-    return float(m.group(1)) if m else None
+    for line in Path(log).read_text(errors="replace").splitlines():
+        if "=" not in line:
+            continue
+        left, right = line.split("=", 1)
+        if left.strip().lower() == key.lower():
+            m = re.search(r"[-+0-9.eE]+", right)
+            return float(m.group(0)) if m else None
+    return None
 
 def main():
     log = ART / "V2B_C3_100mV.log"
