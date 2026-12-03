@@ -34,7 +34,7 @@ Use the following initial model, clearly labelled as a replacement-derived proxy
 - secondary DCR: **0.410 Ω total**;
 - primary-referred short-circuit leakage: **1.31 mH** at 1 kHz;
 - zero-secondary-resistance approximation from `Lleak = Lp(1-k²)` gives `k≈0.999738`.
-- because the Hammond 1750W short-circuit test includes the specified 0.410 Ω secondary DCR, the R0.5 coupled-inductor model is calibrated by the explicit 1 kHz short-circuit deck to **k≈0.999823**; this reproduces the measured 1.31 mH including the secondary resistance effect. Use the measured-deck value, not the zero-resistance approximation.
+- because the Hammond 1750W short-circuit test includes the specified 0.410 Ω secondary DCR, the R0.5 three-winding matrix uses primary-half coupling `Kpp=-0.9999` and primary-half-to-secondary coupling `Kps=±0.999798`. This yields an effective full-primary-to-secondary coupling of approximately `0.999823` and is calibrated by the explicit 1 kHz short-circuit deck to reproduce the measured 1.31 mH including the secondary resistance effect. Use the matrix values, not the simplified one-coil approximation.
 
 The mutual coupling sign must retain the factory TR3 dot convention and centre-tapped primary phase. For the two primary halves, the SPICE mutual sign is negative because the inductor references are opposite; primary-to-secondary signs follow the factory dots and the output-polarity trace in R1.34.
 
@@ -45,7 +45,7 @@ The 0.625 H / 5 mH split is an equivalent lumped coupled-inductor representation
 1. Transformer-only open-circuit ratio test: primary plate-to-plate voltage vs 4 Ω secondary, verify 22.36:1.
 2. Transformer-only short-circuit test at 1 kHz: verify primary-referred leakage ≈1.31 mH and DCR≈22.8 Ω / 0.410 Ω.
 3. Verify winding dots and polarity against the factory schematic.
-4. Calibrate mutual coupling with secondary DCR included so the short-circuit test reports 1.31 mH at 1 kHz; the current model uses k≈0.999823.
+4. Calibrate mutual coupling with secondary DCR included so the short-circuit test reports 1.31 mH at 1 kHz; the current matrix uses Kpp=−0.9999 and Kps=±0.999798 (effective full-primary coupling ≈0.999823).
 4. Re-run the NFB return-ratio deck with the corrected 2 kΩ:4 Ω TR3 and the C12N-derived 4 Ω cabinet load, using the R0.6 Middlebrook two-node voltage-injection ratio `T=-V(NFB_SRC)/V(OUT_HOT)`.
 5. Sweep bounded leakage/capacitance around the replacement data; do not infer original Fender winding capacitance from the replacement part.
 6. Re-run the complete Normal and Vibrato integrated decks and remeasure output stage current, output voltage, clipping and load power.
