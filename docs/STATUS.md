@@ -1346,3 +1346,11 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - M-019 first run [47068338840](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47068338840) was invalid: reverse-drive voltage source `V_B03_REV PV2 0 DC 0 AC 1` forced the tube plate to 0 V DC and changed the operating point. Replaced with 1 F series AC injection to preserve PV2 DC bias; fix commit `53dbe27844dcdd5ba7cedfc3f6229d07cc5ba4a9`; corrected rerun pending. Do not treat first-run 98.66% Z-column discrepancy as valid evidence.
 
 - M-019 corrected run [47068710563 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47068710563), artifact [15701830679](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47068710563/artifacts/15701830679): independently measured Z12/Z22 agree with EX2 to numerical precision (max relative error 0.0% at displayed precision; phase <3×10⁻¹⁵°); reverse H residual max 4.78×10⁻⁷%. **M-019 PASS.** First run invalid because DC plate bias was clamped to 0; corrected 1 F series AC injection preserves DC. M-020 now validates the absolute EX1 column Z11/Z21.
+
+
+## 2026-12-03 — M-020 independent forward-port Z11/Z21 validation
+
+- Protocol: [AB763_R0.7_VIBRATO_B03_FORWARD_PORT_M-020_R0.1.md](../reports/AB763_R0.7_VIBRATO_B03_FORWARD_PORT_M-020_R0.1.md).
+- M-019 corrected reverse-drive validation passed Z12/Z22 to numerical precision; the first M-019 attempt was invalid due to changing the PV2 DC operating point and is explicitly rejected.
+- M-020 independently measures Z11/Z21 using 1 V AC injected through a 1 F series capacitor at GV2, preserving the original DC operating point. This validates absolute EX1 scaling, not just Z21/Z11 ratio.
+- **M-020 OPEN pending CI result and artifact review.**
