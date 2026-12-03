@@ -6,6 +6,7 @@ on:
     branches: [work/c5-architecture-comparison-r0.1]
     paths:
       - "scripts/generate_v1r_c5_tracking_cascode.py"
+      - "scripts/generate_v1r_c5_tracking_re_sweep.py"
       - ".github/workflows/ab763-v1r-c5-tracking-cascode.yml"
 
 permissions:
@@ -35,6 +36,18 @@ jobs:
           set -euo pipefail
           printf "set ngbehavior=ps\nset numdgt=12\n" > .spiceinit
           ngspice -b build/v1r_c5_tracking_cascode/C5_C_TRACKING_CASCODE.cir -o artifacts/C5_C_TRACKING_CASCODE.log
+
+      - name: Generate bounded emitter-resistor sweep
+        run: |
+          python3 -m py_compile scripts/generate_v1r_c5_tracking_re_sweep.py
+          python3 scripts/generate_v1r_c5_tracking_re_sweep.py
+      - name: Run bounded emitter-resistor sweep
+        run: |
+          set -euo pipefail
+          for deck in build/v1r_c5_tracking_re_sweep/*.cir; do
+            name="$(basename "$deck" .cir)"
+            ngspice -b "$deck" -o "artifacts/${name}.log"
+          done
       - name: Upload evidence
         if: always()
         uses: actions/upload-artifact@v4
