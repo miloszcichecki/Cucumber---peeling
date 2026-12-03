@@ -114,3 +114,21 @@ Use credible passive tolerances and active-device spread. Run a corner only wher
 - No discrete block replacement is accepted yet.
 
 **Next work:** begin the first replacement gate only after checking the exact connected shared-node/Normal-channel interface in the canonical netlist. Do not start a new global measurement campaign.
+
+---
+
+## Addendum — 2026-12-03, after M-034 combined loading validation
+
+The first two removal gates are now closed by measurements, not by assumption:
+
+- **Normal channel:** M-028–M-030 establish and accept a DC + small-signal load equivalent. No further Normal-channel characterization is required at the current operating point.
+- **Physical spring reverb:** M-031–M-033 establish and accept the no-wet V3/V4A load equivalent. M-034 validates both Normal and reverb equivalents together in the full-connected circuit. M-027 and repeat standalone reverb-port sweeps are **NOT REQUIRED** for the current no-wet target.
+- **Combined integration:** M-034 passes at 1 µV maximum DC-node difference, 0.0002204 dB maximum magnitude difference and 0.0000132° maximum phase difference over the monitored connected boundaries.
+
+### Remaining minimum measurements
+
+1. **Tremolo controls:** the existing 8 s dynamic result is only one nominal Speed/Intensity point and uses a behavioural lamp/LDR model. A five-point set (Speed minimum/mid/maximum; Intensity minimum/maximum, with Normal input zero and wet reverb disabled) is the smallest useful range check before designing the discrete V5 oscillator/driver. The lamp/LDR transfer remains model-qualified, not factory-validated.
+2. **First retained signal block — V2A:** reuse the completed 12-boundary AC matrix, terminal impedance evidence and R0.8 electrode ledger. At the actual V2A replacement gate, perform one input-amplitude sweep sufficient to identify gain compression, headroom and the onset of positive grid voltage. Do not repeat small-signal AC or DC electrode measurements. Stop treating the present Koren proxy as valid once positive G1 conduction begins; grid-current/clipping/recovery remain OPEN until a qualified model or physical reference measurement is available.
+3. **Later stages:** defer their nonlinear sweeps until each stage is selected for replacement. G2 validation, power-stage clipping/power/THD, OT/speaker and NFB stability remain required only when the output chain is reached.
+
+This addendum supersedes the earlier "next work" line in the original audit. It does not change the frozen canonical factory-reference circuits or promote the full-connected AC-linearization label to PASS.
