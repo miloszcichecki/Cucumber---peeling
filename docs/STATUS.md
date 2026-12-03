@@ -1326,3 +1326,11 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - **M-017 OPEN pending CI result and artifact review.** Canonical R0.7 netlist/models remain unchanged.
 
 - M-017 [47067642839 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47067642839), artifact [15700550262](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47067642839/artifacts/15700550262): clamping HT node D with 1 F did not change the loaded residual (0.94131% / 0.53874°). D-only shared-rail coupling is not the cause. M-018 will replace the dry/reverb network with a known 1 MΩ resistive load to test the port/load reconstruction method independently.
+
+
+## 2026-12-03 — M-018 known 1 MΩ resistive load validation
+
+- Protocol: [AB763_R0.7_VIBRATO_B03_RESISTIVE_LOAD_M-018_R0.1.md](../reports/AB763_R0.7_VIBRATO_B03_RESISTIVE_LOAD_M-018_R0.1.md).
+- M-017 D-only AC clamp did not change the original loaded residual; do not infer node D is the cause.
+- M-018 replaces the downstream dry/reverb network with a known 1 MΩ resistor in both direct-H and independent-ZL fixtures, while retaining the B03 Z extraction. This validates the ABCD/load reconstruction independently of reverb network cross-coupling.
+- **M-018 OPEN pending CI result and artifact review.**
