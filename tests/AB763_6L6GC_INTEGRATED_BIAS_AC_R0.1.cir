@@ -1,4 +1,5 @@
 * AB763 6L6GC model at measured R0.6 integrated operating points — R0.1
+* CI diagnostic deck. Workflow job id: output-stage-ac.
 * DIAGNOSTIC ONLY. Bias values are 2.8–3.0 s averages from the canonical R0.6
 * full NORMAL/VIBRATO runs. This fixture checks the device model at those
 * measured bias conditions; it does not replace the complete loaded amplifier.
