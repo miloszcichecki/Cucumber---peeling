@@ -126,3 +126,35 @@ Include Q_HV capacitances, physical base-reference impedance and bypass componen
 ## 9. Explicit status
 
 This review closes only the preliminary arithmetic and datasheet-gap review. It does **not** close the model, DC, startup, SOA, thermal, AC, or physical validation gates. Do not integrate the cells into the connected Normal/Vibrato circuit yet.
+
+
+## 10. Cascode current relation — mandatory correction
+
+The upper transistor's base current is not zero. For Q_HV in common-base operation:
+
+- Factory plate-node current is approximately Q_HV collector current, I_C.
+- The current entering Q_HV emitter and therefore the lower 2N5088 collector is I_E = I_C + I_B = I_C × (1 + 1/β).
+- Thus the lower 2N5088 current-setting cell cannot simply retain its isolated 15 V bias unchanged and still guarantee the original factory plate current. Its current must be re-trimmed in the full cascode fixture to compensate for the upper-device base current.
+- The base reference must source the upper-device base current without moving enough to disturb VBE, Q_MID or the 2N5088 VCE. This current must be included in the power/reference budget.
+
+Illustrative sensitivity at the accepted target currents (not 2SC4304 datasheet beta guarantees):
+
+| Assumed β_HV | I_B at V1A 1.384643 mA | I_E into 2N5088 | I_B at V1B 1.324642 mA | I_E into 2N5088 |
+|---:|---:|---:|---:|---:|
+| 5 | 276.9 µA | 1.6616 mA | 264.9 µA | 1.5896 mA |
+| 10 | 138.5 µA | 1.5231 mA | 132.5 µA | 1.4571 mA |
+| 20 | 69.2 µA | 1.4539 mA | 66.2 µA | 1.3909 mA |
+| 50 | 27.7 µA | 1.4123 mA | 26.5 µA | 1.3511 mA |
+| 100 | 13.8 µA | 1.3985 mA | 13.2 µA | 1.3379 mA |
+
+This exposes a meaningful sensitivity: if beta at 1.3 mA were as low as 5–10, the lower 2N5088 would conduct roughly 10–20% more current than the target plate current. The existing base-bias network and cathode-node voltage would move unless retuned. Do not ignore this or use the isolated-cell bias values as the final cascode settings.
+
+### Required extra measurements in the cascode fixture
+
+- Measure I_C(Q_HV), I_B(Q_HV), I_E(Q_HV), and I_C(Q_LOAD) separately.
+- Verify Kirchhoff current consistency and tune the lower 2N5088 bias so the **external plate-to-cathode current** matches M-030, not merely the lower transistor current.
+- Record how the lower-cell emitter/cathode operating points and incremental impedance change after retuning.
+- Sweep the 15 V reference source impedance and measure reference-node movement with both cascodes connected.
+- Confirm that the base-bias network remains stable during startup, brownout and power-down.
+
+The nominal Q_HV emitter voltage estimate remains only a starting value. Its actual VBE and base current must come from the bounded model and ultimately physical characterization.
