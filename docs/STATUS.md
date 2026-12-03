@@ -1,3 +1,20 @@
+## 2026-12-03 — GE 6L6GC G2 page-6 residual screen R0.2 (latest G2 continuation)
+
+**Latest G2 report:** [GE_ETT1515A_PAGE6_G2_RESIDUAL_SCREEN_R0.2.md](../reports/GE_ETT1515A_PAGE6_G2_RESIDUAL_SCREEN_R0.2.md)  
+**Input grid:** [GE page-6 48-point digitization R0.1](../sources/AB763_6L6GC_GE_ETT1515A_PAGE6_G2_DIGITIZATION_R0.1.csv)  
+**Validator:** [validate_6l6gc_ge_page6_digitization.py](../scripts/validate_6l6gc_ge_page6_digitization.py)  
+**Latest G2 report commit:** `f4d775a96fcd9782b9f292cacbd12d053afac7e7)  
+**Validator CI:** [47061596962 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47061596962)
+
+- GE ET-T1515A page 6 lower **AVERAGE SCREEN CHARACTERISTICS** graph is identified and the 48-point provisional manual grid is preserved; page-specific page-4 (Ec2=250 V) and page-7 (Ec2=400 V) plots were inspected as potential independent source checks, but have not yet been digitized numerically.
+- Validator now checks all 48 unique points, finite/positive uncertainty values and both monotonic directions, then propagates the stated ±5 V Va placement uncertainty through each curve's local first-order slope.
+- Residual screen (canonical model minus graph): mean −2.308 mA; RMS 3.731 mA; first-order effective screening scale 0.750–0.843 mA; screening-weighted RMS 3.561 mA. Largest |r|/u_eff = 16.04 at Va=100 V, Ec2=400 V.
+- These weighted figures are descriptive only: the source bounds are not documented as Gaussian 1σ errors. This is not a formal statistical confidence test or physical-model acceptance.
+- **6L6GC G2 physical equation validation remains OPEN.** Canonical `models/6l6gc.inc`, `KG2`, and canonical R0.7/R0.8 decks/data remain unchanged; no fit or experimental promotion was made.
+- **Next:** re-digitize page 6 from a high-resolution raster with raw pixel coordinates; independently digitize page 4 at Ec2=250 V and page 7 at Ec2=400 V using separate calibrations; quantify source-internal consistency before creating any separate experimental coupled-current branch.
+
+---
+
 # AB763 R0.7 current simulation status — 2026-12-03
 
 **Canonical repository/branch:** `miloszcichecki/Cucumber---peeling` / `main`  
