@@ -40,9 +40,9 @@ def zex1():
 def forward():
     s=common(BASE)
     s=once(s,"* ------------------------- Input jacks: VIBRATO ------------------------------",
-           "V_B03_FWD_SRC FWD_SRC 0 DC 0 AC 1\nC_B03_FWD_AC FWD_SRC GV2 1F\n\n* ------------------------- Input jacks: VIBRATO ------------------------------",
+           "V_B03_FWD_SRC FWD_SRC 0 DC 0 AC 1\nC_B03_FWD_AC FWD_SRC GV2 1\n\n* ------------------------- Input jacks: VIBRATO ------------------------------",
            "insert forward AC source with DC isolation")
-    return controls(s,output("B03_H_FORWARD",[("HFWD","v(PV2)/v(GV2)"),("I1FWD","-i(V_B03_FWD_SRC)"),("Z11FWD","v(GV2)/(-i(V_B03_FWD_SRC))"),("Z21FWD","v(PV2)/(-i(V_B03_FWD_SRC))")]),"direct forward transfer and Z-column check")
+    return controls(s,output("B03_H_FORWARD",[("HFWD","v(PV2)/v(GV2)"),("I1WD","-i(V_B03_FWD_SRC)"),("Z11WD","v(GV2)/(-i(V_B03_FWD_SRC))"),("Z21WD","v(PV2)/(-i(V_B03_FWD_SRC))")]),"direct forward transfer and Z-column check")
 decks={"AB763_R0.7_B03_Z_EX1_M020_R0.1.cir":zex1(),"AB763_R0.7_B03_H_FORWARD_M020_R0.1.cir":forward()}
 for n,c in decks.items(): (OUT/n).write_text(c)
 print(f"Generated {len(decks)} B03 forward-port validation decks.")
