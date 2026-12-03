@@ -917,3 +917,20 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - An equal-resistance 125k/125k treble split increases output by about 7.4 dB at 1 kHz and 7.7 dB at 10 kHz in both channels.
 - The factory part is a 250 kΩ-A treble pot; the exact audio-taper position mapping remains OPEN. Do not select a canonical setting from the linear split alone.
 - No canonical circuit changes were made. The equal-split deck is a sensitivity control only.
+
+
+---
+
+## 2026-12-03 — full-connected tone-stack and OT boundary AC matrix R0.1
+
+**Evidence:** [AB763_FULL_CONNECTED_TONE_STACK_OT_BOUNDARY_AC_R0.1.md](AB763_FULL_CONNECTED_TONE_STACK_OT_BOUNDARY_AC_R0.1.md)  
+**Workflow:** [ngspice-tone-ot-boundary-ac.yml](../.github/workflows/ngspice-tone-ot-boundary-ac.yml)  
+**Run:** [47031519415 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47031519415)  
+**Artifact:** [15683417845](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47031519415/artifacts/15683417845)
+
+- Eight complete-connected NORMAL/VIBRATO AC derivatives converged and completed 121 points from 10 Hz to 100 kHz in ngspice 45.2.
+- Direct `TREBLE_WIPER / FIRST_STAGE_PLATE` measurements show that the equal 125k/125k split raises the loaded tone-stack transfer by about +7.405 dB at 1 kHz and +7.735 dB at 10 kHz in both channels. The downstream `OUT_HOT / TREBLE_WIPER` transfer is effectively unchanged.
+- At the same 4 Ω diagnostic load, the 1760W R0.7 proxy differs from the 1750W R0.6 baseline by about −0.507 dB at 1 kHz and −0.516 dB at 10 kHz; the 1760W R0.8 ratio-consistent proxy is within +0.006 dB / +0.003 dB at those frequencies.
+- These are sensitivity results for replacement proxies. The original Fender 125A29A winding data and exact 250 kΩ-A mechanical taper mapping remain OPEN.
+- No canonical R0.6 circuit was modified. The 4 Ω load is a diagnostic control, not the factory cabinet.
+- **Next:** run Bass/Middle/Treble electrical-position and speaker-proxy parameter corners. Preserve canonical R0.6 and do not infer mechanical knob angle from a linear resistor split.

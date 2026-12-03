@@ -104,3 +104,14 @@ Resume from this checkpoint without restarting the completed full R0.6 run, Midd
 - Equal-resistance 125k/125k sensitivity control completed in run [47030189345 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47030189345). It raises 1 kHz output by ~7.4 dB and 10 kHz by ~7.7 dB in both channels.
 - The factory part is 250 kΩ-A; the exact audio-taper position mapping remains OPEN. No canonical setting was changed.
 - Evidence: [AB763_FULL_CONNECTED_TREBLE_SPLIT_SENSITIVITY_R0.1.md](../sources/AB763_FULL_CONNECTED_TREBLE_SPLIT_SENSITIVITY_R0.1.md).
+
+
+## Full-connected tone-stack and OT boundary AC matrix — 2026-12-03
+
+- Eight full-connected NORMAL/VIBRATO diagnostic derivatives completed in [run 47031519415 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47031519415), ngspice 45.2, 121 points per deck (10 Hz–100 kHz). Raw evidence: [artifact 15683417845](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47031519415/artifacts/15683417845).
+- With the same 4 Ω diagnostic load, changing Treble from 200k/50k to 125k/125k changes the measured loaded tone-stack transfer by +7.405 dB at 1 kHz and +7.735 dB at 10 kHz in both channels. The downstream `OUT_HOT/TREBLE_WIPER` transfer remains effectively unchanged. The output change is therefore isolated to the Treble network.
+- The 1760W R0.7 (11.46 mH secondary L) proxy is about −0.507 dB at 1 kHz and −0.516 dB at 10 kHz versus the R0.6 1750W proxy. The 1760W R0.8 (9.11 mH) proxy is within +0.006 dB / +0.003 dB at those frequencies. Both differ more at 100 Hz.
+- The exact 250 kΩ-A mechanical taper/rotation mapping remains OPEN. Hammond values remain replacement proxies, not original Fender 125A29A measurements.
+- No canonical R0.6 deck or component value was changed. The 4 Ω load remains a diagnostic control, not the factory speaker cabinet.
+- **Exact next task:** run Bass/Middle/Treble electrical-position corners and speaker-proxy parameter corners using full-connected diagnostic derivatives. Do not label electrical fractions as mechanical knob positions without a verified A-taper curve; preserve canonical R0.6.
+- Detailed evidence: [AB763_FULL_CONNECTED_TONE_STACK_OT_BOUNDARY_AC_R0.1.md](AB763_FULL_CONNECTED_TONE_STACK_OT_BOUNDARY_AC_R0.1.md).
