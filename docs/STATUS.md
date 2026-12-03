@@ -1,3 +1,16 @@
+## 2026-12-03 — Physical-only discrete implementation checkpoint R0.1
+
+**Restore checkpoint:** [AB763_DISCRETE_IMPLEMENTATION_CHECKPOINT_2026-12-03_R0.1.md](AB763_DISCRETE_IMPLEMENTATION_CHECKPOINT_2026-12-03_R0.1.md)  
+**Binding design rules:** [AB763_PHYSICAL_IMPLEMENTATION_CONSTRAINTS_R0.1.md](AB763_PHYSICAL_IMPLEMENTATION_CONSTRAINTS_R0.1.md)
+
+- User requirements now binding: exact original passive Fender tone stack; real Bass/Treble/Mid/Volume potentiometers; physical NORMAL and HIGH inputs; only real PCB components in the discrete circuit; no ideal/dummy devices or substitute loads.
+- V2A C1 direct replacement rejected for excessive THD/headroom failure. V2A C2 is a promising local low-gain pre-TMB candidate; full-connected physical-load validation remains open.
+- V2B standalone C1 test fixture invalidated: it used a 100 nF / 220 kΩ PI load, omitted shared KA, and did not retain the full dry/reverb load. Correct V2B boundary is PV2 → factory 20 nF C_VIB_DRY → connected Vibrato dry/reverb network.
+- M-030/M-033/M-034 reference-equivalent results remain accepted for tube-reference analysis only. Their ideal current/controlled sources are not allowed in the production PCB path; implement the omitted Normal/reverb loading with physical transistor/resistor/capacitor networks.
+- Immediate next work: physical Normal V1A/V1B load equivalent, physical reverb load equivalent, then corrected V2B candidate integrated at the real PV2/KA/dry-path boundary. Reuse existing tube-reference measurements.
+
+---
+
 ## 2026-12-03 — GE G2 raster digitization tooling R0.1
 
 **Protocol:** [GE_G2_DIGITIZATION_PROTOCOL_R0.1.md](GE_G2_DIGITIZATION_PROTOCOL_R0.1.md)  
