@@ -1,3 +1,19 @@
+## 2026-12-03 — V2B C2 gain-redistribution iteration created; C1 evidence reviewed
+
+**Design note:** [AB763_V2B_DISCRETE_CASCADE_C2_R0.1.md](AB763_V2B_DISCRETE_CASCADE_C2_R0.1.md)  
+**SPICE deck:** [AB763_V2B_CASCADE_C2_2N5088.cir](../tests/AB763_V2B_CASCADE_C2_2N5088.cir)  
+**Workflow:** [ngspice-v2b-cascade-c2.yml](../.github/workflows/ngspice-v2b-cascade-c2.yml)
+
+- C1 ngspice workflow [47161024065 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47161024065), artifact [15753476349](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47161024065/artifacts/15753476349). Official Central 2N5088/2N5087 models downloaded and all three simulation decks plus analysis completed.
+- C1 measured loaded gain 493.558 V/V at 1 kHz vs target 271.9 V/V; transient PV2 fundamentals 1.91887 Vpk / 4.78342 Vpk vs targets 1.05772 Vpk / 2.63916 Vpk. H2–H10 THD was 0.04377% / 0.11977%.
+- C1 Zin at 1 kHz was 824.662 kΩ / −33.654° vs target 824.629 kΩ / −32.94°; input boundary is provisionally close.
+- C1 Zout extraction reported 0 Ω at all sample frequencies. This is an invalid measurement fixture/result, not a circuit property; no Zout acceptance is claimed.
+- C2 preserves the topology and reduces V2B2 collector resistance 18 kΩ → 10 kΩ as a first-order gain correction. Its Zout fixture now uses explicit 1 mA current injection and its analyzer rejects zero/near-zero values.
+- No original tube-reference measurements were repeated. C2 is still local screening only; full V2A C2/TMB and complete M-034-connected boundary remain the next integration gate.
+- No C1 or C2 design PASS is claimed.
+
+---
+
 ## 2026-12-03 — V2B physical cascade C1 created; factory interaction data reused
 
 **Design note:** [AB763_V2B_DISCRETE_CASCADE_C1_R0.1.md](AB763_V2B_DISCRETE_CASCADE_C1_R0.1.md)  
