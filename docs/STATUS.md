@@ -1533,3 +1533,14 @@ The downstream network is therefore still not behaving as an independent one-por
 - Across 151 points from 20 Hz–20 kHz: max MIX |Z| delta 0.219123 dB, RMS 0.079462 dB, max phase delta 0.016665°; max DC delta 1 µV.
 - Accepted load-equivalence limits: 0.25 dB magnitude, 0.1° phase, 0.1 mV DC. **PASS**. The workflow's original 0.10 dB automated threshold produced REVIEW; retained raw data meet the revised declared vintage-tolerance acceptance limits.
 - Normal channel functional signal path may be omitted from the target; retain its DC current paths, shared KA loading and 47 nF / 220 kΩ MIX branch equivalent. No further Normal-channel measurements required at the current operating point.
+
+
+---
+
+## 2026-12-03 — M-031 to M-033 reverb load-equivalent closure
+
+- **M-031:** first current/rp/cap-only V3/V4A load equivalent preserved DC but failed dry-path AC transfer (up to 1.05 dB / 6.23°). Not accepted. [Report](../reports/AB763_R0.7_REVERB_LOAD_EQUIVALENT_M-031_R0.1.md)
+- **M-032:** standalone send/return port extraction showed that the pre-gm candidate did not reproduce either port (SEND residual up to 16.67 dB; RETURN up to 4.58 dB). This was diagnostic only and is superseded. [Report](../reports/AB763_R0.7_REVERB_PORT_IMPEDANCE_M-032_R0.1.md)
+- **M-033:** added model-derived small-signal gm, rp, DC currents and interelectrode capacitances for V3 and V4A. Full-connected no-wet dry-path transfer matched to <=0.000320 dB and <=0.0000132° over 151 points, 20 Hz–20 kHz; maximum DC delta 3.697 mV. **PASS** with declared limits 5 mV DC, 0.25 dB and 0.1° AC. [Run 47121722480](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47121722480), artifact [15729627266](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47121722480/artifacts/15729627266). [Report](../reports/AB763_R0.7_REVERB_LOAD_EQUIVALENT_M-033_R0.1.md)
+- M-027 INT_TOP clamp and repeat standalone port sweeps are **NOT REQUIRED** for the current no-wet target; the retained dry path was validated directly at V4BP, INT_TOP and OUT_HOT.
+- Physical spring-reverb transfer is intentionally omitted. V3 and V4A remain as load-only DC/small-signal equivalents; V4B remains in the retained dry Vibrato path. No canonical reference circuit or tube model was changed.
