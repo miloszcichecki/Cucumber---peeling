@@ -905,3 +905,15 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - R0.6 treble split is 200k upper / 50k lower, i.e. 20% wiper-voltage fraction for a linear divider (not a mechanical A-taper knob percentage); Bass and Middle use 125k and 5k lower-leg equivalents. Equal-split treble sensitivity is documented separately. C-FD control values are 250 kΩ Bass, 10 kΩ Middle, 250 kΩ Treble.
 - **Interpretation:** speaker inductance explains a substantial part of the high-frequency rise; the remaining rise with 4 Ω is associated with tone-stack voicing and amplifier/OT closed-loop transfer. No canonical component change is justified.
 - Next: compare the remaining 4 Ω response with the factory tone-stack transfer and OT model boundaries, then validate realistic control-position and speaker-load corners.
+
+
+## 2026-12-03 — treble-pot split sensitivity R0.1
+
+**Evidence:** [AB763_FULL_CONNECTED_TREBLE_SPLIT_SENSITIVITY_R0.1.md](../sources/AB763_FULL_CONNECTED_TREBLE_SPLIT_SENSITIVITY_R0.1.md)  
+**Run:** [47030189345 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47030189345)  
+**Artifact:** [15683311615](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47030189345/artifacts/15683311615)
+
+- The previous description of the current treble setting as “80%” was incorrect. The R0.6 200k upper / 50k lower split gives a 20% wiper-voltage fraction from the signal-side for a linear divider; it is not a mechanical A-taper knob percentage.
+- An equal-resistance 125k/125k treble split increases output by about 7.4 dB at 1 kHz and 7.7 dB at 10 kHz in both channels.
+- The factory part is a 250 kΩ-A treble pot; the exact audio-taper position mapping remains OPEN. Do not select a canonical setting from the linear split alone.
+- No canonical circuit changes were made. The equal-split deck is a sensitivity control only.
