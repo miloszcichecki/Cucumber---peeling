@@ -1,0 +1,84 @@
+# AB763 Normal V1A/V1B high-voltage cascode design gate — R0.1
+
+**Date:** 2026-12-03  
+**Branch:** `main`  
+**Status:** architecture candidate defined; no device selection or circuit PASS yet.
+
+## 1. Design objective
+
+Retain the already characterized low-voltage 2N5088 current-setting cell while preventing its collector from seeing the original 270–277 V plate nodes. A high-voltage NPN device is placed above the 2N5088 in a common-base/cascode arrangement.
+
+This is a hybrid-reference load fixture for matching the original tube-stage loading. It is not a claim that the final low-voltage all-discrete product contains a 409 V supply.
+
+## 2. Reference operating points to reproduce
+
+Accepted M-034 baseline run 47122762275:
+- V(D) = 409.013943 V.
+- V(PN1) = 270.549640 V; V(KN1) = 2.076965 V; target current = 1.384643 mA.
+- V(PN2) = 276.549742 V; V(KA) = 2.172413 V; target current = 1.324642 mA.
+- Original plate feed resistors are 100 kΩ from D to PN1 and D to PN2.
+
+## 3. Candidate cascode topology
+
+For each load cell:
+- Q_HV collector connects to the actual high-voltage plate node PN1 or PN2.
+- Q_HV emitter connects to Q_MID.
+- Q_HV base is held at a low-voltage, AC-bypassed reference (initial study range 13–15 V, not yet selected).
+- Existing Q_LOAD = Central 2N5088 collector connects to Q_MID; its base-bias and emitter-resistor network remains the characterized low-voltage current-setting cell.
+- Existing Q_LOAD emitter connects through the original 1 kΩ emitter resistor to KN1 or KA.
+- The original KN1 1.5 kΩ / 25 µF and shared KA 820 Ω / 25 µF networks remain unchanged.
+- The original 100 kΩ plate resistor from D to PN1/PN2 remains present. The 100 kH / 15 V fixture feed is removed from the connected high-voltage test.
+
+Q_HV must operate common-base so its emitter/Q_MID voltage remains approximately fixed while the plate node swings. Its base bias must have sufficient DC stiffness and AC bypassing. Add explicit base-emitter discharge/bias paths and startup analysis; do not rely on a floating base.
+
+## 4. First-order stress estimate (not a device approval)
+
+If Q_MID is approximately 14 V:
+- VCE_HV at V1A nominal ≈ 270.55 − 14 = 256.55 V.
+- VCE_HV at V1B nominal ≈ 276.55 − 14 = 262.55 V.
+- Q_HV nominal dissipation ≈ 256.55 V × 1.384643 mA = 0.355 W (V1A).
+- Q_HV nominal dissipation ≈ 262.55 V × 1.324642 mA = 0.348 W (V1B).
+
+At rail D = 409.01 V, startup and transient excursions can increase the device stress substantially. The first-order values are only a nominal operating estimate. The final design must calculate worst-case VCE, IC, PD and junction temperature from the full connected DC/transient simulation and use the datasheet SOA, not just headline voltage and power ratings.
+
+## 5. High-voltage device research candidate — not selected
+
+Diodes Incorporated DSSHV8560E:
+- Official datasheet states 600 V VCEO/V CES, 0.5 A continuous IC, SOT223.
+- Thermal ratings depend on PCB copper: 2 W at 25 mm × 25 mm 2 oz copper; 0.88 W on the minimum recommended pad layout.
+- Datasheet gives Cobo about 6.5 pF and Cibo about 420 pF under its stated test conditions.
+- The public manufacturer product page exposes the datasheet but no public SPICE model download. Additional technical documents are available by request.
+- No adequate linear-mode DC SOA evidence/model has yet been confirmed for the proposed 250–400 V, approximately 1.3 mA operating region.
+
+Therefore DSSHV8560E is a **research candidate only**. Do not put it in a BOM or label the cascode safe based only on 600 V VCEO and nominal dissipation.
+
+## 6. Mandatory validation gates
+
+A. Model gate
+- Obtain a manufacturer model, or create a transparent datasheet-bounded model with clearly documented limitations.
+- Match the datasheet's available DC gain, leakage, capacitance and temperature characteristics at the relevant low current.
+- Do not claim SOA from a generic Gummel-Poon model.
+
+B. DC and startup gate
+- Run both V1A and V1B at nominal and supply/corner conditions.
+- Verify Q_LOAD VCE stays below a conservative limit (initial design target <=15 V at all corners; absolute limit remains 30 V).
+- Verify Q_HV VCE peak has generous margin below 600 V.
+- Verify Q_HV base current and base-bias reference stiffness; check startup, power-down and rail sequencing.
+
+C. Thermal and SOA gate
+- Calculate Q_HV dissipation at worst-case rail/current.
+- Use the actual PCB copper geometry and ambient-temperature derating.
+- Check manufacturer DC SOA/thermal limits at the actual VCE/IC operating point. If no suitable SOA evidence exists, reject the device or redesign to a topology with documented linear operation.
+
+D. AC/load-matching gate
+- Preserve the original 100 kΩ plate feed, V1A/V1B physical current-setting network, original cathode networks, tone stack/pots and 47 nF / 220 kΩ MIX branch.
+- Compare connected MIX magnitude/phase and relevant node voltages against M-030/M-034 across 20 Hz–20 kHz.
+- Include Q_HV capacitances and bias bypass network; do not idealize them away.
+- Only a successful connected test can close the Normal load integration gate.
+
+## 7. Explicit non-claims
+
+- The isolated 15 V C1 tests remain valid characterization data, not a production-ready high-voltage load.
+- DSSHV8560E is not approved or selected.
+- No connected V1A/V1B physical load integration has passed yet.
+- Do not repeat M-030/M-034 original tube-reference campaigns.
