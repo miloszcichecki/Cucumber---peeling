@@ -417,7 +417,8 @@ meas tran BRAW_AVG AVG v(BRAW) from=2.8 to=3.0
 meas tran BRAW_MIN MIN v(BRAW) from=2.8 to=3.0
 meas tran BRAW_MAX MAX v(BRAW) from=2.8 to=3.0
 meas tran NBIAS_AVG AVG v(NBIAS) from=2.8 to=3.0
-meas tran HEATER_RMS RMS v(HEATER_BUS) from=2.8 to=3.0
+let VHEATER = v(H1)-v(H2)
+meas tran HEATER_RMS RMS VHEATER from=2.8 to=3.0
 wrdata artifacts/AB763_INPUT_IDLE_VIBRATO_R0.2.dat time v(JN1) v(JN2) v(JV1) v(JV2) v(GN1) v(GV1) v(OUT_HOT) v(BRAW) v(NBIAS)
 quit
 .endc
