@@ -902,6 +902,6 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - The two-speaker proxy impedance magnitude is 3.948 Ω at 1 kHz and 28.407 Ω at 10 kHz; this rise adds approximately 5.249 dB to the 1–10 kHz output-gain rise.
 - With the frequency-dependent speaker proxy, the 1–10 kHz rise is 11.696 dB NORMAL / 15.070 dB VIBRATO. With a constant 4 Ω load, it is 6.447 dB / 9.821 dB.
 - Broad response peaks occur around 5.8–7.9 kHz, followed by roll-off toward 100 kHz; this is not a narrow spike.
-- R0.6 tone controls are currently set to Treble ≈80%, Bass ≈50%, Middle ≈50%. These are modeled settings, not fixed factory response. C-FD control values are 250 kΩ Bass, 10 kΩ Middle, 250 kΩ Treble.
+- R0.6 treble split is 200k upper / 50k lower, i.e. 20% wiper-voltage fraction for a linear divider (not a mechanical A-taper knob percentage); Bass and Middle use 125k and 5k lower-leg equivalents. Equal-split treble sensitivity is documented separately. C-FD control values are 250 kΩ Bass, 10 kΩ Middle, 250 kΩ Treble.
 - **Interpretation:** speaker inductance explains a substantial part of the high-frequency rise; the remaining rise with 4 Ω is associated with tone-stack voicing and amplifier/OT closed-loop transfer. No canonical component change is justified.
 - Next: compare the remaining 4 Ω response with the factory tone-stack transfer and OT model boundaries, then validate realistic control-position and speaker-load corners.
