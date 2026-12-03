@@ -96,3 +96,44 @@ This creates a physical tracking bias of approximately one PNP base-emitter drop
 The generator was checked after correcting its manufacturer-model name parser. The workflow installs ngspice, downloads the same Central 2N5088/2N5087 models, records their SHA-256 hashes, generates the deck, runs OP/AC/transient analyses and uploads logs. The first review found that the initial generator had the PNP collector/emitter pins reversed in SPICE's C-B-E instance order. This was corrected in a follow-up commit before treating any simulation as valid. The corrected push should trigger CI; candidate C remains **SIMULATION PENDING**, not PASS, until the corrected deck's log is inspected.
 
 Next gate: inspect the CI ngspice log from the corrected generator, first checking model parsing and DC operation. If Q_PCAS_TRACK, Q_NCAS, Q_NLOAD or Q_PLOAD is saturated/cut off, do not interpret ZKA as a valid result. Only a valid DC point permits evaluation of ZKA and transient settling.
+
+
+## Candidate C — corrected-pinout first simulation evidence (run #3)
+
+Workflow run: [47186624899](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47186624899)
+Generator commit: `91538562df29469b64abc6b347597ea9634fd156`
+Artifact: `ab763-v1r-c5-tracking-cascode-evidence` (ID `15765542573`)
+Ngspice: 45.2; model temperature: 27 °C.
+
+The workflow completed successfully and produced OP, AC and transient outputs. This confirms deck generation and execution only. The DC operating point fails the cascode forward-active gate:
+
+| Quantity | Result |
+|---|---:|
+| V(KA) | 2.172600 V (forced fixture bias) |
+| V(PN1) | 8.275555 V |
+| V(NLOAD_C) | 8.236636 V |
+| V(NCAS_B) | 8.872065 V |
+| Q_NLOAD current magnitude | 1.337997 mA |
+| Q_NCAS current magnitude | 1.295382 mA |
+| Q_PLOAD source current magnitude | 1.290209 mA |
+| Q_NCAS VCE = V(PN1)-V(NLOAD_C) | 38.920 mV |
+| Q_NCAS VCB = V(PN1)-V(NCAS_B) | -596.510 mV |
+| Q_NLOAD VCE | 5.233137 V |
+| Q_NLOAD VCB | 4.605997 V |
+| Q_PLOAD VEC = V(PLOAD_E)-V(PN1) | 3.495138 V |
+| Q_PCAS_TRACK VEB | 0.635429 V |
+| Q_PCAS_TRACK VEC | 19.747043 V |
+| ZKA magnitude @100 Hz | 30.674 kΩ |
+| ZKA magnitude @1 kHz | 30.664 kΩ |
+| ZKA magnitude @10 kHz | 29.739 kΩ |
+| ZKA phase @1 kHz | -0.02433° |
+
+The lower NPN and PNP source current mismatch is approximately 3.57% relative to Q_NLOAD current. More importantly, Q_NCAS has only 38.9 mV collector-emitter headroom and its collector is 596.5 mV below its base: it is saturated. Therefore the AC impedance values are diagnostic only and MUST NOT be compared as a valid candidate result against the 58.194 kΩ acceptance reference.
+
+The tracking PNP itself is forward biased in the intended direction, but that does not rescue the upper NPN's collector compliance. The immediate next experiment is a new, bounded sweep of the lower NPN emitter resistor around the existing 620 Ω starting value, keeping all other topology, KA fixture, model files and measurement definitions fixed. This is a new candidate-C sweep, not a repetition of the old fixed-divider C5 sweep. No value is promoted until the DC gate passes.
+
+Model SHA-256:
+- 2N5088.LIB: `b1c2a377017142e78dc7d2c3318c888617c82341055f91227471782ec4e6a7c0`
+- 2N5087.LIB: `d8bc7b1771d656a0971c894515b070459a28289930c44edd7c17603d579fab09`
+
+Disposition: **CANDIDATE C — DC FAIL (upper NPN saturation); AC impedance not qualified; emitter-resistor sweep required.**
