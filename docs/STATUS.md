@@ -1,3 +1,14 @@
+## 2026-12-03 — C4 V1K paired PNP bias sweep: no all-temperature resistor pair
+
+**Report:** [AB763_V2B_C4_V1K_PNP_BIAS_SWEEP_RESULTS_R0.1.md](../reports/AB763_V2B_C4_V1K_PNP_BIAS_SWEEP_RESULTS_R0.1.md)
+
+- V1K CI [47171048979 — FAILURE at strict electrical gate](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47171048979), artifact [15758412604](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47171048979/artifacts/15758412604). All 75 ngspice cases completed and were parsed.
+- Only 2/75 individual temperature cases passed; no PNP resistor pair passed 0/27/50 C. Best near-match: PNP base-feed 45 kOhm / emitter 2.8 kOhm passed at 0 C (Ic +0.252%, PNP VEC 1.747 V, NPN VCE 6.683 V, ZKA 58.279 kOhm) but failed at 27/50 C as PNP VEC fell to 0.354–0.369 V and ZKA to 4.213–6.263 kOhm.
+- A different pair passed only at 50 C while NPN VCE failed at 0/27 C. Fixed-resistor-only PNP bias is therefore rejected.
+- **Next:** V1L will test temperature tracking in the PNP base-divider upper feed using one/two diode-connected 2N5088 junctions and coordinated PNP resistor tuning. Preserve the all-temperature current, current-balance, NPN VCE, PNP VEC and ZKA gates. No production BOM values or connected V2B PASS.
+
+---
+
 ## 2026-12-03 — C4 V1J diode-compensated temperature sweep rejected; PNP headroom is the blocker
 
 **Report:** [AB763_V2B_C4_V1J_TEMPERATURE_COMPENSATION_RESULTS_R0.1.md](../reports/AB763_V2B_C4_V1J_TEMPERATURE_COMPENSATION_RESULTS_R0.1.md)
