@@ -51,27 +51,29 @@ jobs:
           root=Path("artifacts/v2a-large-signal")
           manifest=json.loads((root/"manifest.json").read_text())
           results={}
-          def fundamental(x,dt):
-              y=x-np.mean(x)
-              n=len(y); X=np.fft.rfft(y)
-              k=round(1000*n*dt)
-              amps={h:float(2*abs(X[h*k])/n) for h in range(1,11)}
+          def fundamental(t,x):
+              # Least-squares harmonic fit uses actual adaptive ngspice timestamps.
+              # This avoids assuming a uniform sample interval for transient output.
+              cols=[np.ones(len(t))]
+              for h in range(1,11):
+                  cols.extend([np.sin(2*np.pi*1000*h*t),np.cos(2*np.pi*1000*h*t)])
+              coef=np.linalg.lstsq(np.column_stack(cols),x,rcond=None)[0]
+              amps={h:float(math.hypot(coef[2*h-1],coef[2*h])) for h in range(1,11)}
               thd=math.sqrt(sum(amps[h]**2 for h in range(2,11)))/max(amps[1],1e-30)
               return amps[1],thd,amps
           for case in manifest:
               name=case["name"]; p=root/"data"/(name+".dat")
               a=np.loadtxt(p,skiprows=1)
-              if a.ndim!=2 or a.shape[1]<8 or len(a)<19000: raise SystemExit(f"{name}: incomplete data shape {a.shape}")
+              if a.ndim!=2 or a.shape[1]<7 or len(a)<19000: raise SystemExit(f"{name}: incomplete data shape {a.shape}")
               t=a[:,0]
               if not np.all(np.diff(t)>0): raise SystemExit(f"{name}: nonmonotonic time")
               mask=(t>=0.05)&(t<=0.1)
               w=a[mask]
               if len(w)!=10000: raise SystemExit(f"{name}: expected 10000 analysis samples, got {len(w)}")
-              dt=float(np.median(np.diff(w[:,0])))
               vgk=w[:,1]-w[:,2]
-              pv1=w[:,3]; gv2=w[:,4]; d=w[:,7]
-              ap,thdp,hp=fundamental(pv1,dt)
-              ag,thdg,hg=fundamental(gv2,dt)
+              pv1=w[:,3]; gv2=w[:,4]; d=w[:,6]
+              ap,thdp,hp=fundamental(w[:,0],pv1)
+              ag,thdg,hg=fundamental(w[:,0],gv2)
               ain=case["input_peak_V"]
               gain_pv1=20*math.log10(max(ap,1e-30)/ain)
               gain_gv2=20*math.log10(max(ag,1e-30)/ain)
