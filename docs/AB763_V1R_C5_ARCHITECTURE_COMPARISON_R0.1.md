@@ -143,6 +143,18 @@ Fixed candidate carried to the next gate:
 
 **Disposition:** nominal 0/27/50 °C PASS only. Proceed to independent ±1% resistor corners and then model/device spread. No production BOM, PCB, or complete V2B acceptance.
 
+## 3F. Candidate-B independent ±1% resistor corners — FAIL
+
+The selected 341 kΩ / 2.490 kΩ / 8.20 kΩ nominal point was subjected to 8 independent ±1% resistor variations across 0/27/50 °C: NPN base-feed top and lower-return resistors, NPN emitter resistor, PNP output and reference emitter resistors, PNP mirror set resistor, PN1 pull-up and physical AC shunt. All 768 ngspice decks completed and were parsed.
+
+- Workflow [47191954020 — strict electrical gate FAILURE](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47191954020), artifact [15768477608](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47191954020/artifacts/15768477608).
+- Only **53/768** independent corners passed every unchanged gate (21/256 at 0 °C, 15/256 at 27 °C, 17/256 at 50 °C).
+- Source/sink current balance stayed within 0.267–0.923% in every case, but the PNP mirror output/reference current mismatch exceeded 1% in 444 cases and NPN current error exceeded ±1% in 440 cases.
+- ZKA(1 kHz) failed its ±1% gate in 619 cases. PNP VEC fell below 1 V in 328 cases; PNP VBC fell below 0.2 V in 332 cases. NPN VCB was below 0.2 V in 256 cases and NPN VCE below 0.5 V in 238 cases.
+- The PNP mirror set resistor is the strongest single sensitivity: only 4/384 cases passed with its −1% corner versus 49/384 with its +1% corner. This is a bias/load-line sensitivity, not merely a current-balance issue.
+
+**Disposition:** candidate B is a valid nominal 0/27/50 °C demonstrator but **not a robust fixed-resistor implementation**. Do not select its values for production or build a BOM/PCB from this result. The next comparison replaces the passive NPN divider sink with a physical diode-connected NPN current-mirror sink while preserving the PNP source mirror and all common measurement boundaries. This is a new isolated candidate D, not a modification to canonical C3/C4.
+
 ## 4. Mandatory simultaneous DC compliance budget
 
 For every operating point, report signed terminal voltages and currents, not only node voltages.
