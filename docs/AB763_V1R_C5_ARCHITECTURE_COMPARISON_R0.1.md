@@ -24,6 +24,34 @@ Every candidate must use the same reference conditions:
 
 The existing 2N5087/2N5088 models and fixture are diagnostic comparison inputs, not evidence that any candidate is production robust.
 
+## 2A. Central model audit — completed
+
+Workflow [47189085075 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47189085075); evidence artifact [15766996489](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47189085075/artifacts/15766996489).
+
+The CI downloaded both official Central Semiconductor libraries, verified byte-identical SHA-256 hashes against the C5 crossover run, and parsed exactly one BJT model declaration from each file. These are the actual model values selected by the existing C5 generator:
+
+| Parameter | 2N5088 NPN | 2N5087 PNP |
+|---|---:|---:|
+| IS | 38.116 fA | 2.45 fA |
+| VAF | 100 V | 139 V |
+| BF | 599.06 | 1.135 k |
+| NE | 1.9979 | 2.00 |
+| ISE | 38.128 fA | 380 fA |
+| IKF | 0.76234 A | 21.2 mA |
+| BR | 10.364 | 4.00 |
+| RC | 0.23381 Ω | 42.6 Ω |
+| RB | 9.7439 Ω | 426 Ω |
+| CJC | 5.3208 pF | 11.8 pF |
+| CJE | 11.658 pF | 9.65 pF |
+| TF | 457.31 ps | 0.80 ns |
+| TR | 10 ns | 182.6 ns |
+
+- 2N5088 SHA-256: `b1c2a377017142e78dc7d2c3318c888617c82341055f91227471782ec4e6a7c0`.
+- 2N5087 SHA-256: `d8bc7b1771d656a0971c894515b070459a28289930c44edd7c17603d579fab09`.
+- Both hashes match the model files used by the completed C5 crossover run exactly.
+- The PNP model's `RC=42.6 Ω` and `RB=426 Ω` are significant and must be retained in every architecture comparison. Do not replace these libraries with generic/third-party 2N5087/2N5088 models.
+- This audit validates model provenance and parsing only; it does not validate any circuit topology.
+
 ## 3. Candidate architectures (all isolated)
 
 ### A — PNP high-side source with independent base drive
