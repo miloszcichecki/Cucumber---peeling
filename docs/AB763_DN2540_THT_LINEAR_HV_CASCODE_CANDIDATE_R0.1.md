@@ -47,3 +47,19 @@ A pair of 400 V devices does not automatically share 400–409 V safely. Equaliz
 DN2540 is promoted to the **preferred research path** over 2SC4304 for linear-HV cascode evaluation, not yet to an approved BOM part. The next work is to inspect/digitize the manufacturer's DN2540 transfer and DC-SOA curves, design a two-device local gate-bias/equalization network, and build a bounded SPICE model. Keep 2SC4304 as an alternate until the DN2540 test gate passes.
 
 No simulation, SOA, thermal, startup, AC, or physical validation has passed. Do not integrate into the connected Normal/Vibrato circuit yet.
+
+
+## 1.1 Additional datasheet caveats
+
+- The datasheet explicitly warns that its typical performance curves are a statistical summary of a limited sample and are not tested or guaranteed. The DC SOA graph is strong screening evidence, not a guaranteed production limit. Retain margin and seek manufacturer clarification if the final design approaches its boundary.
+- The TO-220 metal tab is the drain connection, so it will be at a high potential. Do not mount it to an exposed grounded chassis/heatsink. If a heatsink is needed, use a rated insulating kit and preserve creepage/clearance. The main PCB must provide suitable high-voltage spacing.
+- Transfer curves are typical, not guaranteed. The published VGS(OFF) range is tested at 10 µA, not at the required 1.3–1.4 mA. The actual gate voltage and its temperature/device spread must be swept and then trimmed or otherwise controlled.
+- The 125°C off-state leakage specification is 1 mA at 0.8× maximum VDS with VGS = −10 V. This is an off-state test, not the expected on-state leakage at the intended gate bias, but it means startup/fault behavior and hot leakage must be explicitly tested.
+- No part-specific DN2540 SPICE model was identified on the public product page in this screen. Microchip's support guidance says models are generally listed on the product page and recommends a support case if the required model is not listed. Treat any generic MOSFET model as provisional until matched to the published curves and physical data.
+- The product's 400 V breakdown test is specified at VGS = −5 V and ID = 100 µA. A two-device stack must keep each device below a conservative fraction of 400 V under every rail, startup and fault condition; 400 V is not a target operating point.
+
+## 1.2 THT mechanical and bias implications
+
+The TO-220 package is THT but not an insulated-tab TO-220F. The drain tab is electrically live. Plan for insulated mounting hardware if a heatsink is used.
+
+The depletion-mode gate bias must be local to each device. A fixed ground-referenced gate voltage is invalid for the upper device because its source floats hundreds of volts above ground. A possible study direction is a local diode/reference string and THT trim element referenced to each MOSFET source, with a defined current path; this is only a concept, not a circuit recommendation. Verify both gate-source voltages and their transient limits directly.
