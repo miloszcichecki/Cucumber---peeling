@@ -8,7 +8,7 @@ on:
       - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.5_VIBRATO.cir"
   workflow_dispatch:
 concurrency:
-  group: ab763-ngspice-full-${{ github.ref }}
+  group: ab763-ngspice-full-fast-${{ github.ref }}
   cancel-in-progress: true
 permissions:
   contents: read
