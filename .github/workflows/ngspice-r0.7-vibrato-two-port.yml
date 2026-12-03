@@ -1,0 +1,72 @@
+name: AB763 R0.7 VIBRATO two-port impedance characterization
+
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-r0.7-vibrato-two-port.yml"
+      - "scripts/generate_r0_7_vibrato_two_port.py"
+      - "tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.cir"
+      - "models/12ax7.inc"
+      - "models/12at7.inc"
+      - "models/6l6gc.inc"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  two-port:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Generate diagnostic-only fixtures
+        run: python3 scripts/generate_r0_7_vibrato_two_port.py artifacts/r0.7-two-port/decks
+      - name: Run Zin and Zout sweeps
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/r0.7-two-port/logs artifacts/r0.7-two-port/data
+          for deck in artifacts/r0.7-two-port/decks/*.cir; do
+            name="$(basename "$deck" .cir)"
+            log="artifacts/r0.7-two-port/logs/$name.log"
+            timeout 5m ngspice -b "$deck" >"$log" 2>&1
+            grep -Fq "ngspice-45.2 done" "$log"
+            if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|singular matrix|Timestep too small)' "$log"; then
+              echo "ngspice diagnostic error in $name"; tail -n 80 "$log"; exit 1
+            fi
+          done
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          root=Path("artifacts/r0.7-two-port")
+          for stem, prefix in (("AB763_R0.7_VIBRATO_ZIN_R0.1","zin"),("AB763_R0.7_VIBRATO_ZOUT_R0.1","zout")):
+              log=(root/"logs"/(stem+".log")).read_text(errors="replace").lower()
+              for f in (100,1000,10000):
+                  for suffix in ("mag","phase"):
+                      key=f"{prefix}_{suffix}_{f}hz" if f!=1000 else f"{prefix}_{suffix}_1khz"
+                      m=re.search(rf"(?m)^\\s*{key}\\s*=\\s*([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?)",log)
+                      if not m: raise SystemExit(f"Missing {key} in {stem}")
+                      print(f"{stem} {key}={float(m.group(1)):.8g}")
+              data=root/"data"/(stem.replace("_R0.1","")+".dat")
+              if not data.exists(): raise SystemExit(f"Missing {data}")
+              rows=[]
+              for line in data.read_text().splitlines()[1:]:
+                  try: rows.append([float(x) for x in line.split()])
+                  except ValueError: pass
+              if len(rows)!=361: raise SystemExit(f"{data.name}: expected 361 points, got {len(rows)}")
+              print(f"{data.name}: {len(rows)} points")
+          print("PASS: R0.7 VIBRATO input and output impedance sweeps.")
+          PY
+      - name: Upload decks, logs and raw impedance data
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-r0.7-vibrato-two-port-r0.1
+          path: artifacts/r0.7-two-port/
+          if-no-files-found: error
