@@ -1583,3 +1583,19 @@ The downstream network is therefore still not behaving as an independent one-por
 **Initial workflow:** [47126166475 — FAILURE](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47126166475), artifact [15733000535](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47126166475/artifacts/15733000535).
 
 The first transient stopped because the diagnostic deck requested nonexistent `KV2`; canonical V2B shares cathode node `KA`. Corrected vector names and column indexing, and replaced uniform-step FFT assumptions with a least-squares harmonic fit on actual transient timestamps. No V2A large-signal measurement result is accepted yet. Corrected workflow run must produce all six cases before this gate can close.
+
+
+---
+
+## 2026-12-03 — M-036 V2A large-signal reference sweep PASS
+
+**Report:** [AB763_R0.7_V2A_LARGE_SIGNAL_M-036_R0.2.md](../reports/AB763_R0.7_V2A_LARGE_SIGNAL_M-036_R0.2.md)  
+**Physical-pot fixture:** [AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.3_PHYSICAL_POTS.cir](../tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.3_PHYSICAL_POTS.cir)  
+**Workflow:** [47134961732 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47134961732), artifact [15738017573](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47134961732/artifacts/15738017573)
+
+- Six 1 kHz source levels from 10 mV to 1 V peak completed in ngspice 45.2; 10,000 samples in each 50–100 ms analysis window.
+- At 1 V input, V2A plate fundamental is 22.5768 Vpk, gain is 27.0732 dB, gain compression versus 10 mV is −0.0748 dB, and THD (2nd–10th) is 2.1774%. No clipping or positive G1 voltage is reached in the tested range; Vgk remains −2.5798 to −1.5796 V at 1 V input.
+- M-036 measurement gate **PASS within the existing 12AX7-as-7025 proxy and negative-grid model envelope**. No further nominal V2A large-signal points are required before designing its discrete replacement.
+- Replaced frozen tone-stack resistor pairs in the new R0.3 diagnostic fixture with explicit three-terminal potentiometer models (track, taper, wiper contact and nominal shaft position). Historical R0.2 fixture remains unchanged. Exact vendor order codes, production tolerance and mechanical footprint remain BOM-selection items.
+- This is a tube-reference simulation, not a physical amplifier measurement or a discrete-PCB validation. Positive-G1 current, clipping and recovery remain unvalidated.
+- **Next:** begin the V2A discrete replacement using only orderable physical PCB components. Preserve the actual Normal and High input networks and physical tone-control potentiometers. Reuse existing DC/AC/impedance/transfer results; perform additional tests only when a specific design decision requires them.
