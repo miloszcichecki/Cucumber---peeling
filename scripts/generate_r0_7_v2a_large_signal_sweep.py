@@ -31,7 +31,7 @@ for name,amp in (("VIN_10mV","0.01"),("VIN_50mV","0.05"),("VIN_100mV","0.1"),("V
 tran 5u 0.1 0 5u
 set wr_singlescale
 set wr_vecnames
-wrdata artifacts/v2a-large-signal/data/{name}.dat v(GV1) v(KV1) v(PV1) v(GV2) v(KV2) v(PV2) v(D)
+wrdata artifacts/v2a-large-signal/data/{name}.dat v(GV1) v(KV1) v(PV1) v(GV2) v(PV2) v(D)
 """
     t=t[:start]+block+t[end:]
     t=f"* DIAGNOSTIC ONLY — {name}; V2A loaded nonlinear sweep, tremolo off, Normal input zero, wet reverb disabled.\n"+t
