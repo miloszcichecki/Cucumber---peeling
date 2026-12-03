@@ -5,6 +5,7 @@ on:
     paths:
       - ".github/workflows/ngspice.yml"
       - "tests/AB763_NFB_RETURN_RATIO_R0.6.cir"
+      - "tests/AB763_NFB_INJECTION_IMPEDANCE_R0.7.cir"
       - "tests/AB763_NFB_RETURN_RATIO_REVERSED_R0.6.cir"
       - "tests/AB763_TR3_125A29A_OPEN_RATIO_R0.5.cir"
       - "tests/AB763_TR3_125A29A_SHORT_LEAKAGE_R0.5.cir"
@@ -36,6 +37,7 @@ jobs:
           mkdir -p artifacts/ngspice-logs
           decks=(
             "tests/AB763_NFB_RETURN_RATIO_R0.6.cir"
+            "tests/AB763_NFB_INJECTION_IMPEDANCE_R0.7.cir"
             "tests/AB763_NFB_RETURN_RATIO_REVERSED_R0.6.cir"
             "tests/AB763_TR3_125A29A_OPEN_RATIO_R0.5.cir"
             "tests/AB763_TR3_125A29A_SHORT_LEAKAGE_R0.5.cir"
