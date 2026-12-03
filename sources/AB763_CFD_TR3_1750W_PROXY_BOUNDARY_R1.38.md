@@ -1,6 +1,7 @@
 # AB763 TR3 replacement-transformer 1750W proxy — R1.38
 
 **Date:** 2026-12-03  
+**Document role:** supplementary 1750W proxy details; the canonical TR3 correction is `sources/AB763_CFD_TR3_125A29A_IMPEDANCE_AND_MODEL_CORRECTION_R1.38.md`. This file does not supersede that record.  
 **Factory drawing:** Fender AB763 C-FD identifies TR3 as 125A29A, 100 W-class push-pull output transformer with nominal 4 Ω speaker output. The factory sheet does not publish winding inductance, leakage, DCR or distributed capacitance.  
 **Use:** Hammond 1750W is a manufacturer-documented 2,000 Ω CT : 4 Ω, 100 W paper-wound replacement for the Fender 125A29A reference. Its electrical values are a replacement proxy, not original Fender winding measurements.
 
