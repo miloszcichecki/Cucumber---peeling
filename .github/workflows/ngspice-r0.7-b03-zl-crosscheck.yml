@@ -1,0 +1,74 @@
+name: AB763 R0.7 VIBRATO B03 downstream ZL independent cross-check M-025 R0.1
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-r0.7-b03-zl-crosscheck.yml"
+      - "scripts/generate_r0_7_b03_zl_crosscheck.py"
+      - "tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.cir"
+      - "models/12ax7.inc"
+      - "models/12at7.inc"
+      - "models/6l6gc.inc"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  b03-zl-crosscheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Generate two independent ZL fixtures
+        run: python3 scripts/generate_r0_7_b03_zl_crosscheck.py artifacts/r0.7-b03-zl-crosscheck
+      - name: Run both AC fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/r0.7-b03-zl-crosscheck/logs artifacts/r0.7-b03-zl-crosscheck/data
+          for deck in artifacts/r0.7-b03-zl-crosscheck/*.cir; do
+            name="$(basename "$deck" .cir)"
+            log="artifacts/r0.7-b03-zl-crosscheck/logs/$name.log"
+            ngspice -b "$deck" > "$log" 2>&1
+            grep -Fq "ngspice-45.2 done" "$log"
+            if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|singular matrix|Timestep too small)' "$log"; then cat "$log"; exit 1; fi
+          done
+      - name: Compare current-injection and reverse-voltage ZL
+        run: |
+          python3 - <<'PY'
+          import json, math, cmath
+          from pathlib import Path
+          root=Path("artifacts/r0.7-b03-zl-crosscheck")
+          def read(name):
+              p=root/"data"/name
+              if not p.exists(): raise SystemExit(f"Missing {p}")
+              rows=[]
+              for line in p.read_text().splitlines()[1:]:
+                  try: v=[float(x) for x in line.split()]
+                  except ValueError: continue
+                  if len(v)!=3 or not all(math.isfinite(x) for x in v): raise SystemExit(f"Invalid row in {name}")
+                  rows.append(v)
+              if len(rows)!=361: raise SystemExit(f"{name}: expected 361 points, got {len(rows)}")
+              if any(b[0]<=a[0] for a,b in zip(rows,rows[1:])): raise SystemExit(f"{name}: nonmonotonic frequency")
+              return rows
+          a=read("ZL_CURRENT.dat"); b=read("ZL_VOLTAGE.dat")
+          if [r[0] for r in a]!=[r[0] for r in b]: raise SystemExit("Frequency grids differ")
+          errs=[]
+          for x,y in zip(a,b):
+              z1=complex(x[1],x[2]); z2=complex(y[1],y[2])
+              errs.append((x[0],abs(z1-z2)/max(abs(z2),1e-30),math.degrees(cmath.phase(z1/z2))))
+          audio=[x for x in errs if 20<=x[0]<=20000]; m=max(audio,key=lambda x:x[1])
+          summary={"fixture":"Downstream reverb ZL at VIB_DRY, V2B retained, B/C/D rails AC-clamped; 1 nA current injection versus 1 V reverse drive through 100 uF","ngspice":"45.2","points":361,"audio_band_points":len(audio),"max_relative_error_percent":100*m[1],"rms_relative_error_percent":100*math.sqrt(sum(x[1]**2 for x in audio)/len(audio)),"max_abs_phase_error_deg":max(abs(x[2]) for x in audio),"worst_frequency_hz":m[0],"verdict":"PASS" if 100*m[1]<0.01 and max(abs(x[2]) for x in audio)<0.01 else "REVIEW"}
+          (root/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+          print(json.dumps(summary,indent=2))
+          PY
+      - name: Upload decks, logs, datasets and summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-r0.7-vibrato-b03-zl-crosscheck-m025-r0.1
+          path: artifacts/r0.7-b03-zl-crosscheck/
+          if-no-files-found: error
