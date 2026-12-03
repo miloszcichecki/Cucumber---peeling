@@ -1,11 +1,11 @@
-name: AB763 complete R0.6 integrated Twin reference validation
+name: AB763 complete R0.7 integrated Twin reference validation
 
 on:
   push:
     paths:
       - ".github/workflows/ngspice-full-final.yml"
-      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_NORMAL.cir"
-      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_VIBRATO.cir"
+      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.7_NORMAL.cir"
+      - "circuits/AB763_FACTORY_REFERENCE_FULL_R0.7_VIBRATO.cir"
   workflow_dispatch:
 
 concurrency:
@@ -33,14 +33,14 @@ jobs:
           set -uo pipefail
           mkdir -p artifacts/full-final
           decks=(
-            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_NORMAL.cir"
-            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.6_VIBRATO.cir"
+            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.7_NORMAL.cir"
+            "circuits/AB763_FACTORY_REFERENCE_FULL_R0.7_VIBRATO.cir"
           )
           failures=0
           for deck in "${decks[@]}"; do
             name=$(basename "$deck" .cir)
             log="artifacts/full-final/$name.log"
-            data="artifacts/AB763_FULL_REFERENCE_R0.6_${name##*_}.dat"
+            data="artifacts/AB763_FULL_REFERENCE_R0.7_${name##*_}.dat"
             echo "=== Running $deck ==="
             set +e
             timeout 25m ngspice -b "$deck" >"$log" 2>&1
@@ -77,5 +77,5 @@ jobs:
           name: ab763-r0.6-complete-integrated-reference
           path: |
             artifacts/full-final/
-            artifacts/AB763_FULL_REFERENCE_R0.6_*.dat
+            artifacts/AB763_FULL_REFERENCE_R0.7_*.dat
           if-no-files-found: warn
