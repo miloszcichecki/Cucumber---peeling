@@ -37,7 +37,7 @@ The next design must provide a physically safe high-voltage interface. Evaluate 
 - The physical 47 nF / 220 kΩ Normal MIX branch, original tone stack/pot network, KN1 1.5 kΩ / 25 µF, and shared KA 820 Ω / 25 µF remain intact.
 - The shared KA current is ultimately supplied by the actual V2B stage, not by a fixture source in the production circuit.
 
-Diodes Incorporated DSSHV8560E is a **research candidate only** for a high-voltage cascode device: the official datasheet specifies 600 V VCEO, 0.5 A collector current, SOT223 and power dissipation up to 2 W under stated board conditions. This does not yet establish suitability: linear-mode SOA, thermal conditions in the intended PCB, model availability/quality and actual cascode bias must all be checked before selection. No part is accepted by this note.
+Diodes Incorporated DSSHV8560E is a **research candidate only** for a high-voltage cascode device: the official datasheet specifies 600 V VCEO, 0.5 A collector current, SOT223 and power dissipation up to 2 W under stated board conditions. The official datasheet does include a DC safe-operating-area curve. A first visual read suggests the nominal 1.32–1.38 mA operating points near 257–263 V lie inside that curve, but the margin must be digitized/checked against worst-case voltage/current and temperature derating. Thermal conditions on the intended PCB, model availability/quality and actual cascode bias must also be checked before selection. No part is accepted by this note.
 
 ## Required next tests
 
