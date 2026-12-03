@@ -41,7 +41,7 @@ def replace_once(text,old,new,label):
 
 manifest=[]
 for channel,meta in CHANNELS.items():
-    text=(ROOT/f"tests/AB763_FULL_R0.7_{channel}_AC_DIAG_R0.1.cir").read_text()
+    text=(ROOT/f"tests/AB763_FULL_R0.7_{channel}_AC_DIAG_R0.2.cir").read_text()
     stem=f"AB763_FULL_R0.7_{channel}_INSITU_STAGE_LOCALIZATION_0P5MV_R0.1"
     for src,amp in ((meta["active"],"0.0005"),(meta["inactive"],"0")):
         lines=text.splitlines()
@@ -51,6 +51,7 @@ for channel,meta in CHANNELS.items():
         lines[ix[0]]=lines[ix[0]].replace("SIN(0 0.01 1000)",f"SIN(0 {amp} 1000)")
         text="\n".join(lines)+"\n"
     text=replace_once(text,"V_VIBRATO_PEDAL VIB_PEDAL 0 DC 1","V_VIBRATO_PEDAL VIB_PEDAL 0 DC 0",stem+" oscillator")
+    text=replace_once(text,"R_VIBRATO_ENABLE_CLOSED TFOOT 0 0.1","R_VIBRATO_ENABLE_OPEN TFOOT 0 1G",stem+" fixed oscillator open")
     text=replace_once(text,"B_LDR INT_WIPER 0 I=V(INT_WIPER)/V(LDR_STATE)","R_LDR_FIXED INT_WIPER 0 3.41737061Meg",stem+" frozen LDR")
     lines=text.splitlines()
     ac_wr=[i for i,line in enumerate(lines) if line.startswith("wrdata ") and "vdb(OUT_HOT)" in line and "vp(OUT_HOT)" in line]

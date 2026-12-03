@@ -35,7 +35,7 @@ def set_sine(text,source,amplitude,stem):
     return "\n".join(lines)+"\n"
 
 def generate(channel,amp_label,amp):
-    source=ROOT/f"tests/AB763_FULL_R0.7_{channel}_AC_DIAG_R0.1.cir"
+    source=ROOT/f"tests/AB763_FULL_R0.7_{channel}_AC_DIAG_R0.2.cir"
     text=source.read_text()
     stem=f"AB763_FULL_R0.7_{channel}_INSITU_AC_LINEARIZATION_{amp_label}_R0.1"
     active="V_NORM_IN" if channel=="NORMAL" else "V_VIB_IN"
@@ -43,6 +43,7 @@ def generate(channel,amp_label,amp):
     text=set_sine(text,active,amp,stem)
     text=set_sine(text,inactive,"0",stem)
     text=replace_once(text,"V_VIBRATO_PEDAL VIB_PEDAL 0 DC 1","V_VIBRATO_PEDAL VIB_PEDAL 0 DC 0",stem+" oscillator disable")
+    text=replace_once(text,"R_VIBRATO_ENABLE_CLOSED TFOOT 0 0.1","R_VIBRATO_ENABLE_OPEN TFOOT 0 1G",stem+" fixed oscillator open")
     text=replace_once(text,"B_LDR INT_WIPER 0 I=V(INT_WIPER)/V(LDR_STATE)","R_LDR_FIXED INT_WIPER 0 3.41737061Meg",stem+" frozen LDR")
     lines=text.splitlines()
     wr=[i for i,line in enumerate(lines) if line.startswith("wrdata ") and "vdb(OUT_HOT)" in line and "vp(OUT_HOT)" in line]
