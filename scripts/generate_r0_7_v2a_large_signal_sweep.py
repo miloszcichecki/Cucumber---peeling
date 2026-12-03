@@ -12,6 +12,8 @@ DATA=OUT/"data"
 DECKS.mkdir(parents=True,exist_ok=True)
 DATA.mkdir(parents=True,exist_ok=True)
 BASE=(ROOT/"tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.3_PHYSICAL_POTS.cir").read_text()
+if ".subckt POT3" not in BASE or "X_VIB_TREBLE_POT" not in BASE:
+    raise SystemExit("Physical potentiometer fixture missing explicit POT3 model/instances")
 
 def once(t,o,n,label):
     c=t.count(o)
