@@ -71,8 +71,27 @@ def make_zout():
            "* Original full-path export omitted in the ZOUT port fixture.","ZOUT export")
     return s
 
+def make_h():
+    s=base
+    s=once(s,"ac dec 30 10 100k","ac dec 60 1 1meg","loaded H sweep")
+    lines=[
+        "let H_TONE_V = v(GV2)/v(PV1)",
+        "let H_TONE_V_REAL = real(H_TONE_V)",
+        "let H_TONE_V_IMAG = imag(H_TONE_V)",
+        "let H_TONE_V_MAG = mag(H_TONE_V)",
+        "let H_TONE_V_PHASE = vp(H_TONE_V)",
+        "set wr_singlescale","set wr_vecnames",
+        "wrdata artifacts/r0.7-tone-v-two-port/data/AB763_R0.7_TONE_V_H.dat H_TONE_V_REAL H_TONE_V_IMAG H_TONE_V_MAG H_TONE_V_PHASE"
+    ]
+    anchor="meas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100"
+    s=once(s,anchor,"\\n".join(lines)+"\\n"+anchor,"loaded H measurements")
+    s=once(s,"wrdata artifacts/full-static-ac-r0.7-switchfix/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.dat vdb(OUT_HOT) vp(OUT_HOT)",
+           "* Original full-path export omitted; loaded tone-stack H exported separately.","loaded H export")
+    return s
+
 for name,fn in (("AB763_R0.7_TONE_V_ZIN_R0.1.cir",make_zin),
-                ("AB763_R0.7_TONE_V_ZOUT_R0.1.cir",make_zout)):
+                ("AB763_R0.7_TONE_V_ZOUT_R0.1.cir",make_zout),
+                ("AB763_R0.7_TONE_V_H_R0.1.cir",make_h)):
     p=OUT/name
     p.write_text("* Paired diagnostic derivative; canonical R0.7 source is unchanged.\n"+fn())
     print(p)
