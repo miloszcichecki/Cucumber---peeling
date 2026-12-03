@@ -25,22 +25,25 @@
 
 R0.4 is the first successful complete-path integrated transient reference. The R0.4 checkpoint records both channels, reverb send/return, self-running optical tremolo, heater, HT, bias, PI, 4×6L6GC output stage, TR3 and frequency-dependent two-driver load. The verified run and operating-point values are recorded in R0.4 above; these remain model results, not hardware measurements.
 
-## NFB return-ratio findings — corrected method
+## NFB return-ratio findings — corrected and impedance-checked
 
-The earlier R0.4/R0.5 first-pass return-ratio values in previous checkpoint revisions are withdrawn. The old expression `-V(OUT_HOT)/V_TEST` is not the Middlebrook return ratio.
+The earlier R0.4/R0.5 first-pass return-ratio values are withdrawn. The old expression `-V(OUT_HOT)/V_TEST` is not the Middlebrook return ratio.
 
-The canonical R0.6 tests now use:
-`T = V_Y/V_X = -V(NFB_SRC)/V(OUT_HOT)`, with `V_Z=V_X+V_Y=V(OUT_HOT)-V(NFB_SRC)`. The factory C-FD TR3 dot polarity is encoded in R0.6; the reversed-secondary deck is retained as a positive-feedback control.
+The canonical R0.6 tests use `T_v=V_Y/V_X=-V(NFB_SRC)/V(OUT_HOT)`, with the exact correction `T=(T_v-r)/(1+r)`, `r=Z_2/Z_1`. The R0.7 impedance test measures `Z_2` and `Z_1` independently at the series-injection plane. Full details are in `sources/AB763_CFD_NFB_MIDDLEBROOK_VALIDATION_R1.39.md`.
 
-**Preliminary run 109** (ngspice 45.2; artifact id `15670128081`) used the then-current per-half coupling coefficient 0.9998231. It produced:
-- factory-dot R0.6 minimum phase margin ≈39.32° (unity crossing ≈176.83 Hz); gain margin ≈29.45 dB (phase-180 crossing ≈42.33 kHz);
-- reversed-secondary control: gain margin ≈−39.67 dB at ≈11.66 Hz and ≈−29.25 dB at ≈4.61 MHz, consistent with the wrong feedback sign;
-- 1750W transformer open-circuit ratio ≈22.3635:1 and primary inductance ≈2.499875 H;
-- short-circuit leakage measured only ≈1.185 mH, below the Hammond 1750W published 1.31 mH target.
+**Quick run 117** (ngspice 45.2; artifact `15670179337`) with calibrated 1750W per-half coupling `Kps=0.9997981` produced:
+- factory-dot corrected minimum phase margin ≈**39.1°**;
+- corrected gain margin ≈**+31.0 dB**;
+- reversed-secondary control: gain margin ≈**−39.65 dB** at ≈11.67 Hz and ≈**−28.88 dB** at ≈4.38 MHz, confirming the wrong feedback sign.
 
-The last result exposed a per-half/effective-coupling confusion. The 1750W three-winding matrix requires **per-half** `Kps=0.9997981` with `Kpp=-0.9999`; the effective full-primary-to-secondary coupling is ≈0.9998231. All R0.5/R0.6 1750W decks have now been corrected to the per-half value. The 1760W R0.7/R0.8 decks use per-half `Kps=0.99983549` and `0.99983617`, respectively. The corrected quick-test rerun is pending.
+**Quick run 121** (artifact `15672040400`) measured the injection impedances. At the factory unity/phase crossings, `|Z2/Z1|` is approximately 0.0033–0.0223; the complex Middlebrook correction is applied. The simple voltage-injection approximation is not extended to 10 MHz where the ratio rises to ≈0.115.
 
-Do not use the preliminary run-109 margins as final. NFB stability remains **OPEN** until the corrected leakage-calibrated R0.6/R0.7/R0.8 artifacts are inspected and the voltage-injection impedance condition is checked over the reported frequency range.
+The 1750W proxy open/short tests confirm:
+- primary open-circuit inductance ≈2.499875 H;
+- turns ratio ≈22.3641:1, consistent with nominal 2k:4 ohm;
+- short-circuit primary leakage ≈1.309956 mH, matching the published 1.31 mH target.
+
+**Baseline proxy NFB gate: PASS** for the factory-dot orientation, calibrated 1750W proxy and C12N-derived load. Exact 125A29A winding/capacitance, speaker alternatives and production/load corners remain open; this is not the final overall Twin Reverb PASS.
 
 ## TR3 replacement proxy test
 
