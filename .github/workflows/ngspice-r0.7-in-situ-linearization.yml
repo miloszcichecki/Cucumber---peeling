@@ -1,0 +1,98 @@
+name: AB763 R0.7 full-connected in-situ AC linearization diagnostic
+
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-r0.7-in-situ-linearization.yml"
+      - "scripts/generate_r0_7_insitu_ac_linearization.py"
+      - "tests/AB763_FULL_R0.7_NORMAL_AC_DIAG_R0.1.cir"
+      - "tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.1.cir"
+      - "models/12ax7.inc"
+      - "models/12at7.inc"
+      - "models/6l6gc.inc"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  in-situ-ac-linearization:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out canonical repository
+        uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Generate frozen-state comparison decks
+        run: |
+          set -euo pipefail
+          python3 scripts/generate_r0_7_insitu_ac_linearization.py artifacts/tube-ac-linearization/decks
+      - name: Run AC and small-signal transient comparisons
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/tube-ac-linearization/logs
+          failures=0
+          for deck in artifacts/tube-ac-linearization/decks/*.cir; do
+            name="$(basename "$deck" .cir)"
+            log="artifacts/tube-ac-linearization/logs/${name}.log"
+            echo "=== Running $deck ==="
+            ngspice -b "$deck" >"$log" 2>&1 || failures=$((failures+1))
+            cat "$log"
+            if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|singular matrix|Timestep too small)' "$log"; then
+              echo "FAIL: ngspice execution error in $deck"
+              failures=$((failures+1))
+            elif ! grep -Fq "ngspice-45.2 done" "$log"; then
+              echo "FAIL: ngspice did not finish $deck"
+              failures=$((failures+1))
+            fi
+          done
+          if [ "$failures" -gt 0 ]; then
+            echo "FAIL: $failures diagnostic decks did not complete"
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json, math, re
+          from pathlib import Path
+          root=Path("artifacts/tube-ac-linearization")
+          manifest=json.loads((root/"manifest.json").read_text())
+          if len(manifest)!=6:
+              raise SystemExit(f"FAIL: expected 6 diagnostic decks, got {len(manifest)}")
+          for item in manifest:
+              p=root/"logs"/(item["name"]+".log")
+              s=p.read_text(errors="replace").lower()
+              values={}
+              for key in ("out_1khz","out_max","out_min","in_max","in_min"):
+                  m=re.search(rf"(?m)^\\s*{key}\\s*=\\s*([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?)",s)
+                  if not m:
+                      raise SystemExit(f"FAIL: {p.name} missing {key}")
+                  values[key]=float(m.group(1))
+              in_pp=values["in_max"]-values["in_min"]
+              out_pp=values["out_max"]-values["out_min"]
+              if in_pp<=0 or out_pp<=0:
+                  raise SystemExit(f"FAIL: non-positive peak-to-peak measurement in {p.name}")
+              g_ac=10**(values["out_1khz"]/20)
+              g_tr=out_pp/in_pp
+              err=100*(g_tr/g_ac-1)
+              data=root/"data"/(item["name"]+"-transient.dat")
+              if not data.exists():
+                  raise SystemExit(f"FAIL: missing transient data {data.name}")
+              rows=sum(1 for line in data.read_text().splitlines()[1:] if line.strip())
+              if rows<1000:
+                  raise SystemExit(f"FAIL: too few transient samples in {data.name}: {rows}")
+              print(f"{item['channel']} {item['amplitude_peak_v']*1000:.3g} mV peak: "
+                    f"AC gain={g_ac:.6g}, transient gain={g_tr:.6g}, "
+                    f"relative difference={err:+.4f}%, transient rows={rows}")
+          print("DIAGNOSTIC COMPLETE: review AC/transient differences; no tube-linearization PASS is asserted.")
+          PY
+      - name: Upload decks, logs and waveform evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-r0.7-in-situ-ac-linearization-diagnostic
+          path: artifacts/tube-ac-linearization/
+          if-no-files-found: error
