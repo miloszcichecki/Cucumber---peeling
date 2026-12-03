@@ -139,3 +139,12 @@ Consequences:
 - A per-device trim may help set nominal current, but it does not by itself prove temperature drift, startup behavior, aging or production spread.
 
 This is now a blocking evidence gap for any DN2540 production decision. The candidate remains preferred for further research only, not selected.
+
+
+## 9. SOA interpretation refinement after inspecting the datasheet PDF page image
+
+The official Figure 2-3 is a maximum-rated SOA plot. Its current axis extends to 1 mA, so the 1.3–1.4 mA project current is within the plotted axis range. At the proposed approximately 180–220 V per-device region, the plotted TO-220 DC boundary appears above the target current. This is encouraging screening evidence and is more useful than a graph whose current axis stops at 5 mA.
+
+However, do not claim a precise SOA margin from visual graph reading. The datasheet's own warning directly above the curves says the typical graphs are statistical summaries from limited samples and are not tested or guaranteed. Thus the SOA curve is not a guaranteed production limit. Manufacturer clarification and/or qualified physical characterization remain mandatory.
+
+The transfer-characteristic plot is a different issue: its current scale is 0–0.40 A and does not resolve 1.3–1.4 mA. The 10 µA VGS(OFF) test also cannot be substituted for low-milliamp transfer data.
