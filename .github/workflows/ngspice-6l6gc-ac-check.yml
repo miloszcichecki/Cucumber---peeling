@@ -4,7 +4,7 @@ on:
   push:
     paths:
       - ".github/workflows/ngspice-6l6gc-ac-check.yml"
-      - "tests/AB763_6L6GC_INTEGRATED_BIAS_AC_R0.1.cir"
+      - "tests/AB763_6L6GC_INTEGRATED_BIAS_AC_R0.2.cir"
       - "models/6l6gc.inc"
   workflow_dispatch:
 
@@ -23,12 +23,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ngspice
           ngspice --version
-      - name: Run 6L6GC measured-bias DC and AC diagnostic
+      - name: Run 6L6GC measured-bias DC finite-difference and AC diagnostic
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p artifacts/6l6gc-ac
-          log="artifacts/6l6gc-ac/AB763_6L6GC_INTEGRATED_BIAS_AC_R0.1.log"
+          log="artifacts/6l6gc-ac/AB763_6L6GC_INTEGRATED_BIAS_AC_R0.2.log"
           ngspice -b tests/AB763_6L6GC_INTEGRATED_BIAS_AC_R0.1.cir >"$log" 2>&1
           cat "$log"
           if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|singular matrix)' "$log"; then
@@ -39,22 +39,26 @@ jobs:
           import re, sys
           from pathlib import Path
           s = Path(sys.argv[1]).read_text(errors="replace").lower()
-          for name in ("gm_nh_1k", "gm_nc_1k", "gm_vh_1k", "gm_vc_1k"):
-              m = re.search(rf"(?m)^\s*{name}\s*=\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)", s)
+          def val(name):
+              m = re.search(rf"(?m)^\\s*{name}\\s*=\\s*([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?)", s)
               if not m:
-                  raise SystemExit(f"FAIL: missing AC result {name}")
-              value = float(m.group(1))
-              if not (value > 0 and value < 0.02):
-                  raise SystemExit(f"FAIL: implausible {name}={value}")
-              print(f"{name}: {value:.9g} S")
+                  raise SystemExit(f"FAIL: missing numeric result {name}")
+              return float(m.group(1))
+          for tag in ("nh", "nc", "vh", "vc"):
+              gm_dc = val(f"gmdc_{tag}")
+              gm_ac = val(f"gm_{tag}_1k")
+              err = abs(gm_ac - gm_dc) / gm_dc
+              print(f"{tag.upper()}: gm_DC={gm_dc:.9g} S, gm_AC@1k={gm_ac:.9g} S, mismatch={err:.4%}")
+              if not (gm_dc > 0 and gm_ac > 0 and err < 0.001):
+                  raise SystemExit(f"FAIL: AC/DC gm mismatch for {tag}: {err:.4%}")
           if "end 6l6gc measured-bias diagnostic" not in s or "ngspice-45.2 done" not in s:
               raise SystemExit("FAIL: missing completion markers")
-          print("PASS: all four measured-bias 6L6GC AC gm points solved.")
+          print("PASS: AC gm matches central DC finite-difference gm within 0.1% at all four measured bias points.")
           PY
       - name: Upload raw ngspice evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ab763-6l6gc-integrated-bias-ac-r0.1
+          name: ab763-6l6gc-integrated-bias-ac-r0.2
           path: artifacts/6l6gc-ac/
           if-no-files-found: error
