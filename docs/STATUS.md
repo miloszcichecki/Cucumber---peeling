@@ -1,3 +1,22 @@
+# AB763 R0.7 current simulation status — 2026-12-03
+
+**Current restore checkpoint:** [AB763_RESTORE_CHECKPOINT_2026-12-03_R0.7_FACTORY_REFERENCE.md](AB763_RESTORE_CHECKPOINT_2026-12-03_R0.7_FACTORY_REFERENCE.md)  
+**Factory-reference validation:** [AB763_R0.7_FACTORY_REFERENCE_VALIDATION_R0.1.md](AB763_R0.7_FACTORY_REFERENCE_VALIDATION_R0.1.md)  
+**Circuit/test state commit:** `edef2d78466a85520637cc69033af9b4ef494b5a` (documentation-only commit follows)
+
+## Latest R0.7 work
+
+- Canonical NORMAL and VIBRATO circuits completed the full 3.000 s transient run in ngspice 45.2: [run 47032494171](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47032494171).
+- Corrected R0.2 static AC fixtures use fixed Ron/Roff equivalents for mechanical switch states; full-speaker and 4 Ω control sweeps completed: [run 47034242747](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47034242747), [run 47034242746](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47034242746).
+- Full-connected 1 kHz AC/transient comparison across 0.5/1/5 mV peak agrees within 0.161% at the output: [run 47034337554](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47034337554).
+- Stage localization confirms the same agreement through the preamp, PI, output tubes and OT: [run 47034337556](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47034337556).
+
+**Acceptance boundary:** full-connected tube-model AC linearization remains **OPEN**. The 1 kHz result is strong diagnostic evidence, not a PASS. Do not repeat the already completed FFT/RMS assessment or isolated tube-model derivative tests.
+
+**Next task:** extend the same fixed-switch/frozen-LDR AC/transient comparison to 100 Hz and 10 kHz, then review phase and NFB with the corrected R0.7 tone-stack topology.
+
+---
+
 # R1.33 continuation checkpoint — 2026-12-02
 
 **Factory-grounded functional jack terminal ledger:** [AB763_CFD_FUNCTIONAL_JACK_TERMINAL_LEDGER_R1.33.md](../sources/AB763_CFD_FUNCTIONAL_JACK_TERMINAL_LEDGER_R1.33.md)  

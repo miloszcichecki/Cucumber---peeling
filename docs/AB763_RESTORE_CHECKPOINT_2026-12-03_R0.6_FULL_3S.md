@@ -1,3 +1,5 @@
+> **HISTORICAL CHECKPOINT — SUPERSEDED FOR CURRENT WORK (2026-12-03).** Resume from [R0.7 factory-reference checkpoint](AB763_RESTORE_CHECKPOINT_2026-12-03_R0.7_FACTORY_REFERENCE.md), not from this R0.6 state. R0.6 tone-stack AC response and speaker-corner numerical results are superseded by the factory-connected R0.7 tone stack and R0.2 switch-state-corrected AC fixtures. Retain this file only as historical evidence for the earlier NFB-polarity and 3-second transient work.
+
 # AB763 restore checkpoint — 2026-12-03, R0.6 full 3-second pass
 
 ## Repository and restore

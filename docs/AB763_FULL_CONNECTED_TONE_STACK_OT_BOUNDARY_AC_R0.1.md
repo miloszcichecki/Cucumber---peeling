@@ -1,3 +1,5 @@
+> **SUPERSEDED FOR CURRENT FACTORY-REFERENCE RESPONSE (2026-12-03).** This R0.6 matrix used the earlier simplified-to-ground tone-stack representation. Its numerical output/tone-stack results are not accepted as R0.7 factory-reference response. Use [R0.7 validation](AB763_R0.7_FACTORY_REFERENCE_VALIDATION_R0.1.md) and the R0.2 fixed-switch AC fixtures instead. Keep this report as historical diagnostic evidence only.
+
 # AB763 full-connected tone-stack and OT boundary AC matrix — R0.1
 
 **Date:** 2026-12-03  

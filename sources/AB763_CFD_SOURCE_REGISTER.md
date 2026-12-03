@@ -91,3 +91,19 @@ When sources disagree, preserve the conflict in the source register and resolve 
 - Status: generic basing cross-checked; per-socket circuit assignment remains OPEN.
 
 - Independent Twin AB763 input-network and stage transcription cross-check (secondary, not governing): https://bench.swellamps.com/preamp-reverb-twin-1963/ — used to cross-check the two 68 kΩ input paths, Input 1 1 MΩ jack-side leak, and the 34 kΩ / 136 kΩ jack-loading behaviour. Factory C-FD remains authoritative for exact wiring and lug mapping.
+
+
+### S-012 — CTS 450G potentiometer taper reference
+
+- Datasheet: https://www.ctscorp.com/Files/DataSheets/Potentiometers/Potentiometer-450G-datasheet.pdf
+- Relevant specification: audio taper (A); nominal 10% electrical resistance at 50% shaft rotation; resistance tolerance ±20% (see the specific ordering table).
+- Use: representative taper curve for the R0.7 250 kΩ-A tone/volume controls. It supports the electrical split used for the nominal 50%-shaft setting; it does not prove that Fender fitted this exact CTS series, manufacturer or production lot.
+- Status: secondary manufacturer reference; factory C-FD value/taper marking remains governing.
+
+### S-013 — Jensen C12N loudspeaker specification
+
+- Product page: https://www.jensentone.com/vintage-alnico/c12n
+- Relevant nominal parameters used for the proxy: Re 6.05 Ω, Le 0.9 mH, Fs 113 Hz, Qes 0.92, Qms 2.6, Qts 0.68.
+- Use: one documented 8 Ω C12N-derived driver proxy; two identical drivers are connected in parallel for a nominal 4 Ω cabinet load.
+- Limitations: the factory C-FD drawing does not identify a unique fitted speaker. The proxy is not a claim that every Twin shipped with C12N drivers; no Le production tolerance interval is inferred where the source does not publish one.
+- Status: manufacturer specification used as a bounded nominal proxy, not factory fitment proof.

@@ -1,3 +1,5 @@
+> **SUPERSEDED FOR CURRENT FACTORY-REFERENCE RESPONSE (2026-12-03).** These R0.6 control/speaker corners were generated against the earlier simplified tone-stack topology and the prior AC switch fixture. Do not use their numerical values as R0.7 factory-reference corners. Re-run any required corners only against the R0.7 R0.2 fixed-switch fixtures with evidence-backed parameter bounds. Historical evidence only.
+
 # AB763 full-connected control-position and speaker-proxy corners — R0.1
 
 **Date:** 2026-12-03  
