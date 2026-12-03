@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/generate_r0_7_tone_speaker_corners.py artifacts/r0.7-tone-speaker-corners/decks
-      - name: Run and validate 18 full-connected AC corner sweeps
+      - name: Run and validate 20 full-connected AC corner sweeps
         shell: bash
         run: |
           set -euo pipefail
@@ -62,8 +62,8 @@ jobs:
           from pathlib import Path
           root=Path("artifacts/r0.7-tone-speaker-corners")
           manifest=json.loads((root/"manifest.json").read_text())
-          if len(manifest)!=18:
-              raise SystemExit(f"Expected 18 decks, got {len(manifest)}")
+          if len(manifest)!=20:
+              raise SystemExit(f"Expected 20 decks, got {len(manifest)}")
           keys=("out_100hz","out_1khz","out_10khz","phase_1khz",
                 "tone_100hz","tone_1khz","tone_10khz","tone_phase_1khz",
                 "post_tone_100hz","post_tone_1khz","post_tone_10khz")
@@ -88,7 +88,7 @@ jobs:
               if len(rows)!=121:
                   raise SystemExit(f"{d.name}: expected 121 AC points, got {len(rows)}")
               print(f"  ac_points={len(rows)}")
-          print("\nPASS: all 18 R0.7 full-connected tone/speaker corner sweeps validated.")
+          print("\nPASS: all 20 R0.7 full-connected tone/speaker corner sweeps validated.")
           PY
       - name: Upload decks, logs and raw AC data
         if: always()
