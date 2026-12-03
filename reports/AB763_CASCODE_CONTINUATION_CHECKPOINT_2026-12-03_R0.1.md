@@ -155,3 +155,8 @@ Updated priority:
 The two-device stack studies remain useful for contingency analysis, but are no longer the default. Do not add a second device unless transient or operating-point evidence demonstrates the need. Preserve the 100 kΩ factory plate-feed resistor and verify the actual cascode incremental impedance so the original load behavior is not replaced by an ideal current source.
 
 The next test is a single-LND150 and single-DN2540 matched cascode-cell comparison using the exact factory operating points, existing physical 2N5088 model, and a clearly labelled provisional high-voltage device model. Then evaluate DC SOA/thermal, startup/shutdown/faults, and only afterwards 20 Hz–20 kHz impedance and gain/phase. No connected integration or physical HV testing is authorized by this correction.
+
+
+## LND150 bias distinction
+
+The 14.3 V lower-node value used in the initial thermal arithmetic belongs to the earlier BJT common-base candidate (15 V base minus an assumed 0.7 V VBE). It is not a predicted LND150 source voltage. For a depletion MOSFET common-gate cell, the source voltage follows the selected gate reference and the actual VGS at 1.32–1.38 mA. Solve this jointly with the 2N5088 cell; do not copy the BJT bias unchanged. LND150 gate leakage is specified at VDS=0 V only, so high-VDS gate leakage remains an evidence item. The absence of BJT base current is a potential advantage, but it is not a complete current/temperature validation.
