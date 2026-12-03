@@ -48,7 +48,7 @@ jobs:
           from pathlib import Path
           root=Path("artifacts/r0.7-input-v1a-two-port")
           summary={"fixture":"R0.7 VIBRATO input network B00 and V2A B01","ngspice":"45.2","sweep_hz":[1,1000000],"points_per_dataset":361,"results":{}}
-          for kind in ("B00_ZIN","B00_ZOUT","H_B00","B01_ZIN","B01_ZOUT","H_B01"):
+          for kind in ("B00_ZIN","B00_ZOUT","H_B00","B01_ZIN","B01_ZOUT","H_B01","H_B00_B01"):
               p=root/"data"/f"AB763_R0.7_{kind}.dat"
               if not p.exists(): raise SystemExit(f"Missing {p}")
               lines=[x.split() for x in p.read_text().splitlines() if x.strip()]
