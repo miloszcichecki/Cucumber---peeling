@@ -3,8 +3,8 @@
 * External V2A_GRID source and +/-15 V rails are bench instruments/supplies, not PCB components.
 * Central 2N5088 official model is included at CI runtime; no model is bundled here.
 
-.include OPA1655.LIB
-.include 2N5088_CSM.LIB
+.include models/OPA1655.LIB
+.include models/2N5088_CSM.LIB
 
 .temp 27
 .options reltol=1e-4 abstol=1e-12 vntol=1e-7 method=gear
@@ -29,7 +29,7 @@ C_U1_NEG_BULK VN 0 10u
 C_Q1_POS_HF VP 0 100n
 
 * U1: actual TI OPA1655ID unity buffer.
-XU1 V2A_GRID U1_OUT VP VN U1_OUT OPA1655
+XU1 V2A_GRID U1_OUT VP VN U1_OUT __OPA_SUBCKT__
 R_U1_SER U1_OUT U1_DRV 100
 C_Q1_IN U1_DRV Q1_B 10u
 
@@ -41,7 +41,7 @@ R_C VP Q1_C 30k
 R_E1 Q1_E Q1_E2 410
 R_E2 Q1_E2 0 1k
 C_E Q1_E2 0 100u
-Q1 Q1_C Q1_B Q1_E 2N5088
+Q1 Q1_C Q1_B Q1_E __Q1_MODEL__
 
 * Factory V2A-to-TMB coupling capacitor, retained at 47 nF.
 C_OUT Q1_C TMB_IN 47n
