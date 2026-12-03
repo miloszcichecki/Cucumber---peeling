@@ -1,5 +1,4 @@
-name: AB763 R0.7 output quartet DC screen operating point R0.1
-
+name: AB763 R0.7 output quartet DC screen operating point R0.2
 on:
   push:
     paths:
@@ -8,10 +7,8 @@ on:
       - "tests/AB763_FULL_R0.7_VIBRATO_AC_DIAG_R0.2.cir"
       - "models/6l6gc.inc"
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   g1-dc-operating-point:
     runs-on: ubuntu-latest
@@ -29,17 +26,14 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p artifacts/g1-dc/logs
-          ngspice -b artifacts/g1-dc/AB763_R0.7_VIBRATO_G1_DC_DIAG_R0.1.cir > artifacts/g1-dc/logs/dc-op.log 2>&1
-          grep -Fq "R0.7 VIBRATO OUTPUT QUARTET DC SCREEN/PLATE OPERATING POINT" artifacts/g1-dc/logs/dc-op.log
+          ngspice -b artifacts/g1-dc/AB763_R0.7_VIBRATO_G1_DC_DIAG_R0.2.cir > artifacts/g1-dc/logs/dc-op.log 2>&1
+          grep -Fq "FACTORY B RAIL TO FOUR INDIVIDUAL 470R SCREEN FEEDS: DC OP" artifacts/g1-dc/logs/dc-op.log
           grep -Fq "ngspice-45.2 done" artifacts/g1-dc/logs/dc-op.log
-          if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|singular matrix|Timestep too small)' artifacts/g1-dc/logs/dc-op.log; then
-            cat artifacts/g1-dc/logs/dc-op.log
-            exit 1
-          fi
+          if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|singular matrix|Timestep too small)' artifacts/g1-dc/logs/dc-op.log; then cat artifacts/g1-dc/logs/dc-op.log; exit 1; fi
           cat artifacts/g1-dc/logs/dc-op.log
       - name: Upload DC diagnostic
         uses: actions/upload-artifact@v4
         with:
-          name: ab763-r0.7-output-quartet-g1-dc-diag-r0.1
+          name: ab763-r0.7-output-quartet-g1-dc-diag-r0.2
           path: artifacts/g1-dc/
           if-no-files-found: error
