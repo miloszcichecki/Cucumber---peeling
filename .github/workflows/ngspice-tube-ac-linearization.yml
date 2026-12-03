@@ -51,7 +51,7 @@ jobs:
               "gm_6l6gc_1k": (6.0e-3, 0.01),
           }
           for name, (target, tol) in expected.items():
-              m = re.search(rf"(?m)^\\s*{name}\\s*=\\s*([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?)", s)
+              m = re.search(rf"(?m)^\s*{name}\s*=\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)", s)
               if not m:
                   raise SystemExit(f"FAIL: missing numeric result {name}")
               value = float(m.group(1))
