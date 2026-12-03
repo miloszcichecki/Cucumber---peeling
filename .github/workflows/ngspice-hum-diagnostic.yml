@@ -1,0 +1,63 @@
+name: AB763 R0.6 no-input hum and rail-coupling diagnostic
+
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-hum-diagnostic.yml"
+      - "tests/AB763_HUM_NO_INPUT_R0.1.cir"
+  workflow_dispatch:
+
+concurrency:
+  group: ab763-hum-diagnostic-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  hum-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Run no-input 1.6 s hum diagnostic
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p artifacts/hum
+          log="artifacts/hum/AB763_HUM_NO_INPUT_R0.1.log"
+          set +e
+          timeout 15m ngspice -b tests/AB763_HUM_NO_INPUT_R0.1.cir >"$log" 2>&1
+          rc=$?
+          set -e
+          if [ "$rc" -ne 0 ] || grep -Eiq '(^|[[:space:]])(Error:|Fatal error|singular matrix|Timestep too small|no such vector)' "$log"; then
+            echo "FAIL: no-input hum transient (ngspice rc=$rc)"
+            exit 1
+          fi
+          if ! grep -Eiq 'out_rms[[:space:]]*=' "$log" || ! grep -Fq 'ngspice-45.2 done' "$log"; then
+            echo "FAIL: output RMS or completion marker missing"
+            exit 1
+          fi
+          data="artifacts/AB763_HUM_NO_INPUT_R0.1.dat"
+          if [ ! -s "$data" ]; then echo "FAIL: hum waveform missing"; exit 1; fi
+          final_time=$(awk 'BEGIN{m=0} {if($1>m)m=$1} END{printf "%.9f",m}' "$data")
+          if ! awk -v t="$final_time" 'BEGIN{exit !(t>=1.599)}'; then
+            echo "FAIL: transient ended at $final_time s"
+            exit 1
+          fi
+          echo "PASS: no-input hum transient reached $final_time s"
+      - name: Upload hum diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-r0.6-no-input-hum-diagnostic
+          path: |
+            artifacts/hum/
+            artifacts/AB763_HUM_NO_INPUT_R0.1.dat
+          if-no-files-found: warn
