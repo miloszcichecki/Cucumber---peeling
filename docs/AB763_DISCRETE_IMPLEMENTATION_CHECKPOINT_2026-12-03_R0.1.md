@@ -2,7 +2,7 @@
 
 **Repository:** `miloszcichecki/Cucumber---peeling`  
 **Branch:** `main`  
-**Checkpoint status:** V1A and V1B isolated physical load-cell gates PASS; connected Normal/Vibrato integration remains OPEN.  
+**Checkpoint status:** V1A/V1B isolated 15 V characterization gates PASS; direct factory-node connection BLOCKED by 2N5088 VCEO; high-voltage cascode redesign OPEN.  
 **Purpose:** restore the exact current state without repeating closed tube-reference measurements.
 
 ## 1. Binding user requirements
@@ -58,13 +58,13 @@
 
 ## 5. Immediate next work
 
-1. Build the connected physical Normal load-only fixture using the accepted V1A and V1B cells. Preserve the original passive tone-stack topology and physical three-terminal Bass, Treble, Mid and Volume pots; preserve the V1A-to-V1B loading and the 47 nF / 220 kΩ MIX branch.
-2. Preserve the separate KN1 1.5 kΩ / 25 µF network and shared KA 820 Ω / 25 µF network. The V1B load cell's shared KA DC current must ultimately be supplied by the physical V2B stage; external sources are allowed only in separate measurement fixtures.
-3. Compare the connected MIX impedance magnitude and phase against accepted M-030/M-034 data. Reuse the reference artifacts; do not repeat original tube measurements.
-4. Build a physical reverb load equivalent from accepted M-033 V3/V4A targets, preserving the Vibrato dry-path loading while omitting the wet tank transfer.
-5. Only after the connected physical Normal/reverb loading is validated, build the V2B discrete C2 candidate against the factory PV2 → 20 nF C_VIB_DRY → connected dry/reverb boundary.
-6. Reuse existing tube two-port and M-036 data. Run only the minimum candidate DC, AC/Zin/Zout, and 100/250 mV large-signal tests needed for decisions.
-7. Keep the passive tone stack and its real three-terminal pots unchanged.
+1. **Resolve high-voltage compatibility before any connected V1A/V1B integration.** M-034 factory DC operating points are PN1=270.549640 V, PN2=276.549742 V and D=409.013943 V. The C1 physical cells use Central 2N5088 (VCEO=30 V) and were tested only with a 15 V plate-feed fixture. They must not be directly connected to PN1/PN2.
+2. Design a physical high-voltage cascode/load-stack: the high-voltage device handles the plate node; the 2N5088 low-voltage device is clamped to a conservative VCE. Validate startup/signal transients, voltage margin, dissipation, thermal rise, linear SOA, leakage, bias and AC impedance. DSSHV8560E (600 V NPN, SOT223) is a research candidate only; model quality/availability and linear SOA/thermal suitability remain unverified. Do not select it yet.
+3. Re-run V1A and V1B quantitative acceptance in the actual factory 100 kΩ plate-feed / 409 V environment, using the real factory cathode nodes and physical 47 nF / 220 kΩ Normal MIX branch. Preserve the original Normal tone-stack and three-terminal pots.
+4. Only after both high-voltage-compatible cells pass, integrate them with retained Vibrato shared-node loading, KN1 1.5 kΩ / 25 µF and shared KA 820 Ω / 25 µF. KA current in the production circuit must come from the physical V2B stage, not a fixture source.
+5. Compare the connected MIX magnitude/phase and DC nodes with accepted M-030/M-034 data. Reuse accepted references; do not repeat original tube measurements.
+6. Build a physical reverb load equivalent from accepted M-033 V3/V4A targets, then proceed to the corrected V2B C2 candidate at PV2 → factory 20 nF C_VIB_DRY → connected dry/reverb boundary.
+7. Reuse existing tube two-port and M-036 data. Run only the minimum candidate DC, AC/Zin/Zout, and 100/250 mV large-signal tests needed for decisions. Keep the passive tone stack and its real three-terminal pots unchanged.
 
 ## 6. Important invalid-result warning
 
@@ -92,3 +92,14 @@ Execution evidence: `reports/AB763_NORMAL_V1A_PHYSICAL_LOAD_CELL_C1_EXECUTION_ST
 - The 100 kH plate feed, 1 Ω collector sense resistor and differential I_TEST are fixture instruments only, never production PCB components.
 - **V1A isolated physical load cell is CLOSED / PASS.** This does not yet validate the complete connected Normal-load / Vibrato circuit.
 - Next gate is the connected physical Normal load-only fixture with both cells, the original passive tone stack and physical pots, 47 nF / 220 kΩ MIX branch, and retained Vibrato shared-node loading. Reuse M-030/M-034 data; do not repeat closed tube-reference measurements.
+
+## 9. High-voltage compatibility audit — C1 direct connection BLOCKED
+
+Audit: `reports/AB763_NORMAL_V1A_V1B_HIGH_VOLTAGE_COMPATIBILITY_AUDIT_R0.1.md`
+
+- Accepted M-034 baseline run [47122762275](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47122762275), artifact 15729138129, was downloaded and inspected. It confirms PN1=270.549640 V, PN2=276.549742 V, KN1=2.076965 V, KA=2.172413 V and rail D=409.013943 V.
+- Central 2N5088 used in both C1 cells is rated VCEO=30 V. C1 standalone tests use a 15 V plate feed and local VCE≈11.5 V. They cannot qualify direct connection to PN1/PN2.
+- Preserve the numerical isolated-cell results as characterization evidence only. They are **not production-ready high-voltage load cells** and do not close connected integration.
+- Do not connect C1 devices directly to the factory plate nodes. A high-voltage cascode/load-stack must first protect the 2N5088 and pass voltage, SOA, thermal, power and AC impedance checks.
+- Diodes DSSHV8560E (600 V NPN, SOT223) is a research candidate only; no accepted SPICE model, linear SOA decision or thermal PCB validation exists yet.
+- **Current gate:** isolated low-voltage V1A/V1B characterization PASS; high-voltage applicability BLOCKED; connected physical Normal/Vibrato integration OPEN.
