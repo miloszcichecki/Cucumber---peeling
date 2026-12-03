@@ -1453,3 +1453,12 @@ Conclusion: the B03 Z matrix and loaded-transfer formula are now independently v
 - M-025 [47071042773 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47071042773): simultaneous true 1 F AC clamps at HT nodes A/B/C/D leave the loaded-transfer residual at 0.926216% max / 0.592008% RMS / 0.476881° max phase. **The complete HT distribution is not the material missing cross-boundary path.** Individual and combined HT-rail clamping do not explain the ~0.94% residual.
 - Artifact review next focuses on DC operating-point mismatch in the downstream-load extraction fixture. In M-021's reverb direct-H versus ZL logs, removing V2B changed D from 409.014 V to 413.557 V and shared cathode KA from 2.172 V to 1.476 V, while V4 plate nodes shifted from 276.55 V to 279.67 V. This changes the reverb stages' linearized operating point.
 - M-026 will preserve V2B and the original DC operating point, open only C_VIB_DRY, inject test current at VIB_DRY, and refer the measured downstream impedance back to PV2 by adding the known series C_VIB_DRY impedance. This isolates the load without removing V2B's DC plate/cathode loading.
+
+
+## 2026-12-03 — M-026 DC-operating-point-preserved reverb load extraction
+
+- Protocol: [AB763_R0.7_VIBRATO_B03_OP_PRESERVED_REVERB_LOAD_M-026_R0.1.md](../reports/AB763_R0.7_VIBRATO_B03_OP_PRESERVED_REVERB_LOAD_M-026_R0.1.md).
+- M-025 all-rail A/B/C/D AC clamp did not reduce the mismatch (0.926216% max / 0.592008% RMS / 0.476881° phase).
+- M-021 log inspection found that removing V2B from ZL extraction shifts D 409.014→413.557 V, KA 2.172→1.476 V, and V4A/V4B plate 276.55→279.67 V. The downstream reverb stages therefore had a different DC operating point in the load fixture.
+- M-026 keeps V2B and all DC loading, opens only C_VIB_DRY, injects current at VIB_DRY, and refers Zdown back to PV2 through the known 20 nF coupling-capacitor impedance. It also checks DC operating point equality directly from ngspice logs.
+- **M-026 OPEN pending CI result and artifact review.**
