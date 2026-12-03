@@ -18,8 +18,8 @@ def read(path):
 
 results=[]
 for item in manifest:
-    ac=read(root/item["ac_data"].split("artifacts/insitu-frequency-grid/")[-1])
-    tr=read(root/item["transient_data"].split("artifacts/insitu-frequency-grid/")[-1])
+    ac=read(root/"data"/Path(item["ac_data"]).name)
+    tr=read(root/"data"/Path(item["transient_data"]).name)
     if len(ac)!=1: raise SystemExit(f"{item['name']}: expected one AC point, got {len(ac)}")
     if len(tr)<500: raise SystemExit(f"{item['name']}: too few transient rows: {len(tr)}")
     # wr_singlescale gives [frequency/time, value1, value2].
