@@ -1,0 +1,114 @@
+* AB763 12AX7/12AT7 measured-bias AC derivative diagnostic — R0.1
+* DIAGNOSTIC ONLY. Bias values are electrode averages derived from the retained
+* canonical R0.6 NORMAL/VIBRATO 2.8–3.0 s ngspice logs and circuit resistors.
+* Each model's AC gm is compared with a central DC finite-difference derivative.
+.include models/12ax7.inc
+.include models/12at7.inc
+
+* 12AX7 V1A/V2A first-stage representative: P=270.630 V, G=0 V, K=2.077539 V.
+VPA_1A PA_1A 0 DC 270.6300 AC 0
+VGA_1A GA_1A 0 DC 0 AC 1
+VKA_1A KA_1A 0 DC 2.077539 AC 0
+X12AX7_1A PA_1A GA_1A KA_1A 12AX7
+
+* 12AX7 V1B/V2B shared-node second-stage representative: P=276.6318 V, K=2.173813 V.
+VPA_2B PA_2B 0 DC 276.6318 AC 0
+VGA_2B GA_2B 0 DC 0 AC 1
+VKA_2B KA_2B 0 DC 2.173813 AC 0
+X12AX7_2B PA_2B GA_2B KA_2B 12AX7
+
+* 12AX7 V4A recovery: P=276.6270 V, G=0 V, K=2.17294 V.
+VPA_4A PA_4A 0 DC 276.6270 AC 0
+VGA_4A GA_4A 0 DC 0 AC 1
+VKA_4A KA_4A 0 DC 2.17294 AC 0
+X12AX7_4A PA_4A GA_4A KA_4A 12AX7
+
+* 12AX7 V4B dry/wet mix driver: P=276.6452 V, G=0 V, K=2.17294 V.
+VPA_4B PA_4B 0 DC 276.6452 AC 0
+VGA_4B GA_4B 0 DC 0 AC 1
+VKA_4B KA_4B 0 DC 2.17294 AC 0
+X12AX7_4B PA_4B GA_4B KA_4B 12AX7
+
+* 12AT7 V3 reverb driver: two parallel triodes, total cathode current 3.964452 mA.
+VPA_V3 PA_V3 0 DC 440.8058 AC 0
+VGA_V3 GA_V3 0 DC 0 AC 1
+VKA_V3 KA_V3 0 DC 8.721794 AC 0
+X12AT7_V3A PA_V3 GA_V3 KA_V3 12AT7
+X12AT7_V3B PA_V3 GA_V3 KA_V3 12AT7
+
+* 12AT7 V6 PI hot half: P=254.8513 V, G=94.94852 V, K=96.96954 V.
+VPA_PIH PA_PIH 0 DC 254.8513 AC 0
+VGA_PIH GA_PIH 0 DC 94.94852 AC 1
+VKA_PIH KA_PIH 0 DC 96.96954 AC 0
+X12AT7_PIH PA_PIH GA_PIH KA_PIH 12AT7
+
+* 12AT7 V6 PI cold half: P=251.6392 V, G=94.86529 V, K=96.96954 V.
+VPA_PIC PA_PIC 0 DC 251.6392 AC 0
+VGA_PIC GA_PIC 0 DC 94.86529 AC 1
+VKA_PIC KA_PIC 0 DC 96.96954 AC 0
+X12AT7_PIC PA_PIC GA_PIC KA_PIC 12AT7
+
+.options reltol=1e-6 abstol=1p vntol=1u gmin=1e-12
+.control
+set noaskquit
+set numdgt=8
+echo === 12AX7/12AT7 MEASURED-BIAS DC CURRENTS ===
+op
+let ID_1A = -i(VPA_1A)
+let ID_2B = -i(VPA_2B)
+let ID_4A = -i(VPA_4A)
+let ID_4B = -i(VPA_4B)
+let ID_V3 = -i(VPA_V3)
+let ID_PIH = -i(VPA_PIH)
+let ID_PIC = -i(VPA_PIC)
+print ID_1A ID_2B ID_4A ID_4B ID_V3 ID_PIH ID_PIC
+echo === CENTRAL DC DIFFERENCE GM CHECKS (+/- 1 mV GRID PERTURBATION) ===
+dc VGA_1A -0.001 0.001 0.0001
+let IDS_1A = -i(VPA_1A)
+let GMDC_1A = (IDS_1A[20]-IDS_1A[0])/0.002
+print GMDC_1A
+dc VGA_2B -0.001 0.001 0.0001
+let IDS_2B = -i(VPA_2B)
+let GMDC_2B = (IDS_2B[20]-IDS_2B[0])/0.002
+print GMDC_2B
+dc VGA_4A -0.001 0.001 0.0001
+let IDS_4A = -i(VPA_4A)
+let GMDC_4A = (IDS_4A[20]-IDS_4A[0])/0.002
+print GMDC_4A
+dc VGA_4B -0.001 0.001 0.0001
+let IDS_4B = -i(VPA_4B)
+let GMDC_4B = (IDS_4B[20]-IDS_4B[0])/0.002
+print GMDC_4B
+dc VGA_V3 -0.001 0.001 0.0001
+let IDS_V3 = -i(VPA_V3)
+let GMDC_V3 = (IDS_V3[20]-IDS_V3[0])/0.002
+print GMDC_V3
+dc VGA_PIH 94.94752 94.94952 0.0001
+let IDS_PIH = -i(VPA_PIH)
+let GMDC_PIH = (IDS_PIH[20]-IDS_PIH[0])/0.002
+print GMDC_PIH
+dc VGA_PIC 94.86429 94.86629 0.0001
+let IDS_PIC = -i(VPA_PIC)
+let GMDC_PIC = (IDS_PIC[20]-IDS_PIC[0])/0.002
+print GMDC_PIC
+echo === AC SMALL-SIGNAL GM AT MEASURED BIAS POINTS ===
+ac dec 30 10 100k
+let GM_1A = real(-i(VPA_1A))
+let GM_2B = real(-i(VPA_2B))
+let GM_4A = real(-i(VPA_4A))
+let GM_4B = real(-i(VPA_4B))
+let GM_V3 = real(-i(VPA_V3))
+let GM_PIH = real(-i(VPA_PIH))
+let GM_PIC = real(-i(VPA_PIC))
+meas ac GM_1A_1K FIND GM_1A AT=1k
+meas ac GM_2B_1K FIND GM_2B AT=1k
+meas ac GM_4A_1K FIND GM_4A AT=1k
+meas ac GM_4B_1K FIND GM_4B AT=1k
+meas ac GM_V3_1K FIND GM_V3 AT=1k
+meas ac GM_PIH_1K FIND GM_PIH AT=1k
+meas ac GM_PIC_1K FIND GM_PIC AT=1k
+print GM_1A_1K GM_2B_1K GM_4A_1K GM_4B_1K GM_V3_1K GM_PIH_1K GM_PIC_1K
+echo === END 12AX7/12AT7 MEASURED-BIAS DIAGNOSTIC ===
+quit
+.endc
+.end
