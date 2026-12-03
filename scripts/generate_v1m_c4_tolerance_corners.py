@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Generate V1M independent +/-1% resistor corners for the V1L all-temperature candidate."""
+# Revision trigger: launch the first V1M tolerance-corner CI matrix.
 from itertools import product
 from pathlib import Path
 import re
