@@ -14,7 +14,7 @@ def once(s,old,new,label):
 
 # The source diagnostic fixture is a 121-point 10 Hz–100 kHz sweep.
 # M-012 requires a common 361-point 1 Hz–1 MHz grid for all six datasets.
-BASE=once(BASE, ".ac dec 30 10 100k", ".ac dec 60 1 1Meg", "set M-012 361-point 1 Hz–1 MHz sweep")
+BASE=once(BASE, "ac dec 30 10 100k", "ac dec 60 1 1Meg", "set M-012 361-point 1 Hz–1 MHz sweep")
 
 def controls(s, body, label):
     s=once(s,"meas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100",body+"\nmeas ac OUT_100HZ FIND vdb(OUT_HOT) AT=100",label+" AC body")
