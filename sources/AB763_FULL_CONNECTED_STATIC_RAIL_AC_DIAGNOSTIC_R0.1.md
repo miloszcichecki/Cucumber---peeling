@@ -7,7 +7,7 @@
 - `tests/AB763_FULL_R0.6_VIBRATO_AC_DIAG_R0.1.cir`
 
 **Workflow:** [ngspice-full-static-ac.yml](../.github/workflows/ngspice-full-static-ac.yml)  
-**Run:** [47029292801 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47029292801)  
+**Run:** [47029833154 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47029833154)  
 **ngspice:** 45.2  
 **Raw log artifact:** [15683820107](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47029292801/artifacts/15682917796)
 
@@ -55,7 +55,9 @@ Measured output phase at 1 kHz relative to the selected input:
 - NORMAL: +1.591°
 - VIBRATO: +2.283°
 
-Both full connected AC analyses completed 121 AC data points from 10 Hz to 100 kHz and produced the required measurements without ngspice errors.
+Both full connected AC analyses completed 121 AC data points from 10 Hz to 100 kHz and exported the complete magnitude/phase sweep to the run artifact.
+
+The exported sweep peaks broadly at 7.356 kHz (NORMAL, 44.065 dBV) and 7.943 kHz (VIBRATO, 66.085 dBV), then rolls off toward 100 kHz. The corresponding 4 Ω resistive-load control and impedance analysis are recorded in [AB763_FULL_CONNECTED_AC_SPEAKER_LOAD_SENSITIVITY_R0.1.md](AB763_FULL_CONNECTED_AC_SPEAKER_LOAD_SENSITIVITY_R0.1.md). The speaker proxy contributes approximately 5.25 dB of the 1–10 kHz rise; the remaining rise with 4 Ω is associated with the selected tone-stack setting and the amplifier/OT closed-loop transfer. The R0.6 decks set Treble at approximately 80%, Bass at 50% and Middle at 50%; these are one modeled control setting, not a factory-fixed response.
 
 ## Acceptance and interpretation
 
@@ -66,7 +68,7 @@ Combined with the isolated-device derivative checks:
 - 6L6GC: four measured-bias AC-vs-DC gm comparisons passed below 0.001%;
 - all three tube-model families used in R0.6 therefore pass the tested small-signal derivative-consistency checks at representative measured bias conditions.
 
-This does **not** close all complete-reference AC validation. The 10 kHz gain is substantially higher than the 1 kHz gain in both channel variants. That rise must be investigated against the OT/speaker model and omitted high-frequency parasitics before accepting the frequency-response shape. The static fixture also freezes the roach/LDR state and does not include 50 Hz supply ripple or time-varying tremolo.
+This does **not** close all complete-reference AC validation. The 1–10 kHz rise has been separated into a speaker-load contribution (~5.25 dB) and a remaining 4 Ω response. The exported full sweep shows a broad 5.8–8 kHz peak rather than a narrow oscillatory spike. The remaining rise is consistent with the high Treble setting and amplifier/OT transfer, but must be compared with the factory tone-stack/output-stage response before final frequency-response acceptance. The static fixture also freezes the roach/LDR state and does not include 50 Hz supply ripple or time-varying tremolo.
 
 ## Remaining OPEN items
 
@@ -77,4 +79,4 @@ This does **not** close all complete-reference AC validation. The 10 kHz gain is
 
 ## Next step
 
-Investigate the 1–10 kHz rise using the existing AC evidence and the actual R0.6 OT/speaker network before making any component or topology change. Do not modify the canonical R0.6 decks until the cause is isolated and documented.
+Compare the remaining 4 Ω response with the factory AB763 tone-stack transfer and the OT model boundaries, then check realistic control-position and speaker-load corners. Do not modify the canonical R0.6 decks until a discrepancy with the factory reference is demonstrated.
