@@ -51,8 +51,8 @@ jobs:
                   raise SystemExit(f"FAIL: missing measurement {label}")
               return float(match.group(1))
 
-          current = value(r"i_total\\s*=\\s*([-+0-9.eE]+)", "collector current")
-          vce = value(r"v\\(pn2,q_e\\)\\s*=\\s*([-+0-9.eE]+)", "VCE")
+          current = value(r"i_total\s*=\s*([-+0-9.eE]+)", "collector current")
+          vce = value(r"v\(pn2,q_e\)\s*=\s*([-+0-9.eE]+)", "VCE")
           target_current = 1.324642e-3
           current_error = abs(current / target_current - 1.0)
           if current_error > 0.01:
@@ -60,8 +60,8 @@ jobs:
 
           target_z = 58193.9178
           for label in ("100", "1K", "10K"):
-              z = value(rf"z_{label}\\s*=\\s*([-+0-9.eE]+)", f"Z_{label}")
-              phase = value(rf"z_{label}_phase\\s*=\\s*([-+0-9.eE]+)", f"phase {label}")
+              z = value(rf"z_{label}\s*=\s*([-+0-9.eE]+)", f"Z_{label}")
+              phase = value(rf"z_{label}_phase\s*=\s*([-+0-9.eE]+)", f"phase {label}")
               error = abs(z / target_z - 1.0)
               if error > 0.005:
                   raise SystemExit(f"FAIL: Z_{label}={z:.6g} ohm; error {error:.3%} > 0.5%")
