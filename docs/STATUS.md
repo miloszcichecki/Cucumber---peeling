@@ -1374,3 +1374,5 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - M-021 shows AC-coupling the input source does not change the result. Its 1 MΩ load subtest was invalid because the resistor replaced C_VIB_DRY and directly loaded the V2B plate at DC.
 - M-022 uses the same 1 F series output capacitor + 1 MΩ resistor in both direct-H and ZL fixtures, preserving the plate DC operating point. This is the valid independent-load test for the B03 ABCD reconstruction.
 - **M-022 OPEN pending CI result and artifact review.**
+
+- M-019 corrected rerun [47068710563 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47068710563), artifact [15701830679](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47068710563/artifacts/15701830679): EX2 Z12/Z22 each match independent reverse-drive measurements at 0.0% reported error; HREV ratio max relative error 4.7795e-7%, max phase error 1.7543e-7°. **M-019 PASS.** This validates the EX2 column but does not explain the M-018 loaded forward-transfer residual. Next: unified EX1/EX2/load boundary/sign cross-check, canonical source remains untouched.
