@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  v2b-c1:
+  v2b-c2:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -51,7 +51,7 @@ jobs:
         run: |
           for f in artifacts/*.log; do
             echo "=== $f ==="
-            grep -Ei 'v\\(ka\\)|v\\(v2b|v\\(pv2\\)|@q_|gain_|zin_|zout_|warning|error' "$f" || true
+            cat "$f"
           done
       - name: Analyze candidate
         run: |
