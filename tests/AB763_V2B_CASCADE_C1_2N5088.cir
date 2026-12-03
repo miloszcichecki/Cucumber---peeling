@@ -1,5 +1,5 @@
 * AB763 V2B discrete cascade C1 — all-silicon candidate, common +/-15 V rails
-* Input stimulus is the already-measured C2 volume-wiper level:
+* Input stimulus is the already-measured C2 volume-wiper level (not a new reference measurement):
 * 3.8882 mVpk at 100 mVpk guitar input; 9.6977 mVpk at 250 mVpk.
 * The original V2B output boundary is retained: PV2 -> 20 nF C_VIB_DRY -> measured dry/reverb input branches.
 * No tube is present in this candidate block. No ideal gain blocks or behavioural sources are used.
