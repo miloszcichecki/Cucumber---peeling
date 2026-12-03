@@ -107,6 +107,7 @@ quit
             f"artifacts/C5_CANDIDATE_B_RSET_{value}_TRAN.dat",
         )
         (OUT / f"C5_CANDIDATE_B_RSET_{value}.cir").write_text(deck + deck_control)
+    print(f"Generated {len(R_SET_VALUES_OHM)} candidate-B PNP mirror decks")
 
 
 if __name__ == "__main__":
