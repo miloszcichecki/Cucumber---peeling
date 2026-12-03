@@ -56,7 +56,7 @@ jobs:
             exit 1
           fi
           python3 - <<'PY'
-          import json, math, re
+          import json
           from pathlib import Path
           root=Path("artifacts/tube-ac-linearization")
           manifest=json.loads((root/"manifest.json").read_text())
@@ -66,11 +66,16 @@ jobs:
               p=root/"logs"/(item["name"]+".log")
               s=p.read_text(errors="replace").lower()
               values={}
+              for line in s.splitlines():
+                  if "=" not in line:
+                      continue
+                  key,value=line.split("=",1)
+                  key=key.strip()
+                  if key in ("out_1khz","out_max","out_min","in_max","in_min"):
+                      values[key]=float(value.strip().split()[0])
               for key in ("out_1khz","out_max","out_min","in_max","in_min"):
-                  m=re.search(rf"(?m)^\\s*{key}\\s*=\\s*([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?)",s)
-                  if not m:
+                  if key not in values:
                       raise SystemExit(f"FAIL: {p.name} missing {key}")
-                  values[key]=float(m.group(1))
               in_pp=values["in_max"]-values["in_min"]
               out_pp=values["out_max"]-values["out_min"]
               if in_pp<=0 or out_pp<=0:
