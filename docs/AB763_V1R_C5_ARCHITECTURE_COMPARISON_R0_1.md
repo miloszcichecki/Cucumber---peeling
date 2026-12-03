@@ -137,3 +137,32 @@ Model SHA-256:
 - 2N5087.LIB: `d8bc7b1771d656a0971c894515b070459a28289930c44edd7c17603d579fab09`
 
 Disposition: **CANDIDATE C — DC FAIL (upper NPN saturation); AC impedance not qualified; emitter-resistor sweep required.**
+
+
+## Candidate C — R_NLOAD_E sweep result (workflow run #4)
+
+Workflow run: [47187280154](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47187280154)
+Sweep generator: `scripts/generate_v1r_c5_tracking_re_sweep.py`
+Sweep: 14 values from 620 Ω to 1 kΩ; all other candidate-C circuit values, model files, temperature (27 °C), KA fixture and analysis commands held fixed.
+
+Selected results:
+
+| R_NLOAD_E | Q_PLOAD VEC | Q_NCAS VCE | Q_NCAS VCB | ZKA @1 kHz |
+|---:|---:|---:|---:|---:|
+| 620 Ω | 3.495 V | 0.039 V | -0.597 V | 30.664 kΩ |
+| 645 Ω | 0.669 V | 0.081 V | -0.548 V | 31.827 kΩ |
+| 650 Ω | 0.669 V | 0.184 V | -0.444 V | 49.132 kΩ |
+| 680 Ω | 0.304 V | 0.541 V | -0.085 V | 2.888 kΩ |
+| 750 Ω | 0.260 V | 0.603 V | -0.021 V | 2.536 kΩ |
+| 820 Ω | 0.235 V | 0.638 V | +0.016 V | 2.474 kΩ |
+| 1 kΩ | 0.195 V | 0.684 V | +0.066 V | 2.430 kΩ |
+
+The sweep demonstrates a compliance crossover with no overlap:
+- At lower R_NLOAD_E, Q_NCAS is deeply saturated (negative VCB), even though the PNP source has useful VEC headroom.
+- At higher R_NLOAD_E, Q_NCAS approaches/enters forward-active operation, but Q_PLOAD loses collector-emitter headroom and becomes near-saturated (VEC falls below 1 V).
+- The apparent ZKA peak near 650 Ω is invalid because Q_NCAS remains saturated and the PNP source has only 0.669 V VEC.
+- Once Q_NCAS's VCB becomes positive, ZKA collapses to roughly 2.4–2.5 kΩ while the PNP source remains non-compliant.
+
+No value in this sweep meets simultaneous source and cascode compliance, and no ZKA value is qualified. This confirms that adjusting only the lower NPN emitter resistor cannot rescue candidate C. Stop the R_NLOAD_E sweep; do not extend it to finer steps or promote a resistor value.
+
+**Candidate C disposition: FAIL — no simultaneous active-region operating point in the tested range.** The next topology experiment should address the source/sink compliance interaction directly (candidate B: buffered/rebiased high-side PNP drive/current-balanced single-NPN sink), using the preserved C4 result as the same-fixture control. Do not start another broad resistor-only sweep.
