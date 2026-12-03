@@ -1,0 +1,45 @@
+* Physical Normal V1B load-equivalent cell C1 — 2N5088 current sink + shunt resistance
+* All components in the candidate load cell are physical PCB parts.
+* VKA and VPLATE are external test-fixture DC clamps; I_TEST is an external AC impedance-injection instrument.
+
+.include models/2N5088.LIB
+.temp 27
+.options reltol=1e-5 abstol=1e-12 vntol=1e-7 method=gear
+
+VCCP VP 0 DC 15
+VKA KA 0 DC 2.17 AC 0
+VPLATE PN2 0 DC 8 AC 0
+
+* Physical NPN current sink, referenced to the shared KA node.
+R_BIAS_TOP VP QB 56k
+R_BIAS_BOTTOM QB KA 10k
+R_E Q_E KA 1.04k
+Q_LOAD PN2 QB Q_E 2N5088
+
+* Physical shunt resistance sets the required incremental plate-to-cathode load.
+R_RP PN2 KA 62k
+
+* External measurement source: 1 A AC injection at the PN2/KA port.
+I_TEST 0 PN2 DC 0 AC 1
+
+.control
+set noaskquit
+op
+echo === PHYSICAL V1B LOAD CELL OPERATING POINT ===
+print v(KA) v(PN2) v(QB) v(Q_E) i(R_E) i(R_RP) v(PN2,KA)
+let I_TOTAL = i(R_E)+i(R_RP)
+print I_TOTAL
+
+ac dec 100 10 100k
+let Z_CELL = v(PN2)-v(KA)
+let Z_MAG = mag(Z_CELL)
+let Z_PHASE = ph(Z_CELL)
+meas ac Z_100 FIND Z_MAG AT=100
+meas ac Z_100_PHASE FIND Z_PHASE AT=100
+meas ac Z_1K FIND Z_MAG AT=1k
+meas ac Z_1K_PHASE FIND Z_PHASE AT=1k
+meas ac Z_10K FIND Z_MAG AT=10k
+meas ac Z_10K_PHASE FIND Z_PHASE AT=10k
+quit
+.endc
+.end
