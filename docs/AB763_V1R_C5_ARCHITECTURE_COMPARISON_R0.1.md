@@ -116,6 +116,33 @@ The next controlled variable was the **existing physical PN1 pull-up to the comm
 
 **Disposition:** this is a promising 27 °C nominal candidate, not a selected production value. The first 0/27/50 °C follow-up [47190852979](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47190852979) is rejected as a complete AC/DC validation because its deck omitted the AC current-injection source; its DC data remain usable and show a 50 °C current error of +1.027% (just outside the ±1% gate). A corrected 15-case 0/27/50 °C calibration now sweeps the existing NPN base-feed resistor 340–344 kΩ with the required DC=0 / AC=1 mA KA injection: [workflow 47191563843](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47191563843). If one fixed resistor passes all three temperatures, the next gate is independent resistor/device corners and mirror mismatch/spread—not BOM freeze.
 
+## 3E. Candidate-B fixed-resistor temperature point — nominal 0/27/50 °C PASS
+
+The corrected temperature calibration [47191563843 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47191563843), artifact [15768891027](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47191563843/artifacts/15768891027), included the required DC=0 / AC=1 mA KA injection and screened five fixed NPN base-feed resistors at 0/27/50 °C.
+
+**One fixed value passed every nominal temperature:** R_NLOAD_BTOP=341 kΩ.
+
+| Temperature | NPN current error | PNP/NPN mismatch | NPN VCE | NPN VCB | PNP VEC | PNP VBC | ZKA @ 1 kHz |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 °C | +0.102% | 0.388% | 6.855 V | 6.178 V | 1.855 V | 0.969 V | 58.386 kΩ (+0.329%) |
+| 27 °C | +0.486% | 0.424% | 6.355 V | 5.729 V | 2.341 V | 1.498 V | 58.249 kΩ (+0.094%) |
+| 50 °C | +0.815% | 0.457% | 5.895 V | 5.311 V | 2.790 V | 1.985 V | 58.130 kΩ (−0.110%) |
+
+The PNP mirror output/reference current mismatch was 0.389–0.396%; PNP/NPN source/sink balance remained within 0.388–0.457%. ZKA across frequency:
+- 0 °C: 58.397 kΩ / 58.386 kΩ / 57.315 kΩ at 100 Hz / 1 kHz / 10 kHz.
+- 27 °C: 58.260 kΩ / 58.249 kΩ / 57.177 kΩ.
+- 50 °C: 58.141 kΩ / 58.130 kΩ / 57.071 kΩ.
+
+**Important sensitivity finding:** 340 kΩ passed at 0/27 °C but missed the hot current gate at +1.027%; 342 kΩ and above drove the PNP source close to saturation and collapsed ZKA. Thus 341 kΩ is a narrow nominal operating window, not evidence of resistor-tolerance robustness.
+
+Fixed candidate carried to the next gate:
+- PNP mirror source: 2N5087 output/reference pair, R_PLOAD_SET=8.20 kΩ, reference emitter=2.50 kΩ, output emitter=2.490 kΩ.
+- NPN sink: 2N5088, R_NLOAD_BTOP=341 kΩ, R_NLOAD_E=620 Ω.
+- Existing PN1 pull-up=1.00 MΩ; existing R_RP=65.1 kΩ.
+- Rails +15/0/−15 V; KA=2.1726 V.
+
+**Disposition:** nominal 0/27/50 °C PASS only. Proceed to independent ±1% resistor corners and then model/device spread. No production BOM, PCB, or complete V2B acceptance.
+
 ## 4. Mandatory simultaneous DC compliance budget
 
 For every operating point, report signed terminal voltages and currents, not only node voltages.
