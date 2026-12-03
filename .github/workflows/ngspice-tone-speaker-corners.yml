@@ -1,0 +1,102 @@
+name: AB763 full-connected tone-control and speaker-proxy corners
+
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-tone-speaker-corners.yml"
+      - "scripts/generate_tone_speaker_corner_decks.py"
+      - "tests/AB763_FULL_R0.6_NORMAL_4R_LOAD_AC_DIAG_R0.1.cir"
+      - "tests/AB763_FULL_R0.6_VIBRATO_4R_LOAD_AC_DIAG_R0.1.cir"
+      - "tests/AB763_FULL_R0.6_NORMAL_AC_DIAG_R0.1.cir"
+      - "tests/AB763_FULL_R0.6_VIBRATO_AC_DIAG_R0.1.cir"
+      - "models/12ax7.inc"
+      - "models/12at7.inc"
+      - "models/6l6gc.inc"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tone-speaker-corners:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out canonical repository
+        uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Generate diagnostic-only full-connected decks
+        run: |
+          set -euo pipefail
+          python3 scripts/generate_tone_speaker_corner_decks.py artifacts/tone-speaker-corners/decks
+      - name: Run 16 full-connected corner sweeps
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/tone-speaker-corners/logs
+          failures=0
+          for deck in artifacts/tone-speaker-corners/decks/*.cir; do
+            name="$(basename "$deck" .cir)"
+            log="artifacts/tone-speaker-corners/logs/${name}.log"
+            echo "=== Running $deck ==="
+            ngspice -b "$deck" >"$log" 2>&1 || failures=$((failures+1))
+            cat "$log"
+            if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|singular matrix|Timestep too small)' "$log"; then
+              echo "FAIL: ngspice error in $deck"
+              failures=$((failures+1))
+            elif ! grep -Fq "ngspice-45.2 done" "$log"; then
+              echo "FAIL: ngspice did not finish $deck"
+              failures=$((failures+1))
+            fi
+          done
+          if [ "$failures" -gt 0 ]; then
+            echo "FAIL: $failures corner decks did not complete"
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          root=Path("artifacts/tone-speaker-corners")
+          manifest=json.loads((root/"manifest.json").read_text())
+          if len(manifest)!=16:
+              raise SystemExit(f"FAIL: expected 16 decks, got {len(manifest)}")
+          keys=("out_100hz","out_1khz","out_10khz","phase_1khz",
+                "tone_100hz","tone_1khz","tone_10khz","tone_phase_1khz",
+                "post_tone_100hz","post_tone_1khz","post_tone_10khz")
+          for item in manifest:
+              p=root/"logs"/(item["name"]+".log")
+              s=p.read_text(errors="replace").lower()
+              print(f"\n{item['name']} — {item['load']}")
+              for key in keys:
+                  m=re.search(rf"(?m)^\s*{key}\s*=\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)",s)
+                  if not m:
+                      raise SystemExit(f"FAIL: {p.name} missing {key}")
+                  print(f"  {key}={float(m.group(1)):.6f}")
+              d=root/"data"/(item["name"]+".dat")
+              if not d.exists():
+                  raise SystemExit(f"FAIL: missing {d.name}")
+              rows=[]
+              for line in d.read_text().splitlines()[1:]:
+                  parts=line.split()
+                  if len(parts)>=3:
+                      try: rows.append((float(parts[0]),float(parts[1]),float(parts[2])))
+                      except ValueError: pass
+              if len(rows)!=121:
+                  raise SystemExit(f"FAIL: {d.name} has {len(rows)} rows, expected 121")
+              peak=max(rows,key=lambda x:x[1])
+              at1=min(rows,key=lambda x:abs(x[0]-1000))
+              at10=min(rows,key=lambda x:abs(x[0]-10000))
+              print(f"  rows={len(rows)} peak_hz={peak[0]:.3f} peak_dbv={peak[1]:.4f} rise_1k_10k_db={at10[1]-at1[1]:.4f}")
+          print("\nPASS: all 16 full-connected tone-control and speaker-proxy corner sweeps completed.")
+          PY
+      - name: Upload generated decks and raw ngspice evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-full-connected-tone-speaker-corners-r0.1
+          path: artifacts/tone-speaker-corners/
+          if-no-files-found: error
