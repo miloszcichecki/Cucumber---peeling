@@ -1356,3 +1356,11 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - **M-020 OPEN pending CI result and artifact review.**
 
 - M-020 [47068917622 — SUCCESS](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47068917622), artifact [15700613105](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47068917622/artifacts/15700613105): EX1 Z11/Z21 independently match forward voltage drive to numerical precision (0.0% displayed; phase <3.5×10⁻¹⁵°); H ratio max error 6.01×10⁻⁷%. **M-020 PASS.** M-019+M-020 validate all four B03 Z parameters. Likely remaining asymmetry: earlier direct-H fixtures clamped GV2 DC=0 while Z-current-source fixtures preserved native grid DC. M-021 repeats loaded comparisons with AC-coupled direct drive to preserve DC.
+
+
+## 2026-12-03 — M-021 DC-preserving B03 loaded transfer
+
+- Protocol: [AB763_R0.7_VIBRATO_B03_DC_PRESERVING_LOAD_M-021_R0.1.md](../reports/AB763_R0.7_VIBRATO_B03_DC_PRESERVING_LOAD_M-021_R0.1.md).
+- M-019/M-020 independently validated all four B03 Z parameters. M-018's known 1 MΩ load test still failed, so the remaining likely fixture asymmetry is direct-H source DC clamping: earlier direct-H fixtures used `V_B03_IN GV2 0 DC 0 AC 1`, while Z fixtures preserved the native grid DC operating point.
+- M-021 injects AC through a 1 F series capacitor at GV2 and compares both a known 1 MΩ load and the original reverb load against Z-derived loaded H. Six decks; 361-point sweep.
+- **M-021 OPEN pending CI result and artifact review.**
