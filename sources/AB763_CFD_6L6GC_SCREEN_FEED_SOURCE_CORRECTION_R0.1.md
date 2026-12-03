@@ -36,6 +36,7 @@ The corrected R0.2 diagnostic avoids unsupported resistor-current vectors. It de
 - Factory B→four individual 470 Ω→four G2 pins: **SOURCE-TRACE PASS**.
 - R0.7 SPICE node topology for all four screen feeds: **NETLIST TRACE PASS**.
 - First diagnostic DC solve: **SOLVER PASS / REPORTING SCRIPT FAIL** (unsupported `i(R)` print syntax); preliminary numerical values retained above.
-- Corrected R0.2 DC diagnostic: **PENDING CI**.
-- Screen-rating comparison at actual G2 pins: **PENDING corrected DC result and model-validity qualification**.
+- Corrected R0.2 DC diagnostic: **PASS — ngspice-45.2 batch run and artifact upload succeeded** (workflow run 47054878881).
+- Corrected R0.2 model-derived operating point: B = 459.316177 V; each G2 node S7–S10 = 458.909894 V; each 470 Ω feed drop = 0.406283 V; estimated current per screen = 0.864431 mA. The four results are identical because the current fixture uses matched tube models and symmetric circuit conditions.
+- Screen-rating comparison at actual G2 pins: **OPEN**. The solved 458.910 V remains above the 450 V published pentode screen rating. This is a model-derived discrepancy requiring source/model review, not a basis for altering the factory topology.
 - No semiconductor replacement design is authorized by this diagnostic.
