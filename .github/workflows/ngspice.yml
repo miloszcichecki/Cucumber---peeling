@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - ".github/workflows/ngspice.yml"
+      - "scripts/analyze_nfb_middlebrook_r1.py"
+      - "tests/AB763_NFB_RETURN_RATIO_HAMMOND_1750W_R1.0.cir"
+      - "tests/AB763_NFB_RETURN_RATIO_HAMMOND_1750W_WRONG_DOTS_R1.0.cir"
       - "tests/AB763_NFB_RETURN_RATIO_R0.6.cir"
       - "tests/AB763_NFB_INJECTION_IMPEDANCE_R0.7.cir"
       - "tests/AB763_NFB_RETURN_RATIO_REVERSED_R0.6.cir"
@@ -40,6 +43,8 @@ jobs:
           mkdir -p artifacts/ngspice-logs
           decks=(
             "tests/AB763_NFB_RETURN_RATIO_R0.6.cir"
+            "tests/AB763_NFB_RETURN_RATIO_HAMMOND_1750W_R1.0.cir"
+            "tests/AB763_NFB_RETURN_RATIO_HAMMOND_1750W_WRONG_DOTS_R1.0.cir"
             "tests/AB763_NFB_INJECTION_IMPEDANCE_R0.7.cir"
             "tests/AB763_NFB_RETURN_RATIO_REVERSED_R0.6.cir"
             "tests/AB763_TR3_125A29A_OPEN_RATIO_R0.5.cir"
@@ -66,6 +71,14 @@ jobs:
               echo "PASS: $deck"
             fi
           done
+          echo "=== Corrected Middlebrook complex impedance-ratio post-processing ==="
+          if ! python3 scripts/analyze_nfb_middlebrook_r1.py \
+            artifacts/AB763_NFB_RETURN_RATIO_MAGPHASE_1750W_R1.0.dat \
+            artifacts/AB763_NFB_RETURN_RATIO_MAGPHASE_1750W_WRONG_DOTS_R1.0.dat \
+            artifacts/AB763_NFB_INJECTION_IMPEDANCE_R0.7.dat; then
+            echo "FAIL: corrected Middlebrook analysis did not confirm stable/wrong-dot polarity separation"
+            failures=$((failures + 1))
+          fi
           if [ "$failures" -gt 0 ]; then exit 1; fi
       - name: Upload quick-test results
         if: always()

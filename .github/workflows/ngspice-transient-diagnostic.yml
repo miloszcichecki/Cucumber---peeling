@@ -5,6 +5,7 @@ on:
     paths:
       - ".github/workflows/ngspice-transient-diagnostic.yml"
       - "tests/AB763_NFB_TRANSIENT_*_R0.2.cir"
+      - "tests/AB763_NFB_TRANSIENT_*_R0.3.cir"
   workflow_dispatch:
 
 concurrency:
@@ -32,7 +33,9 @@ jobs:
           set -uo pipefail
           mkdir -p artifacts/ngspice-transient
           decks=(
-            "tests/AB763_NFB_TRANSIENT_CLOSED_R0.2.cir"
+            "tests/AB763_NFB_TRANSIENT_CLOSED_R0.3.cir"
+            "tests/AB763_NFB_TRANSIENT_WRONG_DOTS_R0.3.cir"
+            "tests/AB763_NFB_TRANSIENT_OPEN_LOOP_R0.3.cir"
             "tests/AB763_NFB_TRANSIENT_OPEN_LOOP_R0.2.cir"
             "tests/AB763_NFB_TRANSIENT_REVERSED_DOTS_R0.2.cir"
             "tests/AB763_NFB_TRANSIENT_GRIDSTOPPER_10K_R0.2.cir"
