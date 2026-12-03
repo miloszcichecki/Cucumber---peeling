@@ -29,7 +29,7 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts/6l6gc-ac
           log="artifacts/6l6gc-ac/AB763_6L6GC_INTEGRATED_BIAS_AC_R0.2.log"
-          ngspice -b tests/AB763_6L6GC_INTEGRATED_BIAS_AC_R0.1.cir >"$log" 2>&1
+          ngspice -b tests/AB763_6L6GC_INTEGRATED_BIAS_AC_R0.2.cir >"$log" 2>&1
           cat "$log"
           if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|singular matrix)' "$log"; then
             echo "FAIL: ngspice diagnostic reported an execution error"
