@@ -1223,3 +1223,16 @@ Earlier Vibrato-only/dry-only maps and their associated action lists are histori
 - Added a replacement acceptance contract: same boundary nodes, source/load terminations, control/bias state, complex H(f), Zin/Zout, DC operating point, neighboring-stage reconstruction, dynamic behavior and evidence-backed corners. Provisional screening tolerances are labelled as screening only, not formal product acceptance.
 - **Disposition:** modular small-signal measurement foundation is substantial, but full two-port identification and connected reconstruction are incomplete. No block substitution or hardware readiness is accepted.
 - **Next package:** complete B00/B01 input and V2A paired-port characterization, then perform complex adjacent-stage reconstruction for B02/B03 and establish the dry-only B04/B06 boundary. Preserve all canonical decks and prior raw artifacts.
+
+
+## 2026-12-03 — measurement register and B00/B01 fixture correction
+
+**Quick-return index:** [AB763 R0.7 VIBRATO MEASUREMENT REGISTER R0.1](../reports/AB763_R0.7_VIBRATO_MEASUREMENT_REGISTER_R0.1.md)  
+**Register commit:** `d03fdb3b2320a11bafc39f858efcf70afc201413`
+
+- Added a first-stop index M-001…M-010 linking every existing measured block report and explicitly recording which packages are diagnostic or still open.
+- Established a mandatory per-measurement record: immutable source commit, netlist/fixture, hashes, node/port convention, terminations, DC point, controls, sweep grid, raw artifact, numerical summary, uncertainty and verdict.
+- M-010 B00/B01 first CI run `47063058340` failed during fixture generation before ngspice. The artifact confirmed only two of six decks were generated; **no B00/B01 circuit measurements were produced**.
+- Root cause was duplicate sweep-range replacement in the H(f) helpers. Corrected in `9c0ef022a56a125fb8befb42db30a73fa835589c`; workflow metadata revision `66c33872474249a2dd9c426d33352d069576ef98`.
+- B00/B01 remain OPEN pending a corrected run with six decks and six validated complex 361-point datasets. Do not quote numeric values until that artifact exists.
+- This preserves the failed run as traceable evidence rather than silently replacing it. Canonical R0.7 reference and earlier raw measurement reports remain unchanged.
