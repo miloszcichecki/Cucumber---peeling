@@ -1,0 +1,75 @@
+name: AB763 complete connected 50 percent treble AC sensitivity control
+
+on:
+  push:
+    paths:
+      - ".github/workflows/ngspice-full-tone50-ac.yml"
+      - "tests/AB763_FULL_R0.6_NORMAL_TONE50_AC_DIAG_R0.1.cir"
+      - "tests/AB763_FULL_R0.6_VIBRATO_TONE50_AC_DIAG_R0.1.cir"
+      - "models/12ax7.inc"
+      - "models/12at7.inc"
+      - "models/6l6gc.inc"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  full-connected-tone50-ac:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out canonical repository
+        uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Run complete connected NORMAL and VIBRATO 50 percent treble controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/full-tone50-ac
+          failures=0
+          for channel in NORMAL VIBRATO; do
+            deck="tests/AB763_FULL_R0.6_${channel}_TONE50_AC_DIAG_R0.1.cir"
+            log="artifacts/full-tone50-ac/AB763_FULL_R0.6_${channel}_TONE50_AC_DIAG_R0.1.log"
+            echo "=== Running $deck ==="
+            ngspice -b "$deck" >"$log" 2>&1 || failures=$((failures+1))
+            cat "$log"
+            if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|singular matrix|Timestep too small)' "$log"; then
+              echo "FAIL: ngspice error in $channel"
+              failures=$((failures+1))
+              continue
+            fi
+            if ! grep -Fq "END COMPLETE R0.6 $channel TONE50 AC DIAGNOSTIC" "$log" || ! grep -Fq "ngspice-45.2 done" "$log"; then
+              echo "FAIL: incomplete tone50 AC diagnostic in $channel"
+              failures=$((failures+1))
+            fi
+          done
+          if [ "$failures" -gt 0 ]; then
+            echo "FAIL: $failures tone50 AC controls did not complete"
+            exit 1
+          fi
+          python3 - artifacts/full-tone50-ac <<'PY'
+          import re, sys
+          from pathlib import Path
+          root = Path(sys.argv[1])
+          for channel in ("NORMAL", "VIBRATO"):
+              p = root / f"AB763_FULL_R0.6_{channel}_TONE50_AC_DIAG_R0.1.log"
+              s = p.read_text(errors="replace").lower()
+              for key in ("out_100hz", "out_1khz", "out_10khz", "phase_1khz"):
+                  m = re.search(rf"(?m)^\s*{key}\s*=\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)", s)
+                  if not m:
+                      raise SystemExit(f"FAIL: {channel} missing {key}")
+                  print(f"{channel} {key}: {float(m.group(1)):.6g}")
+          print("PASS: complete connected NORMAL and VIBRATO 50 percent treble AC controls completed.")
+          PY
+      - name: Upload raw ngspice evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ab763-full-connected-tone50-ac-r0.1
+          path: artifacts/full-tone50-ac/
+          if-no-files-found: error
