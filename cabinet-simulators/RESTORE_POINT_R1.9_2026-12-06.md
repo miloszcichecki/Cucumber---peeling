@@ -24,7 +24,7 @@ OPA2134 ma mniejsze GBW niż OPA1679 (8 MHz vs 16 MHz), ale nadal jest wielokrot
 
 ## Wstępny wpływ na architekturę
 Dotychczasowe idealne modele VCVS pozostają punktem odniesienia i nie są zmieniane.
-Dla 20 wymaganych kanałów wzmacniacza operacyjnego, jeśli pełna aktualna alokacja kanałów zostanie potwierdzona, wstępna liczba wynosi 10 × OPA2134PA. Nie zatwierdzać jeszcze liczby układów ani footprintów do finalnej PCB przed audytem rzeczywistej listy kanałów.
+Audyt istniejącego decku R0.3 wykazał 20 kanałów idealnych wzmacniaczy dla DWÓCH profili na BIEŻĄCEJ karcie: 10 dla Twin i 10 dla Bassman. Nie jest to liczba dla wszystkich ośmiu profili projektu. Przy zachowaniu obecnej topologii i użyciu podwójnego OPA2134PA oznacza to arytmetycznie 10 układów DIP-8 na tę jedną kartę. Jest to wyłącznie liczba wynikająca z obecnej topologii idealnej; nie jest zatwierdzonym BOM. Należy jeszcze sprawdzić, czy stopnie można zredukować lub współdzielić bez pogorszenia niezależności, impedancji i odpowiedzi obu filtrów.
 Zasilanie ±12 V mieści się w dopuszczonym zakresie zasilania OPA2134.
 Nie projektować buforów, selektora ani dodatkowej architektury poza dwoma modułami kolumn.
 
@@ -42,7 +42,8 @@ Nie projektować buforów, selektora ani dodatkowej architektury poza dwoma modu
 - Model .SUBCKT / kolejność pinów: OTWARTE.
 - Walidacja ngspice: OTWARTE.
 - Stabilność rzeczywistych filtrów i marginesy: OTWARTE.
-- Ostateczna liczba układów: OTWARTE do potwierdzenia listy kanałów.
+- Audyt topologii bieżącej karty: 10 kanałów Twin + 10 kanałów Bassman = 20 kanałów idealnych; 10 × OPA2134PA tylko jeśli topologia pozostanie bez zmian. Optymalizacja liczby stopni: OTWARTA.
+- Pozostałe 6 profili na przyszłych kartach nie są wliczane do tej liczby.
 - Oba symulatory kolumn: NIE SĄ JESZCZE ZAMKNIĘTE.
 
 ## Źródła
@@ -54,3 +55,7 @@ Nie projektować buforów, selektora ani dodatkowej architektury poza dwoma modu
 
 ## Następny etap
 Zdobyć i rozpakować autentyczny model TI OPAx134, odczytać .SUBCKT, wykonać test jednostkowy w ngspice i utworzyć kolejny punkt przywracania po uzyskaniu PASS/FAIL.
+
+
+## Korekta po uwadze użytkownika
+Projekt docelowy ma łącznie osiem profili kolumn, po dwa na każdej z czterech kart. Obecna gałąź i obecne obliczenia dotyczą wyłącznie pierwszej karty z dwoma profilami (Twin + Bassman). Liczby kanałów nie mnoży się przez osiem. Szczegółowy audyt liczenia stopni znajduje się w `OPAMP_CHANNEL_AUDIT_R0.1.md`.
