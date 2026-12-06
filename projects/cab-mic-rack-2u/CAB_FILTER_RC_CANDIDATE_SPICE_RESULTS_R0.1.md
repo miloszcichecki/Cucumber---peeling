@@ -8,7 +8,7 @@
 
 ## Result
 
-<badge>PASS — section-level ideal-op-amp test</badge>
+**PASS — section-level ideal-op-amp test**
 
 | Measurement | Twin C12N | Bassman P10R |
 |---|---:|---:|
