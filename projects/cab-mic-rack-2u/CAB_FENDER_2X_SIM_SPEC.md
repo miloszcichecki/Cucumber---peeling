@@ -173,3 +173,8 @@ A second-order Sallen–Key high-pass block is calculated separately for the dri
 Both stages have passband gain K=1+Rf/Rg (2.02 and 2.38 respectively); include this in the gain budget. Initial AC test condition only: source resistance ≤100 Ω and load ≥100 kΩ, with ideal buffering between stages. These are candidate values pending exact op-amp selection, signal-level definition, tolerance-corner analysis and both supply-mode checks.
 
 This block models only the driver's low-frequency electromechanical resonance. It is **not** a cabinet low-frequency target or a substitute for open-back path/baffle modelling. No fixed 350–500 Hz notch is included: the Jensen sheets identify the ~400 Hz notch as typical of IEC-baffle measurement, so it must not be copied as an assumed Twin/Bassman cabinet feature.
+
+
+## 11. LF filter tolerance and testbench
+
+`CAB_DRIVER_HP_TOLERANCE.csv` records 1% resistor / 5% capacitor worst-case corners. `CAB_DRIVER_HP_AC_TEST.cir` is the ideal-op-amp AC testbench for both independent candidate stages (100 Ω source, 100 kΩ load). It is not a hardware model and has not been marked PASS. Actual op-amp macromodels, single/dual supply operation, input/output headroom, THD and stability remain mandatory before the candidate can be released.
