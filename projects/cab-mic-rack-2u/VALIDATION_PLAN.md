@@ -102,3 +102,10 @@ For each card and each supported supply mode:
 
 - [ ] Digitize the current SICA/Jensen P10R frequency-response chart at https://www.jensentone.com/frequency-response-chart/36/8; retain legacy ZJ05051 data separately.
 - [ ] Do not use legacy P10R normalized values to set CAB-F2 filter parameters until current-chart digitization is verified.
+
+- [ ] Verify CAB-F1 Sallen-Key HP candidate: 14.0 kΩ / 100 nF, Rg=10.0 kΩ, Rf=10.2 kΩ; f0=113.68 Hz, Q=1.0204.
+- [ ] Verify CAB-F2 Sallen-Key HP candidate: 16.5 kΩ / 100 nF, Rg=10.0 kΩ, Rf=13.8 kΩ; f0=96.46 Hz, Q=1.6129.
+- [ ] Include Sallen-Key passband gain (2.02 / 2.38) in overall gain/headroom budget.
+- [ ] Exclude a fixed 350–500 Hz notch from CAB synthesis unless an actual cabinet-only target supports it; Jensen attributes the ~400 Hz notch to IEC-baffle measurement.
+- [ ] Digitize the 2017 current-compatible P10R IEC response graph before freezing CAB-F2 mid/high sections.
+- [ ] Validate LF sections with actual op-amp models, source/load corners, component tolerances and both supply modes.
