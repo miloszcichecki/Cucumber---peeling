@@ -23,7 +23,7 @@ Combined target:
 
 ### Bassman 4×10
 
-The Small fourth-order vented-box transfer replaces the free-air P10R high-pass; do not cascade a second free-air resonance:
+The Small fourth-order vented-box transfer replaces the free-air P10R high-pass; do not cascade a second free-air resonance. Its coefficients are derived from Fs, Qts, QL, Fb/Fs and alpha using Small's published equations (Eq. 57 and coefficient equations); see https://aes.org/publications/elibrary-page/?id=1967 and https://www.speakerbench.com/doc/alignment_theory.html:
 `H_B(x)=x⁴/(x⁴+0.809450x³+3.887893x²+0.717894x+1)`
 
 where `x=s/(2π·88.090862)`, derived from Fs=97 Hz and Fb/Fs=80/97. QL=7 and Vb=75.4 L remain provisional assumptions.
@@ -54,6 +54,8 @@ The Bassman model's 169 Hz peak is +9.64 dB relative to 1 kHz. It is intentional
 
 ## 4. Independent component-network calculation
 
+The standard-library implementation is committed as `validate_lf_dense.py`. It reconstructs the target equations from the stated driver and enclosure parameters, then compares them with the R0.4 ideal-op-amp component-network transfer functions on 2,001 logarithmically spaced points. The automated GitHub Actions workflow now runs this check with limits of 0.20 dB (Twin) and 0.10 dB (Bassman).
+
 The R0.4 component networks were evaluated from their actual ideal-op-amp transfer functions on a 2,001-point logarithmic sweep from 20 Hz to 1 kHz and compared with the equations above, with both curves normalized at 1 kHz.
 
 | Path | Maximum absolute error | Frequency of maximum error |
@@ -78,7 +80,7 @@ This confirms the existing R0.4 LF networks approximate the corrected mathematic
 - independent dense 2,001-point ideal-network comparison.
 
 **Still open:**
-- R0.4 ngspice CI deck has not yet been amended to export/compare the corrected dense vectors;
+- The new dense ideal-network check is analytic and automated; a dense ngspice export/vector comparison remains a separate future improvement;
 - 1.5–10 kHz PEQ features remain analytical fits only; no physical active topology yet;
 - actual op-amp macromodel on shared ±12 V rails, common-mode/swing, GBW, stability, noise and transient tests;
 - Bassman enclosure net volume, slot end correction, port velocity and excursion;
