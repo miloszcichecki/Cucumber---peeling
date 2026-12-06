@@ -58,7 +58,7 @@ IN-BUF — high input impedance / low output impedance
        LINE OUT
 ```
 
-This is a functional overview, not a finalized routing schematic. Before detailed schematics, define how the four independent Cab circuits are selected or routed, whether two microphone voicings can run simultaneously, how each manipulator is assigned, and whether output selection or summing is required. No summing node may directly join two low-impedance op-amp outputs. Four Cab channels do not imply four complete independent Mic+Manipulator paths.
+This is a functional overview, not a finalized routing schematic. CAB-A contains CAB-1/CAB-2 and CAB-B contains CAB-3/CAB-4 as independent, separately connected circuits; MIC-A contains independent SM57 and MD421 emulations. Before detailed schematics, define how the four independent Cab circuits are selected or routed, whether two microphone voicings can run simultaneously, how each manipulator is assigned, and whether output selection or summing is required. No summing node may directly join two low-impedance op-amp outputs. Four Cab channels do not imply four complete independent Mic+Manipulator paths.
 
 ## 2. Input buffer (IN-BUF)
 
