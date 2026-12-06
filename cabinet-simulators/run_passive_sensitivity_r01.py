@@ -17,7 +17,7 @@ def run(deck,label):
         for cab in ("twin","bass"):
             for hz in POINTS:
                 name=f"{cab}_{hz}hz"
-                m=re.search(rf"(?im)^\\s*{name}\\s*=\\s*([0-9.eE+-]+)",p.stdout)
+                m=re.search(rf"(?im)^\s*{name}\s*=\s*([0-9.eE+-]+)",p.stdout)
                 if not m: raise RuntimeError(f"{label}: missing {name}")
                 value=float(m.group(1))
                 if not math.isfinite(value) or value<=0: raise RuntimeError(f"{label}: invalid {name}")
@@ -31,7 +31,7 @@ elements=[]
 for i,line in enumerate(lines):
     s=line.strip()
     if not s or s.startswith("*"): continue
-    m=re.match(r"^([RC][A-Za-z0-9_]+)\\s+[^\\s]+\\s+[^\\s]+\\s+([^\\s]+)",s,re.I)
+    m=re.match(r"^([RC][A-Za-z0-9_]+)\s+[^\s]+\s+[^\s]+\s+([^\s]+)",s,re.I)
     if not m: continue
     vm=re.fullmatch(r"([0-9.]+)(meg|[tgkmunpf]?)",m.group(2),re.I)
     if not vm: continue
@@ -45,10 +45,10 @@ for index,name,value,tol in elements:
     for sign in (-1,1):
         changed=lines.copy()
         line=changed[index]
-        m=re.match(r"^([RC][A-Za-z0-9_]+)(\\s+[^\\s]+\\s+[^\\s]+\\s+)([^\\s]+)(.*)$",line,re.I)
+        m=re.match(r"^([RC][A-Za-z0-9_]+)(\s+[^\s]+\s+[^\s]+\s+)([^\s]+)(.*)$",line,re.I)
         if not m or m.group(1)!=name: raise SystemExit(f"FAIL: cannot mutate {name}")
         changed[index]=f"{m.group(1)}{m.group(2)}{value*(1+sign*tol):.12g}{m.group(4)}"
-        result=run("\\n".join(changed)+"\\n",f"{name} {sign:+d}")
+        result=run("\n".join(changed)+"\n",f"{name} {sign:+d}")
         for cab in ("twin","bass"):
             for hz in POINTS:
                 db=20*math.log10(result[(cab,hz)]/base[(cab,hz)])
