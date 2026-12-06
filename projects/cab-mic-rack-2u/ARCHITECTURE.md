@@ -209,7 +209,7 @@ Use keyed connectors and separate pins for +12 V, 0 V, −12 V/V_OPA−, V_REF w
 - number and type of inputs/outputs and their nominal/max levels;
 - A/B routing, bypass, summing and control law;
 - exact CAB-MARSHALL cabinet profiles and target curves;
-- measured/approved magnitude and phase target curves for both CAB-FENDER profiles;
+- source-based magnitude targets and realizable phase approximations for both CAB-FENDER profiles, following TARGET_DATA_METHOD.md;
 - exact eight microphone response targets and their source/load impedances;
 - MIC selection matrix implementation and proof that simultaneous same-mic selection does not alter loading;
 - POSITION control law and ON-AXIS/OFF-AXIS transfer targets for each independent manipulator;
