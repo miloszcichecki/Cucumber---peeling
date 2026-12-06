@@ -22,6 +22,9 @@ PSU,F1,primary fuse and holder,1,1,1,certified insulated holder,230VAC rated,TBD
 PSU,SW1,mains switch,1,1,1,certified mains rated,230VAC rated,TBD,OPEN,Must interrupt line conductor
 PSU,PE1,protective-earth chassis stud,1,1,1,mechanical bond,M4 or approved,MANDATORY FUNCTION,Dedicated serrated washer and locking hardware
 PSU,JMODE,3-pin negative-rail selector,1,1,1,2.54mm THT or guarded header,center V_OPAminus; outer 0V and -12V,PROVISIONAL,Center-to-0V single; center-to-minus12 dual; only power disconnected
+PSU,UREF,shared V_REF buffer,1,1,1,DIP-8 TL072CN candidate,TL072CN or equivalent,PROVISIONAL,Powered from +12V and selected V_OPAminus; verify output stability and load drive
+PSU,RREF1/RREF2,midpoint divider,2,1,2,THT 0.25W,10k 1% provisional,PROVISIONAL,Creates nominal +6V V_REF_BUS in single-supply mode; calculate loading and noise
+PSU,CREF1/CREF2,reference filtering,2,1,2,THT ceramic/electrolytic,100nF + 10uF provisional,PROVISIONAL,Place at divider/buffer; verify startup and settling
 PSU,BR1,bridge rectifier(s),1 lot,1,1 lot,THT,voltage/current TBD,OPEN,Secondary topology and current budget determine selection
 PSU,CRES,reservoir electrolytics,1 lot,1,1 lot,THT,capacitance/voltage TBD,OPEN,Ripple and inrush calculation required
 PSU,REG+,positive linear regulator,1,1,1,TO-220 or suitable module,+12V,OPEN,Check dropout thermal dissipation and stability
