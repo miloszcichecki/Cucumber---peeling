@@ -81,3 +81,15 @@ Still open:
 - full CAB-FENDER schematic, BOM and PCB.
 
 This is a defensible first-order cabinet model for continued synthesis, not a measured reproduction or release-ready design. Keep the two branches electrically independent and do not fold any MIC behavior into this target.
+
+
+## 6. Reproduction shell construction update
+
+Public reproduction construction descriptions now provide a provisional wall-thickness envelope for both profiles: 3/4-inch solid-pine shell walls and 1/4-inch Baltic-birch two-piece rear panels. Combined with the TAD external dimensions and the documented baffle thicknesses, this yields geometric internal-box estimates:
+
+| Profile | Estimated internal W × H × D | Geometric box volume |
+|---|---:|---:|
+| Twin 2×12 | 625.9 × 469.9 × 247.95 mm | 72.925 L |
+| Bassman 4×10 | 536.9 × 558.9 × 251.125 mm | 75.356 L |
+
+These are reproduction-derived geometric estimates only. The volumes are **not sealed-box acoustic volumes** because both cabinets are open-back. The rear-panel split dimensions, actual opening area, exact panel positions, braces and leakage paths remain unknown. Values are recorded in CABINET_GEOMETRY_MODEL.csv and SOURCE_MANIFEST.csv.
