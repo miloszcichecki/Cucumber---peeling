@@ -19,7 +19,7 @@ text = LOG.read_text(errors="replace")
 
 def measured(profile: str, f: int) -> float:
     name = f"{profile}_{f}HZ"
-    m = re.search(rf"(?im)^\\s*{re.escape(name)}\\s*=\\s*([0-9.eE+-]+)", text)
+    m = re.search(rf"(?im)^\s*{re.escape(name)}\s*=\s*([0-9.eE+-]+)", text)
     if not m:
         raise SystemExit(f"FAIL: missing ngspice measurement {name}")
     value = float(m.group(1))
