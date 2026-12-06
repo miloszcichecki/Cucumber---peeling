@@ -1,0 +1,71 @@
+# Prototype validation plan — Cab Sim / Mic Sim rack
+
+**Status:** tests NOT RUN unless a result is explicitly added below. No PASS is implied by this plan.
+
+## Gate 0 — specification freeze
+
+- [ ] Resolve total board count (8 including PSU vs 8 signal + PSU).
+- [ ] Define source types, input impedance, max peak/RMS level and connectors.
+- [ ] Define A/B routing, bypass, simultaneous operation, summing and phase policy.
+- [ ] Define each Cab profile and its reference transfer curve.
+- [ ] Name microphone references and provide measured/credible target curves; define ribbon voicing.
+- [ ] Define all knobs, switches, control laws and trim range.
+- [ ] Define bench supply input tolerance/current and rack transformer secondary/current budget.
+- [ ] Confirm enclosure usable dimensions, card guides, front/rear panel and ventilation.
+
+## Gate 1 — power and safety
+
+- [ ] Verify transformer primary/secondary insulation and manufacturer ratings.
+- [ ] Calculate primary fuse from transformer VA, nominal mains, inrush and fuse time-current curve; fit fuse in line conductor.
+- [ ] Verify protective-earth bond resistance and mechanical retention.
+- [ ] Verify primary/secondary separation, strain relief, grommets and no exposed live parts.
+- [ ] Check toroid mounting cannot create a closed conductive turn around the core.
+- [ ] Check no partition, cover or fastener touches winding insulation or any conductor.
+- [ ] Verify 3-pin mode jumper continuity in each position with power disconnected.
+- [ ] Confirm the unused mode cannot short or back-feed a supply rail.
+- [ ] Measure +12 V, 0 V, −12 V and ripple at no load and worst-case load; verify startup/shutdown overshoot.
+- [ ] Measure regulator temperature at maximum ambient and full load.
+- [ ] Verify bench and transformer inputs cannot be connected simultaneously.
+
+## Gate 2 — individual audio cards
+
+For each card and each supported supply mode:
+- [ ] Record DC operating points and quiescent current.
+- [ ] Measure input/output impedance versus frequency.
+- [ ] Measure loaded magnitude and phase response over the intended audio band.
+- [ ] Measure maximum clean output swing and clipping symmetry.
+- [ ] Measure THD/noise at low, nominal and maximum declared signal levels.
+- [ ] Test all switch positions and confirm no floating inputs or audible switching pops.
+- [ ] Test component tolerance corners and active-device spread.
+- [ ] Confirm unused TL074 sections are terminated and stable.
+
+## Gate 3 — connected system
+
+- [ ] Measure IN-BUF loading with each branch connected/disconnected.
+- [ ] Measure branch isolation and crosstalk with one branch active and the other switched/bypassed.
+- [ ] Confirm A/B summing or selection has no unexpected gain change or phase cancellation.
+- [ ] Measure complete transfer for every Cab/Mic combination.
+- [ ] Confirm ribbon mode level trim range, noise and headroom.
+- [ ] Test output load range, DC offset, clipping and recovery.
+- [ ] Verify switching does not leave any branch input floating.
+
+## Gate 4 — rack hum, EMC and thermal
+
+- [ ] Measure residual 50/100 Hz hum at output with all branches active.
+- [ ] Repeat while rotating the toroid and varying distance/orientation where mechanically possible.
+- [ ] Compare transformer compartment partition fitted/removed only in a controlled safe test.
+- [ ] Verify secondary twisted-pair routing and separation from audio harnesses.
+- [ ] Measure card, regulator and transformer temperatures after thermal equilibrium.
+- [ ] Test with lid fitted and all rack ventilation openings unobstructed.
+
+## Release status
+
+| Item | Status |
+|---|---|
+| Block architecture | PROPOSED |
+| Schematic capture | NOT DONE |
+| SPICE / transfer analysis | NOT RUN |
+| Prototype measurements | NOT RUN |
+| Mains safety review | NOT DONE |
+| BOM release | BLOCKED |
+| PCB fabrication release | BLOCKED |
