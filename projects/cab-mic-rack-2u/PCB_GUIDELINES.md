@@ -9,7 +9,7 @@
 - Reserve a consistent connector edge and a repeatable pinout across cards.
 - Put signal input and output connectors at opposite ends where possible to reduce feedthrough.
 - Put controls/trimmers on the front-accessible edge only if the chassis/front-panel geometry supports adjustment after installation.
-- Keep the ribbon Mic Sim input/high-impedance nodes away from power connectors, TL074 output traces, transformer wiring and board edges.
+- Keep all high-impedance microphone-bank nodes away from power connectors, active output traces, transformer wiring and board edges. Keep each passive filter's source/load path short and clearly isolated.
 - Place each IC's 100 nF bypass capacitor directly adjacent to its supply pins with the shortest possible loop. Add local bulk capacitance near the card power entry.
 - Keep mode jumpers clearly marked SINGLE / DUAL and physically inaccessible while powered if practical.
 
@@ -66,9 +66,14 @@ Before each batch:
 
 The low-voltage PSU PCB must also be suitable for home thermotransfer. Keep the 230 V AC primary side entirely off this PCB: use a separately insulated, fused, strain-relieved chassis wiring assembly to the transformer. The PSU PCB receives only the isolated low-voltage secondary. Use generous trace widths for rectifier/reservoir/regulator current paths, wide clearances, large pads and THT parts. Calculate copper width from measured/design maximum current and copper thickness; the preliminary widths in Section 2 are not a substitute for current/temperature calculation. Do not use fine-pitch SMD packages or hidden plated-through vias that cannot be reproduced at home.
 
-## 8. Expansion-ready card row
+## 8. Card-specific placement and electrical separation
 
-Each CAB card contains two separate Cab Sim circuits. Keep the two circuit layouts electrically independent: no shared filter nodes, no shared feedback paths and no direct connection between their outputs. Use clearly separated component areas and independent input/output connectors or connector pin groups. MIC-A similarly contains separate SM57 and MD421 networks, with independent inputs, outputs and trims. Keep the two manipulator cards adjacent as requested. The base mechanical row remains eight signal cards plus the separate PSU card. The Mic cards and especially the ribbon-voicing card should be kept away from the toroid and mains harness. Place MAN-1 and MAN-2 next to each other as requested, but keep their supply decoupling and signal return paths independent.
+- **CAB-FENDER:** one 60 × 90 mm card with two independent circuits: Twin Reverb 2×12 Jensen C12N and Tweed Bassman 5F6-A 4×10 Jensen P10R. Reserve two distinct placement/routing zones. Each circuit has its own input, complete filter network, feedback path (if active), output and test points. Shared signal/filter components are prohibited; only power and intentionally designed reference/ground distribution may be common.
+- **CAB-MARSHALL:** one separate card with two independent Marshall cabinet simulations, subject to the same separation rules.
+- **MIC-1 and MIC-2:** each card carries four independent passive microphone-response networks. Together they form one shared bank of eight networks accessible to both MAN-1 and MAN-2. The two selectors must not load each other or inactive networks. The same network may be selected by both channels simultaneously; validate the resulting source/load impedance and add buffering/isolation if required.
+- **MAN-1 and MAN-2:** independent channel controls. Each has its own continuous POSITION control and ON/OFF-AXIS switch, plus its own mic selector. Do not share potentiometer wipers, axis-switch contacts or active filter stages between the two channels.
+- The base mechanical row remains eight signal cards plus one separate low-voltage PSU card. Keep microphone cards away from the toroid and mains harness. Place MAN-1 and MAN-2 next to each other as requested, while keeping their signal and supply return paths independent.
+- For every card, preserve the 60 mm vertical × 90 mm front-to-back orientation; the PCB plane is perpendicular to the front panel and parallel to the rack side wall.
 
 ## 9. Mains safety boundary
 
