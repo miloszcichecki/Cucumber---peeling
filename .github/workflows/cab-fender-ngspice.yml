@@ -201,6 +201,11 @@ jobs:
         run: |
           set -euo pipefail
           python3 cabinet-simulators/run_passive_sensitivity_r01.py | tee artifacts/cab-fender/passive-sensitivity-r0.1.log
+      - name: Rank all passive components by 1 kHz gain sensitivity
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 cabinet-simulators/run_passive_gain_sensitivity_r11.py | tee artifacts/cab-fender/passive-gain-sensitivity-r1.1.log
       - name: Upload SPICE evidence
         if: always()
         uses: actions/upload-artifact@v4
