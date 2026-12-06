@@ -8,7 +8,7 @@ No Marshall, other cabinet family, or MIC function is part of this test.
 
 ## Run evidence
 
-- Workflow: [CAB-FENDER LF Sallen-Key AC smoke test](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47695897085)
+- Workflow: [CAB-FENDER LF Sallen-Key AC smoke test](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47696105152)
 - Branch: `feature/cab-mic-rack-2u`
 - Testbench: `projects/cab-mic-rack-2u/CAB_DRIVER_HP_AC_TEST.cir`
 - Simulator: ngspice 45.2
@@ -16,7 +16,7 @@ No Marshall, other cabinet family, or MIC function is part of this test.
 - Source/load in testbench: 100 Ω / 100 kΩ
 - Op amp: idealized VCVS, open-loop gain 10⁶; no real op-amp model.
 
-**Result:** ngspice batch execution completed successfully; both independent output vectors were produced. A numerical regression checker has been added to the workflow to compare selected points and peak values against this baseline.
+**Result:** ngspice batch execution completed successfully; both independent output vectors were produced. The numerical regression checker passed on the same run, checking 100 Hz, 1 kHz, 10 kHz, both peak levels and peak frequencies. Explicit zero-DC source declarations are now used; no source-DC warnings remain.
 
 ## Measured candidate response
 
