@@ -6,7 +6,6 @@
 **Optional expansion:** two additional Cab Sim cards (four Cab Sim channels total)  
 **Power PCB:** one additional 60 × 90 mm board  
 **Base total:** 9 PCBs (8 signal + PSU); **expanded total:** 11 PCBs (10 signal + PSU)  
-**Physical PCB count under this interpretation:** nine (8 audio cards + PSU)
 
 > This is an independent Cab Sim / Mic Sim subproject. It does not alter the canonical Fender Twin AB763 factory-reference circuits or their validation evidence in this repository.
 
@@ -16,17 +15,15 @@ The parent repository is primarily the Fender Twin Reverb AB763 reconstruction a
 
 No existing Cab/Mic rack schematic, routed PCB, production BOM, or measured microphone transfer is currently indexed in the main-branch project documentation. Existing generic Cab Sim research must not be treated as a verified implementation of this rack.
 
-## Card-count interpretation
+## Card-count decision
 
-The requested list adds up to nine boards if the PSU is counted: input buffer (1) + Cab Sim (2) + Mic Sim (2) + manipulators (2) + Output (1) + PSU (1) = 9.
-
-Confirmed project baseline: **8 signal cards plus one separate PSU card**. The PSU is not included in the eight-card signal count. The optional four-Cab expansion adds two more 60 × 90 mm Cab cards, giving 10 signal cards plus the PSU (11 PCBs total). Reserve mechanical width, backplane distribution and switching provisions for the expanded configuration from the beginning.
+Confirmed: **8 signal cards plus one separate PSU card** in the base build. The optional four-Cab expansion adds two more 60 × 90 mm Cab cards, giving **10 signal cards plus the PSU (11 PCBs total)**. Reserve mechanical width, card guides, backplane distribution and switching provisions for the expanded configuration from the beginning.
 
 ## System overview
 
-`Input connectors → input buffer → isolated/defined signal fan-out and routing → Cab Sim A/B → Mic Sim A/B → manipulator A/B → Output`
+`Input connectors → input buffer → isolated/defined fan-out → selected Cab Sim channel (2 base / 4 expanded) → selected Mic voicing → selected manipulator → Output`
 
-The detailed route matrix, bypass states, summing rules and control allocation remain open. R0.1 assumes two parallel processing branches (A and B) fed from the buffered source, with output selection or summing performed only on the Output card after explicit level and phase checks. No unselected input may be left floating.
+The detailed route matrix, bypass states, summing rules and control allocation remain open. The proposed card allocation is MIC-A with two selectable conventional microphone voicings, two adjacent manipulator cards, and a dedicated MIC-RIBBON card. The exact routing matrix and whether two branches can run simultaneously remain open. No unselected input may be left floating.
 
 ## Modules
 
