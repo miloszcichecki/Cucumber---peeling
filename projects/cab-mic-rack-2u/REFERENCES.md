@@ -29,3 +29,10 @@ These references support component-envelope checks only. They do not validate th
    - Cabinet and speaker-family reference for the 1955–1960 narrow-panel Tweed Bassman, including 4×10 P10R/P10Q fitment.
 
 These sources establish the named historical reference families only. They do **not** provide validated electrical transfer curves for the finished cabinet/speaker systems. Obtain measured or otherwise defensible magnitude/phase data before choosing CAB-FENDER R/C values.
+
+8. Jensen, **C12N specification sheet**: https://www.amplifiedparts.com/sites/default/files/associated_files/c12n_specification_sheet.pdf
+   - 8 Ω version: Fs 112 Hz, Qts 0.92; includes individual-driver frequency/impedance response measured on an IEC baffle.
+9. Jensen, **P10R specification sheet**: https://www.fullcompass.com/common/files/29317-JensenLoudspeakersP10RSpecSheet.pdf
+   - 8 Ω version: Fs 97 Hz, Qts 1.62; includes individual-driver frequency/impedance response measured on an IEC baffle.
+
+Important limitation: the Jensen plots are driver-on-IEC-baffle data, not finished Twin Reverb 2×12 or Tweed Bassman 4×10 cabinet measurements. Use them as component baselines only. Do not treat them as the final cabinet transfer target or double-count their response with later microphone simulation.
