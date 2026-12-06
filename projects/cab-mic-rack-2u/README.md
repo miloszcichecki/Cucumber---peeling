@@ -106,3 +106,6 @@ A first-order, explicitly provisional cabinet scenario is now generated reproduc
 
 
 Rounded HP1/HP2/LP4 component candidates and their isolated ngspice deck are recorded in [CAB_FILTER_RC_CANDIDATES_R0.1.csv](CAB_FILTER_RC_CANDIDATES_R0.1.csv), [CAB_FILTER_RC_CANDIDATES_R0.1.md](CAB_FILTER_RC_CANDIDATES_R0.1.md) and [CAB_FILTER_RC_CANDIDATE_AC_TEST.cir](CAB_FILTER_RC_CANDIDATE_AC_TEST.cir). These are section-level candidates only; the low-mid/presence contour, stage gain/headroom, actual op-amp model and full cascade validation remain open.
+
+
+The rounded HP1/HP2/LP4 RC candidate sections now pass an independent ngspice 45.2 ideal-op-amp AC regression; see [CAB_FILTER_RC_CANDIDATE_SPICE_RESULTS_R0.1.md](CAB_FILTER_RC_CANDIDATE_SPICE_RESULTS_R0.1.md). This is only a section-level pass: low-mid/presence sections, complete cascade, real op-amp limits, tolerance corners and supply-mode checks remain open.
