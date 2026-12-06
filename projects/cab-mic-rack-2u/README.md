@@ -2,8 +2,10 @@
 
 **Status:** architecture proposal R0.1; not released for PCB fabrication or purchasing  
 **Target enclosure:** 19-inch rack, 2U, external depth 260–270 mm  
-**Signal PCBs:** eight 60 × 90 mm cards  
+**Base signal PCBs:** eight 60 × 90 mm cards  
+**Optional expansion:** two additional Cab Sim cards (four Cab Sim channels total)  
 **Power PCB:** one additional 60 × 90 mm board  
+**Base total:** 9 PCBs (8 signal + PSU); **expanded total:** 11 PCBs (10 signal + PSU)  
 **Physical PCB count under this interpretation:** nine (8 audio cards + PSU)
 
 > This is an independent Cab Sim / Mic Sim subproject. It does not alter the canonical Fender Twin AB763 factory-reference circuits or their validation evidence in this repository.
@@ -18,11 +20,7 @@ No existing Cab/Mic rack schematic, routed PCB, production BOM, or measured micr
 
 The requested list adds up to nine boards if the PSU is counted: input buffer (1) + Cab Sim (2) + Mic Sim (2) + manipulators (2) + Output (1) + PSU (1) = 9.
 
-For R0.1, the mechanically coherent interpretation is:
-- **8 signal cards:** 1 input buffer + 2 Cab Sim + 2 Mic Sim + 2 manipulator + 1 Output;
-- **1 separate PSU card:** 60 × 90 mm, mounted in the power/transformer compartment.
-
-If the hard limit is eight PCBs including the PSU, one pair of signal functions must be combined and approved before layout. Do not silently merge boards.
+Confirmed project baseline: **8 signal cards plus one separate PSU card**. The PSU is not included in the eight-card signal count. The optional four-Cab expansion adds two more 60 × 90 mm Cab cards, giving 10 signal cards plus the PSU (11 PCBs total). Reserve mechanical width, backplane distribution and switching provisions for the expanded configuration from the beginning.
 
 ## System overview
 
@@ -75,5 +73,7 @@ The central fixing hardware must not create a conductive closed turn around the 
 5. Freeze the PSU mode-jumper truth table and transformer/rectifier/regulator design.
 6. Build one prototype card at a time; measure response, noise, headroom, clipping, crosstalk and hum pickup.
 7. Only then release production BOM and PCB artwork.
+
+All PCBs, including the low-voltage PSU PCB, are intended to be manufacturable by home thermotransfer. 230 V AC primary wiring, fuse and mains switch remain a separately insulated chassis harness and are **not routed on a home-etched PCB**.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md), [PCB_GUIDELINES.md](PCB_GUIDELINES.md), [BOM_PRELIMINARY.csv](BOM_PRELIMINARY.csv), [VALIDATION_PLAN.md](VALIDATION_PLAN.md), and [REFERENCES.md](REFERENCES.md).
