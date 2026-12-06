@@ -147,9 +147,11 @@ Manufacturing rules:
 |---|---|
 | One CAB-FENDER card with two independent simulations | CONFIRMED |
 | Twin Reverb 2×12 Jensen C12N reference | PROVISIONAL REFERENCE |
-| C12N driver variant 8 Ω each / parallel 4 Ω total | PROVISIONAL ELECTRICAL ASSUMPTION |\n| C12N current Jensen 8 Ω data: Fs 113 Hz / Qts 1.02 | SOURCE-BASED DRIVER BASELINE |
+| C12N driver variant 8 Ω each / parallel 4 Ω total | PROVISIONAL ELECTRICAL ASSUMPTION |
+| C12N current Jensen 8 Ω data: Fs 113 Hz / Qts 1.02 | SOURCE-BASED DRIVER BASELINE |
 | Tweed Bassman 5F6-A 4×10 Jensen P10R reference | PROVISIONAL REFERENCE |
-| P10R driver variant 8 Ω each / parallel 2 Ω total | PROVISIONAL ELECTRICAL ASSUMPTION |\n| P10R current Jensen 8 Ω data: Fs 97 Hz / Qts 1.62 | SOURCE-BASED DRIVER BASELINE |
+| P10R driver variant 8 Ω each / parallel 2 Ω total | PROVISIONAL ELECTRICAL ASSUMPTION |
+| P10R current Jensen 8 Ω data: Fs 97 Hz / Qts 1.62 | SOURCE-BASED DRIVER BASELINE |
 | 60 × 90 mm outline and upright orientation | CONFIRMED |
 | THT / thermotransfer manufacturing constraint | CONFIRMED |
 | Source/load impedance and level envelope | OPEN |
