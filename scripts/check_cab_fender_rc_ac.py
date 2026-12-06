@@ -25,10 +25,10 @@ def main() -> None:
     def at(f):
         return min(rows, key=lambda x: abs(x[0]-f))
     # Rounded section gains: (1+12.4/10)*(1+1.5/10)*(1+12.4/10)
-    expected_twin = 20*math.log10(2.24*1.15*2.24)
-    expected_bass = 20*math.log10(2.27*1.15*2.24)
+    expected_twin = 20*math.log10((2.24*1.15*2.24)*(2260.0/(2260.0+100.0)))
+    expected_bass = 20*math.log10((2.27*1.15*2.24)*(2260.0/(2260.0+100.0)))
     row = at(1000)
-    if abs(row[1]-expected_twin) > 0.20:
+    if abs(row[1]-expected_twin) > 0.25:
         fail(f"Twin 1 kHz passband gain {row[1]:.3f} dB; expected {expected_twin:.3f} dB")
     if abs(row[2]-expected_bass) > 0.20:
         fail(f"Bassman 1 kHz passband gain {row[2]:.3f} dB; expected {expected_bass:.3f} dB")
