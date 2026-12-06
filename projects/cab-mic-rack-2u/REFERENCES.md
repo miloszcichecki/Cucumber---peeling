@@ -73,3 +73,13 @@ Important limitation: the Jensen plots are driver-on-IEC-baffle data, not finish
 - Jensen explanation of IEC-baffle frequency-response plots: https://www.jensentone.com/what-is-frequency-response-chart
 
 See `DRIVER_BASELINE.csv`, `DRIVER_GRAPH_DIGITIZATION.csv`, `SOURCE_MANIFEST.csv`, and `TARGET_DATA_METHOD.md`. The P10R 2011 graph is legacy-only because its T/S data do not match the current P10R specification. The C12N graph is current-compatible for the parameters listed in the current sheet. Neither graph represents a finished cabinet response or a guitar-microphone response.
+
+
+## Free cabinet geometry references (provisional reproduction dimensions)
+
+- Tube Amp Doctor, Blackface Twin Reverb style 2×12 open-back cabinet: https://www.tubeampdoctor.com/en/cabinet-for-blackface-twin-reverb-style
+- Tube Amp Doctor, Tweed Bassman 5F6-A 4×10 cabinet, floating baffle and two-part open back: https://www.tubeampdoctor.com/en/cabinet-for-tweed-bassman-style-5f6a
+- Tube Amp Doctor, Bassman 4×10 floating baffle dimensions: https://www.tubeampdoctor.com/en/detail/index/sArticle/746
+- Mojotone, narrow-panel Bassman cabinet reference dimensions and speaker complement: https://mojotone.com/blogs/fender-field-guide/fender-narrow-panel-tweed-bassman
+
+See `CABINET_GEOMETRY_BASELINE.csv`. These are reproduction/reference dimensions, not verified original factory drawings, and are not sufficient alone to derive a measured acoustic response.
