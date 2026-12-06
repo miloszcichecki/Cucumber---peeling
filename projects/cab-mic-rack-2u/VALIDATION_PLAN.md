@@ -94,3 +94,8 @@ For each card and each supported supply mode:
 - [ ] Verify the ideal fixed-total-power broadside array sensitivity arithmetic: 2×C12N = 100.71 dB SPL at 1 W total / 1 m; 4×P10R = 100.22 dB SPL at 1 W total / 1 m.
 - [ ] Do not add a simple baffle-step shelf directly to Jensen IEC-baffle curves; require an actual-baffle versus IEC-reference correction and compatible phase.
 - [ ] Keep open-back LF response OPEN until a validated finite-path transfer or actual cabinet-only measurement exists; do not substitute a sealed/ported alignment or arbitrary dipole corner.
+
+- [ ] Compare the 1 kHz-normalized driver-only curves in DRIVER_NORMALIZED_TARGET_PROVISIONAL.csv; retain uncertainty and P10R legacy status.
+- [ ] Fit/smooth broad LF, low-mid, upper-mid and HF sections; reject narrow features caused by chart raster read-off.
+- [ ] Synthesize separate CAB-F1 and CAB-F2 low-order analog pole/zero networks; only then select E-series R/C values.
+- [ ] Confirm current-revision P10R response evidence before freezing CAB-F2 filter values.
