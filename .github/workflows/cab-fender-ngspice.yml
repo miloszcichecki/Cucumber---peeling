@@ -56,7 +56,7 @@ jobs:
               print(f"{name}: ngspice={actual:.5f} ohm; analytic={target:.5f} ohm; rel_error={100*error:.4f}%")
               if not math.isfinite(actual) or error > 0.003:
                   raise SystemExit(f"FAIL: {name} differs from analytic result by more than 0.3%")
-          if "No. of Data Rows : 331" not in s:
+          if "No. of Data Rows : 401" not in s:
               raise SystemExit("FAIL: expected 401-point AC sweep was not completed")
           print("PASS: six AC impedance magnitudes agree with independent analytic calculations.")
           PY
