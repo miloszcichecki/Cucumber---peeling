@@ -6,6 +6,7 @@ import math, re, subprocess, tempfile
 ROOT=Path.cwd()
 SOURCE=ROOT/"cabinet-simulators/CAB_FENDER_PEQ_FINITE_GBW_TEST_R0.1.cir"
 TIGHT_CAPS={"C_B1_1","C_B1_2","C_B1_3","C_B2_1","C_B2_2","C_B2_3","C_B_LP2","C_B3_INV","C_TW_HP2_1","C_TW_HP2_2","C_TW_DIPOLE","C_TW_LP2"}
+MEDIUM_CAPS={"C_B1_OUT","C_B2_INV","C_B2_OUT","C_B3_OUT","C_B4_OUT"}
 POINTS=[40,70,100,150,200,500,1000,1500,2000,3000,4000,6000,8000,10000]
 def run(deck,label):
     with tempfile.NamedTemporaryFile("w",suffix=".cir",dir=ROOT,delete=False) as f:
