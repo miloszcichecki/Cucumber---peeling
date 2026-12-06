@@ -176,6 +176,11 @@ jobs:
         run: |
           set -euo pipefail
           python3 cabinet-simulators/run_passive_tolerance_mc_r05.py | tee artifacts/cab-fender/passive-tolerance-mc-r0.5.log
+      - name: Run matched 128-sample seven-cap Bassman control
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 cabinet-simulators/run_passive_tolerance_mc_r06.py | tee artifacts/cab-fender/passive-tolerance-mc-r0.6.log
       - name: Rank individual passive sensitivities for both cabinet networks
         shell: bash
         run: |
