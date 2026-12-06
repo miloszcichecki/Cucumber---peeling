@@ -31,3 +31,12 @@ Pierwsza karta, wyłącznie Twin Reverb 2x12 + Bassman 4x10.
 
 ## Następny etap
 Zdobyć model TLE2074, potwierdzić jego zewnętrzną kolejność pinów i zgodność ngspice. Zachować bazowy idealny deck bez zmian. Następnie podmieniać stopnie i porównać wariant 5 vs 6 układów. Każdy zamknięty etap otrzymuje własny punkt przywracania.
+
+
+## Doprecyzowanie wariantu 5 vs 6 obudów
+Przy 6 obudowach (3 na Twin, 3 na Bassman) fizycznie obecnych będzie 24 kanały. Cztery niewykorzystane kanały nie mogą pozostać z wejściami wiszącymi; trzeba je poprawnie wyciszyć/zamknąć w stabilnym układzie, a ich prąd spoczynkowy nadal płynie.
+- 5 obudów / 20 aktywnych kanałów: 32.5 mA typ., około 0.780 W przy 24 V między szynami.
+- 6 obudów / 24 zasilane kanały: 39.0 mA typ., około 0.936 W.
+To kolejny argument kosztowo-zasilający za pięcioma układami, jeśli test audio pozwoli.
+
+Uwaga walidacyjna: pięciopinowy model TLE2074 jest modelem pojedynczego kanału. Nie modeluje sprzężeń wewnątrz fizycznej poczwórnej obudowy. Test 5-vs-6 może więc zweryfikować wspólną impedancję zasilania i interakcję zewnętrznych połączeń, ale nie może samodzielnie udowodnić przesłuchu die-to-die. Brak danych kanał-separacji w użytym makromodelu nie może być traktowany jako dowód braku przesłuchu. Jeśli nie będzie wystarczających danych producenta lub pomiarów, wariant 6 pozostaje bezpieczniejszym układem fizycznym.
