@@ -10,7 +10,7 @@ Runner: cabinet-simulators/run_passive_gain_sensitivity_r11.py
 ## Method
 - One-at-a-time perturbation of all 92 passive components in the complete two-cabinet PEQ network.
 - 184 ngspice perturbation runs plus one nominal run.
-- Each resistor was perturbed by its current assumed ±1% tolerance; each capacitor by its current assumed ±5% tolerance. Previously selected precision capacitors retain their tolerance assignments from the source deck only where the runner encodes them; this R1.1 ranking runner itself applies ±1% to resistors and ±5% to capacitors uniformly.
+- This ranking runner applies a standardized perturbation to every passive: resistors ±1%, all capacitors ±5%. It does NOT apply the targeted ±1% capacitor list used by the 512-sample R1.0 Monte Carlo candidate. Therefore the capacitor deviations below are a sensitivity screen at ±5%, not the actual expected deviation of the current candidate for capacitors already selected at ±1%.
 - Report ranks the absolute change at 1 kHz separately from the maximum change across the 14 measured frequency points.
 - Generic finite-GBW op-amp model only (100 dB DC gain, 10 MHz GBW, 25 Ω output resistance, ±12 V rails). Not a TLE2074 manufacturer model.
 
@@ -49,15 +49,15 @@ Runner: cabinet-simulators/run_passive_gain_sensitivity_r11.py
 | R_B_LP_F | ±1% | 0.0312 dB |
 
 ## Interpretation
-- Twin's 1 kHz gain sensitivity is led by the summer feedback resistor, dry-path weight, and unity-inverter input/feedback resistors. This points to ratio/matching control in the summing and inverter networks rather than blanket capacitor tightening.
-- Bassman's four largest contributors are LF-network capacitors C_B2_3, C_B1_3, C_B1_1 and C_B2_1. Each was perturbed by ±5% in this sensitivity run and shifts the 1 kHz response by about 0.45 dB. Their exact production grade needs targeted re-evaluation; do not assume the previous selected ±1% capacitor set automatically closes this issue.
+- Twin's 1 kHz gain sensitivity under the standardized perturbations is led by the summer feedback resistor, dry-path weight, and unity-inverter input/feedback resistors. This points to ratio/matching control in the summing and inverter networks rather than blanket capacitor tightening.
+- Bassman's four largest contributors under the standardized ±5% screen are LF-network capacitors C_B2_3, C_B1_3, C_B1_1 and C_B2_1. All four are already in the selected ±1% capacitor set used by the 512-sample R1.0 candidate. Their ~0.45 dB values therefore overstate the current candidate's expected single-part excursion; a dedicated OAT run using the actual ±1%/±5% grade map is still required to quantify it.
 - Sensitivity values are one-at-a-time excursions at the assumed tolerance limits. They are not additive worst-case bounds and do not include component correlations or simultaneous interactions.
 - Because resistor and capacitor perturbations use different tolerance magnitudes, compare the reported deviations as actual current tolerance impact, not as intrinsic normalized sensitivity per percent.
 
 ## Required next test
 Run deterministic simultaneous corner cases on the identified gain-setting groups:
 1. Twin summer/inverter ratio network: R_TW_SUM_FB, R_TW_DRY, R_TW_INV_IN, R_TW_INV_FB, then include R_TW_GND and R_TW_FB interaction.
-2. Bassman LF network: C_B2_3, C_B1_3, C_B1_1, C_B2_1, followed by C_B1_INV; evaluate ±5% versus ±1% selected grades without changing nominal capacitances.
+2. Re-run the Bassman LF network with the actual R1.0 candidate grade map: C_B2_3, C_B1_3, C_B1_1 and C_B2_1 at ±1%, C_B1_INV at ±5%; compare against this standardized ±5% screen without changing nominal capacitances.
 3. Include summer/inverter resistors in Bassman as a separate interaction group.
 4. Retain the 512-sample Monte Carlo report as the broader statistical screen; do not convert either Monte Carlo or OAT results into a guaranteed production envelope.
 
