@@ -23,7 +23,7 @@ The card does not simulate the amplifier circuit, microphone response, microphon
 - Reference family: Fender Twin Reverb blackface era, nominally 1963–1967.
 - Cabinet: open-back 2×12 combo.
 - Speaker reference: two Jensen C12N, 12-inch, **8 Ω each** as the provisional driver variant. If wired in parallel, nominal combined load is 4 Ω.
-- Jensen's 8 Ω C12N sheet gives Fs = 112 Hz and Qts = 0.92; these are individual-driver parameters, not the finished 2×12 cabinet response.
+- The current official Jensen 8 Ω C12N sheet gives Fs = 113 Hz and Qts = 1.02; these are individual-driver parameters, not the finished 2×12 cabinet response. An older C12N PDF gives slightly different figures; the current Jensen specification is the controlling source for this project.
 - This is a declared historical reference, not a claim that every Twin Reverb year or surviving example had the same speakers. Twin Reverb production varied by era and options; JBL and Oxford variants are outside this first profile.
 
 ### CAB-F2 — Tweed Bassman 5F6-A 4×10
@@ -31,12 +31,12 @@ The card does not simulate the amplifier circuit, microphone response, microphon
 - Reference family: Fender narrow-panel Tweed Bassman 5F6-A, nominally 1958–1960.
 - Cabinet: 4×10 combo with the characteristic relatively flexible/floating baffle construction.
 - Speaker reference: four Jensen P10R, 10-inch, **8 Ω each** as the provisional driver variant. If wired in parallel, nominal combined load is 2 Ω. Late examples may use P10Q; P10Q is not a second selectable profile in this first card revision.
-- Jensen's 8 Ω P10R sheet gives Fs = 97 Hz and Qts = 1.62; these are individual-driver parameters, not the finished 4×10 cabinet response.
+- The current official Jensen 8 Ω P10R sheet gives Fs = 97 Hz and Qts = 1.62; these are individual-driver parameters, not the finished 4×10 cabinet response.
 - Do not substitute a later blackface/silverface Bassman cabinet or a different 1×15 Bassman family.
 
 ### Evidence and remaining reference uncertainty
 
-Fender's Bassman history identifies the 5F6-A four-10-inch arrangement and late-model Jensen P10Q fitment. Jensen's vintage replacement table identifies Twin Reverb blackface 1963–1967 with C12N/Oxford variants and Tweed Bassman 1958–1960 with P10R/P10Q. The first prototype uses the named Jensen references above to make the target unambiguous. Exact speaker production variants, cone codes, cabinet dimensions, baffle details and measurement exemplars still require a reference specimen or credible measured data before component values are frozen. The 8 Ω driver choice and parallel wiring are provisional assumptions to be checked against the exact historical amplifier/cabinet reference.
+Fender's Bassman history identifies the 5F6-A four-10-inch arrangement and late-model Jensen P10Q fitment. Jensen's vintage replacement table identifies Twin Reverb blackface 1963–1967 with C12N/Oxford variants and Tweed Bassman 1958–1960 with P10R/P10Q. The first prototype uses the named Jensen references above to make the target unambiguous. The user has no access to original reference cabinets. Therefore, the project will use current Jensen manufacturer data plus documented IR captures as its evidence base. Exact vintage production variants, cone codes, cabinet dimensions and baffle details remain uncertain and must be recorded as model assumptions rather than represented as measured facts. The 8 Ω driver choice and parallel wiring are provisional assumptions to be checked against the exact historical amplifier/cabinet reference.
 
 References:
 - Fender, “Going Low: The History of the Bassman”: https://www.fender.com/articles/parts-and-accessories/going-low-the-history-of-the-bassman
@@ -79,14 +79,28 @@ The electrical network should reproduce the chosen cabinet/speaker transfer targ
 
 ### 4.1 Target-data hierarchy and microphone separation
 
-Preferred target-data order:
-1. A measured response of the exact cabinet/speaker combination using a calibrated, sufficiently flat measurement microphone, fixed at a declared reference position and distance. Correct for the measurement microphone's residual response if needed.
-2. A trustworthy cabinet impulse response with the exact speaker/cabinet reference and documented microphone. If the IR contains a microphone, its response must be characterized and de-embedded (or the resulting Cab target explicitly marked provisional); do not copy the full mic'd IR into the Cab filter and then apply the separate MIC bank, which would double-count microphone coloration.
-3. Manufacturer IEC-baffle driver curves and Thiele-Small data as speaker baselines only. These do not include the finished cabinet, baffle, rear radiation or multi-speaker interference.
+Since no original cabinets are available, use this evidence hierarchy:
+1. Current Jensen manufacturer specification sheets and frequency-response/impedance curves for the exact C12N and P10R variants. These define the individual-driver baseline, not the complete cabinet.
+2. Systematic Jensen/Overloud IR libraries that capture the same speaker model in multiple cabinet sizes and with repeatable microphone/position combinations. These provide the best available cabinet-size and placement comparisons.
+3. Independent Twin/Bassman IR packs and official Fender/Line 6 model documentation as cross-checks only. Their microphone, processing and capture chain must be documented before using them quantitatively.
 
-Do not add four individual P10R SPL curves or two C12N curves arithmetically to predict the complete cabinet. Speaker spacing, phase, baffle geometry, cabinet loading and measurement position affect the combined acoustic response. The final target should represent a declared, repeatable reference measurement and should be normalized independently of microphone sensitivity.
+**Preferred comparative IR method:**
+- For CAB-F1, compare Jensen C12N 1×12 open-back and 2×12 open-back IRs captured with the same microphone, same speaker position, same distance and same processing state.
+- For CAB-F2, compare Jensen P10R 1×10 open-back and 4×10 open-back IRs captured with the same microphone, same position, same distance/angle and same processing state.
+- Use only original/unremastered, unenhanced captures for the reference target. Do not mix remastered, enhanced, top-boost or post-EQ versions into the baseline.
+- Calculate a frequency-dependent magnitude difference between the matched larger-cab and single-speaker captures. The same-microphone ratio largely cancels the microphone and capture-chain coloration, yielding a defensible *relative cabinet-size correction*. Use multiple common microphones/positions and a robust median rather than trusting one capture.
+- Keep the individual-driver Jensen curve as a separate baseline. Do not simply add individual speaker SPL curves together; spacing, phase, baffle geometry, cabinet loading and measurement position affect the array response.
+- Use the resulting relative cabinet correction with the driver baseline only as a documented engineering approximation. Record the normalization, frequency smoothing, capture selection and uncertainty band.
+- Use complex phase ratios only if the IR files have a verified common time origin and consistent phase reference. Otherwise, derive a realizable minimum-phase approximation from the approved magnitude target and mark acoustic/spatial phase as not reproduced.
 
-Useful commercial/model references exist for cross-checking the named families: Line 6 lists both a 2×12 Twin/C12N cabinet model and a 4×10 Tweed/P10R model; Jensen's P10R IR library includes a 4×10 open-back installation and multiple microphone/position captures. These are useful corroboration, but mic'd IR data is not automatically a cabinet-only transfer target.
+**Microphone/position separation:**
+- The separate MIC bank must not receive the full mic'd Cab IR as its target.
+- For microphone voicing, compare different microphones captured on the same cabinet, same speaker position, same distance/angle and same processing state; cross-check against the microphone manufacturer's published frequency response.
+- For continuous POSITION shaping, use the relative response differences between cap, cap-edge, cone and cone-edge captures, then fit a smooth, monotonic control law between measured anchor positions.
+- For ON-AXIS/OFF-AXIS, use documented angular capture pairs where available and microphone polar/off-axis manufacturer data. The C12N library documents two distances but not two angles; its IR set alone cannot validate an off-axis switch. The P10R library documents two distances and two angulations.
+- Treat distance/proximity effects separately from horizontal POSITION. Do not let the POSITION potentiometer silently combine both.
+
+Do not claim the result is an exact acoustic reconstruction. The target is a repeatable, evidence-backed analog approximation with documented limitations.
 
 ## 5. Signal level, power and active-device constraints
 
@@ -133,13 +147,13 @@ Manufacturing rules:
 |---|---|
 | One CAB-FENDER card with two independent simulations | CONFIRMED |
 | Twin Reverb 2×12 Jensen C12N reference | PROVISIONAL REFERENCE |
-| C12N driver variant 8 Ω each / parallel 4 Ω total | PROVISIONAL ELECTRICAL ASSUMPTION |
+| C12N driver variant 8 Ω each / parallel 4 Ω total | PROVISIONAL ELECTRICAL ASSUMPTION |\n| C12N current Jensen 8 Ω data: Fs 113 Hz / Qts 1.02 | SOURCE-BASED DRIVER BASELINE |
 | Tweed Bassman 5F6-A 4×10 Jensen P10R reference | PROVISIONAL REFERENCE |
-| P10R driver variant 8 Ω each / parallel 2 Ω total | PROVISIONAL ELECTRICAL ASSUMPTION |
+| P10R driver variant 8 Ω each / parallel 2 Ω total | PROVISIONAL ELECTRICAL ASSUMPTION |\n| P10R current Jensen 8 Ω data: Fs 97 Hz / Qts 1.62 | SOURCE-BASED DRIVER BASELINE |
 | 60 × 90 mm outline and upright orientation | CONFIRMED |
 | THT / thermotransfer manufacturing constraint | CONFIRMED |
 | Source/load impedance and level envelope | OPEN |
-| Target magnitude/phase curves | OPEN |
+| Target magnitude/phase curves | OPEN — manufacturer data + systematic IR comparison required |
 | Filter topology and component values | OPEN |
 | SPICE validation | NOT RUN |
 | PCB layout and fabrication artwork | NOT DONE |
