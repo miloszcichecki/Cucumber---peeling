@@ -265,3 +265,39 @@ Celestion's freely available Cabinet Handbook (theory section, p. 6) explicitly 
 - **Open-back bass response:** physically identified but quantitatively OPEN for both cabinets.
 - **Cabinet resonances and phase:** OPEN.
 - **Cabinet-only target curve:** not yet released; no R/C selection authorized.
+
+
+## 14. First usable filter-shaping envelope (driver-only, not cabinet final)
+
+A 1 kHz-normalized version of all 31 chart read-offs per driver is stored in `DRIVER_NORMALIZED_TARGET_PROVISIONAL.csv`. The reference is the digitized 1 kHz point (100 dB for the C12N chart; 95 dB for the legacy P10R chart). Uncertainty is conservatively propagated as the sum of the read-off uncertainty at each point and at 1 kHz.
+
+Selected points from the provisional curves:
+
+| Frequency | C12N relative to 1 kHz | P10R relative to 1 kHz (legacy) |
+|---:|---:|---:|
+| 80 Hz | −4 dB | −5 dB |
+| 100 Hz | 0 dB | +2 dB |
+| 200 Hz | −1 dB | +1 dB |
+| 400 Hz | −5 dB | −6 dB |
+| 800 Hz | −1 dB | −1 dB |
+| 1 kHz | 0 dB | 0 dB |
+| 1.25 kHz | +3 dB | +3 dB |
+| 2 kHz | +10 dB | +10 dB |
+| 2.5 kHz | +8 dB | +11 dB |
+| 4 kHz | +8 dB | +12 dB |
+| 6.3 kHz | −2 dB | +1 dB |
+| 8 kHz | −4 dB | −3 dB |
+| 10 kHz | −8 dB | −7 dB |
+
+These are visual read-offs from the published IEC-baffle driver charts, not cabinet measurements. The P10R series is legacy-only and cannot be frozen as the current P10R target. The abrupt point-to-point changes, especially around 1.6–2 kHz, must be smoothed/checked against the original chart before synthesis; do not make a high-Q notch/peak that simply follows raster noise.
+
+### Initial analog filter partition — candidate only
+
+The broad shape suggests four independently adjustable sections per CAB path, to be synthesized after smoothing:
+
+1. **Low-frequency contour:** second-order high-pass / low-shelf region, with the transition to be fitted around the 70–110 Hz region. This is a starting fitting window, not a released cutoff.
+2. **Low-mid contour:** broad, low-Q attenuation centered approximately 350–500 Hz; C12N read-off reaches about −5 dB at 400 Hz and P10R legacy about −6 dB.
+3. **Upper-mid/presence contour:** broad peaking section in the 2–3 kHz region. The chart read-offs show a large region above the 1 kHz normalization, but its final gain and Q must be reduced/confirmed by chart re-digitization and must not reproduce isolated raster spikes.
+4. **High-frequency contour:** second-order roll-off beginning in the approximate 5–8 kHz region, with the exact corner and damping fitted to the smoothed curve.
+
+**Important:** this is the first actual filter architecture proposal, but not a component-value release. The four sections must be implemented independently for CAB-F1 and CAB-F2; no shared filter components or cascaded Twin/Bassman paths. Source/load impedances, maximum signal levels, and the final P10R chart remain unresolved, so selecting R/C now would create false precision. Next synthesis task: smooth these normalized curves (1/3-octave/log-frequency), fit low-order pole/zero sections, then calculate practical E-series R/C values and verify the resulting analog transfer in SPICE under the agreed source/load and both PSU modes.
