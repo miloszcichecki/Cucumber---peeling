@@ -151,6 +151,11 @@ jobs:
           fi
           cat artifacts/cab-fender/peq-finite-gbw-r0.1.log
           python3 cabinet-simulators/validate_finite_gbw_r01.py artifacts/cab-fender/peq-r0.3.log artifacts/cab-fender/peq-finite-gbw-r0.1.log
+      - name: Run deterministic passive tolerance Monte Carlo on both cabinet networks
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 cabinet-simulators/run_passive_tolerance_mc_r01.py | tee artifacts/cab-fender/passive-tolerance-mc-r0.1.log
       - name: Upload SPICE evidence
         if: always()
         uses: actions/upload-artifact@v4
