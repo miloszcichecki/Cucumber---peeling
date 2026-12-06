@@ -75,6 +75,6 @@ All PCBs, including the low-voltage PSU PCB, are intended to be manufacturable b
 
 Cab-specific design detail: [CAB_FENDER_2X_SIM_SPEC.md](CAB_FENDER_2X_SIM_SPEC.md).
 
-Evidence-based target extraction method: [TARGET_DATA_METHOD.md](TARGET_DATA_METHOD.md).
+Evidence-based target extraction method: [TARGET_DATA_METHOD.md](TARGET_DATA_METHOD.md).\n\nFree driver data: [DRIVER_BASELINE.csv](DRIVER_BASELINE.csv), [DRIVER_GRAPH_DIGITIZATION.csv](DRIVER_GRAPH_DIGITIZATION.csv), and [SOURCE_MANIFEST.csv](SOURCE_MANIFEST.csv). These are driver/IEC-baffle references only; cabinet-level targets remain OPEN and no microphone response is included.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md), [PCB_GUIDELINES.md](PCB_GUIDELINES.md), [BOM_PRELIMINARY.csv](BOM_PRELIMINARY.csv), [VALIDATION_PLAN.md](VALIDATION_PLAN.md), and [REFERENCES.md](REFERENCES.md).
