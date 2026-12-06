@@ -31,7 +31,7 @@ R_TW_ATTEN_SHUNT TW_OUT 0 10k
 R_TW_LOAD TW_OUT 0 100k
 
 * Added splitter buffer: isolates the R0.4 output from parallel MFB inputs
-XTW_SPLIT TW_OUT 0 VP VN TW_SPLIT OPAMP_GENERIC_10MHZ
+XTW_SPLIT TW_OUT TW_SPLIT VP VN TW_SPLIT OPAMP_GENERIC_10MHZ
 
 * Unity input inverter for dry/reference path and negative PEQ branch T2
 R_TW_INV_IN TW_SPLIT TW_INV_N 10k
@@ -109,7 +109,7 @@ R_B2_1 B2_A 0 3.43k
 R_B2_2 B2_INV B2_OUT 249k
 XB2_OPAMP 0 B2_INV VP VN B2_OUT OPAMP_GENERIC_10MHZ
 R_B_LOAD BASS_OUT 0 100k
-XB_OUT B2_OUT 0 VP VN BASS_OUT OPAMP_GENERIC_10MHZ
+XB_OUT B2_OUT BASS_OUT VP VN BASS_OUT OPAMP_GENERIC_10MHZ
 
 * BASS_OUT is already buffered by the preserved R0.4 output stage.
 * Unity input inverter for dry/reference path and negative PEQ branch B3
