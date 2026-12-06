@@ -1,4 +1,4 @@
-# CAB FENDER — acoustic target model basis R0.2
+# CAB FENDER — acoustic target model basis R0.3
 
 **Scope:** two independent cabinet-only analogue simulator paths on one 60 × 90 mm card. No microphone model, microphone position, room, or microphone-axis coloration is included. Only free, legally accessible data are used.
 
@@ -49,14 +49,15 @@ These features are provisional model targets with approximately ±2 dB chart-fit
 
 ## 3. Twin Reverb 2×12 semi-open cabinet
 
-A free open-cabinet model provides a generic 2×12 open-back reference with:
-- rear-wave path difference: 0.50 m;
-- rear-wave low-frequency level: 0.95;
-- two-driver geometry treated separately from the individual driver's electrical impedance.
+A free open-cabinet model provides a generic 2×12 open-back reference with a rear-wave path difference of 0.50 m and a low-frequency rear-wave level near 0.95. These are generic model values, not verified dimensions of a particular Fender Twin cabinet.
 
-These are generic model values, not verified dimensions of a particular Fender Twin cabinet. They are retained as a starting point only. The cabinet's actual rear-panel opening and baffle geometry must be represented before freezing the low-frequency target.
+Because the project explicitly excludes microphone position, microphone axis, room and spatial comb filtering, the open-back effect is reduced to its low-frequency dipole envelope only. The first-order corner is estimated as fc = c / (2πL) = 343 / (2π × 0.50) = 109.18 Hz. No high-frequency path-delay comb notches are included. The two-driver array geometry remains separate from the individual driver's electrical impedance.
 
-The speaker's free-air resonance and the rear-wave cancellation are separate mechanisms; do not collapse them into one arbitrary high-pass corner without checking the combined response.
+The Twin low-frequency target therefore consists of:
+- one first-order dipole high-pass at 109.18 Hz;
+- the C12N free-air second-order resonance at 113 Hz, Qts 1.02.
+
+The actual rear-panel opening and baffle geometry must be represented before freezing the target. This approximation deliberately avoids microphone/axis-dependent response.
 
 ## 4. Bassman 4×10 closed/ported cabinet — corrected alignment screen
 
@@ -113,29 +114,29 @@ They are a model target, not a measured Bassman response.
 
 | Frequency | Twin 2×12 open-back | Bassman 4×10 ported |
 |---:|---:|---:|
-| 20 Hz | — | −51.29 dB |
-| 26 Hz | — | −40.78 dB |
-| 40 Hz | −28.57 dB | −19.78 dB |
-| 50 Hz | −22.59 dB | −10.73 dB |
-| 70 Hz | −13.53 dB | −10.10 dB |
-| 80 Hz | −10.05 dB | −8.56 dB |
-| 100 Hz | −4.87 dB | −4.65 dB |
-| 113 Hz | −2.67 dB | −1.83 dB |
-| 150 Hz | +0.38 dB | +6.49 dB |
-| 169 Hz | — | +8.36 dB |
-| 200 Hz | — | +6.25 dB |
-| 250 Hz | +2.15 dB | +3.09 dB |
-| 500 Hz | −0.86 dB | −0.33 dB |
+| 20 Hz | −45.35 dB | −51.29 dB |
+| 26 Hz | −38.52 dB | −40.78 dB |
+| 40 Hz | −27.31 dB | −19.78 dB |
+| 50 Hz | −21.52 dB | −10.73 dB |
+| 70 Hz | −12.94 dB | −10.10 dB |
+| 80 Hz | −9.73 dB | −8.56 dB |
+| 100 Hz | −5.08 dB | −4.65 dB |
+| 113 Hz | −3.21 dB | −1.83 dB |
+| 150 Hz | −1.01 dB | +6.49 dB |
+| 169 Hz | −0.70 dB | +8.36 dB |
+| 200 Hz | −0.51 dB | +6.25 dB |
+| 250 Hz | −0.45 dB | +3.09 dB |
+| 500 Hz | −0.40 dB | −0.33 dB |
 | 1 kHz | 0.00 dB | 0.00 dB |
-| 1.5 kHz | −0.78 dB | +1.92 dB |
-| 2 kHz | +0.08 dB | +1.15 dB |
-| 3 kHz | −1.30 dB | +2.27 dB |
-| 4 kHz | +1.50 dB | −2.71 dB |
-| 6 kHz | −1.15 dB | −3.00 dB |
-| 8 kHz | −5.52 dB | −7.34 dB |
-| 10 kHz | −8.75 dB | −10.75 dB |
+| 1.5 kHz | +1.21 dB | +1.92 dB |
+| 2 kHz | +2.47 dB | +1.15 dB |
+| 3 kHz | −0.11 dB | +2.27 dB |
+| 4 kHz | +3.32 dB | −2.71 dB |
+| 6 kHz | +0.45 dB | −3.00 dB |
+| 8 kHz | −4.03 dB | −7.34 dB |
+| 10 kHz | −7.30 dB | −10.75 dB |
 
-The Bassman response now correctly shows the strong upper-bass resonance of the ported P10R system. The Twin's open-back low-frequency cancellation remains substantially different. These results confirm that the two circuits need independent filter networks.
+The Bassman response correctly shows the strong upper-bass resonance of the ported P10R system. The Twin's open-back low-frequency dipole envelope is a much steeper low-end roll-off without importing microphone/axis comb filtering. These results confirm that the two circuits need independent filter networks.
 
 ## 6. Engineering state
 
@@ -154,7 +155,7 @@ The Bassman response now correctly shows the strong upper-bass resonance of the 
 
 1. Freeze enclosure geometry and net volume from actual panel thickness, baffle, back-panel and driver-displacement allowances.
 2. Refine the Bassman port using the confirmed volume and a rectangular-slot end-correction model; screen port velocity and excursion.
-3. Fit the two independent analogue transfer functions to the speaker-plus-cabinet targets, with no microphone terms. Revisit earlier rough HP1/HP2 values; the free-air resonance must not be double-counted in the ported Bassman path.
+3. Fit the two independent analogue transfer functions to the speaker-plus-cabinet targets, with no microphone terms. Twin low-frequency starting point: HP1 109.18 Hz plus HP2 113 Hz/Q1.02. Bassman low-frequency starting point: Small fourth-order vented model; do not double-count the free-air P10R resonance.
 4. Implement component-level THT filters and run ngspice AC, transient, level, noise and tolerance-corner tests.
 5. Match Twin and Bassman output levels to within 0.5 dB without using tonal EQ as a level correction.
 6. Only after both circuits pass, release the 60 × 90 mm single-card schematic, placement, routing and BOM.
