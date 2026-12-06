@@ -32,7 +32,7 @@ def run(deck_text, label):
         for cab in ("TWIN","BASS"):
             for pnt in POINTS:
                 k=key(cab,pnt)
-                m=re.search(rf"(?im)^\\s*{k}\\s*=\\s*([0-9.eE+-]+)",p.stdout)
+                m=re.search(rf"(?im)^\s*{k}\s*=\s*([0-9.eE+-]+)",p.stdout)
                 if not m: raise RuntimeError(f"{label}: missing {k}\n{p.stdout[-2000:]}")
                 v=float(m.group(1))
                 if not math.isfinite(v) or v<=0: raise RuntimeError(f"{label}: invalid {k}={v}")
@@ -48,7 +48,7 @@ inventory=[]
 for i,line in enumerate(lines):
     s=line.strip()
     if not s or s.startswith("*"): continue
-    m=re.match(r"^([RC][A-Za-z0-9_]+)\\s+(?:[^\\s]+\\s+){1,2}([^\\s]+)(?:\\s|$)",s,re.I)
+    m=re.match(r"^([RC][A-Za-z0-9_]+)\s+(?:[^\s]+\s+){1,2}([^\s]+)(?:\s|$)",s,re.I)
     if m: inventory.append((i,m.group(1),m.group(2)))
 if len(inventory)<50: raise SystemExit(f"FAIL: passive inventory unexpectedly small: {len(inventory)}")
 rng=random.Random(SEED)
@@ -63,13 +63,13 @@ for sample in range(SAMPLES):
     for i,line in enumerate(lines):
         s=line.strip()
         if not s or s.startswith("*"): varied.append(line); continue
-        m=re.match(r"^([RC][A-Za-z0-9_]+)(\\s+[^\\s]+\\s+[^\\s]+\\s+)([^\\s]+)(.*)$",line,re.I)
+        m=re.match(r"^([RC][A-Za-z0-9_]+)(\s+[^\s]+\s+[^\s]+\s+)([^\s]+)(.*)$",line,re.I)
         if m and m.group(1) in factors:
             try: val=float(m.group(3))
             except ValueError: varied.append(line); continue
             varied.append(f"{m.group(1)}{m.group(2)}{val*factors[m.group(1)]:.12g}{m.group(4)}")
         else: varied.append(line)
-    got=run("\\n".join(varied)+"\\n",f"sample-{sample+1}")
+    got=run("\n".join(varied)+"\n",f"sample-{sample+1}")
     for cab in ("TWIN","BASS"):
         for pnt in POINTS:
             db=20*math.log10(got[(cab,pnt)]/nominal[(cab,pnt)])
