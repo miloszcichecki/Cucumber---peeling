@@ -1,0 +1,6 @@
+* Single-channel wrapper to test the archival PARTS 4.03 TLE2074 Boyle macro-model
+* in the complete two-cabinet network. No die-level quad crosstalk.
+.include cabinet-simulators/TLE2074_TI_LEGACY_PARTS_R4.03_R0.1.lib
+.SUBCKT OPAMP_GENERIC_10MHZ INP INM VP VN OUT
+XLEG INP INM VP VN OUT TLE2074
+.ENDS OPAMP_GENERIC_10MHZ
