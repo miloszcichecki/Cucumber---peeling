@@ -8,13 +8,13 @@ Zakres: wyłącznie 20 kanałów aktywnych w dwóch modułach Twin 2x12 + Bassma
 
 | Kandydat | Kanały / obudowę | Liczba obudów | Cena jednostkowa brutto | Koszt brutto obsady | Status |
 |---|---:|---:|---:|---:|---|
-| TLE2074IN PDIP-14 | 4 | 5 | 21,61 zł | 108,06 zł | preferowany jakościowo/kosztowo; dostępność i cena DigiKey PL |
-| TLE2074IN PDIP-14, osobne grupy modułów | 4 | 6 | 21,61 zł | 129,67 zł | wariant ostrożniejszy, 4 wolne kanały |
+| TLE2074IN PDIP-14 | 4 | 5 | 4,2602 EUR | 21,301 EUR | preferowany jakościowo/kosztowo; DigiKey DE, brutto |
+| TLE2074IN PDIP-14, osobne grupy modułów | 4 | 6 | 4,2602 EUR | 25,5612 EUR | wariant ostrożniejszy, 4 wolne kanały |
 | OPA2134PA PDIP-8 | 2 | 10 | 41,05 zł | 410,45 zł | audio fallback, koszt wysoki |
 | TL074CN PDIP-14 | 4 | 5 | 4,00 zł | 20,00 zł | tani benchmark, nie zatwierdzony jakościowo |
 
 Źródła:
-- TLE2074IN DigiKey PL: 17,57 zł netto / 21,6111 zł brutto przy 1 szt.; stan pokazany 334 szt. https://www.digikey.pl/en/products/detail/texas-instruments/TLE2074AIN/1676874 (uwaga: ta strona jest wariantem AIN, a nie IN; bazowy IN ma osobną stronę DigiKey z ceną w EUR, więc przed BOM należy potwierdzić dokładny sufiks i cenę końcową).
+- TLE2074IN DigiKey DE: 3,58 EUR netto / 4,2602 EUR brutto przy 1 szt.; stan pokazany 915 szt. https://www.digikey.de/en/products/detail/texas-instruments/TLE2074IN/380927. Cena IN jest w EUR, nie przeliczam jej na PLN bez aktualnego kursu i koszyka.
 - TLE2074IN DigiKey DE: 3,58 EUR netto / 4,2602 EUR brutto przy 1 szt., 915 szt. https://www.digikey.de/en/products/detail/texas-instruments/TLE2074IN/380927
 - OPA2134PA DigiKey PL: 33,37 zł netto / 41,0451 zł brutto przy 1 szt., 2342 szt. https://www.digikey.pl/en/products/detail/texas-instruments/OPA2134PA/254686
 - TL074CN sklep polski, 4,00 zł brutto; strona pokazuje produkt TI DIP14: https://www.podzespoly-elektroniczne.pl/produkt/c570c225d1-UK%C5%81-TL074CN%3BTI%3BDIP14%3BWzmacniacz-operacyjny%3BRoHS
@@ -23,8 +23,8 @@ Ceny są migawką rynkową, nie ofertą ani gwarancją dostępności. Warianty s
 
 ## 2. Wniosek ekonomiczny
 
-- 5× TLE2074IN: ok. 108 zł brutto przy cenie DigiKey DE przeliczonej na PLN będzie zależne od kursu, a nie 108 zł dokładnie; do BOM przyjąć cenę z lokalnego koszyka. Przy cenie PL dla AIN 21,61 zł brutto orientacyjny koszt pięciu sztuk to 108,06 zł.
-- 6× TLE2074IN: orientacyjnie 129,67 zł brutto.
+- 5× TLE2074IN: 21,301 EUR brutto według ceny jednostkowej DigiKey DE; koszt PLN zależy od kursu i przewalutowania.
+- 6× TLE2074IN: 25,5612 EUR brutto według tej samej migawki cenowej.
 - 10× OPA2134PA: 410,45 zł brutto.
 - 5× TL074CN: ok. 20 zł brutto, ale niższe GBW, SR i wyższy szum oznaczają ryzyko pogorszenia realizacji filtrów i jakości audio; nie uznajemy go za równoważny zamiennik bez ponownego testu.
 
