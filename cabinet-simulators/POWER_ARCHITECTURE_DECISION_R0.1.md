@@ -49,6 +49,24 @@ The mains-side design must be enclosed, fused, strain-relieved and compliant wit
 
 The current low-frequency SPICE deck uses ideal voltage-controlled sources. It does not prove that the selected real op-amp will work on either ±6 V or ±12 V.
 
+### OPA1656 candidate check against TI datasheet Rev. C
+
+OPA1656 is a credible candidate for the analogue filter stages, subject to macromodel and circuit-level verification:
+- total supply range: 4.5–36 V, equivalent to ±2.25 to ±18 V for symmetrical rails;
+- typical quiescent current: 3.9 mA per amplifier channel;
+- typical GBW: 53 MHz;
+- typical slew rate: 24 V/µs;
+- rail-to-rail output; TI specifies output swing within 250 mV of the rails with a 2 kΩ load;
+- input common-mode range is **not** rail-to-rail: from V− to approximately V+ − 2.25 V.
+
+Thus ±6 V and ±12 V are both within its supply range. On ±6 V, signal headroom is reduced but the low-frequency filter blocks can be functionally tested at reduced input level. On ±12 V, the input common-mode and output swing still need to be checked against the actual bias, signal amplitude and load.
+
+Manufacturer sources:
+- https://www.ti.com/product/OPA1656
+- https://www.ti.com/lit/ds/symlink/opa1656.pdf
+
+The OPA1656 remains a **candidate**, not a locked BOM choice.
+
 Before choosing the device, verify from the manufacturer's current datasheet and macromodel:
 - allowed total supply range;
 - input common-mode range at the intended bias and signal swing;
