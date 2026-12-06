@@ -8,6 +8,7 @@ on:
       - ".github/workflows/cab-fender-ngspice.yml"
       - "cabinet-simulators/*.cir"
       - "cabinet-simulators/*.py"
+      - "cabinet-simulators/*.lib"
   workflow_dispatch:
 
 permissions:
@@ -138,6 +139,18 @@ jobs:
         run: |
           set -euo pipefail
           python3 cabinet-simulators/validate_lf_dense.py
+      - name: Validate full Twin and Bassman networks with finite-GBW exploratory op amps
+        shell: bash
+        run: |
+          set -euo pipefail
+          ngspice -b cabinet-simulators/CAB_FENDER_PEQ_PARALLEL_AC_TEST_R0.3.cir > artifacts/cab-fender/peq-ideal-r0.3-for-finitegbw.log 2>&1
+          ngspice -b cabinet-simulators/CAB_FENDER_PEQ_FINITE_GBW_TEST_R0.1.cir > artifacts/cab-fender/peq-finite-gbw-r0.1.log 2>&1
+          if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix|Timestep too small)' artifacts/cab-fender/peq-finite-gbw-r0.1.log; then
+            cat artifacts/cab-fender/peq-finite-gbw-r0.1.log
+            exit 1
+          fi
+          cat artifacts/cab-fender/peq-finite-gbw-r0.1.log
+          python3 cabinet-simulators/validate_finite_gbw_r01.py artifacts/cab-fender/peq-r0.3.log artifacts/cab-fender/peq-finite-gbw-r0.1.log
       - name: Upload SPICE evidence
         if: always()
         uses: actions/upload-artifact@v4
