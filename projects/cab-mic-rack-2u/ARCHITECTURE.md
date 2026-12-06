@@ -41,8 +41,7 @@ IN-BUF — high input impedance / low output impedance
     │
     ├── CAB-1 ─┐
     ├── CAB-2 ─┤
-    ├── CAB-3 ─┤  (optional expansion: CAB-3 / CAB-4)
-    └── CAB-4 ─┘
+    └── CAB-4 ─┘  (CAB-A and CAB-B each contain two independent circuits)
           │
           ▼
    ROUTING / SELECTION MATRIX
