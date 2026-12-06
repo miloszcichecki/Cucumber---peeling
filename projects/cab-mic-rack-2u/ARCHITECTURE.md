@@ -10,55 +10,67 @@ For the proposed upright card-row construction, orient every signal PCB with its
 
 The 8 signal cards plus card guides, connectors and clearance must be checked against the enclosure's measured internal width. The 60 mm card height must also clear the top/bottom rails and ventilation structure. Confirm the exact enclosure drawing before fixing mounting holes, card pitch or edge connectors. The PSU board and transformer compartment have separate mechanical locations and must not consume the signal-card insertion/removal path.
 
-## 0A. Confirmed card count and proposed physical card order
+## 0A. Confirmed card count and physical card functions
 
-The agreed build is **8 signal cards + 1 separate PSU card**. The two Cab Sim cards each carry two complete, electrically independent Cab Sim circuits (four channels total). MIC-A carries two independent mic circuits (SM57 and MD421 emulations); MIC-RIBBON is a separate ribbon-voicing card. No extra Cab cards are required. All boards use the common 60 × 90 mm outline.
+The base build remains **8 signal cards + 1 separate PSU card**. The two Cab cards are:
+- **CAB-FENDER:** one 60 × 90 mm PCB carrying two electrically independent Fender simulations: Twin Reverb 2×12 Jensen C12N and Tweed Bassman 5F6-A 4×10 Jensen P10R.
+- **CAB-MARSHALL:** one 60 × 90 mm PCB carrying two electrically independent Marshall cabinet simulations; exact profiles remain OPEN.
 
-Proposed physical order along the signal-card row, from the input end toward the output end (mechanical order only; it does not prescribe a serial signal path):
+The two microphone cards form one shared eight-voicing passive bank:
+- **MIC-1:** four independent passive microphone-response networks.
+- **MIC-2:** four independent passive microphone-response networks.
+- Both MANIP-A and MANIP-B can independently select any one of the eight voicings. The same voicing may be selected simultaneously in both channels.
 
+The two manipulator cards remain independent:
+- **MAN-1:** microphone selection, continuous POSITION and ON/OFF-AXIS control for channel A.
+- **MAN-2:** microphone selection, continuous POSITION and ON/OFF-AXIS control for channel B.
+
+Proposed physical card row, from input end toward output end (mechanical order only):
 | Position | Card | Role |
 |---:|---|---|
 | 1 | IN-BUF | Input buffer / isolated fan-out |
-| 2 | CAB-A | Two independent Cab Sim circuits (CAB-1 and CAB-2) |
-| 3 | CAB-B | Two independent Cab Sim circuits (CAB-3 and CAB-4) |
-| 4 | MIC-A | Two independent microphone circuits: SM57 and MD421 emulations |
-| 5 | MAN-1 | TL074 manipulator |
-| 6 | MAN-2 | TL074 manipulator; adjacent to MAN-1 |
-| 7 | MIC-RIBBON | Dedicated ribbon-microphone emulation circuit |
+| 2 | CAB-FENDER | Twin Reverb 2×12 + Tweed Bassman 4×10 |
+| 3 | CAB-MARSHALL | Two independent Marshall cabinet profiles |
+| 4 | MIC-1 | Four passive mic voicings; shared bank |
+| 5 | MIC-2 | Four passive mic voicings; shared bank |
+| 6 | MAN-1 | Independent channel A selection and position/axis manipulation |
+| 7 | MAN-2 | Independent channel B selection and position/axis manipulation |
 | 8 | OUT | Output / level control |
 
-This card-function split is a provisional interpretation of the requested arrangement: one Mic card carries two conventional mic emulations; the second is dedicated to ribbon voicing. Confirm the exact microphone count, selectable voicings and control allocation before the detailed schematic. In the base build the optional CAB-3/CAB-4 positions remain empty or are occupied by mechanically safe blanking plates; do not move high-impedance Mic cards into the transformer compartment.
-
-The order above is a mechanical proposal. The signal routing matrix must be separately defined so that the two conventional mic voicings and ribbon voicing can be selected/routed without unintentionally cascading or summing outputs.
+All cards retain the common 60 × 90 mm outline. The signal-card row, guides, connectors and clearance must be checked against the enclosure's measured internal width. The PSU board and transformer compartment have separate mechanical locations and must not consume the signal-card insertion/removal path.
 
 ## 1. Signal flow
 
 ```text
 INPUT JACK(S)
-    │
-    ▼
+    |
+    v
 IN-BUF — high input impedance / low output impedance
-    │
-    ├── CAB-1 ─┐
-    ├── CAB-2 ─┤
-    └── CAB-4 ─┘  (CAB-A and CAB-B each contain two independent circuits)
-          │
-          ▼
-   ROUTING / SELECTION MATRIX
-          │
-          ├── MIC-A: conventional microphone voicing 1 / 2
-          ├── MIC-RIBBON: ribbon-microphone voicing
-          │
-          ▼
-   MAN-1 / MAN-2 (routing and control to be finalized)
-          │
-          ▼
-   OUTPUT — level / output buffer
-          │
-       LINE OUT
+    |
+    +--> isolated feed --> CAB-FENDER: Twin Reverb 2x12 C12N
+    |                  -> CAB-FENDER: Tweed Bassman 5F6-A 4x10 P10R
+    |
+    --> isolated feed --> CAB-MARSHALL: profile 1 / profile 2
+                               |
+                               v
+                    selected Cab response
+                               |
+                     shared passive MIC bank
+                      /                   \
+             MAN-1 / channel A       MAN-2 / channel B
+             own mic selector       own mic selector
+             POSITION continuous    POSITION continuous
+             AXIS ON/OFF             AXIS ON/OFF
+                      \                   /
+                               v
+                         OUTPUT / LINE OUT
 ```
 
-This is a functional overview, not a finalized routing schematic. CAB-A contains CAB-1/CAB-2 and CAB-B contains CAB-3/CAB-4 as independent, separately connected circuits; MIC-A contains independent SM57 and MD421 emulations. Before detailed schematics, define how the four independent Cab circuits are selected or routed, whether two microphone voicings can run simultaneously, how each manipulator is assigned, and whether output selection or summing is required. No summing node may directly join two low-impedance op-amp outputs. Four Cab channels do not imply four complete independent Mic+Manipulator paths.
+This is a functional overview, not a finalized routing schematic. Each Cab profile is a complete independent circuit with its own input, filter network, feedback path (if active) and output. The two profiles on CAB-FENDER must not share signal/filter nodes. The same applies to CAB-MARSHALL.
+
+MIC-1 and MIC-2 form one shared bank of eight passive microphone-response networks. Two independent selectors, one in each manipulator path, may select any bank entry; both selectors may choose the same microphone simultaneously. The selected passive network must see a defined source impedance and stable load. The routing must prevent the two selectors or the unselected networks from loading one another. Each manipulator then applies its own POSITION and ON/OFF-AXIS shaping; these controls must not be shared between channels.
+
+No summing node may directly join two low-impedance op-amp outputs. Define bypass, simultaneous operation, output selection/summing and phase policy before detailed schematic capture.
 
 ## 2. Input buffer (IN-BUF)
 
@@ -72,27 +84,39 @@ Requirements:
 
 No input impedance or buffer gain is frozen. A unity-gain buffer is the initial test candidate; choose the device only after input noise, input bias current, common-mode range and supply-mode tests.
 
-## 3. Cab Sim cards (CAB-A / CAB-B)
+## 3. Cab Sim cards (CAB-FENDER / CAB-MARSHALL)
 
-Each card is an analog transfer network with explicit target data:
-- low-frequency roll-off / resonance and cabinet-dependent low-mid structure;
+Each Cab card contains two complete, electrically independent cabinet/speaker simulations. CAB-FENDER is specified in detail in [CAB_FENDER_2X_SIM_SPEC.md](CAB_FENDER_2X_SIM_SPEC.md):
+- CAB-F1: Fender Twin Reverb blackface 2×12, Jensen C12N reference.
+- CAB-F2: Fender Tweed Bassman 5F6-A 4×10, Jensen P10R reference.
+
+CAB-MARSHALL also carries two independent profiles; the models and reference transfer curves remain OPEN.
+
+For each profile define:
+- low-frequency roll-off/resonance and cabinet-dependent low-mid structure;
 - upper-mid presence region and high-frequency roll-off;
-- magnitude and phase response under the specified source and load impedance;
+- magnitude and phase response under specified source/load impedance;
 - level normalization and headroom.
 
-Do not fill in component values from a generic guitar-cab curve. The actual cabinet profiles, measurement/reference curves and control ranges are not specified in this request. A profile selector must switch complete, defined networks and must not leave unused filter inputs floating. If active filter stages are used, validate TL074 or other op-amp headroom in both supply modes.
+Do not fill in component values from a generic guitar-cab curve. The actual profile curves must be established separately. A profile selector must switch complete, defined networks and must not leave unused filter inputs floating. If active filter stages are used, validate the selected op amp's headroom in both supported supply modes.
 
-## 4. Microphone cards (MIC-A / MIC-B)
+On a shared PCB, the two simulator circuits must not share filter components, feedback paths, gain-setting components or signal nodes. Shared power rails and a deliberately designed ground/reference distribution are permitted.
 
-The Mic Sim is electrical response shaping, not a physical microphone. It must not be described as reproducing proximity effect, polar response, off-axis rejection, self-noise or saturation unless those effects are explicitly represented and validated.
+## 4. Microphone cards (MIC-1 / MIC-2)
 
-At least one Mic card shall include a ribbon-microphone voicing option:
-- a declared low-frequency proximity/weight contour only if the intended reference requires it;
-- a smooth high-frequency response and controlled upper-mid shaping based on a named reference microphone/measurement;
-- a dedicated level trim to compensate for the chosen sensitivity/gain target;
-- no claim of actual ribbon transducer sensitivity or transformer saturation without a corresponding model.
+MIC-1 and MIC-2 form one shared bank of **eight independent passive microphone-response networks, four per card**. These are passive R-C response networks, not eight complete active microphone channels. Both manipulator channels have independent selectors that can access all eight networks; the same network may be selected by both channels at once.
 
-The ribbon mode is an EQ/gain preset. The trim range and noise/headroom trade-off must be measured. Place trim after the response-shaping stage unless the final noise analysis justifies another position. Keep the high-impedance input node physically short.
+Each network must have a defined source impedance and load impedance. The selection matrix must connect only the chosen network to each channel and prevent inactive networks from loading the selected response. If both channels select the same network, the loading analysis must demonstrate that the two destinations do not alter its response; use appropriate buffering/isolation if required by the measured impedance and noise budget.
+
+The current reference bank is:
+- MIC-1: Shure SM57, Sennheiser MD421, AKG D112, Sennheiser e602-II.
+- MIC-2: Royer R-121, AKG C414, Electro-Voice RE20, Shure Beta 52A.
+
+The microphone response networks are available to both guitar and bass cabinet profiles; do not hard-code a “guitar-only” or “bass-only” restriction into the routing.
+
+The Mic Sim is electrical response shaping, not a physical microphone. It must not be described as reproducing proximity effect, polar response, off-axis rejection, self-noise or saturation unless those effects are explicitly represented and validated. Microphone POSITION and ON/OFF-AXIS behavior belongs to the two independent manipulator channels, not to duplicated active circuits on the MIC cards.
+
+No component values are frozen until each reference target curve, source impedance, load impedance and required bandwidth are defined.
 
 ## 5. Manipulator cards (MANIP-A / MANIP-B)
 
@@ -177,6 +201,20 @@ Use a documented 0 V distribution with a controlled return path. Do not daisy-ch
 Use keyed connectors and separate pins for +12 V, 0 V, −12 V/V_OPA−, V_REF where required, and signal. Never use a connector pinout that can be reversed without protection.
 
 ## 10. Unresolved design inputs
+
+- number and type of inputs/outputs and their nominal/max levels;
+- A/B routing, bypass, summing and control law;
+- exact CAB-MARSHALL cabinet profiles and target curves;
+- measured/approved magnitude and phase target curves for both CAB-FENDER profiles;
+- exact eight microphone response targets and their source/load impedances;
+- MIC selection matrix implementation and proof that simultaneous same-mic selection does not alter loading;
+- POSITION control law and ON/OFF-AXIS transfer targets for each independent manipulator;
+- trim range and nominal gain structure;
+- bench power connector and allowable input tolerance;
+- transformer VA/secondary voltage and current budget;
+- connector, potentiometer, switch and enclosure mechanical drawings.
+
+
 
 - total PCB count (8 including PSU or 8 signal + PSU);
 - number and type of inputs/outputs and their nominal/max levels;
