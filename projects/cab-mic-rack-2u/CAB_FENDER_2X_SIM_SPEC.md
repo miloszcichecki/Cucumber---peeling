@@ -161,3 +161,15 @@ The first driver-only normalized chart envelope and its caveats are recorded in 
 4. high-frequency roll-off (candidate transition roughly 5–8 kHz).
 
 These are fit windows read from provisional driver-only charts, not final cabinet transfer breakpoints. P10R chart data remains legacy-only. No E-series component values are approved. Next step is log-frequency smoothing, low-order pole/zero fitting, and independent SPICE synthesis under declared source/load and signal-level conditions. Do not copy component values between CAB-F1 and CAB-F2.
+
+
+## 10. First calculated LF driver block (R0.3 — candidate, not released)
+
+A second-order Sallen–Key high-pass block is calculated separately for the driver electromechanical resonance using current manufacturer T/S values. See `CAB_DRIVER_HP_SYNTHESIS.csv` for component arithmetic and assumptions.
+
+- CAB-F1 C12N: Fs=113 Hz, Qts=1.02; R1=R2=14.0 kΩ, C1=C2=100 nF, Rg=10.0 kΩ, Rf=10.2 kΩ; calculated f0=113.68 Hz, Q=1.0204.
+- CAB-F2 P10R: Fs=97 Hz, Qts=1.62; R1=R2=16.5 kΩ, C1=C2=100 nF, Rg=10.0 kΩ, Rf=13.8 kΩ; calculated f0=96.46 Hz, Q=1.6129.
+
+Both stages have passband gain K=1+Rf/Rg (2.02 and 2.38 respectively); include this in the gain budget. Initial AC test condition only: source resistance ≤100 Ω and load ≥100 kΩ, with ideal buffering between stages. These are candidate values pending exact op-amp selection, signal-level definition, tolerance-corner analysis and both supply-mode checks.
+
+This block models only the driver's low-frequency electromechanical resonance. It is **not** a cabinet low-frequency target or a substitute for open-back path/baffle modelling. No fixed 350–500 Hz notch is included: the Jensen sheets identify the ~400 Hz notch as typical of IEC-baffle measurement, so it must not be copied as an assumed Twin/Bassman cabinet feature.
