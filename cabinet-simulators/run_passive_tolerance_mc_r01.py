@@ -17,7 +17,7 @@ C_TOL = 0.05
 POINTS = [40,70,100,150,200,500,1000,1500,2000,3000,4000,6000,8000,10000]
 NAMES = [f"{p}HZ" for p in POINTS]
 def key(prefix, p):
-    return f"{prefix}_{'1000' if p==1000 else '1500' if p==1500 else '2000' if p==2000 else '3000' if p==3000 else '4000' if p==4000 else '6000' if p==6000 else '8000' if p==8000 else '10000' if p==10000 else str(p)}"
+    return f"{prefix.lower()}_{p}hz"
 
 def run(deck_text, label):
     with tempfile.NamedTemporaryFile("w", suffix=".cir", dir=ROOT, delete=False) as f:
@@ -65,8 +65,10 @@ for sample in range(SAMPLES):
         if not s or s.startswith("*"): varied.append(line); continue
         m=re.match(r"^([RC][A-Za-z0-9_]+)(\s+[^\s]+\s+[^\s]+\s+)([^\s]+)(.*)$",line,re.I)
         if m and m.group(1) in factors:
-            try: val=float(m.group(3))
-            except ValueError: varied.append(line); continue
+            vm=re.fullmatch(r"([0-9.]+)(meg|[tgkmunpf]?)",m.group(3),re.I)
+            if not vm: varied.append(line); continue
+            scale={"":1.0,"t":1e12,"g":1e9,"meg":1e6,"k":1e3,"m":1e-3,"u":1e-6,"n":1e-9,"p":1e-12,"f":1e-15}[vm.group(2).lower()]
+            val=float(vm.group(1))*scale
             varied.append(f"{m.group(1)}{m.group(2)}{val*factors[m.group(1)]:.12g}{m.group(4)}")
         else: varied.append(line)
     got=run("\n".join(varied)+"\n",f"sample-{sample+1}")
