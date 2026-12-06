@@ -1,0 +1,3 @@
+profile,driver,impedance_ohm,Re_ohm,Fs_Hz,Qms,Qes,Qts,Vas_L,Mms_g,Cms_um_per_N,Bxl_Tm,Sd_cm2,Le_1kHz_mH,Xmax_mm,sensitivity_dB_1W_1m,magnet,source_url,source_revision,status
+CAB-F1,C12N,8,6.05,113,7.52,1.18,1.02,22.6,29.9,66,10.46,490.9,0.90,1.0,97.7,Ferrite,https://www.jensentone.com/specification-sheet/16,current Jensen sheet (accessed 2026-12-06),CURRENT_MANUFACTURER_BASELINE
+CAB-F2,P10R,8,6.68,97,14.83,1.82,1.62,27.4,15.2,177,5.83,330.1,0.54,0.8,94.2,AlNiCo,https://www.jensentone.com/specification-sheet/36,current Jensen sheet (accessed 2026-12-06),CURRENT_MANUFACTURER_BASELINE
