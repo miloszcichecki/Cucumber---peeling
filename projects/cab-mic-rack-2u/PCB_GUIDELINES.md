@@ -68,7 +68,7 @@ The low-voltage PSU PCB must also be suitable for home thermotransfer. Keep the 
 
 ## 8. Expansion-ready card row
 
-Reserve two additional 60 × 90 mm slots for CAB-3 and CAB-4. Keep their connector pinout identical to CAB-1/CAB-2 so they can be inserted without changing the backplane. The card guides, chassis width, power distribution and selector/routing wiring must be sized for the expanded 10-signal-card row. The Mic cards and especially the ribbon-voicing card should be kept away from the toroid and mains harness. Place MAN-1 and MAN-2 next to each other as requested, but keep their supply decoupling and signal return paths independent.
+Each CAB card contains two separate Cab Sim circuits. Keep the two circuit layouts electrically independent: no shared filter nodes, no shared feedback paths and no direct connection between their outputs. Use clearly separated component areas and independent input/output connectors or connector pin groups. MIC-A similarly contains separate SM57 and MD421 networks, with independent inputs, outputs and trims. Keep the two manipulator cards adjacent as requested. The base mechanical row remains eight signal cards plus the separate PSU card. The Mic cards and especially the ribbon-voicing card should be kept away from the toroid and mains harness. Place MAN-1 and MAN-2 next to each other as requested, but keep their supply decoupling and signal return paths independent.
 
 ## 9. Mains safety boundary
 
