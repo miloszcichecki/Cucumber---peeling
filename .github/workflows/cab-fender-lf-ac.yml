@@ -60,6 +60,8 @@ jobs:
             exit 1
           }
           echo "PASS: ngspice completed the independent CAB-F1/CAB-F2 AC deck"
+          echo "=== NGSPICE AC RESULTS ==="
+          cat "$log"
 
       - name: Upload ngspice log
         if: always()
