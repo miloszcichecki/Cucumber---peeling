@@ -14,8 +14,8 @@
 - [ ] Verify eight passive MIC networks are independent; test two 2P8T break-before-make selectors with same-network and different-network selections.
 - [ ] Verify each selector pole routes the Cab source only to its selected filter input and the selected filter output only to its own MAN input.
 - [ ] Define POSITION control law and ON-AXIS/OFF-AXIS transfer targets independently for MAN-1 and MAN-2.
-- [ ] Execute TARGET_DATA_METHOD.md: extract Jensen driver baselines and matched-capture IR deltas for CAB-F1 and CAB-F2; document uncertainty and phase limitations.
-- [ ] Define each Cab and Mic profile's source-based magnitude target and realizable phase approximation.
+- [ ] Execute TARGET_DATA_METHOD.md using free sources only: digitize Jensen C12N/P10R driver graphs, document uncertainty, and determine whether any license-compatible cabinet-only data support a cabinet-level correction. Do not require paid IR libraries; do not include microphone response or microphone axis/position in CAB targets.
+- [ ] Define CAB targets from speaker + cabinet evidence only; define MIC targets separately from microphone evidence. Do not combine the two transfer functions at the target-definition stage.
 - [ ] Define source/load impedances, nominal/max signal levels, controls, switches and control laws.
 - [ ] Define bench supply input tolerance/current and rack transformer secondary/current budget.
 - [ ] Confirm enclosure usable dimensions, card guides, front/rear panel and ventilation with eight signal-card positions; CAB-FENDER board orientation is 60 mm vertical × 90 mm front-to-back.
