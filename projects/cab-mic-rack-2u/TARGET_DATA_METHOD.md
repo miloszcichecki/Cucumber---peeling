@@ -138,7 +138,25 @@ Files:
 
 No cabinet-size or open-back enclosure correction has been extracted yet. These driver curves are not final CAB-F1 / CAB-F2 cabinet targets.
 
-## 10. Free references
+
+
+## 10. Free cabinet geometry evidence — provisional only
+
+Free public cabinet references provide enough information to define a first geometry envelope, but not a fully dimensioned acoustic model:
+
+- Twin Reverb blackface 2×12: Tube Amp Doctor's reproduction cabinet specification gives approximately 508 × 664 × 267 mm (H × W × D), a 2×12 baffle and two-piece open back. These are reproduction dimensions, not a verified original Fender factory drawing.
+- Tweed Bassman 5F6-A 4×10: Tube Amp Doctor's reproduction cabinet specification gives approximately 597 × 575 × 267 mm (H × W × D), a floating 4×10 baffle and two-piece open back. Its separate baffle listing gives 558.8 × 533.4 × 9.525 mm. These are reproduction dimensions, not a verified original Fender factory drawing.
+- Mojotone's public narrow-panel Bassman field guide independently lists a 4×10 cabinet envelope of 23 × 22.5 × 10.5 inches and P10R/P10Q speaker family, supporting the general size class but not replacing the TAD geometry record.
+
+The geometry CSV records these as **PROVISIONAL_GEOMETRY**. It does not claim exact internal volume, panel dimensions, back-opening area, speaker center coordinates, baffle compliance or wood properties. Those remain OPEN. Do not calculate a cabinet transfer correction from external dimensions alone.
+
+References:
+- Twin cabinet: https://www.tubeampdoctor.com/en/cabinet-for-blackface-twin-reverb-style
+- Bassman cabinet: https://www.tubeampdoctor.com/en/cabinet-for-tweed-bassman-style-5f6a
+- Bassman floating baffle: https://www.tubeampdoctor.com/en/detail/index/sArticle/746
+- Bassman cross-check: https://mojotone.com/blogs/fender-field-guide/fender-narrow-panel-tweed-bassman
+
+## 11. Free references
 
 - Jensen C12N current specification: https://www.jensentone.com/specification-sheet/16
 - Jensen P10R current specification: https://www.jensentone.com/specification-sheet/36
