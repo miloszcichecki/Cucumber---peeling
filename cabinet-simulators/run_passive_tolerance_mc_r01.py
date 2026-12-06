@@ -14,8 +14,6 @@ SAMPLES = 32
 SEED = 20261206
 R_TOL = 0.01
 C_TOL = 0.05
-TIGHT_CAPS = {"C_B1_1","C_B1_3","C_B2_1","C_B2_3"}
-TIGHT_C_TOL = 0.01
 POINTS = [40,70,100,150,200,500,1000,1500,2000,3000,4000,6000,8000,10000]
 NAMES = [f"{p}HZ" for p in POINTS]
 def key(prefix, p):
@@ -59,7 +57,7 @@ rows=[]
 for sample in range(SAMPLES):
     factors={}
     for _,name,value in inventory:
-        tol=R_TOL if name.upper().startswith("R") else (TIGHT_C_TOL if name in TIGHT_CAPS else C_TOL)
+        tol=R_TOL if name.upper().startswith("R") else C_TOL
         factors[name]=1.0+rng.uniform(-tol,tol)
     varied=[]
     for i,line in enumerate(lines):
@@ -78,7 +76,7 @@ for sample in range(SAMPLES):
         for pnt in POINTS:
             db=20*math.log10(got[(cab,pnt)]/nominal[(cab,pnt)])
             rows.append((sample+1,cab,pnt,db))
-print(f"PASS: {SAMPLES} deterministic Monte Carlo samples; {len(inventory)} passive elements perturbed (R ±{R_TOL*100:.0f}%, general C ±{C_TOL*100:.0f}%, targeted {sorted(TIGHT_CAPS)} at ±{TIGHT_C_TOL*100:.0f}%).")
+print(f"PASS: {SAMPLES} deterministic Monte Carlo samples; {len(inventory)} passive elements perturbed (R ±{R_TOL*100:.0f}%, C ±{C_TOL*100:.0f}%).")
 print(f"Seed: {SEED}; measured points per cabinet: {len(POINTS)}; total sample checkpoints: {len(rows)}.")
 for cab in ("TWIN","BASS"):
     subset=[r for r in rows if r[1]==cab]
