@@ -2,17 +2,6 @@ module,reference,description,qty_per_card,card_qty,total_qty,package_or_footprin
 IN-BUF,U1,low-noise audio op amp or JFET-input buffer,1,1,1,DIP-8 or THT adapter,TBD,OPEN,Select after source level impedance noise and supply-mode analysis
 IN-BUF,R*,input bias and branch isolation resistors,1 lot,1,1,THT 0.25W,1% initially,OPEN,Values depend on input impedance and switching matrix
 IN-BUF,C*,RF input and coupling capacitors,1 lot,1,1,THT film/ceramic,TBD,OPEN,Voltage and value after bandwidth and DC-bias design
-CAB-A/B,U1..,active filter op amp(s) for two independent Cab circuits per card,2 circuit sets,2 cards,4 circuit sets,DIP/THT adapter,TBD,OPEN,Each card carries two fully independent Cab Sim circuits; separate signal inputs outputs and filter networks
-CAB-A/B,R*,filter network resistors for two independent circuits,2 lots,2 cards,4 lots,THT 0.25W,1% initial; tolerance study later,OPEN,Separate resistor networks per circuit; no shared filter nodes
-CAB-A/B,C*,filter network capacitors for two independent circuits,2 lots,2 cards,4 lots,THT film,5% initial; tighter only if sensitivity requires,OPEN,Separate capacitor networks per circuit; no shared filter nodes
-MIC-A,U1..,audio op amp(s) for independent SM57 and MD421 emulations,2 circuit sets,1 card,2 circuit sets,DIP/THT adapter,TBD,OPEN,Two independent mic circuits on MIC-A; separate inputs EQ networks outputs and controls
-MIC-A,R*,SM57 and MD421 EQ/gain resistors,2 lots,1 card,2 lots,THT 0.25W,1% initial,OPEN,Independent resistor networks; values from target response curves
-MIC-A,C*,SM57 and MD421 EQ capacitors,2 lots,1 card,2 lots,THT film,5% initial,OPEN,Independent capacitor networks; values from target response curves
-MIC-A,RV*,independent output level trims for SM57 and MD421,2,1,2,THT multi-turn or sealed trimmer,TBD,OPEN,One trim per mic circuit; no shared gain/trim path
-MIC-RIBBON,U1..,audio op amp(s) for ribbon microphone emulation,1 circuit set,1 card,1 circuit set,DIP/THT adapter,TBD,OPEN,Separate dedicated ribbon-emulation circuit; sensitivity and response to be validated
-MIC-RIBBON,R*,ribbon EQ/gain resistors,1 lot,1,1 lot,THT 0.25W,1% initial,OPEN,Values from selected ribbon-microphone target response
-MIC-RIBBON,C*,ribbon EQ capacitors,1 lot,1,1 lot,THT film,5% initial,OPEN,Values from selected ribbon-microphone target response
-MIC-RIBBON,RV*,ribbon output level trim,1,1,1,THT multi-turn or sealed trimmer,TBD,OPEN,Independent trim for ribbon channel
 MANIP-A/B,U1,TL074 quad op amp,1,2,2,DIP-14,TL074 family,OPEN,Verify exact suffix supply range noise and output swing
 MANIP-A/B,RV*,controls/trimmers,1 lot,2,2 lots,THT panel or PCB mount,TBD,OPEN,Control law and count not specified
 MANIP-A/B,CDEC,local op-amp bypass,2,2,4,THT 100nF ceramic,100nF,PROVISIONAL,Place at supply pins
@@ -41,3 +30,16 @@ CHASSIS,GROMMET,cable grommets/bushings,1 lot,1,1 lot,insulating,for all penetra
 CHASSIS,TOROID_MOUNT,insulated toroid mounting kit,1,1,1,manufacturer-approved,exact kit,MANDATORY FUNCTION,Prevent conductive closed loop/shorted turn around core
 CHASSIS,WIRE,twisted secondary pairs and insulated primary harness,1 lot,1,1 lot,certified wire,ratings TBD,OPEN,Separate routes; secure strain relief
 CHASSIS,VENT,vent grille/guard,1 lot,1,1 lot,metal,opening geometry TBD,OPEN,Deburred and finger-safe
+CAB-FENDER,R*,Twin Reverb 2x12 C12N response-network resistors,1 lot,1,1 lot,THT 0.25W,values TBD,OPEN,Independent CAB-F1 network; values only after target magnitude/phase and source/load impedance are defined
+CAB-FENDER,C*,Twin Reverb 2x12 C12N response-network capacitors,1 lot,1,1 lot,THT film/ceramic,values TBD,OPEN,Independent CAB-F1 network; no shared filter components with CAB-F2
+CAB-FENDER,R*,Tweed Bassman 5F6-A 4x10 P10R response-network resistors,1 lot,1,1 lot,THT 0.25W,values TBD,OPEN,Independent CAB-F2 network; values only after target magnitude/phase and source/load impedance are defined
+CAB-FENDER,C*,Tweed Bassman 5F6-A 4x10 P10R response-network capacitors,1 lot,1,1 lot,THT film/ceramic,values TBD,OPEN,Independent CAB-F2 network; no shared filter components with CAB-F1
+CAB-MARSHALL,R*,two independent Marshall cabinet response-network resistors,2 lots,1,2 lots,THT 0.25W,values TBD,OPEN,Two independent profile networks; models and targets remain OPEN
+CAB-MARSHALL,C*,two independent Marshall cabinet response-network capacitors,2 lots,1,2 lots,THT film/ceramic,values TBD,OPEN,Two independent profile networks; models and targets remain OPEN
+MIC-1,R*,four passive microphone-response network resistors,4 lots,1,4 lots,THT 0.25W,values TBD,OPEN,Four independent passive networks; target curves and source/load impedance required before values are set
+MIC-1,C*,four passive microphone-response network capacitors,4 lots,1,4 lots,THT film/ceramic,values TBD,OPEN,Four independent passive networks; no active microphone channel stages on this card
+MIC-2,R*,four passive microphone-response network resistors,4 lots,1,4 lots,THT 0.25W,values TBD,OPEN,Four independent passive networks; target curves and source/load impedance required before values are set
+MIC-2,C*,four passive microphone-response network capacitors,4 lots,1,4 lots,THT film/ceramic,values TBD,OPEN,Four independent passive networks; no active microphone channel stages on this card
+MANIP-A/B,SW_MIC,independent 8-position microphone selector per channel,1,2,2,panel-mount THT switch,8 positions; poles TBD,OPEN,Each manipulator can select any of the eight shared passive MIC networks independently; verify selector isolation and source/load conditions
+MANIP-A/B,RV_POSITION,continuous microphone POSITION control,1,2,2,panel-mount THT potentiometer,value/law TBD,OPEN,One independent control per channel; control law derived from position-response target
+MANIP-A/B,SW_AXIS,ON-AXIS / OFF-AXIS selector,1,2,2,panel-mount THT switch,pole count TBD,OPEN,One independent switch per channel; transfer curves and switching topology TBD
