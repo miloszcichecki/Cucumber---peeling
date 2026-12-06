@@ -23,4 +23,5 @@ for n in names:
         raise SystemExit(f"FAIL: EM6 alternative unexpectedly behaves as follower: {n}")
 if real["A_E6_NORMAL"] < 0.8 or real["B_E6_SWAPPED"] < 0.8:
     raise SystemExit("FAIL: one or both E6 test connections are not positive real unity followers")
-print("PASS: E6 coefficient gives a non-inverting unity follower in both tested terminal permutations; E-6 is rejected.")
+print("PASS: E6 coefficient gives unity magnitude and positive real response in both test permutations; E-6 is rejected.")
+print("LIMIT: this test does not discriminate the external IN+/IN- pin order because both permutations produce the same sign; retain TI source mapping as unresolved.")
