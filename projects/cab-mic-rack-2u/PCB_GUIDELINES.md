@@ -1,7 +1,7 @@
 # PCB guidelines — 60 × 90 mm thermotransfer cards
 
 **Status:** layout rules for the first prototype; not a routed design  
-**Manufacturing preference:** THT passives/connectors, single-sided copper where practical; two-sided only where routing and ground integrity justify it.
+**Manufacturing requirement:** every 60 × 90 mm PCB, including the low-voltage PSU card, must be feasible for home thermotransfer. Prefer THT passives/connectors and single-sided copper. Two-sided boards are allowed only if all vias can be made as soldered wire rivets/jumpers and the artwork remains reproducible by the user's process.
 
 ## 1. Mechanical outline and placement
 
@@ -62,6 +62,14 @@ Before each batch:
 5. tin/protect copper and verify connector mechanical fit;
 6. run an unpowered resistance/continuity check before inserting ICs.
 
-## 7. Mains safety boundary
+## 7. Thermotransfer requirement for the PSU card
+
+The low-voltage PSU PCB must also be suitable for home thermotransfer. Keep the 230 V AC primary side entirely off this PCB: use a separately insulated, fused, strain-relieved chassis wiring assembly to the transformer. The PSU PCB receives only the isolated low-voltage secondary. Use generous trace widths for rectifier/reservoir/regulator current paths, wide clearances, large pads and THT parts. Calculate copper width from measured/design maximum current and copper thickness; the preliminary widths in Section 2 are not a substitute for current/temperature calculation. Do not use fine-pitch SMD packages or hidden plated-through vias that cannot be reproduced at home.
+
+## 8. Expansion-ready card row
+
+Reserve two additional 60 × 90 mm slots for CAB-3 and CAB-4. Keep their connector pinout identical to CAB-1/CAB-2 so they can be inserted without changing the backplane. The card guides, chassis width, power distribution and selector/routing wiring must be sized for the expanded 10-signal-card row. The Mic cards and especially the ribbon-voicing card should be kept away from the toroid and mains harness. Place MAN-1 and MAN-2 next to each other as requested, but keep their supply decoupling and signal return paths independent.
+
+## 9. Mains safety boundary
 
 Do not etch or hand-solder exposed 230 V mains circuitry as part of these signal cards. Mains input, fuse, switch, inlet, strain relief and primary wiring belong in a mechanically protected and insulated assembly, designed and verified to applicable standards. If a custom mains PCB is ever proposed, it requires a separate professional creepage/clearance, material, enclosure, fuse and compliance review.
