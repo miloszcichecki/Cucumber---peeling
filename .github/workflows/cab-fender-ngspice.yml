@@ -105,8 +105,8 @@ jobs:
           if difference > 0.5:
               raise SystemExit("FAIL: channel passband gains differ by more than 0.5 dB")
           if "No. of Data Rows : 331" not in s:
-              raise SystemExit("FAIL: expected 401-point AC sweep was not completed")
-          print("PASS: both independent low-frequency blocks meet the target and output-level checks.")
+              raise SystemExit("FAIL: expected 331-point AC sweep was not completed")
+          print("PASS: both independent low-frequency blocks meet equation-generated targets and output-level checks.")
           PY
       - name: Upload SPICE evidence
         if: always()
