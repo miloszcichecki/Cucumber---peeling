@@ -266,6 +266,13 @@ jobs:
           ngspice -b cabinet-simulators/CAB_FENDER_PEQ_TLE2074_PARTS403_TEST_R0.1.cir > artifacts/cab-fender/peq-parts403-tle2074-r0.1.log 2>&1
           cat artifacts/cab-fender/peq-parts403-tle2074-r0.1.log
           python3 cabinet-simulators/validate_tle2074_parts403_network_r01.py artifacts/cab-fender/peq-ideal-reference-r0.3.log artifacts/cab-fender/peq-parts403-tle2074-r0.1.log | tee artifacts/cab-fender/peq-parts403-comparison-r0.1.log
+      - name: Run archival TLE2074 transient amplitude and output-load sweep
+        shell: bash
+        run: |
+          set -euo pipefail
+          ngspice -b cabinet-simulators/TLE2074_PARTS403_AMPLITUDE_LOAD_SWEEP_R0.1.cir > artifacts/cab-fender/tle2074-parts403-amplitude-load-r0.1.log 2>&1
+          cat artifacts/cab-fender/tle2074-parts403-amplitude-load-r0.1.log
+          python3 cabinet-simulators/validate_tle2074_parts403_amplitude_r01.py artifacts/cab-fender/tle2074-parts403-amplitude-load-r0.1.log | tee artifacts/cab-fender/tle2074-parts403-amplitude-load-summary-r0.1.log
       - name: Upload SPICE evidence
         if: always()
         uses: actions/upload-artifact@v4
