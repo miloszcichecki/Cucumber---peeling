@@ -44,5 +44,5 @@ MANIP-A/B,SW_MIC,independent 8-position microphone selector per channel,1,2,2,pa
 MANIP-A/B,RV_POSITION,continuous microphone POSITION control,1,2,2,panel-mount THT potentiometer,value/law TBD,OPEN,One independent control per channel; control law derived from position-response target
 MANIP-A/B,SW_AXIS,ON-AXIS / OFF-AXIS selector,1,2,2,panel-mount THT switch,pole count TBD,OPEN,One independent switch per channel; transfer curves and switching topology TBD
 
-CAB-FENDER,U*,active filter/buffer devices if required by selected topology,qty TBD,1,qty TBD,DIP THT only preferred,part TBD,OPEN,Do not choose device/count until transfer target, gain structure and both supply-mode headroom are validated
-CAB-MARSHALL,U*,active filter/buffer devices if required by selected topology,qty TBD,1,qty TBD,DIP THT only preferred,part TBD,OPEN,Do not choose device/count until transfer target, gain structure and both supply-mode headroom are validated
+CAB-FENDER,U*,active filter/buffer devices if required by selected topology,qty TBD,1,qty TBD,DIP THT only preferred,part TBD,OPEN,Do not choose device/count until transfer target; gain structure and both supply-mode headroom are validated
+CAB-MARSHALL,U*,active filter/buffer devices if required by selected topology,qty TBD,1,qty TBD,DIP THT only preferred,part TBD,OPEN,Do not choose device/count until transfer target; gain structure and both supply-mode headroom are validated
