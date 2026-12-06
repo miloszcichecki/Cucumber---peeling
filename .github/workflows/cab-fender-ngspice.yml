@@ -60,6 +60,52 @@ jobs:
               raise SystemExit("FAIL: expected 401-point AC sweep was not completed")
           print("PASS: six AC impedance magnitudes agree with independent analytic calculations.")
           PY
+      - name: Run and validate independent low-frequency filter blocks
+        shell: bash
+        run: |
+          set -euo pipefail
+          ngspice -b cabinet-simulators/CAB_FENDER_LOW_FREQUENCY_FILTERS_R0.1.cir > artifacts/cab-fender/low-frequency-filters-r0.1.log 2>&1
+          if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix|Timestep too small)' artifacts/cab-fender/low-frequency-filters-r0.1.log; then
+            cat artifacts/cab-fender/low-frequency-filters-r0.1.log
+            exit 1
+          fi
+          cat artifacts/cab-fender/low-frequency-filters-r0.1.log
+          python3 - <<'PY'
+          import math, re, pathlib
+          s = pathlib.Path("artifacts/cab-fender/low-frequency-filters-r0.1.log").read_text(errors="replace")
+          freqs = [40, 50, 70, 80, 100, 113, 150, 200, 250, 500, 1000]
+          twin = [-26.7873, -20.9971, -12.4240, -9.2093, -4.5670, -2.6973, -0.5003, -0.0051, 0.0479, 0.0167, 0.0]
+          bass = [-18.4864, -9.4349, -8.8084, -7.2665, -3.3625, -0.5425, 7.7673, 7.5190, 4.3394, 0.7586, 0.0]
+          def read(name):
+              m = re.search(rf"(?im)^\\s*{name}\\s*=\\s*([0-9.eE+-]+)", s)
+              if not m:
+                  raise SystemExit(f"FAIL: missing ngspice measurement {name}")
+              return float(m.group(1))
+          tw = [read(f"tw_{f}hz") for f in freqs]
+          ba = [read(f"ba_{f}hz") for f in freqs]
+          def check(label, actual, target, tolerance):
+              a1 = actual[-1]
+              if not math.isfinite(a1) or a1 <= 0:
+                  raise SystemExit(f"FAIL: invalid 1 kHz passband magnitude for {label}")
+              errors = []
+              for f, v, t in zip(freqs, actual, target):
+                  rel = 20 * math.log10(v / a1)
+                  err = rel - t
+                  errors.append(abs(err))
+                  print(f"{label} {f:4d} Hz: {rel:+.3f} dB; target {t:+.3f} dB; error {err:+.3f} dB")
+              if max(errors) > tolerance:
+                  raise SystemExit(f"FAIL: {label} low-frequency response error {max(errors):.3f} dB exceeds {tolerance:.3f} dB")
+              return 20 * math.log10(a1)
+          tw_gain = check("Twin", tw, twin, 0.5)
+          ba_gain = check("Bassman", ba, bass, 0.3)
+          difference = abs(tw_gain - ba_gain)
+          print(f"1 kHz passband gains: Twin={tw_gain:+.3f} dB; Bassman={ba_gain:+.3f} dB; difference={difference:.3f} dB")
+          if difference > 0.5:
+              raise SystemExit("FAIL: channel passband gains differ by more than 0.5 dB")
+          if "No. of Data Rows : 401" not in s:
+              raise SystemExit("FAIL: expected 401-point AC sweep was not completed")
+          print("PASS: both independent low-frequency blocks meet the target and output-level checks.")
+          PY
       - name: Upload SPICE evidence
         if: always()
         uses: actions/upload-artifact@v4
