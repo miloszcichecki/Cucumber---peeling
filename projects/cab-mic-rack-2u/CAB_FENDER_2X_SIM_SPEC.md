@@ -149,3 +149,15 @@ Manufacturing rules:
 | Prototype measurements | NOT RUN |
 
 No schematic, BOM value or fabrication release is implied by this specification.
+
+
+## 9. Initial filter architecture candidate (R0.2 — no component values released)
+
+The first driver-only normalized chart envelope and its caveats are recorded in `DRIVER_NORMALIZED_TARGET_PROVISIONAL.csv` and `TARGET_DATA_METHOD.md`. The initial analog synthesis is partitioned into four sections per independent path:
+
+1. low-frequency contour (candidate second-order high-pass / low shelf; fit window roughly 70–110 Hz);
+2. broad low-mid attenuation (candidate centre roughly 350–500 Hz);
+3. broad upper-mid/presence shaping (candidate centre roughly 2–3 kHz);
+4. high-frequency roll-off (candidate transition roughly 5–8 kHz).
+
+These are fit windows read from provisional driver-only charts, not final cabinet transfer breakpoints. P10R chart data remains legacy-only. No E-series component values are approved. Next step is log-frequency smoothing, low-order pole/zero fitting, and independent SPICE synthesis under declared source/load and signal-level conditions. Do not copy component values between CAB-F1 and CAB-F2.
