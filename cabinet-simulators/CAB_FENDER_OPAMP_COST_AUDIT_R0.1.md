@@ -42,6 +42,13 @@ TI product page podaje typowy Iq 1,625 mA/kanał; przy 20 kanałach daje to 32,5
 - PCB, złącza, mechanika i montaż.
 - Wysyłka i minimalna wartość zamówienia mogą zmienić koszt całkowity bardziej niż różnica ceny jednego układu.
 
-## 5. Reguła wyboru
+## 5. Status walidacji modelu kandydata
+
+- Historyczny model jednokanałowy TLE2074 z FB=5.607E6 przeszedł podstawowy test wtórnika w ngspice 45.2: gain około 0.99999 przy 1 kHz i pełny smoke test AC/transient.
+- Wariant z FB=5.607E-6 nie przechodzi: gain około 0.000334 przy 1 kHz. Wniosek: do dalszych testów używać wariantu E6, zgodnego z odczytem TI Rev. C/D.
+- To nadal test pojedynczego kanału, nie dowód THD, szumu, stabilności w rzeczywistych filtrach ani przesłuchu w quadzie.
+- Kierunek wejść modelu wymaga jeszcze potwierdzenia fazą/signed response; test amplitudy wykazał jedynie, że oba warianty połączeń dają moduł wzmocnienia bliski 1.
+
+## 6. Reguła wyboru
 
 Nie wybierać najtańszego elementu wyłącznie na podstawie ceny sztuki. Wymagane PASS: szum całego toru, headroom, THD/transient, stabilność, zakres common-mode, obciążenie i tolerancje. Koszt optymalizować dopiero na poziomie pełnej obsady i zamówienia, z uwzględnieniem dostępności w jednym lub dwóch polskich sklepach.
