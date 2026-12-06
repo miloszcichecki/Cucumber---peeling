@@ -103,9 +103,9 @@ A geometric Helmholtz screen for Vb = 75.4 L and Fb = 80 Hz gives the following 
 
 The slot-end correction is only a circular-equivalent approximation; a wide rectangular slot does not have the same end correction as a round port. Do not release this port geometry for construction until the net volume, actual slot aspect ratio, end correction and port air velocity have been checked.
 
-## 5. Provisional target-response checkpoints
+## 5. Corrected target-response checkpoints (R0.2)
 
-The following values are relative to 1 kHz and combine:
+The following values are relative to 1 kHz. Values from 20 Hz to 1 kHz are recalculated directly from the stated Twin dipole × C12N resonance model and the stated Small vented-box polynomial respectively. The previous table contained inconsistent values and is superseded. The upper-band values above 1 kHz remain provisional chart-fit targets. The low-frequency equations are:
 - the Small fourth-order ported response (QL=7, Vb=75.4 L, Fb=80 Hz);
 - the P10R speaker-chart breakup peaks/dips and 6 kHz upper roll-off;
 - no microphone, room, microphone position, or axis response.
@@ -114,19 +114,19 @@ They are a model target, not a measured Bassman response.
 
 | Frequency | Twin 2×12 open-back | Bassman 4×10 ported |
 |---:|---:|---:|
-| 20 Hz | −45.35 dB | −51.29 dB |
-| 26 Hz | −38.52 dB | −40.78 dB |
-| 40 Hz | −27.31 dB | −19.78 dB |
-| 50 Hz | −21.52 dB | −10.73 dB |
-| 70 Hz | −12.94 dB | −10.10 dB |
-| 80 Hz | −9.73 dB | −8.56 dB |
-| 100 Hz | −5.08 dB | −4.65 dB |
-| 113 Hz | −3.21 dB | −1.83 dB |
-| 150 Hz | −1.01 dB | +6.49 dB |
-| 169 Hz | −0.70 dB | +8.36 dB |
-| 200 Hz | −0.51 dB | +6.25 dB |
-| 250 Hz | −0.45 dB | +3.09 dB |
-| 500 Hz | −0.40 dB | −0.33 dB |
+| 20 Hz | −44.83 dB | −50.00 dB |
+| 26 Hz | −38.00 dB | −39.49 dB |
+| 40 Hz | −26.79 dB | −18.49 dB |
+| 50 Hz | −21.00 dB | −9.44 dB |
+| 70 Hz | −12.42 dB | −8.81 dB |
+| 80 Hz | −9.21 dB | −7.27 dB |
+| 100 Hz | −4.57 dB | −3.36 dB |
+| 113 Hz | −2.70 dB | −0.54 dB |
+| 150 Hz | −0.50 dB | +7.77 dB |
+| 169 Hz | −0.19 dB | +9.64 dB |
+| 200 Hz | −0.01 dB | +7.52 dB |
+| 250 Hz | +0.05 dB | +4.34 dB |
+| 500 Hz | +0.02 dB | +0.76 dB |
 | 1 kHz | 0.00 dB | 0.00 dB |
 | 1.5 kHz | +1.21 dB | +1.92 dB |
 | 2 kHz | +2.47 dB | +1.15 dB |
@@ -136,7 +136,7 @@ They are a model target, not a measured Bassman response.
 | 8 kHz | −4.03 dB | −7.34 dB |
 | 10 kHz | −7.30 dB | −10.75 dB |
 
-The Bassman response correctly shows the strong upper-bass resonance of the ported P10R system. The Twin's open-back low-frequency dipole envelope is a much steeper low-end roll-off without importing microphone/axis comb filtering. These results confirm that the two circuits need independent filter networks.
+For Bassman, the transfer used is H(x)=x⁴/(x⁴+a3·x³+a2·x²+a1·x+1), with x=j·f/88.0909 Hz and coefficients stated in Section 4. For Twin, H is the product of the first-order 109.18 Hz high-pass and the 113 Hz/Q=1.02 second-order high-pass. Both are normalized by their own magnitude at 1 kHz. The Bassman peak is +9.64 dB at 169 Hz (not +8.36 dB as in the superseded table). The Twin's open-back low-frequency dipole envelope is a much steeper low-end roll-off without importing microphone/axis comb filtering. These results confirm that the two circuits need independent filter networks.
 
 ## 6. Engineering state
 
