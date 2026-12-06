@@ -147,8 +147,9 @@ The Bassman response correctly shows the strong upper-bass resonance of the port
 - Bassman net volume and port geometry: **OPEN**, 75.4 L is preliminary only; 80 Hz/300 cm² slot is a candidate screen.
 - Bassman ported response: **MODELLED**, strong approximately +9.6 dB upper-bass peak around 169 Hz; acoustic reference not independently measured.
 - Microphone response and mic position: **EXCLUDED**.
-- Analog filter component values: **OPEN / NOT RELEASED**.
-- Full two-channel SPICE response, tolerance corners and output-level match: **NOT RUN**.
+- Twin and Bassman low-frequency filter blocks: **SPICE PASS**, ideal-opamp transfer validation in LOW_FREQUENCY_FILTER_DESIGN_R0.1.md.
+- Remaining low-mid/presence/high-cut filters and full two-channel SPICE response: **OPEN / NOT RUN**.
+- Actual op-amp macro-model, noise, finite-GBW, stability and full tolerance corners: **NOT RUN**.
 - PCB schematic, placement, routing and BOM: **NOT RELEASED**.
 
 ## 7. Next engineering gates
