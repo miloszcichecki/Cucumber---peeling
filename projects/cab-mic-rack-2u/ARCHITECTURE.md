@@ -39,18 +39,27 @@ INPUT JACK(S)
     ▼
 IN-BUF — high input impedance / low output impedance
     │
-    ├── branch A: defined source resistor + selector ── CAB-A ── MIC-A ── MANIP-A ──┐
-    │                                                                              │
-    └── branch B: defined source resistor + selector ── CAB-B ── MIC-B ── MANIP-B ──┤
-                                                                                   ▼
-                                                                         OUTPUT CARD
-                                                                  A/B select or controlled sum
-                                                                  master level / output buffer
-                                                                                   │
-                                                                             LINE OUTPUT
+    ├── CAB-1 ─┐
+    ├── CAB-2 ─┤
+    ├── CAB-3 ─┤  (optional expansion: CAB-3 / CAB-4)
+    └── CAB-4 ─┘
+          │
+          ▼
+   ROUTING / SELECTION MATRIX
+          │
+          ├── MIC-A: conventional microphone voicing 1 / 2
+          ├── MIC-RIBBON: ribbon-microphone voicing
+          │
+          ▼
+   MAN-1 / MAN-2 (routing and control to be finalized)
+          │
+          ▼
+   OUTPUT — level / output buffer
+          │
+       LINE OUT
 ```
 
-This is the R0.1 routing proposal only. The following must be decided before the detailed schematics: whether A/B operate simultaneously, whether both branches are summed or selected, whether each branch has bypass, whether the Cab and Mic cards are cascaded in a fixed order, and whether the manipulator is pre/post-EQ gain, mix, pan or another defined function. No summing node may directly join two low-impedance op-amp outputs.
+This is a functional overview, not a finalized routing schematic. Before detailed schematics, define whether the four Cab channels are selected one-at-a-time or can run in parallel, whether two microphone voicings can run simultaneously, how each manipulator is assigned, and whether output selection or summing is required. No summing node may directly join two low-impedance op-amp outputs. Four Cab channels do not imply four complete independent Mic+Manipulator paths.
 
 ## 2. Input buffer (IN-BUF)
 
