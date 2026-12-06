@@ -7,6 +7,8 @@ on:
       - "projects/cab-mic-rack-2u/CAB_DRIVER_HP_AC_TEST.cir"
       - "scripts/check_cab_fender_lf_ac.py"
       - "scripts/generate_cabinet_target_provisional.py"
+      - "scripts/check_cab_fender_rc_ac.py"
+      - "projects/cab-mic-rack-2u/CAB_FILTER_RC_CANDIDATE_AC_TEST.cir"
       - "projects/cab-mic-rack-2u/DRIVER_NORMALIZED_TARGET_PROVISIONAL.csv"
       - "projects/cab-mic-rack-2u/CABINET_TARGET_PROVISIONAL.csv"
   workflow_dispatch:
@@ -71,6 +73,24 @@ jobs:
           python3 scripts/check_cab_fender_lf_ac.py "$log"
           echo "PASS: ngspice completed the independent CAB-F1/CAB-F2 AC deck"
           echo "=== NGSPICE AC RESULTS ==="
+          cat "$log"
+
+      - name: Run rounded Fender RC candidate deck
+        shell: bash
+        run: |
+          set -euo pipefail
+          deck="projects/cab-mic-rack-2u/CAB_FILTER_RC_CANDIDATE_AC_TEST.cir"
+          log="artifacts/cab-fender-lf/CAB_FILTER_RC_CANDIDATE_AC_TEST.log"
+          ngspice -b "$deck" >"$log" 2>&1 || {
+            cat "$log"
+            exit 1
+          }
+          if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix|Timestep too small)' "$log"; then
+            cat "$log"
+            echo "FAIL: rounded RC ngspice deck reported an error"
+            exit 1
+          fi
+          python3 scripts/check_cab_fender_rc_ac.py "$log"
           cat "$log"
 
       - name: Upload ngspice log
