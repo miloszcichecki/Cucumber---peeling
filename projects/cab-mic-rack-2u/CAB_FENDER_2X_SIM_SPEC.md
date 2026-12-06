@@ -77,30 +77,17 @@ Do not choose R/C values from a generic “guitar cabinet curve”. Do not copy 
 
 The electrical network should reproduce the chosen cabinet/speaker transfer target under its declared source and load conditions. A passive/active hybrid is permitted. The final choice of filter topology, op-amp count and component values remains OPEN until target curves and signal-level limits exist.
 
-### 4.1 Target-data hierarchy and microphone separation
+### 4.1 Free target-data policy and strict MIC separation
 
-Since no original cabinets are available, use this evidence hierarchy:
-1. Current Jensen manufacturer specification sheets and frequency-response/impedance curves for the exact C12N and P10R variants. These define the individual-driver baseline, not the complete cabinet.
-2. Systematic Jensen/Overloud IR libraries that capture the same speaker model in multiple cabinet sizes and with repeatable microphone/position combinations. These provide the best available cabinet-size and placement comparisons.
-3. Independent Twin/Bassman IR packs and official Fender/Line 6 model documentation as cross-checks only. Their microphone, processing and capture chain must be documented before using them quantitatively.
+Use free, publicly accessible manufacturer data and license-compatible open material only. No paid Jensen/Overloud IR libraries, paid plugins, or paid trials are part of this project. The current Jensen C12N and P10R specification sheets provide individual-driver baselines; their published frequency-response plots are IEC-baffle driver measurements, not finished open-back cabinet measurements.
 
-**Preferred comparative IR method:**
-- For CAB-F1, compare Jensen C12N 1×12 open-back and 2×12 open-back IRs captured with the same microphone, same speaker position, same distance and same processing state.
-- For CAB-F2, compare Jensen P10R 1×10 open-back and 4×10 open-back IRs captured with the same microphone, same position, same distance/angle and same processing state.
-- Use only original/unremastered, unenhanced captures for the reference target. Do not mix remastered, enhanced, top-boost or post-EQ versions into the baseline.
-- Calculate a frequency-dependent magnitude difference between the matched larger-cab and single-speaker captures. The same-microphone ratio largely cancels the microphone and capture-chain coloration, yielding a defensible *relative cabinet-size correction*. Use multiple common microphones/positions and a robust median rather than trusting one capture.
-- Keep the individual-driver Jensen curve as a separate baseline. Do not simply add individual speaker SPL curves together; spacing, phase, baffle geometry, cabinet loading and measurement position affect the array response.
-- Use the resulting relative cabinet correction with the driver baseline only as a documented engineering approximation. Record the normalization, frequency smoothing, capture selection and uncertainty band.
-- Use complex phase ratios only if the IR files have a verified common time origin and consistent phase reference. Otherwise, derive a realizable minimum-phase approximation from the approved magnitude target and mark acoustic/spatial phase as not reproduced.
+The CAB target contains only the loudspeaker(s) and cabinet. It must not include microphone response, microphone model, microphone position, distance/proximity effect, polar response, or ON-AXIS/OFF-AXIS behavior. Those belong exclusively to the separate MIC subsystem. ON-AXIS/OFF-AXIS is a microphone control, not a cabinet property.
 
-**Microphone/position separation:**
-- The separate MIC bank must not receive the full mic'd Cab IR as its target.
-- For microphone voicing, compare different microphones captured on the same cabinet, same speaker position, same distance/angle and same processing state; cross-check against the microphone manufacturer's published frequency response.
-- For continuous POSITION shaping, use the relative response differences between cap, cap-edge, cone and cone-edge captures, then fit a smooth, monotonic control law between measured anchor positions.
-- For ON-AXIS/OFF-AXIS, use documented angular capture pairs where available and microphone polar/off-axis manufacturer data. The C12N library documents two distances but not two angles; its IR set alone cannot validate an off-axis switch. The P10R library documents two distances and two angulations.
-- Treat distance/proximity effects separately from horizontal POSITION. Do not let the POSITION potentiometer silently combine both.
+A mic'd IR may be used for CAB analysis only if the cabinet contribution can be isolated by a documented, defensible method and the license permits the intended use. Otherwise it is MIC+CAB material and must not be used as the CAB target. Do not assume that dividing or subtracting an unrelated microphone curve reliably de-embeds the microphone.
 
-Do not claim the result is an exact acoustic reconstruction. The target is a repeatable, evidence-backed analog approximation with documented limitations.
+If free evidence does not establish a cabinet-level correction, keep that correction OPEN. A provisional geometry/model-based estimate may be explored only with explicit assumptions and uncertainty; it must not be described as a measured Twin 2×12 or Bassman 4×10 response. Do not invent response points or add individual speaker SPL curves arithmetically.
+
+See TARGET_DATA_METHOD.md for the free-source hierarchy, digitization method, uncertainty handling and required deliverables. The separate MIC design will define microphone voicing and its own POSITION / ON-AXIS / OFF-AXIS behavior.
 
 ## 5. Signal level, power and active-device constraints
 
