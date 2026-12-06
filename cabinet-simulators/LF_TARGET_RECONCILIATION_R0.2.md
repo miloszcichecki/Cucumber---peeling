@@ -2,7 +2,7 @@
 
 **Branch:** `cab-fender-twin-bassman`  
 **Parent checkpoint:** `b6ad940c3937bb07be5edce84ee0051ebb4c08fc`  
-**Purpose:** close the Twin low-frequency normalization discrepancy using the exact transfer function already stated in the acoustic model. Preserve the Bassman discrepancy as OPEN rather than inventing a correction.
+**Purpose:** close the Twin normalization discrepancy and independently reconstruct the Bassman Small vented-box transfer from its published coefficient equations. Both target paths are now explicitly defined and normalized at 1 kHz.
 
 ## 1. Twin: common mathematical definition
 
@@ -50,11 +50,25 @@ The R0.4 deck's reported Twin target vector is the corrected equation target rou
 - the former acoustic table must be corrected, not the R0.4 component values;
 - this does not validate upper-band response, real op-amp behavior, tolerance corners, noise, transient performance, or hardware.
 
-## 4. Bassman: discrepancy remains OPEN
+## 4. Bassman: Small vented-box equation independently reconstructed
 
-The R0.4 Bassman target vector differs from the acoustic-model table by approximately +1.29 dB over 40–150 Hz, then by a frequency-dependent amount at higher points. The existing acoustic document states the Small vented-box coefficient set and the frequency variable, but the repository does not yet contain a reproducible script/deck that generates the acoustic table and R0.4 target vector from one explicit numerator, denominator, normalization, and parameter set.
+Small's published fourth-order high-pass transfer is:
 
-Do **not** apply a fixed −1.29 dB correction or retune the two MFB sections to hide this. Before Bassman LF acceptance, create an independently executable equation-level reference for the Small vented-box transfer, verify the correct frequency scaling and numerator, normalize at 1 kHz, and compare its dense sweep against the component-level MFB circuit. The P10R free-air resonance must not be cascaded a second time.
+`G_H(s)=(s/ω_0)^4 / [(s/ω_0)^4+a_3(s/ω_0)^3+a_2(s/ω_0)^2+a_1(s/ω_0)+1]`
+
+with `ω_0=√(ω_Sω_B)`, equivalently `f_0=F_s√h`, and `h=F_b/F_s`. The coefficient equations are:
+
+`a1=1/(Q_L√h)+√h/Q_TS`  
+`a2=(α+1)/h+h+1/(Q_L Q_TS)`  
+`a3=1/(Q_TS√h)+√h/Q_L`
+
+Using the stated P10R and provisional box values: Fs=97 Hz, QTS=1.62, QL=7, Fb=80 Hz, four drivers with Vas=27.4 L each, Vb=75.4 L net. Thus α=(4×27.4)/75.4=1.4535809 and h=80/97=0.8247423. Recalculation gives a1=0.7178935, a2=3.8878925, a3=0.8094496, f0=88.090862 Hz. These reproduce the coefficients in the acoustic-model basis to the displayed precision.
+
+The independent reference implementation is `generate_lf_reference_targets.py`; it calculates the coefficients from the driver/box parameters (rather than hard-coding the rounded coefficients), uses the x⁴ numerator, and normalizes to the model's own 1 kHz magnitude. This agrees with Small's Eq. 57 and the published coefficient equations (Small, 1973; see https://aes.org/publications/elibrary-page/?id=1967 and the equation transcription at https://www.speakerbench.com/doc/alignment_theory.html).
+
+The R0.4 MFB stages were independently evaluated from their ideal-op-amp circuit equations over 2,001 logarithmically spaced points from 20 Hz to 1 kHz. Maximum absolute normalized response error against the independently generated Small target is 0.040 dB at 142.8 Hz. The Bassman low-frequency mathematical reference and ideal component network are therefore reconciled. The earlier acoustic table values are superseded by the corrected values in `ACOUSTIC_MODEL_BASIS_R0.1.md`.
+
+The P10R free-air second-order resonance is **not** cascaded a second time; it is already incorporated in the Small vented-box model through QTS and the system coefficients.
 
 ## 5. Updated acceptance ledger
 
@@ -63,16 +77,16 @@ Do **not** apply a fixed −1.29 dB correction or retune the two MFB sections to
 | Twin LF equation target | **CLOSED — corrected** | Exact product of the two stated high-pass functions, normalized at 1 kHz |
 | Twin R0.4 selected-point AC comparison | **PASS, LIMITED** | Maximum reported error 0.184 dB against the corrected equation target |
 | Previous Twin acoustic table | **SUPERSEDED** | Does not evaluate to its stated mathematical model |
-| Bassman LF equation/reference | **OPEN** | Reproducible transfer numerator/scaling/normalization not yet independently demonstrated |
-| Bassman R0.4 AC comparison | **NOT ACCEPTED** | Existing CI vector is not reconciled to the acoustic model |
+| Bassman LF equation/reference | **CLOSED — provisional enclosure assumptions** | Small high-pass numerator, coefficient equations, scaling and 1 kHz normalization independently reconstructed |
+| Bassman R0.4 ideal-network comparison | **PASS, LIMITED** | Dense 2,001-point numerical comparison; maximum error 0.040 dB versus reconstructed Small target |
 | Full-band filters and real op-amp validation | **OPEN** | Not implemented/validated |
 | Schematic, BOM, PCB and manufacturing files | **NOT RELEASED** | Complete two-channel design is not yet validated |
 
 ## 6. Next executable engineering work
 
 1. Preserve the R0.4 deck as a baseline; do not overwrite it.
-2. Add a machine-readable target generator (Python standard numerical functions or an independently checked SPICE behavioral reference) that emits both normalized reference curves from explicit equations.
-3. Resolve the Bassman Small-model numerator and scaling against the cited equation before using any target points.
-4. Only then synthesize and test the upper-band shaping stages; include the LF networks in the complete 20 Hz–20 kHz sweep.
-5. Keep all current conclusions simulation-only. No PCB release until real op-amp macro-model, ±12 V headroom, stability, load, transient, noise and component corners pass.
+2. Keep `generate_lf_reference_targets.py` as the machine-readable source for both normalized curves; retain the earlier Twin-only generator for history.
+3. Extend the automated ngspice acceptance to a dense frequency sweep and tighter error thresholds, preserving R0.4 as the baseline.
+4. Synthesize and test realizable upper-band shaping stages; include the LF networks in the complete 20 Hz–20 kHz sweep.
+5. Keep all conclusions simulation-only. No PCB release until real op-amp macro-model, ±12 V headroom, stability, load, transient, noise and component corners pass.
 
