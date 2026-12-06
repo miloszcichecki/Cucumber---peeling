@@ -87,3 +87,6 @@ See [ARCHITECTURE.md](ARCHITECTURE.md), [PCB_GUIDELINES.md](PCB_GUIDELINES.md), 
 
 
 **Filter-design progress:** provisional 1 kHz-normalized driver curves are now available in [DRIVER_NORMALIZED_TARGET_PROVISIONAL.csv](DRIVER_NORMALIZED_TARGET_PROVISIONAL.csv). Initial synthesis is partitioned into LF, low-mid, presence and HF sections per independent CAB path; component values remain unapproved pending curve smoothing and source/load definition.
+
+ 
+**P10R evidence update:** a current SICA/Jensen P10R frequency-response chart page has been located. The old 2011 P10R curve remains legacy-only until the current plotted trace is digitized and checked. See TARGET_DATA_METHOD.md and SOURCE_MANIFEST.csv.
