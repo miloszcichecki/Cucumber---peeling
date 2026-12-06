@@ -23,7 +23,7 @@ Confirmed: **8 signal cards plus one separate PSU card**. The two Cab Sim cards 
 
 `Input connectors → input buffer → isolated/defined fan-out → selected Cab Sim channel (2 base / 4 expanded) → selected Mic voicing → selected manipulator → Output`
 
-The detailed route matrix, bypass states, summing rules and control allocation remain open. The proposed card allocation is MIC-A with two selectable conventional microphone voicings, two adjacent manipulator cards, and a dedicated MIC-RIBBON card. The exact routing matrix and whether two branches can run simultaneously remain open. No unselected input may be left floating.
+The detailed route matrix, bypass states, summing rules and control allocation remain open. MIC-A contains two electrically independent circuits: Shure SM57 emulation and Sennheiser MD 421 emulation. The two Cab cards each contain two electrically independent Cab circuits. MIC-RIBBON is a separate dedicated card. The exact routing matrix and simultaneous-operation policy remain open. No unselected input may be left floating.
 
 ## Modules
 
