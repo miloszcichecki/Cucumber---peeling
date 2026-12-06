@@ -46,7 +46,7 @@ The detailed route matrix, bypass states, summing rules and control allocation r
 
 ## Transformer compartment
 
-The toroid is in a separate steel-partitioned compartment, away from the input buffer, microphone cards (especially ribbon voicing), and high-impedance nodes. Secondary pairs are twisted and routed along the chassis perimeter, away from signal wiring. The steel partition may bond to protective chassis earth but must not touch the transformer winding insulation or any primary/secondary conductor.
+The toroid is in a separate steel-partitioned compartment, away from the input buffer, both passive microphone-bank cards, and high-impedance nodes. Secondary pairs are twisted and routed along the chassis perimeter, away from signal wiring. The steel partition may bond to protective chassis earth but must not touch the transformer winding insulation or any primary/secondary conductor.
 
 The central fixing hardware must not create a conductive closed turn around the toroidal core. Use the manufacturer's approved insulated mounting kit and verify that the bolt, washers, top plate, chassis and cover cannot form a shorted turn. Provide a fused, insulated 230 V AC primary assembly and protective-earth bonding to the metal chassis. Vent openings require deburred edges and finger-safe placement.
 
@@ -55,7 +55,7 @@ The central fixing hardware must not create a conductive closed turn around the 
 - Block architecture: **PROPOSED**
 - Electrical schematics: **NOT DONE**
 - Filter transfer targets: **NOT SPECIFIED**
-- Mic/ribbon transfer targets: **NOT SPECIFIED**
+- Microphone response targets: **NOT SPECIFIED**
 - BOM: **PRELIMINARY / incomplete**
 - PCB layout: **NOT DONE**
 - Thermal, hum and EMC measurements: **NOT RUN**
@@ -63,9 +63,9 @@ The central fixing hardware must not create a conductive closed turn around the 
 
 ## Required next gates
 
-1. Confirm whether the intended total is 8 PCBs or 8 signal cards plus PSU.
-2. Freeze the signal routing matrix and control allocation.
-3. Define each Cab and Mic target transfer (magnitude, phase, level, source/load impedance).
+1. Complete CAB-FENDER and CAB-MARSHALL profile target specifications.
+2. Freeze the routing matrix and independent MAN-A/MAN-B controls.
+3. Define every Cab and Mic target transfer (magnitude, phase, level, source/load impedance).
 4. Draw and simulate each card at its real supply mode and connected loading.
 5. Freeze the PSU mode-jumper truth table and transformer/rectifier/regulator design.
 6. Build one prototype card at a time; measure response, noise, headroom, clipping, crosstalk and hum pickup.
