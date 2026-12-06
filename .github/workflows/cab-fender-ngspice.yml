@@ -211,6 +211,11 @@ jobs:
         run: |
           set -euo pipefail
           python3 cabinet-simulators/run_passive_gain_sensitivity_r12.py | tee artifacts/cab-fender/passive-gain-sensitivity-r1.2.log
+      - name: Run exhaustive simultaneous corners for critical passive groups
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 cabinet-simulators/run_passive_group_corners_r01.py | tee artifacts/cab-fender/passive-group-corners-r0.1.log
       - name: Upload SPICE evidence
         if: always()
         uses: actions/upload-artifact@v4
