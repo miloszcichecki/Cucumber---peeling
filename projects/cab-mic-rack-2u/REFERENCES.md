@@ -62,3 +62,14 @@ Important limitation: the Jensen plots are driver-on-IEC-baffle data, not finish
     - Describes export of crafted IRs in WAV for hardware modelers/software loaders. Commercial library access and license terms apply.
 20. Tone Factor, **1965 Twin Reverb C12N 2×12 XR IR Pack**: https://www.tonefactor.co/product-page/65-twin-reverb-c12n-2x12-xr-ir-pack
     - Secondary cross-check with nine microphones and four speaker positions. The pack includes enhanced and top-boost versions; use only the unaltered single-mic captures for any comparison.
+
+
+## Free Jensen driver response charts used for CAB baseline
+
+- Jensen C12N 8 Ω, manufacturer/SICA sheet ZJ06141 (20/09/2016), IEC-baffle response chart: https://www.electroharmonix.co.jp/jensen/img/vintage/c/jensen-c12n/jensen-c12n.pdf
+- Jensen P10R 8 Ω, manufacturer sheet ZJ05051 (25/03/2011), IEC-baffle response chart: https://media.tubetown.net/info/datenblaetter/jensen/p10r.pdf
+- Current C12N specification: https://www.jensentone.com/specification-sheet/16
+- Current P10R specification: https://www.jensentone.com/specification-sheet/36
+- Jensen explanation of IEC-baffle frequency-response plots: https://www.jensentone.com/what-is-frequency-response-chart
+
+See `DRIVER_BASELINE.csv`, `DRIVER_GRAPH_DIGITIZATION.csv`, `SOURCE_MANIFEST.csv`, and `TARGET_DATA_METHOD.md`. The P10R 2011 graph is legacy-only because its T/S data do not match the current P10R specification. The C12N graph is current-compatible for the parameters listed in the current sheet. Neither graph represents a finished cabinet response or a guitar-microphone response.
