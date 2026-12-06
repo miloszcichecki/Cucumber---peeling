@@ -142,7 +142,7 @@ Manufacturing rules:
 | 60 × 90 mm outline and upright orientation | CONFIRMED |
 | THT / thermotransfer manufacturing constraint | CONFIRMED |
 | Source/load impedance and level envelope | OPEN |
-| Driver response curves | PROVISIONAL VISUAL READ-OFF — C12N 2016 chart compatible with current T/S; P10R 2011 chart legacy-only due to T/S revision mismatch |\n| Cabinet-level magnitude/phase curves | OPEN — no free cabinet-only measurement yet; no microphone response may be included |
+| Driver response curves | PROVISIONAL VISUAL READ-OFF — C12N 2016 chart compatible with current T/S; P10R 2011 chart legacy-only due to T/S revision mismatch |\n| Cabinet-level magnitude/phase curves | OPEN — free reproduction geometry documented, but no free cabinet-only measurement yet; no microphone response may be included |
 | Filter topology and component values | OPEN |
 | SPICE validation | NOT RUN |
 | PCB layout and fabrication artwork | NOT DONE |
