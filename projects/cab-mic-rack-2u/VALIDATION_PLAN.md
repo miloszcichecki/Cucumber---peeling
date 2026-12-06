@@ -80,3 +80,9 @@ For each card and each supported supply mode:
 | Mains safety review | NOT DONE |
 | BOM release | BLOCKED |
 | PCB fabrication release | BLOCKED |
+
+- [ ] Record CAB-F1 Twin replacement-baffle dimensions as reproduction-only: 622.3 × 420.7 × 12.7 mm; keep speaker-centre coordinates and rear aperture OPEN.
+- [ ] Record CAB-F2 Bassman floating-baffle dimensions as reproduction-only: 558.8 × 533.4 × 9.525 mm; keep speaker-centre coordinates and rear aperture OPEN.
+- [ ] Treat KFilter6 width-only baffle-step values as engineering comparison only; do not treat them as cabinet targets or open-back correction.
+- [ ] Implement/validate complex baffle diffraction only after actual speaker-centre coordinates are source-backed; keep open-back dipole/path difference as a separate model stage.
+- [ ] Calculate multi-driver pressure as a complex positional sum; do not add SPL in dB or assume a fixed 3/6 dB gain.
