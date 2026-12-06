@@ -178,3 +178,12 @@ This block models only the driver's low-frequency electromechanical resonance. I
 ## 11. LF filter tolerance and testbench
 
 `CAB_DRIVER_HP_TOLERANCE.csv` records 1% resistor / 5% capacitor worst-case corners. `CAB_DRIVER_HP_AC_TEST.cir` is the ideal-op-amp AC testbench for both independent candidate stages (100 Ω source, 100 kΩ load). It is not a hardware model and has not been marked PASS. Actual op-amp macromodels, single/dual supply operation, input/output headroom, THD and stability remain mandatory before the candidate can be released.
+
+
+## 9. Engineering update — provisional target and fit (2026-12-06)
+
+The P10R response source is now the 2015-01-30 Jensen/SICA 8 Ω manufacturer sheet, whose T/S values match the current Jensen 8 Ω baseline. The 2011 P10R chart is legacy-only and is not used in the normalized target. Both C12N and P10R graph curves remain visual read-offs with explicit uncertainty and are driver-on-IEC-baffle curves, not finished cabinet responses.
+
+A first-order geometry scenario and broad analog magnitude fit are recorded in CABINET_TARGET_MODEL_R0.1.md, CABINET_TARGET_PROVISIONAL.csv and CAB_FILTER_FIT_R0.1.md. This work advances the Twin and Bassman profiles separately but remains provisional. The model includes an assumed open-back LF path-length proxy and a differential baffle-step estimate; it does not claim exact rear-opening geometry, driver coordinates, baffle vibration or measured cabinet phase. The fit is a synthesis target only, not an electrical schematic or SPICE PASS.
+
+The earlier Sallen-Key HP candidate remains a separately validated nominal test stage. It must not be blindly cascaded on top of the full driver-response curve because that would double-count the driver's acoustic LF resonance. The complete response network must be fitted and validated as one transfer system.
