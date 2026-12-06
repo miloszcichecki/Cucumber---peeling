@@ -43,3 +43,7 @@ A fixed 4-ohm resistor is a diagnostic load only; speaker-fidelity claims requir
 ## Safety
 
 Tube amplifiers contain lethal voltages, including after power is removed. Physical work requires qualified personnel and appropriate discharge and measurement procedures.
+
+## Separate Cab Sim / Mic Sim rack project
+
+- `projects/cab-mic-rack-2u/` — independent 2U analog Cab Sim / Mic Sim proposal (eight signal cards plus a separate PSU card); its 12 V / ±12 V power concept is separate from the AB763 product's common-rail decision. See the project README for scope, unresolved inputs and release gates.
