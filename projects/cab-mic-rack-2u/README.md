@@ -78,3 +78,6 @@ Cab-specific design detail: [CAB_FENDER_2X_SIM_SPEC.md](CAB_FENDER_2X_SIM_SPEC.m
 Evidence-based target extraction method: [TARGET_DATA_METHOD.md](TARGET_DATA_METHOD.md).\n\nFree driver data: [DRIVER_BASELINE.csv](DRIVER_BASELINE.csv), [DRIVER_GRAPH_DIGITIZATION.csv](DRIVER_GRAPH_DIGITIZATION.csv), and [SOURCE_MANIFEST.csv](SOURCE_MANIFEST.csv). These are driver/IEC-baffle references only; [CABINET_GEOMETRY_BASELINE.csv](CABINET_GEOMETRY_BASELINE.csv) records provisional reproduction geometry. Cabinet-level targets remain OPEN and no microphone response is included.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md), [PCB_GUIDELINES.md](PCB_GUIDELINES.md), [BOM_PRELIMINARY.csv](BOM_PRELIMINARY.csv), [VALIDATION_PLAN.md](VALIDATION_PLAN.md), and [REFERENCES.md](REFERENCES.md).
+
+ 
+**Geometry update:** replacement-baffle dimensions are now recorded for both CAB-FENDER profiles, with provenance and OPEN fields in [CABINET_GEOMETRY_MODEL.csv](CABINET_GEOMETRY_MODEL.csv). The derived 184.8 Hz Twin and 205.8 Hz Bassman values are width-only simple baffle-step midpoints, not measured cabinet response targets. Speaker-centre coordinates, rear openings and internal geometry remain OPEN.
