@@ -201,3 +201,35 @@ A new `CABINET_GEOMETRY_MODEL.csv` records source-backed dimensions, derived wid
 - A current-compatible P10R free-air/IEC response chart.
 
 No cabinet-level target curve is approved by this update. No R/C values, filter orders or component tolerances are selected. If geometry cannot be substantiated from free sources, these fields stay OPEN and the design remains a clearly labelled driver-baseline prototype.
+
+
+## 12. Driver-frame geometry bounds — new concrete result
+
+Current Jensen manufacturer dimensions make it possible to constrain, but not uniquely recover, the speaker-centre coordinates:
+
+- C12N overall frame diameter: **307 mm** (current Jensen sheet).
+- P10R overall frame diameter: **259 mm** (current Jensen sheet).
+
+Using the documented reproduction baffle dimensions and requiring the complete circular frames to fit without overlapping:
+
+### CAB-F1 Twin 2×12
+For a symmetric side-by-side arrangement on a 622.3 mm-wide baffle:
+- horizontal centre spacing must be **307.0 to 315.3 mm**;
+- left/right X-centres from the left edge are bounded to **153.5–157.65 mm** and **464.65–468.8 mm** respectively;
+- each speaker centre can lie vertically between **153.5 and 267.2 mm** from the top edge; a centred vertical placement would be 210.35 mm, but that is a scenario, not a sourced placement.
+
+This is a tight geometric bound, not a recovered factory layout. The lower spacing bound allows zero frame clearance. Do not select one exact coordinate without a dimensioned baffle drawing or measurement.
+
+### CAB-F2 Bassman 4×10
+For a symmetric 2×2 arrangement on a 533.4 × 558.8 mm baffle:
+- horizontal centre spacing: **259.0–274.4 mm**;
+- vertical centre spacing: **259.0–299.8 mm**;
+- left/right X-centres: **129.5–137.2 mm** and **396.2–403.9 mm**;
+- top/bottom Y-centres: **129.5–149.9 mm** and **408.9–429.3 mm**.
+
+These intervals are purely geometric fit bounds based on the 259 mm overall frame diameter. They do not prove the actual vintage mounting coordinates, mounting-stud positions, or baffle cut-out diameters. The P10R manufacturer's current drawing and current dimensions should control over generic nominal 10-inch cutout assumptions.
+
+### Consequence for array simulation
+The model can now run a defensible *coordinate sweep* over these bounded intervals rather than inventing a single speaker layout. Use complex pressure summation with the selected observation direction and distance. Keep all possible layouts inside the bounds as uncertainty cases. No exact multi-driver comb-filter target is approved until the actual centre coordinates and measurement geometry are known.
+
+A separate free technical reference gives a 1959 Bassman 4×10 cabinet dimensional drawing/table with a 568 mm front-width dimension and 597 mm height/depth envelope, broadly cross-checking the TAD reproduction size class. It does not publish driver-centre coordinates and is not an original Fender factory drawing.
