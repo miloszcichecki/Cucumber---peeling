@@ -7,7 +7,7 @@ names=("A_E6_NORMAL","B_E6_SWAPPED","C_EM6_NORMAL","D_EM6_SWAPPED")
 mag={}
 real={}
 def read(key):
-    m=re.search(rf"(?im)^\\s*{re.escape(key.lower())}\\s*=\\s*([0-9.eE+-]+)",s)
+    m=re.search(rf"(?im)^\s*{re.escape(key.lower())}\s*=\s*([0-9.eE+-]+)",s)
     if not m: raise SystemExit(f"FAIL: missing ngspice measurement {key}")
     v=float(m.group(1))
     if not math.isfinite(v): raise SystemExit(f"FAIL: non-finite {key}")
