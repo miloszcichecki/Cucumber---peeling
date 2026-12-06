@@ -1,0 +1,77 @@
+* CAB-FENDER rounded RC candidate AC check
+* R0.1 -- ideal VCVS op amps; verifies HP1 + HP2 + LP4 section arithmetic only.
+* This deck does NOT include the fitted low-mid/presence bell networks.
+* It is not a complete cabinet simulation and does not test real op-amp limits.
+* Source resistance=100 ohm; output load=100 kohm; AC input=1 V.
+*
+* Sallen-Key equal-RC sections: K=1+Rf/Rg; Q=1/(3-K).
+* The HP2 and LP4 networks are electrically independent for each Fender branch.
+*
+* CAB-F1 Twin Reverb 2x12 C12N
+V1 src1 0 DC 0 AC 1
+RS1 src1 c_hp1_1 100
+CHP1_1 c_hp1_1 hp1_1 1u
+RHP1_1 hp1_1 0 2.26k
+* HP2 Sallen-Key high-pass
+CHP2A_1 hp1_1 hp2a_1 100n
+CHP2B_1 hp2a_1 hp2b_1 100n
+RHP2A_1 hp2a_1 hp2out_1 14k
+RHP2B_1 hp2b_1 0 14k
+RGHP_1 hp2m_1 0 10k
+RFHP_1 hp2out_1 hp2m_1 12.4k
+EHP_1 hp2out_1 0 hp2b_1 hp2m_1 1e6
+* LP4 low-Q section first
+RLP1A_1 hp2out_1 lp1a_1 8.66k
+RLP1B_1 lp1a_1 lp1b_1 8.66k
+CLP1A_1 lp1a_1 lp1out_1 2.2n
+CLP1B_1 lp1b_1 0 2.2n
+RGLP1_1 lp1m_1 0 10k
+RFLP1_1 lp1out_1 lp1m_1 1.50k
+ELP1_1 lp1out_1 0 lp1b_1 lp1m_1 1e6
+* LP4 high-Q section second
+RLP2A_1 lp1out_1 lp2a_1 8.66k
+RLP2B_1 lp2a_1 lp2b_1 8.66k
+CLP2A_1 lp2a_1 out1 2.2n
+CLP2B_1 lp2b_1 0 2.2n
+RGLP2_1 lp2m_1 0 10k
+RFLP2_1 out1 lp2m_1 12.4k
+ELP2_1 out1 0 lp2b_1 lp2m_1 1e6
+RL1 out1 0 100k
+*
+* CAB-F2 Tweed Bassman 5F6-A 4x10 P10R
+V2 src2 0 DC 0 AC 1
+RS2 src2 c_hp1_2 100
+CHP1_2 c_hp1_2 hp1_2 1u
+RHP1_2 hp1_2 0 2.26k
+* HP2 Sallen-Key high-pass
+CHP2A_2 hp1_2 hp2a_2 100n
+CHP2B_2 hp2a_2 hp2b_2 100n
+RHP2A_2 hp2a_2 hp2out_2 13.3k
+RHP2B_2 hp2b_2 0 13.3k
+RGHP_2 hp2m_2 0 10k
+RFHP_2 hp2out_2 hp2m_2 12.7k
+EHP_2 hp2out_2 0 hp2b_2 hp2m_2 1e6
+* LP4 low-Q section first
+RLP1A_2 hp2out_2 lp1a_2 10k
+RLP1B_2 lp1a_2 lp1b_2 10k
+CLP1A_2 lp1a_2 lp1out_2 2.2n
+CLP1B_2 lp1b_2 0 2.2n
+RGLP1_2 lp1m_2 0 10k
+RFLP1_2 lp1out_2 lp1m_2 1.50k
+ELP1_2 lp1out_2 0 lp1b_2 lp1m_2 1e6
+* LP4 high-Q section second
+RLP2A_2 lp1out_2 lp2a_2 10k
+RLP2B_2 lp2a_2 lp2b_2 10k
+CLP2A_2 lp2a_2 out2 2.2n
+CLP2B_2 lp2b_2 0 2.2n
+RGLP2_2 lp2m_2 0 10k
+RFLP2_2 out2 lp2m_2 12.4k
+ELP2_2 out2 0 lp2b_2 lp2m_2 1e6
+RL2 out2 0 100k
+*
+.control
+set noaskquit
+ac dec 100 10 100k
+print vdb(out1) vdb(out2)
+.endc
+.end
