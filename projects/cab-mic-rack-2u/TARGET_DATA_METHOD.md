@@ -344,3 +344,16 @@ Both Jensen manufacturer-format P10R and C12N sheets describe the notch around 4
 ### Current P10R chart revision resolved at source level
 
 A 2017 Jensen P10R specification sheet hosted by Full Compass reports the current-compatible 8 Ω T/S set (Fs 97 Hz, Qts 1.62, Qms 14.83, Re 6.68 Ω, Vas 27.4 L, sensitivity 94.2 dB) and includes an IEC-baffle frequency-response graph. This supersedes the earlier assumption that only the 2011 legacy sheet was available. The old ZJ05051 data remains a legacy comparison and must not be used as current P10R graph data. The 2017 graph still requires a separate trace digitization before its mid/high response is used to set CAB-F2 filter gains.
+
+
+## 17. LF candidate tolerance and ideal AC test
+
+The initial candidate values have been checked for independent worst-case passive corners using 1% resistors and 5% film capacitors:
+
+| Profile | f0 nominal | f0 min–max | Q nominal | Q min–max |
+|---|---:|---:|---:|---:|
+| C12N | 113.68 Hz | 107.19–120.87 Hz | 1.0204 | 0.9998–1.0423 |
+| P10R | 96.46 Hz | 90.96–102.56 Hz | 1.6129 | 1.5448–1.6888 |
+
+The ideal-op-amp AC testbench is `CAB_DRIVER_HP_AC_TEST.cir`. It includes two electrically independent Sallen–Key high-pass networks, 100 Ω source resistance and 100 kΩ load. It is intended for import into ngspice-compatible software to verify the transfer shape and gain. It is **not** a real-op-amp or PSU-mode validation, and no PASS is claimed until it is executed and the output inspected.
+
