@@ -96,3 +96,10 @@ See [ARCHITECTURE.md](ARCHITECTURE.md), [PCB_GUIDELINES.md](PCB_GUIDELINES.md), 
 
  
 **LF tolerance and AC test:** full independent 64-corner analytical results are recorded in [CAB_DRIVER_HP_TOLERANCE.csv](CAB_DRIVER_HP_TOLERANCE.csv) and [CAB_DRIVER_HP_CORNER_AUDIT_R0.2.md](CAB_DRIVER_HP_CORNER_AUDIT_R0.2.md). The ideal-op-amp AC deck [CAB_DRIVER_HP_AC_TEST.cir](CAB_DRIVER_HP_AC_TEST.cir) now passes ngspice 45.2 nominal AC regression; see [CAB_DRIVER_HP_SPICE_AC_RESULTS_R0.1.md](CAB_DRIVER_HP_SPICE_AC_RESULTS_R0.1.md). This remains a driver-LF block test, not a complete cabinet validation.
+
+
+## CAB-FENDER current engineering checkpoint
+
+The P10R driver graph source has been corrected to the public Jensen/SICA 8 Ω sheet ZJ05051 dated 2015-01-30; its T/S data match the current Jensen 8 Ω P10R baseline. The 2011 P10R chart is retained as legacy-only and excluded from the current target. See [TARGET_DATA_METHOD.md](TARGET_DATA_METHOD.md), [DRIVER_GRAPH_DIGITIZATION.csv](DRIVER_GRAPH_DIGITIZATION.csv) and [SOURCE_MANIFEST.csv](SOURCE_MANIFEST.csv).
+
+A first-order, explicitly provisional cabinet scenario is now generated reproducibly by [generate_cabinet_target_provisional.py](../../scripts/generate_cabinet_target_provisional.py) into [CABINET_TARGET_PROVISIONAL.csv](CABINET_TARGET_PROVISIONAL.csv). It applies a differential baffle-step approximation and a bounded open-back LF dipole scenario. The model is not a measured cabinet response; rear aperture, exact speaker coordinates, baffle flex and cabinet-only phase remain open. The next analog fit is documented in [CAB_FILTER_FIT_R0.1.md](CAB_FILTER_FIT_R0.1.md) and [CAB_FILTER_FIT_R0.1.csv](CAB_FILTER_FIT_R0.1.csv). No final RC values or fabrication release are approved.
