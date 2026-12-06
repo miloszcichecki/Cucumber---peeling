@@ -109,3 +109,6 @@ Rounded HP1/HP2/LP4 component candidates and their isolated ngspice deck are rec
 
 
 The rounded HP1/HP2/LP4 RC candidate sections now pass an independent ngspice 45.2 ideal-op-amp AC regression; see [CAB_FILTER_RC_CANDIDATE_SPICE_RESULTS_R0.1.md](CAB_FILTER_RC_CANDIDATE_SPICE_RESULTS_R0.1.md). This is only a section-level pass: low-mid/presence sections, complete cascade, real op-amp limits, tolerance corners and supply-mode checks remain open.
+
+
+Current engineering checkpoint: [CAB_FENDER_PROGRESS_CHECKPOINT_R0.2.md](CAB_FENDER_PROGRESS_CHECKPOINT_R0.2.md). Release state remains NOT COMPLETE; see the checkpoint for exact PASS scope and blockers.
