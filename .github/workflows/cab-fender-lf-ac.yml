@@ -6,6 +6,9 @@ on:
       - ".github/workflows/cab-fender-lf-ac.yml"
       - "projects/cab-mic-rack-2u/CAB_DRIVER_HP_AC_TEST.cir"
       - "scripts/check_cab_fender_lf_ac.py"
+      - "scripts/generate_cabinet_target_provisional.py"
+      - "projects/cab-mic-rack-2u/DRIVER_NORMALIZED_TARGET_PROVISIONAL.csv"
+      - "projects/cab-mic-rack-2u/CABINET_TARGET_PROVISIONAL.csv"
   workflow_dispatch:
 
 permissions:
@@ -22,6 +25,11 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Rebuild and verify provisional cabinet target data
+        run: |
+          python3 scripts/generate_cabinet_target_provisional.py
+          git diff --exit-code -- projects/cab-mic-rack-2u/CABINET_TARGET_PROVISIONAL.csv
 
       - name: Install ngspice
         run: |
