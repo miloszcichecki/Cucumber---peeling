@@ -10,6 +10,27 @@ For the proposed upright card-row construction, orient every signal PCB with its
 
 The 8 signal cards plus card guides, connectors and clearance must be checked against the enclosure's measured internal width. The 60 mm card height must also clear the top/bottom rails and ventilation structure. Confirm the exact enclosure drawing before fixing mounting holes, card pitch or edge connectors. The PSU board and transformer compartment have separate mechanical locations and must not consume the signal-card insertion/removal path.
 
+## 0A. Confirmed card count and proposed physical card order
+
+The agreed base build is **8 signal cards + 1 separate PSU card**. The optional expansion adds two Cab Sim cards, so the expanded build is **10 signal cards + 1 PSU card**. All boards use the common 60 × 90 mm outline.
+
+Proposed physical order along the signal-card row, from the input end toward the output end (mechanical order only; it does not prescribe a serial signal path):
+
+| Position | Card | Role |
+|---:|---|---|
+| 1 | IN-BUF | Input buffer / isolated fan-out |
+| 2–3 | CAB-1 / CAB-2 | Base Cab Sim channels |
+| 4–5 | CAB-3 / CAB-4 | Optional expansion; omit in base build |
+| 6 | MIC-A | Two selectable conventional microphone voicings on one card (proposed allocation) |
+| 7 | MAN-1 | TL074 manipulator |
+| 8 | MAN-2 | TL074 manipulator; adjacent to MAN-1 |
+| 9 | MIC-RIBBON | Dedicated ribbon-microphone voicing card |
+| 10 | OUT | Output / level control |
+
+This card-function split is a provisional interpretation of the requested arrangement: one Mic card carries two conventional mic emulations; the second is dedicated to ribbon voicing. Confirm the exact microphone count, selectable voicings and control allocation before the detailed schematic. In the base build the optional CAB-3/CAB-4 positions remain empty or are occupied by mechanically safe blanking plates; do not move high-impedance Mic cards into the transformer compartment.
+
+The order above is a mechanical proposal. The signal routing matrix must be separately defined so that the two conventional mic voicings and ribbon voicing can be selected/routed without unintentionally cascading or summing outputs.
+
 ## 1. Signal flow
 
 ```text
