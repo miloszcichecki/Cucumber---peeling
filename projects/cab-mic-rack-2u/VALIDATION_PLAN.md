@@ -8,11 +8,13 @@
 - [x] Confirm CAB-FENDER is one card with two independent simulations: Twin Reverb 2×12 C12N and Tweed Bassman 5F6-A 4×10 P10R.\n- [x] Confirm CAB-MARSHALL is the second Cab card with two independent profiles (profile targets OPEN).
 - [ ] Define source types, input impedance, max peak/RMS level and connectors.
 - [ ] Verify each Cab card's two circuits are electrically independent, including inputs, filter networks, feedback paths, outputs and controls.
-- [ ] Verify MIC-A's SM57 and MD421 circuits are electrically independent, including inputs, EQ networks, outputs and trims.
-- [ ] Define external routing/selection for the four Cab circuits and three microphone emulations; document simultaneous operation, bypass, summing and phase policy.
-- [ ] Define each Cab profile and its reference transfer curve.
-- [ ] Name microphone references and provide measured/credible target curves; define ribbon voicing.
-- [ ] Define all knobs, switches, control laws and trim range.
+- [ ] Verify CAB-FENDER's Twin and Bassman circuits are independent, including inputs, filter networks, feedback paths and outputs.
+- [ ] Verify CAB-MARSHALL's two profiles are similarly independent.
+- [ ] Verify eight passive MIC networks are independent and two selectors can select the same network simultaneously without changing its loaded response.
+- [ ] Define routing so both MAN channels can independently select any of the eight shared MIC networks.
+- [ ] Define POSITION control law and ON-AXIS/OFF-AXIS transfer targets independently for MAN-1 and MAN-2.
+- [ ] Define each Cab and Mic profile's measured/approved magnitude and phase target curve.
+- [ ] Define source/load impedances, nominal/max signal levels, controls, switches and control laws.
 - [ ] Define bench supply input tolerance/current and rack transformer secondary/current budget.
 - [ ] Confirm enclosure usable dimensions, card guides, front/rear panel and ventilation with eight signal-card positions; CAB-FENDER board orientation is 60 mm vertical × 90 mm front-to-back.
 - [ ] Verify every PCB, including low-voltage PSU, can be etched and drilled using the actual home thermotransfer process; verify mains primary remains off PCB.
@@ -51,7 +53,8 @@ For each card and each supported supply mode:
 - [ ] Measure branch isolation and crosstalk with one branch active and the other switched/bypassed.
 - [ ] Confirm A/B summing or selection has no unexpected gain change or phase cancellation.
 - [ ] Measure complete transfer for every Cab/Mic combination.
-- [ ] Confirm ribbon mode level trim range, noise and headroom.
+- [ ] Verify both channels can select the same passive MIC network simultaneously without response shift, excess loading or crosstalk.
+- [ ] Verify independent POSITION and ON/OFF-AXIS settings, including same-mic/different-position combinations.
 - [ ] Test output load range, DC offset, clipping and recovery.
 - [ ] Verify switching does not leave any branch input floating.
 
