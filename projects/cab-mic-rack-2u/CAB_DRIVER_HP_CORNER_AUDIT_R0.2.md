@@ -66,7 +66,7 @@ The P10R candidate is particularly sensitive to component mismatch because its i
 - the P10R candidate has pronounced low-frequency peaking and should not be accepted as a final CAB-F2 response-shaping block without target fitting.
 
 **Not established:**
-- no ngspice execution has yet been performed;
+- ngspice nominal AC execution has since passed; see [CAB_DRIVER_HP_SPICE_AC_RESULTS_R0.1.md](CAB_DRIVER_HP_SPICE_AC_RESULTS_R0.1.md). This does not constitute a complete CAB or hardware validation;
 - the 100 Ω / 100 kΩ testbench assumptions are not yet approved rack interface specifications;
 - no op-amp model, real supply rails, finite bandwidth, output swing, noise, THD or stability have been validated;
 - no cabinet-level response has been established from the driver T/S parameters alone;
