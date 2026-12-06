@@ -108,7 +108,8 @@ For each card and each supported supply mode:
 - [ ] Include Sallen-Key passband gain (2.02 / 2.38) in overall gain/headroom budget.
 - [ ] Exclude a fixed 350–500 Hz notch from CAB synthesis unless an actual cabinet-only target supports it; Jensen attributes the ~400 Hz notch to IEC-baffle measurement.
 - [x] Locate and visually digitize the 2015-01-30 current-compatible P10R 8 Ω IEC response chart; T/S values match current Jensen baseline. Keep ±2–4 dB read-off uncertainty and do not call it a cabinet response.
-- [ ] Validate LF sections with actual op-amp models, source/load corners, component tolerances and both supply modes.
+- [x] Run rounded HP1/HP2/LP4 RC candidate deck in ngspice with ideal VCVS op amps; section-level AC regression passes. See CAB_FILTER_RC_CANDIDATE_SPICE_RESULTS_R0.1.md.
+- [ ] Validate the complete cascade, including low-mid/presence sections, with actual op-amp models, source/load corners, component tolerances and both supply modes.
 
 - [x] Run isolated CAB_DRIVER_HP_AC_TEST.cir in ngspice and verify nominal AC response. This PASS applies only to the isolated ideal-op-amp LF candidate, not the complete CAB-F1/CAB-F2 response.
 - [ ] Repeat AC analysis with 1% R / 5% C corners from CAB_DRIVER_HP_TOLERANCE.csv.
