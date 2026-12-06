@@ -68,7 +68,7 @@ IN-BUF — high input impedance / low output impedance
 
 This is a functional overview, not a finalized routing schematic. Each Cab profile is a complete independent circuit with its own input, filter network, feedback path (if active) and output. The two profiles on CAB-FENDER must not share signal/filter nodes. The same applies to CAB-MARSHALL.
 
-MIC-1 and MIC-2 form one shared bank of eight passive microphone-response networks. Two independent selectors, one in each manipulator path, may select any bank entry; both selectors may choose the same microphone simultaneously. The selected passive network must see a defined source impedance and stable load. The routing must prevent the two selectors or the unselected networks from loading one another. Each manipulator then applies its own POSITION and ON/OFF-AXIS shaping; these controls must not be shared between channels.
+MIC-1 and MIC-2 form one shared bank of eight passive microphone-response networks. Two independent selectors, one in each manipulator path, may select any bank entry; both selectors may choose the same microphone simultaneously. The selected passive network must see a defined source impedance and stable load. Break-before-make switching must prevent unintended overlap during selection. Each manipulator then applies its own POSITION and ON/OFF-AXIS shaping; these controls must not be shared between channels.
 
 No summing node may directly join two low-impedance op-amp outputs. Define bypass, simultaneous operation, output selection/summing and phase policy before detailed schematic capture.
 
@@ -106,7 +106,11 @@ On a shared PCB, the two simulator circuits must not share filter components, fe
 
 MIC-1 and MIC-2 form one shared bank of **eight independent passive microphone-response networks, four per card**. These are passive R-C response networks, not eight complete active microphone channels. Both manipulator channels have independent selectors that can access all eight networks; the same network may be selected by both channels at once.
 
-Each network must have a defined source impedance and load impedance. The selection matrix must connect only the chosen network to each channel and prevent inactive networks from loading the selected response. If both channels select the same network, the loading analysis must demonstrate that the two destinations do not alter its response; use appropriate buffering/isolation if required by the measured impedance and noise budget.
+Each network must have a defined source impedance and load impedance. The preferred routing concept is one **2-pole, 8-position, break-before-make selector per manipulator channel**:
+- pole 1 routes the common Cab signal to the input of the selected passive MIC network;
+- pole 2 routes the selected network output to that manipulator's high-impedance input.
+
+This activates only the network(s) selected by the two channels, rather than connecting all eight passive inputs in parallel. If both selectors choose the same microphone, both pole-1 contacts feed the same filter input from the common low-impedance Cab source and both pole-2 contacts route that one filter output to the two manipulator inputs. The filter must be designed for this worst-case two-input load. If the channels choose different microphones, the Cab source drives two selected filter inputs simultaneously; verify the combined source loading and isolation. The switch contacts and harness capacitance must be included in the loaded-response analysis. This is a proposed topology, not yet a released switch schematic.
 
 The current reference bank is:
 - MIC-1: Shure SM57, Sennheiser MD421, AKG D112, Sennheiser e602-II.
