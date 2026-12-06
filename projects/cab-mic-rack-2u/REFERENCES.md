@@ -94,3 +94,15 @@ See `CABINET_GEOMETRY_BASELINE.csv`. These are reproduction/reference dimensions
    - Explains front/rear opposite-phase radiation and path-difference cancellation in open-rear cabinets. General theory only; not a measured response for either target combo.
 24. Tube Amp Doctor, **Blackface Twin Reverb replacement baffle**: https://www.tubeampdoctor.com/en/baffle-for-blackface-twin-reverb-style
    - Reproduction baffle dimensions 24-1/2 × 16-9/16 × 1/2 in (622.3 × 420.7 × 12.7 mm), excluding optional trim strip.
+
+
+25. Jensen, **current C12N 8 Ω specification sheet**: https://www.jensentone.com/specification-sheet/16
+   - Current nominal overall frame diameter 307 mm; use this for conservative frame-fit bounds, not cone diameter.
+26. Jensen, **current P10R 8 Ω specification sheet**: https://www.jensentone.com/specification-sheet/36
+   - Current nominal overall frame diameter 259 mm; use this for conservative frame-fit bounds, not cone diameter.
+27. Teemu Kyttälä, **Solid-State Guitar Amplifiers**, cabinet dimension reference, PDF: https://www.jeanpierrepoulin.com/PDF/transistor.pdf
+   - The cabinet-dimension table includes a Fender Bassman '59 4×10 open-back reference with a 568 mm front-width dimension and 597 mm height/depth envelope. Secondary engineering reference only; not an original Fender drawing and does not provide baffle speaker-centre coordinates.
+28. Guitar Cabinets Direct, **Narrow Panel Tweed Bassman reproduction cabinet**: https://guitarcabinetsdirect.com/cabinets/tweed-bassman/
+   - Describes 3/4 in solid-pine shell, 3/8 in Baltic-birch baffle and 1/4 in back panels. Reproduction construction evidence only; dimensions differ slightly from TAD, so do not combine as one exact cabinet.
+29. Guitar Cabinets Direct, **Blackface Twin Reverb reproduction cabinet**: https://guitarcabinetsdirect.com/cabinets/black-twin-reverb/
+   - Describes 3/4 in solid-pine shell and Baltic-birch baffle/back panels; reproduction construction evidence only.
