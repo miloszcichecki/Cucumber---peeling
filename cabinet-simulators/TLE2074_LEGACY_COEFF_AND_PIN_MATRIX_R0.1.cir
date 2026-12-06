@@ -20,13 +20,17 @@ RD OUTD 0 100k
 set noaskquit
 op
 ac dec 100 10 1Meg
+let A_RE = real(v(OUTA))
+let B_RE = real(v(OUTB))
+let C_RE = real(v(OUTC))
+let D_RE = real(v(OUTD))
 meas ac A_E6_NORMAL FIND vm(OUTA) AT=1k
-meas ac A_E6_NORMAL_REAL FIND real(v(OUTA)) AT=1k
+meas ac A_E6_NORMAL_REAL FIND A_RE AT=1k
 meas ac B_E6_SWAPPED FIND vm(OUTB) AT=1k
-meas ac B_E6_SWAPPED_REAL FIND real(v(OUTB)) AT=1k
+meas ac B_E6_SWAPPED_REAL FIND B_RE AT=1k
 meas ac C_EM6_NORMAL FIND vm(OUTC) AT=1k
-meas ac C_EM6_NORMAL_REAL FIND real(v(OUTC)) AT=1k
+meas ac C_EM6_NORMAL_REAL FIND C_RE AT=1k
 meas ac D_EM6_SWAPPED FIND vm(OUTD) AT=1k
-meas ac D_EM6_SWAPPED_REAL FIND real(v(OUTD)) AT=1k
+meas ac D_EM6_SWAPPED_REAL FIND D_RE AT=1k
 .endc
 .end
