@@ -16,3 +16,16 @@ These references support component-envelope checks only. They do not validate th
 - The TL07xx datasheet gives package/device-dependent minimum total supply and input common-mode conditions. Check the exact ordered variant, not only the family name.
 - The proposed TL072 V_REF buffer is a candidate, not an approved production part. Confirm startup, load stability, output swing, noise and total V_REF_BUS current with all cards connected.
 - Component availability and pricing must be checked at procurement time. No supplier stock claim is frozen by this document.
+
+## Cabinet reference profiles — CAB-FENDER
+
+4. Fender, **“Going Low: The History of the Bassman”**: https://www.fender.com/articles/parts-and-accessories/going-low-the-history-of-the-bassman
+   - Manufacturer history for the Tweed Bassman 5F6-A family, its four 10-inch speakers and late Jensen P10Q fitment.
+5. Jensen Loudspeakers, **“Vintage Amp Replacements”**: https://www.jensentone.com/vintage-amp-replacements
+   - Historical replacement cross-reference lists Twin Reverb blackface 1963–1967 with Jensen C12N/Oxford variants and Tweed Bassman 1958–1960 with Jensen P10R/P10Q variants.
+6. Jensen, **replacement cross-reference table**: https://jensen.com.pl/podstrona/21-tabela-zamiennikow
+   - Additional historical cross-reference for Fender model/year and Jensen speaker families.
+7. Mojotone, **“Fender Narrow Panel Tweed Bassman”**: https://mojotone.com/blogs/fender-field-guide/fender-narrow-panel-tweed-bassman
+   - Cabinet and speaker-family reference for the 1955–1960 narrow-panel Tweed Bassman, including 4×10 P10R/P10Q fitment.
+
+These sources establish the named historical reference families only. They do **not** provide validated electrical transfer curves for the finished cabinet/speaker systems. Obtain measured or otherwise defensible magnitude/phase data before choosing CAB-FENDER R/C values.
