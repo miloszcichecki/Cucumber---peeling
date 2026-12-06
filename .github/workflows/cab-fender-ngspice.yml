@@ -216,6 +216,11 @@ jobs:
         run: |
           set -euo pipefail
           python3 cabinet-simulators/run_passive_group_corners_r01.py | tee artifacts/cab-fender/passive-group-corners-r0.1.log
+      - name: Compare 0.1% precision summer and inverter resistor corners
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 cabinet-simulators/run_passive_group_corners_r02.py | tee artifacts/cab-fender/passive-group-corners-r0.2.log
       - name: Upload SPICE evidence
         if: always()
         uses: actions/upload-artifact@v4
