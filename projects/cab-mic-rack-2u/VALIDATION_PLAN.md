@@ -5,7 +5,8 @@
 ## Gate 0 — specification freeze
 
 - [x] Confirm base board count: 8 signal cards + separate PSU card.
-- [x] Confirm CAB-FENDER is one card with two independent simulations: Twin Reverb 2×12 C12N and Tweed Bassman 5F6-A 4×10 P10R.\n- [x] Confirm CAB-MARSHALL is the second Cab card with two independent profiles (profile targets OPEN).
+- [x] Confirm CAB-FENDER is one card with two independent simulations: Twin Reverb 2×12 C12N and Tweed Bassman 5F6-A 4×10 P10R.
+- [x] Confirm CAB-MARSHALL is the second Cab card with two independent profiles (profile targets OPEN).
 - [ ] Define source types, input impedance, max peak/RMS level and connectors.
 - [ ] Verify each Cab card's two circuits are electrically independent, including inputs, filter networks, feedback paths, outputs and controls.
 - [ ] Verify CAB-FENDER's Twin and Bassman circuits are independent, including inputs, filter networks, feedback paths and outputs.
