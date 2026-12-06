@@ -5,6 +5,7 @@ on:
     paths:
       - ".github/workflows/cab-fender-lf-ac.yml"
       - "projects/cab-mic-rack-2u/CAB_DRIVER_HP_AC_TEST.cir"
+      - "scripts/check_cab_fender_lf_ac.py"
   workflow_dispatch:
 
 permissions:
@@ -59,6 +60,7 @@ jobs:
             echo "FAIL: CAB-F2 output vector missing"
             exit 1
           }
+          python3 scripts/check_cab_fender_lf_ac.py "$log"
           echo "PASS: ngspice completed the independent CAB-F1/CAB-F2 AC deck"
           echo "=== NGSPICE AC RESULTS ==="
           cat "$log"
