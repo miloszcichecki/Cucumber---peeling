@@ -109,3 +109,8 @@ For each card and each supported supply mode:
 - [ ] Exclude a fixed 350–500 Hz notch from CAB synthesis unless an actual cabinet-only target supports it; Jensen attributes the ~400 Hz notch to IEC-baffle measurement.
 - [ ] Digitize the 2017 current-compatible P10R IEC response graph before freezing CAB-F2 mid/high sections.
 - [ ] Validate LF sections with actual op-amp models, source/load corners, component tolerances and both supply modes.
+
+- [ ] Run CAB_DRIVER_HP_AC_TEST.cir in ngspice; verify calculated f0/Q and passband gains against AC response.
+- [ ] Repeat AC analysis with 1% R / 5% C corners from CAB_DRIVER_HP_TOLERANCE.csv.
+- [ ] Replace ideal VCVS op-amp with the selected manufacturer's macromodel; verify stability, output swing, common-mode range and THD.
+- [ ] Repeat under +12 V / V_REF=+6 V and ±12 V / 0 V modes; do not mark either mode PASS until actual device model limits are checked.
