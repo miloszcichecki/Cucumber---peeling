@@ -106,3 +106,11 @@ See `CABINET_GEOMETRY_BASELINE.csv`. These are reproduction/reference dimensions
    - Describes 3/4 in solid-pine shell, 3/8 in Baltic-birch baffle and 1/4 in back panels. Reproduction construction evidence only; dimensions differ slightly from TAD, so do not combine as one exact cabinet.
 29. Guitar Cabinets Direct, **Blackface Twin Reverb reproduction cabinet**: https://guitarcabinetsdirect.com/cabinets/black-twin-reverb/
    - Describes 3/4 in solid-pine shell and Baltic-birch baffle/back panels; reproduction construction evidence only.
+
+
+30. Celestion, **Cabinet Handbook**, theory section “Open Backed Cabinets”, p. 6: https://celestion.com/wp-content/uploads/2019/10/109.pdf
+   - Describes front/rear acoustic cancellation without a baffle/cabinet and the role of open-back cabinet sides in reducing this cancellation. General guitar-cabinet theory; no Twin/Bassman transfer curve.
+31. Jensen, **C12N 8 Ω current manufacturer data**: https://www.jensentone.com/vintage-ceramic/c12n
+   - Current driver sensitivity 97.7 dB (1 W/1 m), frame diameter 307 mm, and current T/S data.
+32. Jensen, **P10R 8 Ω current manufacturer data**: https://www.jensentone.com/vintage-alnico/p10r
+   - Current driver sensitivity 94.2 dB (1 W/1 m), frame diameter 259 mm, and current T/S data.
