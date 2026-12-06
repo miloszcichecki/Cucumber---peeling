@@ -54,7 +54,7 @@ The central fixing hardware must not create a conductive closed turn around the 
 
 - Block architecture: **PROPOSED**
 - Electrical schematics: **NOT DONE**
-- Filter transfer targets: **OPEN — manufacturer curves and systematic IR comparison identified; target extraction not yet run**
+- Filter transfer targets: **OPEN — free manufacturer driver curves identified; cabinet-only evidence and target extraction remain incomplete**
 - Microphone response targets: **NOT SPECIFIED**
 - BOM: **PRELIMINARY / incomplete**
 - PCB layout: **NOT DONE**
@@ -65,7 +65,7 @@ The central fixing hardware must not create a conductive closed turn around the 
 
 1. Complete CAB-FENDER and CAB-MARSHALL profile target specifications.
 2. Freeze the routing matrix and independent MAN-A/MAN-B controls.
-3. Execute [TARGET_DATA_METHOD.md](TARGET_DATA_METHOD.md), extract Cab and Mic target data, and define source/load impedance and signal levels.
+3. Execute [TARGET_DATA_METHOD.md](TARGET_DATA_METHOD.md) using free sources only. CAB targets must contain speaker + cabinet only; microphone response and microphone POSITION / ON-AXIS / OFF-AXIS remain exclusively in the separate MIC subsystem.
 4. Draw and simulate each card at its real supply mode and connected loading.
 5. Freeze the PSU mode-jumper truth table and transformer/rectifier/regulator design.
 6. Build one prototype card at a time; measure response, noise, headroom, clipping, crosstalk and hum pickup.
