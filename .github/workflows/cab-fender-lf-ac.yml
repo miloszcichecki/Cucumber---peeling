@@ -1,0 +1,70 @@
+name: CAB-FENDER LF Sallen-Key AC smoke test
+
+on:
+  push:
+    paths:
+      - ".github/workflows/cab-fender-lf-ac.yml"
+      - "projects/cab-mic-rack-2u/CAB_DRIVER_HP_AC_TEST.cir"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cab-fender-lf-ac-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  cab-fender-lf-ac:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+
+      - name: Run both independent Fender LF AC branches
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/cab-fender-lf
+          deck="projects/cab-mic-rack-2u/CAB_DRIVER_HP_AC_TEST.cir"
+          log="artifacts/cab-fender-lf/CAB_DRIVER_HP_AC_TEST.log"
+          ngspice -b "$deck" >"$log" 2>&1 || {
+            cat "$log"
+            exit 1
+          }
+          if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix|Timestep too small)' "$log"; then
+            cat "$log"
+            echo "FAIL: ngspice reported an error"
+            exit 1
+          fi
+          grep -q 'No. of Data Rows' "$log" || {
+            cat "$log"
+            echo "FAIL: AC analysis did not report data rows"
+            exit 1
+          }
+          grep -q 'out1' "$log" || {
+            cat "$log"
+            echo "FAIL: CAB-F1 output vector missing"
+            exit 1
+          }
+          grep -q 'out2' "$log" || {
+            cat "$log"
+            echo "FAIL: CAB-F2 output vector missing"
+            exit 1
+          }
+          echo "PASS: ngspice completed the independent CAB-F1/CAB-F2 AC deck"
+
+      - name: Upload ngspice log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cab-fender-lf-ac-log
+          path: artifacts/cab-fender-lf/
+          if-no-files-found: warn
