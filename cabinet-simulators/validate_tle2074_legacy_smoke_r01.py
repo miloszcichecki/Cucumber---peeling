@@ -3,11 +3,11 @@
 from pathlib import Path
 import math, re, sys
 s = Path(sys.argv[1]).read_text(errors="replace")
-bad = re.search(r"(?im)(^|\\s)(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix|Timestep too small)", s)
+bad = re.search(r"(?im)(^|\s)(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix|Timestep too small)", s)
 if bad:
     raise SystemExit("FAIL: ngspice reported an error while loading/running the legacy model")
 def val(name):
-    m = re.search(rf"(?im)^\\s*{re.escape(name)}\\s*=\\s*([0-9.eE+-]+)", s)
+    m = re.search(rf"(?im)^\s*{re.escape(name)}\s*=\s*([0-9.eE+-]+)", s)
     if not m:
         raise SystemExit(f"FAIL: missing measurement {name}")
     x = float(m.group(1))
