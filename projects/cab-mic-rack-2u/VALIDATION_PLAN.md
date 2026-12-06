@@ -99,3 +99,6 @@ For each card and each supported supply mode:
 - [ ] Fit/smooth broad LF, low-mid, upper-mid and HF sections; reject narrow features caused by chart raster read-off.
 - [ ] Synthesize separate CAB-F1 and CAB-F2 low-order analog pole/zero networks; only then select E-series R/C values.
 - [ ] Confirm current-revision P10R response evidence before freezing CAB-F2 filter values.
+
+- [ ] Digitize the current SICA/Jensen P10R frequency-response chart at https://www.jensentone.com/frequency-response-chart/36/8; retain legacy ZJ05051 data separately.
+- [ ] Do not use legacy P10R normalized values to set CAB-F2 filter parameters until current-chart digitization is verified.
