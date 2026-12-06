@@ -1,0 +1,42 @@
+* CAB Fender driver LF Sallen-Key candidate AC check
+* R0.1 -- ideal-op-amp small-signal test only; NOT a complete CAB model.
+* Source: buffered low-Z; test Rs=100 ohm. Output load=100 kohm.
+* No DC operating point, noise, slew, clipping, THD or PSU-mode behavior is tested.
+* Both channels are independent and are measured separately.
+*
+* Equal-component Sallen-Key high-pass:
+* C1 from input to node A; C2 from node A to non-inverting input.
+* R1 from node A to output; R2 from non-inverting input to 0V.
+* K=1+Rf/Rg; f0=1/(2*pi*R*C); Q=1/(3-K).
+*
+* CAB-F1 C12N: Fs=113Hz, Qts=1.02
+V1 src1 0 AC 1
+RS1 src1 in1 100
+C1 in1 a1 100n
+C2 a1 vp1 100n
+R1 a1 out1 14k
+R2 vp1 0 14k
+RG1 vm1 0 10k
+RF1 out1 vm1 10.2k
+EOP1 out1 0 vp1 vm1 1e6
+RL1 out1 0 100k
+*
+* CAB-F2 P10R: Fs=97Hz, Qts=1.62
+V2 src2 0 AC 1
+RS2 src2 in2 100
+C3 in2 a2 100n
+C4 a2 vp2 100n
+R3 a2 out2 16.5k
+R4 vp2 0 16.5k
+RG2 vm2 0 10k
+RF2 out2 vm2 13.8k
+EOP2 out2 0 vp2 vm2 1e6
+RL2 out2 0 100k
+*
+.control
+set noaskquit
+ac dec 100 10 100k
+* Plot/inspect vdb(out1) and vdb(out2); passband gains include K.
+print vdb(out1) vdb(out2)
+.endc
+.end
