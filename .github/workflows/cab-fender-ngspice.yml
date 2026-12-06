@@ -241,6 +241,16 @@ jobs:
         run: |
           set -euo pipefail
           python3 cabinet-simulators/run_passive_tolerance_mc_r12.py | tee artifacts/cab-fender/passive-tolerance-mc-r1.2.log
+      - name: Rank gain sensitivity with WIMA FKP2 2.5% candidate caps
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 cabinet-simulators/run_passive_gain_sensitivity_r14.py | tee artifacts/cab-fender/passive-gain-sensitivity-r1.4.log
+      - name: Run 512-sample Monte Carlo with WIMA FKP2 2.5% cap candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 cabinet-simulators/run_passive_tolerance_mc_r13.py | tee artifacts/cab-fender/passive-tolerance-mc-r1.3.log
       - name: Upload SPICE evidence
         if: always()
         uses: actions/upload-artifact@v4
