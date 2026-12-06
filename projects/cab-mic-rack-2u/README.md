@@ -76,4 +76,4 @@ The central fixing hardware must not create a conductive closed turn around the 
 6. Build one prototype card at a time; measure response, noise, headroom, clipping, crosstalk and hum pickup.
 7. Only then release production BOM and PCB artwork.
 
-See [ARCHITECTURE.md](ARCHITECTURE.md), [PCB_GUIDELINES.md](PCB_GUIDELINES.md), [BOM_PRELIMINARY.csv](BOM_PRELIMINARY.csv), and [VALIDATION_PLAN.md](VALIDATION_PLAN.md).
+See [ARCHITECTURE.md](ARCHITECTURE.md), [PCB_GUIDELINES.md](PCB_GUIDELINES.md), [BOM_PRELIMINARY.csv](BOM_PRELIMINARY.csv), [VALIDATION_PLAN.md](VALIDATION_PLAN.md), and [REFERENCES.md](REFERENCES.md).
