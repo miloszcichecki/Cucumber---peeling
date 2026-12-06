@@ -29,31 +29,32 @@ No microphone-related control, switch, potentiometer, filter, connector setting 
 
 A microphone simulator is a separate future module/board. The same microphone-simulator set and the same control scheme must be usable with either cabinet simulator. Do not duplicate microphone models or microphone controls on the Twin/Bassman boards.
 
-## 3. Physical and signal architecture — one PCB, two independent modules
+## 3. System architecture — central input selector, modular dual-simulator cards
 
-**Exactly one physical cabinet-simulator PCB** contains both cabinet modules:
+The intended system is expandable to multiple cabinet cards. The first card contains Twin and Bassman; future cards may each contain two additional independent cabinet-simulator modules. The design must not hard-wire the system around a selector that only chooses Twin versus Bassman on the first card.
 
-- Module A: complete Twin Reverb 2×12 cabinet-only filter chain.
-- Module B: complete Bassman 4×10 cabinet-only filter chain.
-- One shared power-supply input and common ±12 V / 0 V power distribution.
-- One common signal input connector is permitted. A common input protection stage and a single high-impedance input buffer may feed both modules in parallel, provided loading, headroom and crosstalk are verified.
-- Every frequency-shaping/filter stage, gain-setting network, feedback network, compensation component and calibration/trimming element belonging to Twin or Bassman remains separate and dedicated to that module.
-- Each module has its own line-level output.
-- A two-position selector (Twin / Bassman) is placed **after both independent cabinet paths**. It connects exactly one cabinet output to the common output connector feeding the separate microphone-simulator board. The unselected path must not load or contaminate the selected output.
-- Selector may be a mechanical switch or a properly designed low-distortion analogue switch/relay; final choice follows signal-level, on-resistance, distortion, pop/click and power-off-state tests.
+**Signal flow:**
 
-Signal flow:
+`Guitar/line INPUT → common input protection/buffer → CENTRAL CABINET SELECTOR → selected cabinet module on selected card → common line output → separate common microphone-simulator module`
 
-`Common input → (optional common input buffer) → [Twin-only filters] ─┐`
-`                                                                  ├→ Twin/Bassman selector → line output → separate common microphone board`
-`                                                     [Bassman-only filters] ─┘`
+- The central selector is upstream of the cabinet modules and routes the input signal to exactly one selected module, wherever that module is physically located.
+- Initial selector positions: Twin Reverb 2×12 and Bassman 4×10.
+- The system architecture must allow further positions for two modules on each future card. With four dual-module cards, provision the architecture for up to eight cabinet choices; do not assume all eight are populated in the first build.
+- The common input buffer, if used, must be wideband, low-noise, high-impedance and have adequate headroom. It must not perform cabinet-specific tone shaping.
+- Each card has one shared power connector/backplane interface and two completely independent cabinet filter modules. All filters, gain/feedback networks, compensation and calibration elements remain dedicated to their own module.
+- Each selected cabinet module feeds the common output bus. The selector must connect only the chosen module's input path; inactive modules must not receive signal through unintended paths or load the selected path.
+- If the selector implementation requires separate input and output switching poles, implement them as a coordinated break-before-make selection so that only one cabinet module is connected at a time. Avoid switching transients and pops.
+- The common microphone simulator remains on a physically separate downstream board. No microphone modelling or controls are placed on cabinet cards.
 
-The two cabinet paths may operate simultaneously internally, but only the selected output is routed to the microphone board. They must never be summed. The microphone simulator is not part of this PCB.
+The selector may be a rotary mechanical switch, relay matrix or suitable analogue switch network. Choose its implementation after calculating signal level, source/load impedance, on-resistance, distortion, noise, isolation, break-before-make behaviour, switching pops/clicks, power-off state and practical control wiring. Do not commit prematurely to a particular switch IC or pole count.
 
-The shared supply must be sized for simultaneous worst-case current draw of both paths, with local decoupling/filtering for each module. Validate rail modulation and audio crosstalk with both paths active and during selector changes. Sharing power, input protection, input connector, ground reference and (if proven safe) the input buffer does not permit sharing tone-shaping elements.
+## 3.1 Shared infrastructure versus dedicated signal paths
 
-The cabinet output contract must define nominal level, maximum unclipped level, output impedance, load range and connector/pinout before final board release. Do not design the cabinet output around a microphone model.
+Shared system-level elements may include the input connector, input protection, common unity-gain buffer, selector control, power supply/backplane, ground reference and final output connector. Each shared element must be verified for noise, headroom and crosstalk.
 
+Within every dual-module card, the two cabinet paths remain fully independent. Sharing power or the input buffer does not permit shared tone-shaping, feedback or compensation components.
+
+Each cabinet module must be validated independently and then revalidated in the complete multi-card system, including selector isolation and supply-mediated crosstalk.
 ## 4. What is intrinsic to the cabinet model
 
 Permitted:
@@ -72,7 +73,7 @@ Where manufacturer charts are IEC-baffle driver curves rather than measured cabi
 
 ## 5. Existing project choices retained
 
-- One physical PCB with two independent cabinet modules and one shared central ±12 V / 0 V supply/backplane is required.
+- Each cabinet card contains two independent cabinet modules; the system uses a central input selector to select among modules across multiple cards. Each card shares the system ±12 V / 0 V supply/backplane.
 - Preferred passive components are THT; SOIC op amps must be supplied on preassembled THT adapters.
 - Current board envelope target: 60 × 90 mm, subject to thermal, routing and mechanical verification.
 - CAB-F1 remains Jensen C12N 2×12.
@@ -81,6 +82,6 @@ Where manufacturer charts are IEC-baffle driver curves rather than measured cabi
 
 ## 6. Release gate
 
-Neither cabinet channel is complete or fabrication-ready until its cabinet-only target, real-op-amp implementation, AC/transient/noise/tolerance behaviour, output contract, two independent signal paths, selector isolation, shared-rail crosstalk and PCB DRC are validated.
+Neither cabinet channel is complete or fabrication-ready until its cabinet-only target, real-op-amp implementation, AC/transient/noise/tolerance behaviour, output contract, independent paths, central selector isolation, shared-rail crosstalk and PCB DRC are validated.
 
 The separate microphone module is not a dependency for completing or validating either cabinet-only board. Its later interface must not force microphone modelling into these boards.
