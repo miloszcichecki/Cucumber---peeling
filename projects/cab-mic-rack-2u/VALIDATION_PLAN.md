@@ -5,15 +5,16 @@
 ## Gate 0 — specification freeze
 
 - [x] Confirm base board count: 8 signal cards + separate PSU card.
-- [x] Reserve optional two-card Cab Sim expansion: 10 signal cards + PSU in expanded build.
+- [x] Confirm two Cab cards, each with two independent Cab Sim circuits (four channels total), without adding PCB count.
 - [ ] Define source types, input impedance, max peak/RMS level and connectors.
-- [ ] Define routing for two base / four expanded Cab Sim channels, bypass, simultaneous operation, selection/summing and phase policy.
-- [ ] Confirm MIC-A contains two conventional microphone voicings and MIC-RIBBON is a dedicated ribbon-emulation card; finalize voicing count and controls.
+- [ ] Verify each Cab card's two circuits are electrically independent, including inputs, filter networks, feedback paths, outputs and controls.
+- [ ] Verify MIC-A's SM57 and MD421 circuits are electrically independent, including inputs, EQ networks, outputs and trims.
+- [ ] Define external routing/selection for the four Cab circuits and three microphone emulations; document simultaneous operation, bypass, summing and phase policy.
 - [ ] Define each Cab profile and its reference transfer curve.
 - [ ] Name microphone references and provide measured/credible target curves; define ribbon voicing.
 - [ ] Define all knobs, switches, control laws and trim range.
 - [ ] Define bench supply input tolerance/current and rack transformer secondary/current budget.
-- [ ] Confirm enclosure usable dimensions, card guides, front/rear panel and ventilation with all 10 signal-card positions reserved.
+- [ ] Confirm enclosure usable dimensions, card guides, front/rear panel and ventilation with eight signal-card positions.
 - [ ] Verify every PCB, including low-voltage PSU, can be etched and drilled using the actual home thermotransfer process; verify mains primary remains off PCB.
 
 ## Gate 1 — power and safety
