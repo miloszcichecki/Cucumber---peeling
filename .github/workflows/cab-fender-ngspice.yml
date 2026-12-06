@@ -166,6 +166,11 @@ jobs:
         run: |
           set -euo pipefail
           python3 cabinet-simulators/run_passive_tolerance_mc_r03.py | tee artifacts/cab-fender/passive-tolerance-mc-r0.3.log
+      - name: Test tighter Bassman final LP2 capacitor tolerance
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 cabinet-simulators/run_passive_tolerance_mc_r04.py | tee artifacts/cab-fender/passive-tolerance-mc-r0.4.log
       - name: Rank individual passive sensitivities for both cabinet networks
         shell: bash
         run: |
