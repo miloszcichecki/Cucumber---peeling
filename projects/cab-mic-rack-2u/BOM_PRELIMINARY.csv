@@ -11,7 +11,7 @@ OUT,U1,output buffer / line driver,1,1,1,DIP-8 or THT adapter,TBD,OPEN,Select fo
 OUT,R*,summing/isolation resistors,1 lot,1,1 lot,THT 0.25W,1%,OPEN,Only after A/B summing or selection is defined
 OUT,RV1,master output level potentiometer,1,1,1,THT panel mount,audio taper TBD,OPEN,Value/taper after load and control-law design
 PSU,T1,isolating toroidal transformer,1,1,1,chassis mount,VA and secondary TBD,OPEN,Select only after measured worst-case rail current and thermal budget
-PSU,F1,primary fuse and holder,1,1,1,certified insulated holder,230VAC rated,TBD,MANDATORY FUNCTION,Rating/type/time-current from transformer inrush and safety design
+PSU,F1,primary fuse and holder,1,1,1,certified insulated holder,230VAC rated,MANDATORY FUNCTION,Rating/type-time-current from transformer inrush and safety design
 PSU,SW1,mains switch,1,1,1,certified mains rated,230VAC rated,OPEN,Must interrupt line conductor
 PSU,PE1,protective-earth chassis stud,1,1,1,mechanical bond,M4 or approved,MANDATORY FUNCTION,Dedicated serrated washer and locking hardware
 PSU,JMODE,3-pin negative-rail selector,1,1,1,2.54mm THT or guarded header,center V_OPAminus; outer 0V and -12V,PROVISIONAL,Center-to-0V single; center-to-minus12 dual; only power disconnected
