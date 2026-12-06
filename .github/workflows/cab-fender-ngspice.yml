@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/cab-fender-ngspice.yml"
       - "cabinet-simulators/*.cir"
+      - "cabinet-simulators/*.py"
   workflow_dispatch:
 
 permissions:
@@ -71,11 +72,12 @@ jobs:
           fi
           cat artifacts/cab-fender/low-frequency-filters-r0.4.log
           python3 - <<'PY'
-          import math, re, pathlib
+          import math, re, pathlib, runpy
           s = pathlib.Path("artifacts/cab-fender/low-frequency-filters-r0.4.log").read_text(errors="replace")
+          target = runpy.run_path("cabinet-simulators/generate_lf_reference_targets.py")
           freqs = [40, 50, 70, 80, 100, 113, 150, 200, 250, 500, 1000]
-          twin = [-26.7873, -20.9971, -12.4240, -9.2093, -4.5670, -2.6973, -0.5003, -0.0051, 0.0479, 0.0167, 0.0]
-          bass = [-18.4864, -9.4349, -8.8084, -7.2665, -3.3625, -0.5425, 7.7673, 7.5190, 4.3394, 0.7586, 0.0]
+          twin = [target["relative_db"](target["twin_response"], f) for f in freqs]
+          bass = [target["relative_db"](target["bassman_response"], f) for f in freqs]
           def read(name):
               m = re.search(rf"(?im)^\s*{name}\s*=\s*([0-9.eE+-]+)", s)
               if not m:
