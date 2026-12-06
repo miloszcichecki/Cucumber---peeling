@@ -191,6 +191,11 @@ jobs:
         run: |
           set -euo pipefail
           python3 cabinet-simulators/run_passive_tolerance_mc_r09.py | tee artifacts/cab-fender/passive-tolerance-mc-r0.9.log
+      - name: Run 512-sample Monte Carlo for both cabinet tolerance candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 cabinet-simulators/run_passive_tolerance_mc_r10.py | tee artifacts/cab-fender/passive-tolerance-mc-r1.0.log
       - name: Rank individual passive sensitivities for both cabinet networks
         shell: bash
         run: |
