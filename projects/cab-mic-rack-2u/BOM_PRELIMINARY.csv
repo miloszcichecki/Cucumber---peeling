@@ -2,16 +2,17 @@ module,reference,description,qty_per_card,card_qty,total_qty,package_or_footprin
 IN-BUF,U1,low-noise audio op amp or JFET-input buffer,1,1,1,DIP-8 or THT adapter,TBD,OPEN,Select after source level impedance noise and supply-mode analysis
 IN-BUF,R*,input bias and branch isolation resistors,1 lot,1,1,THT 0.25W,1% initially,OPEN,Values depend on input impedance and switching matrix
 IN-BUF,C*,RF input and coupling capacitors,1 lot,1,1,THT film/ceramic,TBD,OPEN,Voltage and value after bandwidth and DC-bias design
-CAB-A/B,U1..,active filter op amp(s),TBD,2,TBD,DIP/THT adapter,TBD,OPEN,Do not assign profile filter values before target curves are supplied
-CAB-A/B,R*,filter network resistors,1 lot,2,2 lots,THT 0.25W,1% initial; tolerance study later,OPEN,Use measured transfer targets and E-series selection
-CAB-A/B,C*,filter network capacitors,1 lot,2,2 lots,THT film,5% initial; tighter only if sensitivity requires,OPEN,Film preferred in critical audio poles
-CAB-C/D,U1..,optional active filter op amp(s) for expansion,1 card,2,2 cards,DIP/THT adapter,TBD,OPTIONAL,Adds Cab Sim channels 3 and 4; same connector pinout and electrical interface as CAB-A/B
-CAB-C/D,R*,optional filter network resistors,1 lot,2,2 lots,THT 0.25W,1% initial; tolerance study later,OPTIONAL,Values follow separate CAB-3/CAB-4 target transfer curves
-CAB-C/D,C*,optional filter network capacitors,1 lot,2,2 lots,THT film,5% initial; tighter only if sensitivity requires,OPTIONAL,Values follow separate CAB-3/CAB-4 target transfer curves
-MIC-A/B,U1..,audio op amp(s),TBD,2,TBD,DIP/THT adapter,TBD,OPEN,MIC-A provisionally carries two selectable conventional mic voicings; MIC-B is dedicated ribbon voicing; finalize circuit count after target curves
-MIC-A/B,R*,EQ and gain resistors,1 lot,2,2 lots,THT 0.25W,1% initial,OPEN,MIC-A conventional mic networks; MIC-B ribbon EQ/gain; include level trim and headroom
-MIC-A/B,C*,EQ capacitors,1 lot,2,2 lots,THT film,5% initial,OPEN,Values require named microphone target curves
-MIC-A/B,RV*,output level trimmer,1,2,2,THT multi-turn or sealed trimmer,TBD,OPEN,One trim per Mic card; choose range after level budget
+CAB-A/B,U1..,active filter op amp(s) for two independent Cab circuits per card,2 circuit sets,2 cards,4 circuit sets,DIP/THT adapter,TBD,OPEN,Each card carries two fully independent Cab Sim circuits; separate signal inputs outputs and filter networks
+CAB-A/B,R*,filter network resistors for two independent circuits,2 lots,2 cards,4 lots,THT 0.25W,1% initial; tolerance study later,OPEN,Separate resistor networks per circuit; no shared filter nodes
+CAB-A/B,C*,filter network capacitors for two independent circuits,2 lots,2 cards,4 lots,THT film,5% initial; tighter only if sensitivity requires,OPEN,Separate capacitor networks per circuit; no shared filter nodes
+MIC-A,U1..,audio op amp(s) for independent SM57 and MD421 emulations,2 circuit sets,1 card,2 circuit sets,DIP/THT adapter,TBD,OPEN,Two independent mic circuits on MIC-A; separate inputs EQ networks outputs and controls
+MIC-A,R*,SM57 and MD421 EQ/gain resistors,2 lots,1 card,2 lots,THT 0.25W,1% initial,OPEN,Independent resistor networks; values from target response curves
+MIC-A,C*,SM57 and MD421 EQ capacitors,2 lots,1 card,2 lots,THT film,5% initial,OPEN,Independent capacitor networks; values from target response curves
+MIC-A,RV*,independent output level trims for SM57 and MD421,2,1,2,THT multi-turn or sealed trimmer,TBD,OPEN,One trim per mic circuit; no shared gain/trim path
+MIC-RIBBON,U1..,audio op amp(s) for ribbon microphone emulation,1 circuit set,1 card,1 circuit set,DIP/THT adapter,TBD,OPEN,Separate dedicated ribbon-emulation circuit; sensitivity and response to be validated
+MIC-RIBBON,R*,ribbon EQ/gain resistors,1 lot,1,1 lot,THT 0.25W,1% initial,OPEN,Values from selected ribbon-microphone target response
+MIC-RIBBON,C*,ribbon EQ capacitors,1 lot,1,1 lot,THT film,5% initial,OPEN,Values from selected ribbon-microphone target response
+MIC-RIBBON,RV*,ribbon output level trim,1,1,1,THT multi-turn or sealed trimmer,TBD,OPEN,Independent trim for ribbon channel
 MANIP-A/B,U1,TL074 quad op amp,1,2,2,DIP-14,TL074 family,OPEN,Verify exact suffix supply range noise and output swing
 MANIP-A/B,RV*,controls/trimmers,1 lot,2,2 lots,THT panel or PCB mount,TBD,OPEN,Control law and count not specified
 MANIP-A/B,CDEC,local op-amp bypass,2,2,4,THT 100nF ceramic,100nF,PROVISIONAL,Place at supply pins
