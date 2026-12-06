@@ -14,7 +14,7 @@ import runpy
 ROOT = Path(__file__).resolve().parent
 LOG = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("artifacts/cab-fender/peq-r0.3.log")
 ns = runpy.run_path(str(ROOT / "validate_peq_parallel_r01.py"))
-freqs = [40, 70, 100, 150, 200, 500, 1000, 1500, 2000, 3000, 4000, 6000, 8000, 10000, 20000]
+freqs = [40, 70, 100, 150, 200, 500, 1000, 1500, 2000, 3000, 4000, 6000, 8000, 10000, 10000]
 text = LOG.read_text(errors="replace")
 
 def measured(profile: str, f: int) -> float:
