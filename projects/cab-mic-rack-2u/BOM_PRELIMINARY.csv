@@ -12,7 +12,7 @@ OUT,R*,summing/isolation resistors,1 lot,1,1 lot,THT 0.25W,1%,OPEN,Only after A/
 OUT,RV1,master output level potentiometer,1,1,1,THT panel mount,audio taper TBD,OPEN,Value/taper after load and control-law design
 PSU,T1,isolating toroidal transformer,1,1,1,chassis mount,VA and secondary TBD,OPEN,Select only after measured worst-case rail current and thermal budget
 PSU,F1,primary fuse and holder,1,1,1,certified insulated holder,230VAC rated,TBD,MANDATORY FUNCTION,Rating/type/time-current from transformer inrush and safety design
-PSU,SW1,mains switch,1,1,1,certified mains rated,230VAC rated,TBD,OPEN,Must interrupt line conductor
+PSU,SW1,mains switch,1,1,1,certified mains rated,230VAC rated,OPEN,Must interrupt line conductor
 PSU,PE1,protective-earth chassis stud,1,1,1,mechanical bond,M4 or approved,MANDATORY FUNCTION,Dedicated serrated washer and locking hardware
 PSU,JMODE,3-pin negative-rail selector,1,1,1,2.54mm THT or guarded header,center V_OPAminus; outer 0V and -12V,PROVISIONAL,Center-to-0V single; center-to-minus12 dual; only power disconnected
 PSU,UREF,shared V_REF buffer,1,1,1,DIP-8 TL072CN candidate,TL072CN or equivalent,PROVISIONAL,Powered from +12V and selected V_OPAminus; verify output stability and load drive
@@ -23,7 +23,7 @@ PSU,CRES,reservoir electrolytics,1 lot,1,1 lot,THT,capacitance/voltage TBD,OPEN,
 PSU,REG+,positive linear regulator,1,1,1,TO-220 or suitable module,+12V,OPEN,Check dropout thermal dissipation and stability
 PSU,REG-,negative linear regulator,1,1,1,TO-220 or suitable module,-12V,OPEN,Check dropout thermal dissipation and stability
 PSU,COUT,regulator output capacitors,1 lot,1,1 lot,THT,per regulator datasheet,OPEN,Follow exact regulator stability requirements
-PSU,LED1,rail indicator(s),1 lot,1,1 lot,THT,LED plus series resistor,TBD,OPTIONAL,Indicator current included in PSU load budget
+PSU,LED1,rail indicator(s),1 lot,1,1 lot,THT,LED plus series resistor,OPTIONAL,Indicator current included in PSU load budget
 CHASSIS,ENC,19-inch 2U enclosure,1,1,1,rack 2U,depth 260-270mm,OPEN,Confirm usable internal depth and card guide dimensions
 CHASSIS,PART,steel transformer partition and cover,1,1,1,sheet steel,thickness TBD,OPEN,Deburred vent openings; no contact with transformer insulation or leads
 CHASSIS,GROMMET,cable grommets/bushings,1 lot,1,1 lot,insulating,for all penetrations,MANDATORY FUNCTION,Protect primary and secondary wiring from sharp edges
