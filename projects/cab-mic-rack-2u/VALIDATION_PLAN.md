@@ -86,3 +86,7 @@ For each card and each supported supply mode:
 - [ ] Treat KFilter6 width-only baffle-step values as engineering comparison only; do not treat them as cabinet targets or open-back correction.
 - [ ] Implement/validate complex baffle diffraction only after actual speaker-centre coordinates are source-backed; keep open-back dipole/path difference as a separate model stage.
 - [ ] Calculate multi-driver pressure as a complex positional sum; do not add SPL in dB or assume a fixed 3/6 dB gain.
+
+- [ ] Sweep CAB-F1 symmetric speaker X-centres over geometric fit bounds 153.5–157.65 mm and 464.65–468.8 mm; do not freeze exact coordinates without a dimensioned source.
+- [ ] Sweep CAB-F2 symmetric 2×2 speaker X/Y centres over geometric fit bounds in CABINET_GEOMETRY_MODEL.csv.
+- [ ] Include frame-clearance margin as a parameter; the current lower bounds permit zero frame-to-frame gap and are only hard geometric limits.
