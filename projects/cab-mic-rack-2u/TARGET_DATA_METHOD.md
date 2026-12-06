@@ -233,3 +233,35 @@ These intervals are purely geometric fit bounds based on the 259 mm overall fram
 The model can now run a defensible *coordinate sweep* over these bounded intervals rather than inventing a single speaker layout. Use complex pressure summation with the selected observation direction and distance. Keep all possible layouts inside the bounds as uncertainty cases. No exact multi-driver comb-filter target is approved until the actual centre coordinates and measurement geometry are known.
 
 A separate free technical reference gives a 1959 Bassman 4×10 cabinet dimensional drawing/table with a 568 mm front-width dimension and 597 mm height/depth envelope, broadly cross-checking the TAD reproduction size class. It does not publish driver-centre coordinates and is not an original Fender factory drawing.
+
+
+## 13. First quantitative array baseline (ideal broadside, fixed total power)
+
+The current Jensen manufacturer sensitivities give a useful *absolute level reference* for each array, even though they do not establish the cabinet frequency-response shape:
+
+- C12N 8 Ω: 97.7 dB SPL at 1 W / 1 m per driver.
+- P10R 8 Ω: 94.2 dB SPL at 1 W / 1 m per driver.
+
+For N identical, equal-phase sources observed on the symmetric broadside axis, with **total electrical input power held at 1 W** and divided equally among drivers, ideal coherent pressure summation gives an array sensitivity increase of `10 log10(N)`:
+
+- CAB-F1, 2×C12N: +3.010 dB, ideal array reference **100.71 dB SPL (1 W total / 1 m)**.
+- CAB-F2, 4×P10R: +6.021 dB, ideal array reference **100.22 dB SPL (1 W total / 1 m)**.
+
+The ideal array sensitivity references differ by only **0.49 dB**. This is a useful first normalization result: the two historically different driver arrays have broadly similar ideal on-axis sensitivity per total watt. It is not a measured cabinet sensitivity and does not include baffle, open-back, mutual-coupling, room, thermal or compression effects. If instead each driver were individually driven at 1 W, total system input power would be N watts and the apparent gain would be 6.02 dB (2 drivers) or 12.04 dB (4 drivers); do not confuse that comparison with a 1 W total system sensitivity.
+
+### Critical IEC-baffle correction rule
+
+The Jensen frequency-response charts are already measured with the driver mounted on a standardized IEC baffle. Therefore the width-only KFilter6 simple baffle-step shelf must **not** simply be added to the Jensen chart as though the chart were free-air data. That would double-count at least part of the baffle/directivity transition. A future actual-cabinet correction must be formulated as a ratio/difference between the actual baffle model and the IEC reference baffle model, with compatible phase and observation conditions. The present graph read-offs do not provide complex phase, so a fully complex correction is not yet possible.
+
+### Open-back low-frequency result: what is established
+
+Celestion's freely available Cabinet Handbook (theory section, p. 6) explicitly describes the open-back guitar-cabinet mechanism: without a cabinet, rear radiation cancels some front radiation and reduces bass; the cabinet sides lengthen/alter the path and reduce that cancellation. It states that open-back guitar cabinets do not act like sealed or bass-reflex alignments and should not be modelled as such. This supports a separate finite-path/open-back model stage, but does not publish a transfer function for either target cabinet. We therefore do **not** apply an invented dipole high-pass or assign a low-frequency corner from cabinet depth alone.
+
+### Current characteristic status
+
+- **Mid/high driver signature:** provisional Jensen IEC-baffle graph read-off, with C12N current-compatible and P10R legacy-only.
+- **Array level:** ideal broadside fixed-1-W normalization calculated above.
+- **Front-baffle correction:** not yet applied; IEC double-counting guard is now explicit.
+- **Open-back bass response:** physically identified but quantitatively OPEN for both cabinets.
+- **Cabinet resonances and phase:** OPEN.
+- **Cabinet-only target curve:** not yet released; no R/C selection authorized.
