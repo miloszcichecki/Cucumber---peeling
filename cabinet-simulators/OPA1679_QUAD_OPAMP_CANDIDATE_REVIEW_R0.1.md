@@ -83,3 +83,18 @@ OPA4134 is a viable secondary candidate but has 8 MHz GBW, 20 V/Âµs slew, 8 nV/â
 - TI OPA167x datasheet Rev. E: https://www.ti.com/lit/ds/symlink/opa1678.pdf
 - TI OPA1679IDR orderable part page: https://www.ti.com/product/OPA1679/part-details/OPA1679IDR
 - TI OPAx134 comparison family: https://www.ti.com/product/OPA4134
+
+
+## 9. Provisional five-package channel allocation
+
+The 20 required channels fit exactly into five quad packages if two channels in U3 are assigned to each independent profile. The signal nets remain separate; sharing U3 only shares the physical package and its supply pins.
+
+| Package | Channel A | Channel B | Channel C | Channel D |
+|---|---|---|---|---|
+| U1 | Twin LF buffer | Twin LF HP2 | Twin post-divider splitter | Twin input inverter |
+| U2 | Twin T1 MFB | Twin T2 MFB | Twin T3 MFB | Twin T4 MFB |
+| U3 | Twin summer | Twin LP2 | Bassman LF MFB-1 | Bassman LF MFB-2 |
+| U4 | Bassman LF output buffer | Bassman input inverter | Bassman B1 MFB | Bassman B2 MFB |
+| U5 | Bassman B3 MFB | Bassman B4 MFB | Bassman summer | Bassman LP2 |
+
+This is a logical allocation, not a pin-optimized PCB placement. Confirm OPA1679 pinout and physical channel order before assigning schematic reference designators. Keep Twin and Bassman signal routing separate even where channels share U3. Place independent local 100 nF bypass capacitors at each package supply pin pair and keep the two profiles' high-impedance nodes physically apart.
