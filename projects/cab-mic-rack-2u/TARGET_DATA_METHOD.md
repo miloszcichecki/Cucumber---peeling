@@ -301,3 +301,15 @@ The broad shape suggests four independently adjustable sections per CAB path, to
 4. **High-frequency contour:** second-order roll-off beginning in the approximate 5–8 kHz region, with the exact corner and damping fitted to the smoothed curve.
 
 **Important:** this is the first actual filter architecture proposal, but not a component-value release. The four sections must be implemented independently for CAB-F1 and CAB-F2; no shared filter components or cascaded Twin/Bassman paths. Source/load impedances, maximum signal levels, and the final P10R chart remain unresolved, so selecting R/C now would create false precision. Next synthesis task: smooth these normalized curves (1/3-octave/log-frequency), fit low-order pole/zero sections, then calculate practical E-series R/C values and verify the resulting analog transfer in SPICE under the agreed source/load and both PSU modes.
+
+
+## 15. P10R current chart source located — digitization pending
+
+A current SICA/Jensen P10R product page now provides the present driver specification set (including Fs 97 Hz, Qts 1.62, Re 6.68 Ω, sensitivity 94.2 dB) and exposes a dedicated **Frequency Response** section. The current Jensen P10R 8 Ω chart endpoint is also publicly listed. The page notes that the approximately 400 Hz notch is typical of the IEC-baffle measurement.
+
+Sources:
+- SICA/Jensen P10R current product page: https://sica.it/prodotto/p-10-r/
+- Jensen P10R 8 Ω frequency-response chart page: https://www.jensentone.com/frequency-response-chart/36/8
+- Jensen current specification sheet: https://www.jensentone.com/specification-sheet/36
+
+This changes the research status: a current-revision chart source has been located, but its plotted trace has **not yet been numerically digitized and checked against the graph image**. Therefore the P10R values in the existing provisional normalized CSV remain explicitly legacy-only and must not be used to set CAB-F2 filter gains or corners. Replace them only after a trace digitization from the current chart is saved with source/date/uncertainty. The old ZJ05051 chart remains useful as a legacy comparison, not as the present P10R response.
