@@ -37,3 +37,14 @@ The difference between calculated unloaded gain and simulated gain includes the 
 - No cabinet-only acoustic measurement is reproduced; the target remains a provisional geometry scenario.
 
 The HP1/HP2/LP4 values are therefore **candidate section values**, not a released CAB-F1/CAB-F2 circuit or final BOM.
+
+## Rounded component values and calculated poles
+
+| Section | Twin C12N | Bassman P10R |
+|---|---:|---:|
+| HP1 | 2.26 kΩ / 1 µF → 70.36 Hz | 2.26 kΩ / 1 µF → 70.36 Hz |
+| HP2 | 14.0 kΩ / 100 nF → 113.68 Hz; Q ≈ 1.316 | 13.3 kΩ / 100 nF → 119.59 Hz; Q ≈ 1.370 |
+| LP4 low-Q | 8.66 kΩ / 2.2 nF → 8.35 kHz; Q ≈ 0.541 | 10.0 kΩ / 2.2 nF → 7.23 kHz; Q ≈ 0.541 |
+| LP4 high-Q | same f0; Q ≈ 1.316 | same f0; Q ≈ 1.316 |
+
+The rounded Q values differ slightly from the fitted targets; the component-corner sweep must use the rounded E96 values, not the unrounded fit parameters.
