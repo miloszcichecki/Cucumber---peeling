@@ -93,3 +93,6 @@ See [ARCHITECTURE.md](ARCHITECTURE.md), [PCB_GUIDELINES.md](PCB_GUIDELINES.md), 
 
  
 **First calculated filter block:** independent second-order Sallen–Key driver-LF candidates are recorded in [CAB_DRIVER_HP_SYNTHESIS.csv](CAB_DRIVER_HP_SYNTHESIS.csv). C12N: 14.0 kΩ / 100 nF, Q-setting 10.2 kΩ / 10.0 kΩ, f0 113.68 Hz. P10R: 16.5 kΩ / 100 nF, Q-setting 13.8 kΩ / 10.0 kΩ, f0 96.46 Hz. These are driver-resonance blocks only, not complete cabinet simulations.
+
+ 
+**LF tolerance work:** 1% resistor / 5% capacitor worst-case ranges are calculated in [CAB_DRIVER_HP_TOLERANCE.csv](CAB_DRIVER_HP_TOLERANCE.csv), and an importable ideal-op-amp AC testbench is available as [CAB_DRIVER_HP_AC_TEST.cir](CAB_DRIVER_HP_AC_TEST.cir). The testbench has not yet been executed in ngspice; it is not a validation PASS.
