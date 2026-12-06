@@ -10,7 +10,7 @@ DLP     90  91  DX
 DLN     92  90  DX
 DP      4   3   DX
 EGND    99  0   POLY (2) (3,0) (4,0) 0 .5 .5
-FB      7   99  POLY (5) VB VC VE VLP VLN 0 5.607E-6 -6E6 6E6 6E6 -6E6
+FB      7   99  POLY (5) VB VC VE VLP VLN 0 5.607E6 -6E6 6E6 6E6 -6E6
 GA      6   0   11 12 333.0E-6
 GCM     0   6   10 99 7.43E-9
 ISS     3   10  DC 400.0E-6
