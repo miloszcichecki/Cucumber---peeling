@@ -108,6 +108,11 @@ jobs:
               raise SystemExit("FAIL: expected 331-point AC sweep was not completed")
           print("PASS: both independent low-frequency blocks meet equation-generated targets and output-level checks.")
           PY
+      - name: Dense ideal-network LF validation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 cabinet-simulators/validate_lf_dense.py
       - name: Upload SPICE evidence
         if: always()
         uses: actions/upload-artifact@v4
