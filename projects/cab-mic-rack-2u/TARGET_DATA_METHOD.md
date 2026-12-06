@@ -313,3 +313,34 @@ Sources:
 - Jensen current specification sheet: https://www.jensentone.com/specification-sheet/36
 
 This changes the research status: a current-revision chart source has been located, but its plotted trace has **not yet been numerically digitized and checked against the graph image**. Therefore the P10R values in the existing provisional normalized CSV remain explicitly legacy-only and must not be used to set CAB-F2 filter gains or corners. Replace them only after a trace digitization from the current chart is saved with source/date/uncertainty. The old ZJ05051 chart remains useful as a legacy comparison, not as the present P10R response.
+
+
+## 16. First calculated analog block: driver electromechanical LF pole pair (R0.4)
+
+The current driver Thiele–Small resonance pair can be represented as a second-order high-pass baseline block:
+
+`H(s)=K s^2 / (s^2 + (ω0/Q)s + ω0^2)`, where `ω0=2πFs` and the target `Q=Qts`.
+
+For an equal-component Sallen–Key high-pass stage (`R1=R2=R`, `C1=C2=C`):
+- `f0=1/(2πRC)`
+- `Q=1/(3-K)`
+- `K=1+Rf/Rg`
+
+A first THT-friendly calculation uses C1=C2=100 nF, Rg=10.0 kΩ, and 1% resistors:
+
+| Profile | Fs / Qts | R1=R2 | Rf / Rg | Calculated f0 | Calculated Q |
+|---|---:|---:|---:|---:|---:|
+| CAB-F1 C12N 8 Ω | 113 Hz / 1.02 | 14.0 kΩ | 10.2 kΩ / 10.0 kΩ | 113.68 Hz | 1.0204 |
+| CAB-F2 P10R 8 Ω | 97 Hz / 1.62 | 16.5 kΩ | 13.8 kΩ / 10.0 kΩ | 96.46 Hz | 1.6129 |
+
+The stage passband gains are K=2.02 (+6.11 dB) for C12N and K=2.38 (+7.53 dB) for P10R. Those gains are part of the Sallen–Key Q-setting method and must be included in the complete gain budget; they are not an approved final output level. The values are initial calculated candidates, not a released BOM.
+
+**Source/load test envelope (provisional bench condition only):** drive from a low-impedance buffer (Rs ≤100 Ω) and load the stage with at least 100 kΩ, with ideal interstage buffering. This is a declared simulation condition so the section can be evaluated; it does not freeze the rack's actual input/output impedance. Re-run with realistic op-amp macromodels and both PSU modes before selecting the active device.
+
+### Important boundary: IEC 400 Hz notch is not a CAB EQ instruction
+
+Both Jensen manufacturer-format P10R and C12N sheets describe the notch around 400 Hz as typical of measurement on the IEC baffle. It is therefore a fixture/baffle measurement feature, not evidence that the actual Twin or Bassman cabinet has a fixed 400 Hz attenuation. **Do not implement the earlier proposed 350–500 Hz notch as a fixed CAB filter.** Keep actual cabinet low-mid correction OPEN until a valid actual-baffle versus IEC-reference model or cabinet-only measurement exists.
+
+### Current P10R chart revision resolved at source level
+
+A 2017 Jensen P10R specification sheet hosted by Full Compass reports the current-compatible 8 Ω T/S set (Fs 97 Hz, Qts 1.62, Qms 14.83, Re 6.68 Ω, Vas 27.4 L, sensitivity 94.2 dB) and includes an IEC-baffle frequency-response graph. This supersedes the earlier assumption that only the 2011 legacy sheet was available. The old ZJ05051 data remains a legacy comparison and must not be used as current P10R graph data. The 2017 graph still requires a separate trace digitization before its mid/high response is used to set CAB-F2 filter gains.
