@@ -34,6 +34,7 @@ jobs:
             cat artifacts/cab-fender/driver-arrays-r0.2.log
             exit 1
           fi
+          cat artifacts/cab-fender/driver-arrays-r0.2.log
           python3 - <<'PY'
           import math, re, pathlib
           p = pathlib.Path("artifacts/cab-fender/driver-arrays-r0.2.log")
@@ -47,7 +48,7 @@ jobs:
               "zbass_10khz": 8.63640,
           }
           for name, target in expected.items():
-              m = re.search(rf"(?im)^\\s*{name}\\s*=\\s*([0-9.eE+-]+)", s)
+              m = re.search(rf"(?im)^\s*{name}\s*=\s*([0-9.eE+-]+)", s)
               if not m:
                   raise SystemExit(f"FAIL: missing ngspice measurement {name}")
               actual = float(m.group(1))
