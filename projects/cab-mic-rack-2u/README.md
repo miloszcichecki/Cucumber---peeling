@@ -3,7 +3,7 @@
 **Status:** architecture proposal R0.1; not released for PCB fabrication or purchasing  
 **Target enclosure:** 19-inch rack, 2U, external depth 260–270 mm  
 **Base signal PCBs:** eight 60 × 90 mm cards  
-**Cab Sim:** two cards, each carrying two electrically independent Cab Sim circuits (four channels total)  
+**Cab Sim:** two cards (CAB-FENDER and CAB-MARSHALL), each carrying two electrically independent Cab Sim circuits (four profiles total)  
 **Power PCB:** one additional 60 × 90 mm board  
 **Total:** 9 PCBs (8 signal + PSU)  
 
@@ -17,21 +17,21 @@ No existing Cab/Mic rack schematic, routed PCB, production BOM, or measured micr
 
 ## Card-count decision
 
-Confirmed: **8 signal cards plus one separate PSU card**. The two Cab Sim cards each contain two complete, electrically independent Cab Sim circuits, giving four Cab channels without adding cards. Each circuit has its own input, filter network and output; they must not be electrically interconnected on the PCB. The MIC-A card similarly contains two independent microphone circuits: Shure SM57 emulation and Sennheiser MD 421 emulation. The ribbon microphone emulation remains on the separate MIC-RIBBON card.
+Confirmed: **8 signal cards plus one separate PSU card**. CAB-FENDER is one 60 × 90 mm card with two independent simulations: Fender Twin Reverb 2×12 Jensen C12N and Tweed Bassman 5F6-A 4×10 Jensen P10R. CAB-MARSHALL is the second Cab card and will also carry two independent simulations. Each Cab circuit has its own input, filter network and output; no signal/filter nodes are shared between the two circuits on a card. The two MIC cards form one shared eight-voicing passive filter bank: four independent microphone networks per card. Both MANIP-A and MANIP-B can independently select any voicing from the shared bank, including selecting the same voicing simultaneously.
 
 ## System overview
 
-`Input connectors → input buffer → isolated/defined fan-out → selected Cab Sim channel (2 base / 4 expanded) → selected Mic voicing → selected manipulator → Output`
+`Input connectors → input buffer → isolated/defined fan-out → selected independent Cab profile → shared passive MIC bank (independent selectors for MAN-A and MAN-B) → position/axis manipulation → output`
 
-The detailed route matrix, bypass states, summing rules and control allocation remain open. MIC-A contains two electrically independent circuits: Shure SM57 emulation and Sennheiser MD 421 emulation. The two Cab cards each contain two electrically independent Cab circuits. MIC-RIBBON is a separate dedicated card. The exact routing matrix and simultaneous-operation policy remain open. No unselected input may be left floating.
+The detailed route matrix, bypass states, summing rules and control allocation remain open. CAB-FENDER contains Twin Reverb 2×12 C12N and Tweed Bassman 5F6-A 4×10 P10R simulations. CAB-MARSHALL contains two independent Marshall cabinet profiles (to be specified). MIC-1 and MIC-2 each contain four independent passive microphone-response networks; they are shared by both manipulator selectors. MAN-A and MAN-B each select one microphone voicing independently and have independent continuous POSITION control and ON/OFF-AXIS switching. No unselected input may be left floating.
 
 ## Modules
 
 | Card | Qty | Function | Status |
 |---|---:|---|---|
 | IN-BUF | 1 | High-Z input, low-Z drive, defined branch isolation | architecture only |
-| CAB | 2 | Analog cabinet/speaker-response shaping | transfer targets open |
-| MIC | 2 | Mic response shaping; one branch includes ribbon-mic voicing and level trim | transfer targets open |
+| CAB-FENDER / CAB-MARSHALL | 2 | Two independent analog cabinet/speaker simulations per card | CAB-FENDER references named; Marshall targets open |
+| MIC-1 / MIC-2 | 2 | Shared bank of eight passive microphone-response networks, four per card; independently selectable by both manipulators | target curves and routing open |
 | MANIP | 2 | TL074 quad-op-amp control/manipulation stages, shared V_REF, selectable supply reference mode | topology open |
 | OUT | 1 | branch select/sum, master level, output drive | topology open |
 | PSU | 1 | isolated transformer-derived linear rails; bench/rack supply selection | safety review required |
