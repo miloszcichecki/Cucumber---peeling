@@ -108,6 +108,13 @@ jobs:
               raise SystemExit("FAIL: expected 331-point AC sweep was not completed")
           print("PASS: both independent low-frequency blocks meet equation-generated targets and output-level checks.")
           PY
+      - name: Resolve TLE2074 legacy macro-model coefficient and pin-order ambiguity
+        shell: bash
+        run: |
+          set -euo pipefail
+          ngspice -b cabinet-simulators/TLE2074_LEGACY_COEFF_AND_PIN_MATRIX_R0.1.cir > artifacts/cab-fender/tle2074-coeff-pin-matrix-r0.1.log 2>&1
+          cat artifacts/cab-fender/tle2074-coeff-pin-matrix-r0.1.log
+          python3 cabinet-simulators/validate_tle2074_coeff_pin_matrix_r01.py artifacts/cab-fender/tle2074-coeff-pin-matrix-r0.1.log
       - name: Smoke-test historical TI TLE2074 single-channel macro-model (corrected)
         shell: bash
         run: |
