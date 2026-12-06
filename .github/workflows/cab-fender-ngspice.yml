@@ -185,7 +185,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 cabinet-simulators/run_passive_tolerance_mc_r07.py | tee artifacts/cab-fender/passive-tolerance-mc-r0.7.log
+          python3 cabinet-simulators/run_passive_tolerance_mc_r08.py | tee artifacts/cab-fender/passive-tolerance-mc-r0.8.log
       - name: Rank individual passive sensitivities for both cabinet networks
         shell: bash
         run: |
