@@ -123,6 +123,13 @@ jobs:
           ngspice -b cabinet-simulators/TLE2074_LEGACY_BOYLE_SMOKE_TEST_R0.1.cir > artifacts/cab-fender/tle2074-legacy-smoke-r0.1.log 2>&1
           cat artifacts/cab-fender/tle2074-legacy-smoke-r0.1.log
           python3 cabinet-simulators/validate_tle2074_legacy_smoke_r01.py artifacts/cab-fender/tle2074-legacy-smoke-r0.1.log
+      - name: Smoke-test independent archived PARTS 4.03 TLE2074 model
+        shell: bash
+        run: |
+          set -euo pipefail
+          ngspice -b cabinet-simulators/TLE2074_TI_LEGACY_PARTS_R4.03_SMOKE_R0.1.cir > artifacts/cab-fender/tle2074-parts403-smoke-r0.1.log 2>&1
+          cat artifacts/cab-fender/tle2074-parts403-smoke-r0.1.log
+          python3 cabinet-simulators/validate_tle2074_parts403_smoke_r01.py artifacts/cab-fender/tle2074-parts403-smoke-r0.1.log
       - name: Run and cross-check both complete upper-band PEQ networks
         shell: bash
         run: |
