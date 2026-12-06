@@ -115,3 +115,5 @@ For each card and each supported supply mode:
 - [ ] Repeat AC analysis with 1% R / 5% C corners from CAB_DRIVER_HP_TOLERANCE.csv.
 - [ ] Replace ideal VCVS op-amp with the selected manufacturer's macromodel; verify stability, output swing, common-mode range and THD.
 - [ ] Repeat under +12 V / V_REF=+6 V and ±12 V / 0 V modes; do not mark either mode PASS until actual device model limits are checked.
+
+- [x] Record provisional 3/4-inch shell wall and 1/4-inch rear-panel construction references for both reproduction cabinets; derive internal box dimensions only as geometric estimates. Keep rear opening and acoustic volume OPEN.
