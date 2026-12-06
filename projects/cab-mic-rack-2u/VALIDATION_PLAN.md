@@ -14,7 +14,8 @@
 - [ ] Verify eight passive MIC networks are independent; test two 2P8T break-before-make selectors with same-network and different-network selections.
 - [ ] Verify each selector pole routes the Cab source only to its selected filter input and the selected filter output only to its own MAN input.
 - [ ] Define POSITION control law and ON-AXIS/OFF-AXIS transfer targets independently for MAN-1 and MAN-2.
-- [ ] Define each Cab and Mic profile's measured/approved magnitude and phase target curve.
+- [ ] Execute TARGET_DATA_METHOD.md: extract Jensen driver baselines and matched-capture IR deltas for CAB-F1 and CAB-F2; document uncertainty and phase limitations.
+- [ ] Define each Cab and Mic profile's source-based magnitude target and realizable phase approximation.
 - [ ] Define source/load impedances, nominal/max signal levels, controls, switches and control laws.
 - [ ] Define bench supply input tolerance/current and rack transformer secondary/current budget.
 - [ ] Confirm enclosure usable dimensions, card guides, front/rear panel and ventilation with eight signal-card positions; CAB-FENDER board orientation is 60 mm vertical × 90 mm front-to-back.
@@ -53,7 +54,7 @@ For each card and each supported supply mode:
 - [ ] Measure IN-BUF loading with each branch connected/disconnected.
 - [ ] Measure branch isolation and crosstalk with one branch active and the other switched/bypassed.
 - [ ] Confirm A/B summing or selection has no unexpected gain change or phase cancellation.
-- [ ] Measure complete transfer for every Cab/Mic combination.
+- [ ] Measure complete transfer for every Cab/Mic combination and compare against the source-based target curves.
 - [ ] Verify both channels can select the same passive MIC network simultaneously without response shift, excess loading or crosstalk; also test two different filters active simultaneously and selector transitions.
 - [ ] Verify independent POSITION and ON/OFF-AXIS settings, including same-mic/different-position combinations.
 - [ ] Test output load range, DC offset, clipping and recovery.
