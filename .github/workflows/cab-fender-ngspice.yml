@@ -1,0 +1,45 @@
+name: CAB FENDER ngspice driver-array validation
+
+on:
+  push:
+    branches:
+      - cab-fender-twin-bassman
+    paths:
+      - ".github/workflows/cab-fender-ngspice.yml"
+      - "cabinet-simulators/*.cir"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  driver-arrays:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Run driver-array impedance deck
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/cab-fender
+          ngspice -b cabinet-simulators/CAB_FENDER_DRIVER_ARRAYS_R0.1.cir > artifacts/cab-fender/driver-arrays.log 2>&1
+          if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix|Timestep too small)' artifacts/cab-fender/driver-arrays.log; then
+            cat artifacts/cab-fender/driver-arrays.log
+            exit 1
+          fi
+          grep -E 'No. of Data Rows|TWIN_IN|BASS_IN|ngspice-' artifacts/cab-fender/driver-arrays.log
+          test -s artifacts/cab-fender/driver-arrays.log
+      - name: Upload SPICE log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cab-fender-driver-array-ngspice
+          path: artifacts/cab-fender/
+          if-no-files-found: error
