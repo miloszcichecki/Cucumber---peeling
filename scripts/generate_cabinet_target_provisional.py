@@ -81,7 +81,7 @@ def main() -> None:
             "profile": profile,
             "driver": row["driver"],
             "frequency_Hz": f"{f:g}",
-            "driver_relative_dB_vs_1k": f"{driver_db:.2f}",
+            "driver_relative_dB_vs_1k": f"{driver_db:g}",
             "baffle_delta_dB": f"{baffle_delta:.2f}",
             "open_back_delta_nominal_dB": f"{dip_nom:.2f}",
             "open_back_delta_min_dB": f"{min(dip_low, dip_high):.2f}",
