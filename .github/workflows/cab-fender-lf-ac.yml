@@ -1,4 +1,4 @@
-name: CAB-FENDER LF Sallen-Key AC smoke test
+name: CAB-FENDER target and RC candidate AC validation
 
 on:
   push:
