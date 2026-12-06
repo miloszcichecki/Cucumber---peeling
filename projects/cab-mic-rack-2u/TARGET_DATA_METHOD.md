@@ -1,103 +1,127 @@
-# CAB-FENDER target-data method — R0.1
+# CAB-FENDER target-data method — R0.2
 
-**Purpose:** establish reproducible analog target curves for the two Fender cabinet simulations without access to original physical cabinets.
+**Purpose:** derive defensible, reproducible target curves for the two Fender cabinet simulations using free, publicly accessible data only.
 
-**Status:** methodology defined; IR files not yet imported or analyzed; no response target or component values are approved.
+**Hard scope boundary:** this document specifies CAB (speaker + cabinet) only. It does not specify or model microphones, microphone position, microphone distance, proximity effect, polar response, or on/off-axis microphone behavior. Those belong exclusively to the separate MIC subsystem and must not be embedded in a CAB target.
 
-## 1. Evidence sources and confidence
+**Cost rule:** no paid IR libraries, paid plugins, trials that require payment details, or purchased reference material will be used. Do not make the project dependent on the Jensen/Overloud commercial libraries or any other paid product.
+
+**Status:** source-based driver baselines identified; cabinet-level target curves remain OPEN until free evidence can be extracted and assessed. No component values are approved.
+
+## 1. CAB profiles and free manufacturer baselines
 
 ### CAB-F1 — Twin Reverb 2×12 / Jensen C12N
 
-- Current Jensen 8 Ω C12N data: Fs 113 Hz, Qts 1.02, Re 6.05 Ω, Le 0.90 mH at 1 kHz, sensitivity 97.7 dB (1 W/1 m). Use the current Jensen specification sheet as the controlling driver reference.
-- The official Jensen/Overloud C12N IR library includes 1×12 open-back, 2×12 open-back and 2×12 closed-back captures; 1728 IRs in total, original and remastered versions. Capture metadata lists 18 microphones, four horizontal positions and two distances.
-- The library product page contains an internal wording inconsistency calling the C12N AlNiCo in one descriptive sentence, while its title and Jensen specification identify the C12N as a ceramic/ferrite speaker. The manufacturer specification sheet controls material and driver data.
-- The 2×12 open-back set is the closest cabinet-size reference for the Twin target. The 1×12 open-back set is the comparative baseline.
+Use the current official Jensen 8 Ω C12N specification as the controlling driver reference:
+- Fs = 113 Hz
+- Qts = 1.02
+- Re = 6.05 Ω
+- Le = 0.90 mH at 1 kHz
+- sensitivity = 97.7 dB (1 W / 1 m)
+- ferrite/ceramic magnet
+
+The published Jensen frequency-response and impedance plots are free and may be digitized. They describe an individual driver measured on the manufacturer's stated IEC baffle/test arrangement. They are not a measured Twin Reverb 2×12 open-back cabinet response.
+
+Reference: https://www.jensentone.com/specification-sheet/16
 
 ### CAB-F2 — Tweed Bassman 5F6-A 4×10 / Jensen P10R
 
-- Current Jensen 8 Ω P10R data: Fs 97 Hz, Qts 1.62, Re 6.68 Ω, Le 0.54 mH at 1 kHz, sensitivity 94.2 dB (1 W/1 m).
-- The official Jensen/Overloud P10R IR library includes 1×10, 2×10 and 4×10 open-back captures; 864 IRs. Capture metadata lists 18 microphones, four horizontal positions, two distances and two angulations.
-- The 4×10 open-back set is the closest cabinet-size reference for the Bassman target. The 1×10 open-back set is the comparative baseline.
+Use the current official Jensen 8 Ω P10R specification as the controlling driver reference:
+- Fs = 97 Hz
+- Qts = 1.62
+- Re = 6.68 Ω
+- Le = 0.54 mH at 1 kHz
+- sensitivity = 94.2 dB (1 W / 1 m)
+- AlNiCo magnet
 
-### Cross-check sources
+The published Jensen frequency-response and impedance plots are free and may be digitized. They describe an individual driver under the manufacturer's stated test arrangement, not the complete Bassman 4×10 open-back cabinet.
 
-- Fender's current Tone Master '59 Bassman confirms four 10-inch Jensen P10R drivers and offers factory IRs with microphone options. This is a modern product/capture chain, not proof of an original 1959 cabinet's exact response.
-- Tone Factor's 1965 Twin Reverb C12N 2×12 pack is a secondary cross-check with named microphones and multiple speaker positions. Treat its IRs as mic-plus-cab captures.
-- Fender Tone Master Twin IR material uses N-12K speakers, not C12N; it is not the primary CAB-F1 target.
+Reference: https://www.jensentone.com/specification-sheet/36
 
-## 2. Required capture selection
+## 2. Free-data policy and source hierarchy
 
-For each library, use only the original/unremastered, unenhanced, unprocessed IR captures for the baseline.
+Use evidence in this order:
 
-Hold constant across comparisons:
-- exact microphone model;
-- microphone horizontal position (cap, cap edge, cone, cone edge);
-- distance;
-- angle, where the library provides angle variants;
-- sample rate, IR length, polarity and processing state.
+1. Current manufacturer datasheets: Thiele-Small parameters, impedance, sensitivity, construction and published frequency-response plots.
+2. Free, publicly accessible technical documents that describe the exact historical cabinet, baffle, dimensions, speaker complement and wiring.
+3. Free IRs or audio captures only where their license permits the intended analysis and their provenance, processing and signal chain are documented.
+4. Free simulation/model outputs as secondary engineering cross-checks, never as measured historical truth.
 
-Do not compare different microphones or different positions when calculating cabinet-size correction. Exclude remastered, enhanced, top-boost, EQ'd or blended captures from the baseline.
+A free IR containing a microphone and capture chain is not automatically a valid CAB target. Do not feed a complete mic'd IR into the CAB design, because that would duplicate the separate MIC stage. Use such material only if the cabinet contribution can be isolated with a defensible, documented method; otherwise mark it MIC+CAB and exclude it from CAB target extraction.
 
-## 3. Deriving relative cabinet-size correction
+Do not use a paid Jensen/Overloud library, paid plugin, or paid trial as a required source. Previously identified commercial libraries are excluded from the project's evidence plan.
 
-For each matched microphone/position/distance capture pair:
+## 3. Digitizing manufacturer graphs
 
-- CAB-F1: compare C12N 2×12 open-back against C12N 1×12 open-back.
-- CAB-F2: compare P10R 4×10 open-back against P10R 1×10 open-back.
+For each Jensen driver:
 
-After importing the WAV files:
-1. Preserve original files and record their exact filenames, metadata, licensing and checksum.
-2. Remove only leading silence consistently; do not time-align by ear or independently shift captures to maximize a preferred result.
-3. Apply the same window, FFT size and frequency resolution to both members of each pair.
-4. Calculate smoothed magnitude spectra and the frequency-dependent difference:
-   `DeltaCab(f) = 20 log10(|H_multi(f)|) - 20 log10(|H_single(f)|)`.
-5. Normalize each pair at a declared reference band/frequency, initially 1 kHz unless capture noise or a known artifact makes that unsuitable.
-6. Repeat for multiple microphones and positions; use a robust median and retain the spread as an uncertainty band.
-7. Reject capture pairs with clipping, unexplained processing, excessive noise, incompatible timing or inconsistent metadata.
+1. Download the freely available official specification sheet and preserve the source URL, retrieval date and file checksum in a source manifest.
+2. Digitize the magnitude response plot using a graph-digitization tool. Preserve the graph's logarithmic frequency axis and dB scale.
+3. Record points densely enough to capture broad resonances and response trends, but do not imply precision finer than the printed graph resolution.
+4. Record the digitized values as a CSV with columns for frequency, magnitude, source graph/page, digitization uncertainty and notes.
+5. Keep impedance data separate from acoustic magnitude data.
+6. Cross-check digitized curve landmarks against the published sensitivity and Thiele-Small values.
+7. Mark these curves **DRIVER BASELINE — IEC BAFFLE**, not finished cabinet targets.
 
-This ratio largely cancels the shared microphone and capture-chain response. It is a relative cabinet-size correction, not an absolute anechoic cabinet measurement.
+The uncertainty band must reflect line thickness, graph resolution, interpolation and ambiguity in reading the printed plot. Do not smooth away real broad response features.
 
-Combine the relative correction with the separate Jensen driver baseline only as a documented engineering approximation. Do not sum individual speaker SPL curves arithmetically to predict the array.
+## 4. Building a cabinet-level approximation without paid IRs
 
-## 4. Phase and analog realizability
+The driver plots alone do not uniquely determine the response of an open-back 2×12 or 4×10 array. Cabinet dimensions, baffle geometry, speaker spacing, rear radiation, room boundaries and observation position all matter.
 
-- Use complex phase ratios only if the two IRs have a verified common time origin and consistent phase reference.
-- If timing/phase reference is not proven, use the magnitude target and derive a minimum-phase approximation for the analog filter design.
-- Mark acoustic spatial phase, rear radiation and room reflections as not reproduced.
-- The analog network must meet its declared loaded magnitude response and remain stable with real source/load impedances. Do not try to force a non-minimum-phase spatial cancellation into a low-order analog filter.
+Therefore:
 
-## 5. Separate MIC voicing and manipulator controls
+- Keep each manufacturer's individual-driver curve as a separately inspectable baseline.
+- Document the known historical cabinet format and speaker count for each profile.
+- Do not arithmetically add the SPL curves of two or four drivers to predict the array response.
+- Do not invent a frequency-dependent cabinet correction where no free evidence supports it.
+- A simple array/geometry model may be developed as an explicitly provisional engineering approximation, with assumptions and uncertainty stated. It must not be labelled a measured cabinet response.
+- If no free, license-compatible, cabinet-only response data can be found, retain the cabinet correction as OPEN and proceed only with a clearly named driver-baseline prototype. Do not silently convert that prototype into a final Twin/Bassman cabinet simulation.
 
-The Cab target must not include the full microphone response if a separate MIC bank will be applied later.
+Free synthetic cabinet tools may be used for qualitative cross-checks only when their speaker, cabinet, baffle and boundary assumptions are inspectable. If their output includes microphone coloration, it is not a CAB-only target.
 
-- For microphone voicing, compare different microphones on the same cabinet, same speaker position, same distance/angle and same processing state. Cross-check with each microphone manufacturer's frequency-response data.
-- For POSITION, compare cap, cap-edge, cone and cone-edge captures using the same microphone and distance. Fit a smooth control law between anchor responses; do not invent additional measurement points.
-- For ON-AXIS/OFF-AXIS, use documented angular IR pairs and microphone polar/off-axis data. The C12N library documents two distances but does not document two angles; therefore it cannot independently validate the axis switch. The P10R library documents two angulations.
-- Keep microphone distance/proximity effects separate from horizontal POSITION. The POSITION control must not silently combine both.
-- If a specific mic's off-axis data are unavailable, label that mic's axis behavior provisional rather than copying another mic's polar response.
+## 5. Phase and analog realizability
 
-## 6. Engineering deliverables before component selection
+- Do not infer the complete cabinet's acoustic phase from a magnitude-only manufacturer graph.
+- If no free cabinet-only impulse response with a verified time reference exists, use a minimum-phase approximation derived from the approved magnitude target for the electrical filter, and mark spatial/rear-radiation phase as not reproduced.
+- Declare source impedance, load impedance, cable capacitance, signal level and normalization before fitting any analog transfer function.
+- Evaluate nominal and tolerance-corner responses under the actual declared loading.
+- Keep the two CAB-FENDER profiles electrically independent. No shared signal filter components or common response-shaping network.
+
+## 6. MIC separation — explicit exclusion from CAB
+
+The following are not CAB parameters and must not appear in CAB target curves or CAB controls:
+- microphone model or microphone frequency response;
+- microphone horizontal POSITION;
+- microphone distance/proximity effect;
+- microphone ON-AXIS/OFF-AXIS or polar response;
+- microphone blending.
+
+Those functions are reserved for the independent MIC bank and manipulator cards. In particular, ON-AXIS/OFF-AXIS refers to microphone orientation/response only; it is not a cabinet switch or a CAB operating mode.
+
+## 7. Required deliverables before component selection
 
 For each CAB profile, produce:
-- selected IR source manifest and checksums;
-- raw and processed frequency-response data;
-- median target magnitude curve and uncertainty band;
-- phase target or documented minimum-phase approximation;
-- normalization, smoothing, windowing and time-origin decisions;
+- free-source manifest with URLs, access dates, licenses and checksums;
+- digitized Jensen driver-response CSV and uncertainty;
+- separate impedance/Thiele-Small baseline;
+- documented cabinet geometry and speaker-wiring assumptions;
+- cabinet-level target curve only to the extent supported by free evidence, otherwise a clearly labelled provisional model and OPEN items;
+- declared magnitude normalization, smoothing and phase method;
 - source/load impedance and signal-level assumptions;
 - candidate analog transfer function and order;
 - SPICE nominal and tolerance-corner results.
 
 Only after these deliverables are reviewed may R/C values, active-device count, BOM and PCB placement be frozen.
 
-## 7. References
+## 8. Free references
 
 - Jensen C12N current specification: https://www.jensentone.com/specification-sheet/16
-- Jensen C12N IR library: https://www.ilio.com/jensen-vintage-ceramic-c12n-supercabinet-ir-library
 - Jensen P10R current specification: https://www.jensentone.com/specification-sheet/36
-- Jensen P10R IR library: https://www.ilio.com/jensen-p10r-supercabinet-ir-library
-- Fender Tone Master '59 Bassman: https://www.fender.com/products/tone-master-59-bassman
-- Fender Tone Master Twin Reverb IR update: https://support.fender.com/hc/en-us/articles/42521979921051-Fender-Tone-Master-Twin-Reverb-Firmware-and-IR-Manager-App-Update
-- Tone Factor 1965 Twin Reverb C12N 2×12 IR pack: https://www.tonefactor.co/product-page/65-twin-reverb-c12n-2x12-xr-ir-pack
+- Jensen C12N product page and published response chart: https://www.jensentone.com/vintage-ceramic/c12n
+- Jensen P10R product page and published response chart: https://www.jensentone.com/vintage-alnico/p10r
+- Free C12N 2×12 capture listing (license restricts use to personal music use; not approved as a source for derived commercial products): https://amalgamcaptures.com/free-captures/
+- Free Bass Cab Builder / generated IRs (synthetic model; not a Jensen P10R measurement): https://darwinscat.com/pl/felitronics/bass-cab-builder
+- Free bass cabinet IR collection, CC BY 4.0, generated by a mathematical model rather than physical measurement: https://darwinscat.com/felitronics/ir/bass-cab-free-irs
 
-**Licensing note:** the Jensen/Overloud libraries are commercial products and require TH-U Premium or SuperCabinet. Use files only under the purchased license. Do not redistribute source IRs or place licensed WAV files in the public repository. Commit only our derived measurement tables, source manifest, scripts and design notes where permitted.
+**Licensing rule:** verify the exact license for every downloaded file before analysis or redistribution. Do not place third-party IR WAV files in the public repository unless the license explicitly permits it. Public repo may contain source manifests, our own digitized measurement tables where permitted, scripts and design notes.
