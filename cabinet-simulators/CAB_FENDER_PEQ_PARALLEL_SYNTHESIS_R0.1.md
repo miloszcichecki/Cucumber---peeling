@@ -132,3 +132,16 @@ The previous R0.4 low-frequency deck is preserved and must not be overwritten. N
 
 - Texas Instruments, *Op Amps for Everyone*, Rev. B, §16.5.1.2, Fig. 16-34, MFB band-pass topology and design equations: https://web.mit.edu/6.101/www/reference/op_amps_everyone.pdf#page=315
 - Existing project basis: `RESTORE_POINT_R0.6_2026-12-06.md`, `FULL_BAND_TARGET_RECONCILIATION_R0.1.md`, `CAB_FENDER_LOW_FREQUENCY_FILTERS_R0.4.cir`.
+
+
+## 9. Conditional signal-level stress estimate
+
+The previous project gate used +4 dBu as a provisional stress case. It is not yet a binding rack input specification. For reference, +4 dBu = 1.228 Vrms = 1.737 Vpk.
+
+Using the rounded ideal upper-band network, normalized at 1 kHz:
+- Twin maximum final-output magnitude is approximately 1.475 V/V, giving about **2.56 Vpk** at +4 dBu.
+- Bassman maximum final-output magnitude is approximately 1.285 V/V, giving about **2.23 Vpk** at +4 dBu.
+- The maximum MFB branch output is approximately 1.78 Vpk for Twin and 1.75 Vpk for Bassman.
+- The maximum summing-amplifier output before LP2 is approximately 1.78 Vpk for Twin and 1.56 Vpk for Bassman.
+
+These figures are conditional ideal-equation estimates, not real-op-amp headroom results. They assume the LF path delivers approximately the 1 kHz reference level to the upper-band network. They exclude actual source impedance, the exact LF-stage loaded gain, transient crest factor, op-amp output swing under load, common-mode range, clipping recovery and supply interaction. The +4 dBu contract must be confirmed before any device or output-level release.
