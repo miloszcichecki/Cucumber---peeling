@@ -5,7 +5,7 @@
 ## Gate 0 — specification freeze
 
 - [x] Confirm base board count: 8 signal cards + separate PSU card.
-- [x] Confirm two Cab cards, each with two independent Cab Sim circuits (four channels total), without adding PCB count.
+- [x] Confirm CAB-FENDER is one card with two independent simulations: Twin Reverb 2×12 C12N and Tweed Bassman 5F6-A 4×10 P10R.\n- [x] Confirm CAB-MARSHALL is the second Cab card with two independent profiles (profile targets OPEN).
 - [ ] Define source types, input impedance, max peak/RMS level and connectors.
 - [ ] Verify each Cab card's two circuits are electrically independent, including inputs, filter networks, feedback paths, outputs and controls.
 - [ ] Verify MIC-A's SM57 and MD421 circuits are electrically independent, including inputs, EQ networks, outputs and trims.
@@ -14,7 +14,7 @@
 - [ ] Name microphone references and provide measured/credible target curves; define ribbon voicing.
 - [ ] Define all knobs, switches, control laws and trim range.
 - [ ] Define bench supply input tolerance/current and rack transformer secondary/current budget.
-- [ ] Confirm enclosure usable dimensions, card guides, front/rear panel and ventilation with eight signal-card positions.
+- [ ] Confirm enclosure usable dimensions, card guides, front/rear panel and ventilation with eight signal-card positions; CAB-FENDER board orientation is 60 mm vertical × 90 mm front-to-back.
 - [ ] Verify every PCB, including low-voltage PSU, can be etched and drilled using the actual home thermotransfer process; verify mains primary remains off PCB.
 
 ## Gate 1 — power and safety
