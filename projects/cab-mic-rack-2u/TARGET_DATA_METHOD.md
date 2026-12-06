@@ -369,3 +369,10 @@ This sheet reports the same 8 Ω Thiele–Small values as the current Jensen spe
 This resolves the prior source mismatch: the 2011 chart remains legacy-only, but the 2015 chart is current-compatible with the present 8 Ω P10R T/S baseline. DRIVER_GRAPH_DIGITIZATION.csv and DRIVER_NORMALIZED_TARGET_PROVISIONAL.csv now use the 2015 sheet for CAB-F2. The 2015 values are visual chart read-offs, not raw measurement data; per-point uncertainties remain ±2 to ±4 dB. The narrow ~400 Hz IEC-baffle notch must not be copied as a cabinet feature.
 
 The 2015 chart is a driver-on-IEC-baffle response, not a Bassman 4×10 cabinet response. No open-back, floating-baffle, microphone or room correction is included. CAB-F2 therefore remains a provisional driver baseline pending cabinet modelling.
+
+
+## 14. Reproduction shell wall construction — R0.5
+
+Two independent reproduction descriptions specify a 3/4-inch solid-pine shell and 1/4-inch Baltic-birch back panels for the Twin and narrow-panel Bassman families. These values have been added to CABINET_GEOMETRY_MODEL.csv as PROVISIONAL_REPRODUCTION inputs. Combining them with the TAD external dimensions and the documented baffle thicknesses gives first-order internal box bounds of 625.9 × 469.9 × 247.95 mm (Twin) and 536.9 × 558.9 × 251.125 mm (Bassman), approximately 72.925 L and 75.356 L geometric box volume.
+
+These are not sealed-box volumes or measured acoustic compliance. Both enclosures are open-back. The split rear-panel dimensions, aperture area, panel placement, braces and effective rear path remain OPEN. The sources are reproduction descriptions, not original Fender factory drawings.
