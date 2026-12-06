@@ -226,6 +226,11 @@ jobs:
         run: |
           set -euo pipefail
           python3 cabinet-simulators/run_passive_group_corners_r03.py | tee artifacts/cab-fender/passive-group-corners-r0.3.log
+      - name: Run 512-sample Monte Carlo with precision resistor and Bassman cap map
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 cabinet-simulators/run_passive_tolerance_mc_r11.py | tee artifacts/cab-fender/passive-tolerance-mc-r1.1.log
       - name: Upload SPICE evidence
         if: always()
         uses: actions/upload-artifact@v4
