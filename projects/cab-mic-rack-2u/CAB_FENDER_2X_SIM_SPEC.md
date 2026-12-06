@@ -77,6 +77,17 @@ Do not choose R/C values from a generic “guitar cabinet curve”. Do not copy 
 
 The electrical network should reproduce the chosen cabinet/speaker transfer target under its declared source and load conditions. A passive/active hybrid is permitted. The final choice of filter topology, op-amp count and component values remains OPEN until target curves and signal-level limits exist.
 
+### 4.1 Target-data hierarchy and microphone separation
+
+Preferred target-data order:
+1. A measured response of the exact cabinet/speaker combination using a calibrated, sufficiently flat measurement microphone, fixed at a declared reference position and distance. Correct for the measurement microphone's residual response if needed.
+2. A trustworthy cabinet impulse response with the exact speaker/cabinet reference and documented microphone. If the IR contains a microphone, its response must be characterized and de-embedded (or the resulting Cab target explicitly marked provisional); do not copy the full mic'd IR into the Cab filter and then apply the separate MIC bank, which would double-count microphone coloration.
+3. Manufacturer IEC-baffle driver curves and Thiele-Small data as speaker baselines only. These do not include the finished cabinet, baffle, rear radiation or multi-speaker interference.
+
+Do not add four individual P10R SPL curves or two C12N curves arithmetically to predict the complete cabinet. Speaker spacing, phase, baffle geometry, cabinet loading and measurement position affect the combined acoustic response. The final target should represent a declared, repeatable reference measurement and should be normalized independently of microphone sensitivity.
+
+Useful commercial/model references exist for cross-checking the named families: Line 6 lists both a 2×12 Twin/C12N cabinet model and a 4×10 Tweed/P10R model; Jensen's P10R IR library includes a 4×10 open-back installation and multiple microphone/position captures. These are useful corroboration, but mic'd IR data is not automatically a cabinet-only transfer target.
+
 ## 5. Signal level, power and active-device constraints
 
 - Design against the actual rack signal level, not an assumed guitar-pickup level.
