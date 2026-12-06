@@ -46,7 +46,15 @@ The intended system is expandable to multiple cabinet cards. The first card cont
 - If the selector implementation requires separate input and output switching poles, implement them as a coordinated break-before-make selection so that only one cabinet module is connected at a time. Avoid switching transients and pops.
 - The common microphone simulator remains on a physically separate downstream board. No microphone modelling or controls are placed on cabinet cards.
 
-The selector may be a rotary mechanical switch, relay matrix or suitable analogue switch network. Choose its implementation after calculating signal level, source/load impedance, on-resistance, distortion, noise, isolation, break-before-make behaviour, switching pops/clicks, power-off state and practical control wiring. Do not commit prematurely to a particular switch IC or pole count.
+**Preferred implementation: one mechanically ganged, two-pole, eight-position rotary selector (2P8T), break-before-make.** Both poles share one shaft and detent position:
+- Pole 1 routes the common buffered input to the input of the selected cabinet module.
+- Pole 2 routes the output of that same selected cabinet module to the common line output feeding the separate microphone-simulator board.
+
+Position mapping is identical for both poles: position 1 = card 1/module A, position 2 = card 1/module B, position 3 = card 2/module A, continuing through position 8 = card 4/module B. This ensures that input and output always select the same module. Only one module is connected at a time; unselected module inputs and outputs remain isolated from the selected signal path.
+
+The preferred switch is a conventional passive mechanical rotary switch, not an electronic switching matrix. Confirm that a real 2P8T break-before-make part is available with suitable audio-contact quality, insulation, contact resistance, mechanical life and wiring arrangement. Check that the selected module input does not load the source excessively and that output contact resistance is negligible relative to the output/load impedance. Assess switching pops/clicks and provide sensible mute/discharge provisions only if measurements show they are needed. Do not add relays or analogue switch ICs unless a demonstrated electrical or practical requirement makes the mechanical solution unsuitable.
+
+If the final selector is mounted on the front panel rather than the PCB, provide a simple two-pole/eight-position wiring harness or connector interface. Keep the two pole wiring physically paired and clearly labelled.
 
 ## 3.1 Shared infrastructure versus dedicated signal paths
 
