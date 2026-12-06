@@ -81,3 +81,6 @@ See [ARCHITECTURE.md](ARCHITECTURE.md), [PCB_GUIDELINES.md](PCB_GUIDELINES.md), 
 
  
 **Geometry update:** replacement-baffle dimensions are now recorded for both CAB-FENDER profiles, with provenance and OPEN fields in [CABINET_GEOMETRY_MODEL.csv](CABINET_GEOMETRY_MODEL.csv). The derived 184.8 Hz Twin and 205.8 Hz Bassman values are width-only simple baffle-step midpoints, not measured cabinet response targets. Speaker-centre coordinates, rear openings and internal geometry remain OPEN.
+
+ 
+**First array-level result:** the ideal coherent broadside sensitivity at 1 W total is 100.71 dB SPL / 1 m for 2×C12N and 100.22 dB SPL / 1 m for 4×P10R. These are ideal normalization references, not measured cabinet sensitivities. See [CABINET_ARRAY_BASELINE.csv](CABINET_ARRAY_BASELINE.csv). Cabinet frequency-response targets remain OPEN.
