@@ -90,3 +90,6 @@ See [ARCHITECTURE.md](ARCHITECTURE.md), [PCB_GUIDELINES.md](PCB_GUIDELINES.md), 
 
  
 **P10R evidence update:** a current SICA/Jensen P10R frequency-response chart page has been located. The old 2011 P10R curve remains legacy-only until the current plotted trace is digitized and checked. See TARGET_DATA_METHOD.md and SOURCE_MANIFEST.csv.
+
+ 
+**First calculated filter block:** independent second-order Sallen–Key driver-LF candidates are recorded in [CAB_DRIVER_HP_SYNTHESIS.csv](CAB_DRIVER_HP_SYNTHESIS.csv). C12N: 14.0 kΩ / 100 nF, Q-setting 10.2 kΩ / 10.0 kΩ, f0 113.68 Hz. P10R: 16.5 kΩ / 100 nF, Q-setting 13.8 kΩ / 10.0 kΩ, f0 96.46 Hz. These are driver-resonance blocks only, not complete cabinet simulations.
