@@ -357,3 +357,15 @@ The initial candidate values have been checked for independent worst-case passiv
 
 The ideal-op-amp AC testbench is `CAB_DRIVER_HP_AC_TEST.cir`. It includes two electrically independent Sallen–Key high-pass networks, 100 Ω source resistance and 100 kΩ load. It is intended for import into ngspice-compatible software to verify the transfer shape and gain. It is **not** a real-op-amp or PSU-mode validation, and no PASS is claimed until it is executed and the output inspected.
 
+
+
+## 13. P10R current-compatible manufacturer chart located — R0.4
+
+A public Jensen/SICA manufacturer-format P10R 8 Ω sheet dated **30/01/2015** was located at:
+https://www.electroharmonix.co.jp/jensen/img/vintage/p/jensen-p10r/jensen-p10r.pdf
+
+This sheet reports the same 8 Ω Thiele–Small values as the current Jensen specification used in DRIVER_BASELINE.csv: Re 6.68 Ω, Fs 97.0 Hz, Qms 14.83, Qts 1.62, Mms 15.2 g, Cms 177 µm/N, Bxl 5.83 Tm, Sd 330.1 cm², Vas 27.4 L and Le 0.54 mH. Its response graph is explicitly identified as the IEC-baffle, 1 W / 1 m response, and its 400 Hz notch is explicitly attributed to IEC-baffle measurement.
+
+This resolves the prior source mismatch: the 2011 chart remains legacy-only, but the 2015 chart is current-compatible with the present 8 Ω P10R T/S baseline. DRIVER_GRAPH_DIGITIZATION.csv and DRIVER_NORMALIZED_TARGET_PROVISIONAL.csv now use the 2015 sheet for CAB-F2. The 2015 values are visual chart read-offs, not raw measurement data; per-point uncertainties remain ±2 to ±4 dB. The narrow ~400 Hz IEC-baffle notch must not be copied as a cabinet feature.
+
+The 2015 chart is a driver-on-IEC-baffle response, not a Bassman 4×10 cabinet response. No open-back, floating-baffle, microphone or room correction is included. CAB-F2 therefore remains a provisional driver baseline pending cabinet modelling.
