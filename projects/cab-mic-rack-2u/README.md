@@ -3,9 +3,9 @@
 **Status:** architecture proposal R0.1; not released for PCB fabrication or purchasing  
 **Target enclosure:** 19-inch rack, 2U, external depth 260–270 mm  
 **Base signal PCBs:** eight 60 × 90 mm cards  
-**Optional expansion:** two additional Cab Sim cards (four Cab Sim channels total)  
+**Cab Sim:** two cards, each carrying two electrically independent Cab Sim circuits (four channels total)  
 **Power PCB:** one additional 60 × 90 mm board  
-**Base total:** 9 PCBs (8 signal + PSU); **expanded total:** 11 PCBs (10 signal + PSU)  
+**Total:** 9 PCBs (8 signal + PSU)  
 
 > This is an independent Cab Sim / Mic Sim subproject. It does not alter the canonical Fender Twin AB763 factory-reference circuits or their validation evidence in this repository.
 
@@ -17,7 +17,7 @@ No existing Cab/Mic rack schematic, routed PCB, production BOM, or measured micr
 
 ## Card-count decision
 
-Confirmed: **8 signal cards plus one separate PSU card** in the base build. The optional four-Cab expansion adds two more 60 × 90 mm Cab cards, giving **10 signal cards plus the PSU (11 PCBs total)**. Reserve mechanical width, card guides, backplane distribution and switching provisions for the expanded configuration from the beginning.
+Confirmed: **8 signal cards plus one separate PSU card**. The two Cab Sim cards each contain two complete, electrically independent Cab Sim circuits, giving four Cab channels without adding cards. Each circuit has its own input, filter network and output; they must not be electrically interconnected on the PCB. The MIC-A card similarly contains two independent microphone circuits: Shure SM57 emulation and Sennheiser MD 421 emulation. The ribbon microphone emulation remains on the separate MIC-RIBBON card.
 
 ## System overview
 
