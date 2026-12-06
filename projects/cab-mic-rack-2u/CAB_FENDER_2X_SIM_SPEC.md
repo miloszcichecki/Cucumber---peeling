@@ -22,14 +22,16 @@ The card does not simulate the amplifier circuit, microphone response, microphon
 
 - Reference family: Fender Twin Reverb blackface era, nominally 1963–1967.
 - Cabinet: open-back 2×12 combo.
-- Speaker reference: two Jensen C12N, 12-inch, **8 Ω each** as the provisional driver variant. If wired in parallel, nominal combined load is 4 Ω.\n- Jensen's 8 Ω C12N sheet gives Fs = 112 Hz and Qts = 0.92; these are individual-driver parameters, not the finished 2×12 cabinet response.
+- Speaker reference: two Jensen C12N, 12-inch, **8 Ω each** as the provisional driver variant. If wired in parallel, nominal combined load is 4 Ω.
+- Jensen's 8 Ω C12N sheet gives Fs = 112 Hz and Qts = 0.92; these are individual-driver parameters, not the finished 2×12 cabinet response.
 - This is a declared historical reference, not a claim that every Twin Reverb year or surviving example had the same speakers. Twin Reverb production varied by era and options; JBL and Oxford variants are outside this first profile.
 
 ### CAB-F2 — Tweed Bassman 5F6-A 4×10
 
 - Reference family: Fender narrow-panel Tweed Bassman 5F6-A, nominally 1958–1960.
 - Cabinet: 4×10 combo with the characteristic relatively flexible/floating baffle construction.
-- Speaker reference: four Jensen P10R, 10-inch, **8 Ω each** as the provisional driver variant. If wired in parallel, nominal combined load is 2 Ω. Late examples may use P10Q; P10Q is not a second selectable profile in this first card revision.\n- Jensen's 8 Ω P10R sheet gives Fs = 97 Hz and Qts = 1.62; these are individual-driver parameters, not the finished 4×10 cabinet response.
+- Speaker reference: four Jensen P10R, 10-inch, **8 Ω each** as the provisional driver variant. If wired in parallel, nominal combined load is 2 Ω. Late examples may use P10Q; P10Q is not a second selectable profile in this first card revision.
+- Jensen's 8 Ω P10R sheet gives Fs = 97 Hz and Qts = 1.62; these are individual-driver parameters, not the finished 4×10 cabinet response.
 - Do not substitute a later blackface/silverface Bassman cabinet or a different 1×15 Bassman family.
 
 ### Evidence and remaining reference uncertainty
@@ -119,8 +121,10 @@ Manufacturing rules:
 | Item | Status |
 |---|---|
 | One CAB-FENDER card with two independent simulations | CONFIRMED |
-| Twin Reverb 2×12 Jensen C12N reference | PROVISIONAL REFERENCE |\n| C12N driver variant 8 Ω each / parallel 4 Ω total | PROVISIONAL ELECTRICAL ASSUMPTION |
-| Tweed Bassman 5F6-A 4×10 Jensen P10R reference | PROVISIONAL REFERENCE |\n| P10R driver variant 8 Ω each / parallel 2 Ω total | PROVISIONAL ELECTRICAL ASSUMPTION |
+| Twin Reverb 2×12 Jensen C12N reference | PROVISIONAL REFERENCE |
+| C12N driver variant 8 Ω each / parallel 4 Ω total | PROVISIONAL ELECTRICAL ASSUMPTION |
+| Tweed Bassman 5F6-A 4×10 Jensen P10R reference | PROVISIONAL REFERENCE |
+| P10R driver variant 8 Ω each / parallel 2 Ω total | PROVISIONAL ELECTRICAL ASSUMPTION |
 | 60 × 90 mm outline and upright orientation | CONFIRMED |
 | THT / thermotransfer manufacturing constraint | CONFIRMED |
 | Source/load impedance and level envelope | OPEN |
