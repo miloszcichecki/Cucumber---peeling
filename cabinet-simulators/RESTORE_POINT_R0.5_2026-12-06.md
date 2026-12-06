@@ -38,7 +38,7 @@ Updated `.github/workflows/cab-fender-ngspice.yml`:
 - checks the low-frequency ngspice output against those generated equations;
 - checks the 331-point low-frequency sweep count.
 
-The workflow update was committed, but a new run/result has **not yet been observed/verified in this checkpoint**. Do not call CI PASS until the new run is retrieved and its logs inspected.
+**Verified run:** GitHub Actions run [47703390764](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47703390764), commit `6a7897a197a80497bd5891f872435869bf3024f8`, conclusion **SUCCESS**. ngspice 45.2 ran both driver-array and LF filter decks. The six driver-array impedance checkpoints agreed with analytic values to ≤0.0002% relative error. Both LF filter blocks passed against targets generated at runtime from `generate_lf_reference_targets.py`; Twin max selected-point error was 0.184 dB, Bassman max 0.042 dB; 1 kHz channel gain difference was 0.149 dB. This is still a selected-point, ideal-op-amp sub-block validation, not full-band or hardware validation.
 
 ## Preserved baseline
 
