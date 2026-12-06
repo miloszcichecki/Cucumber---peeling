@@ -3,6 +3,8 @@
 
 Standard-library only. The Bassman uses the Small fourth-order vented-box
 high-pass transfer. Both responses are normalized to their own 1 kHz value.
+Coefficient names follow the published denominator convention:
+x^4 + a3*x^3 + a2*x^2 + a1*x + 1.
 """
 from __future__ import annotations
 
@@ -39,12 +41,12 @@ def twin_response(f_hz: float) -> complex:
 
 def bassman_coefficients() -> tuple[float, float, float, float]:
     h = BASS_FB_HZ / BASS_FS_HZ
-    alpha = BASS_VAS_PER_DRIVER_L / (BASS_VB_NET_L / 4.0)
+    alpha = 4.0 * BASS_VAS_PER_DRIVER_L / BASS_VB_NET_L
     q = BASS_QTS
     ql = BASS_QLOSS
-    a1 = (ql + h * q) / (math.sqrt(h) * ql * q)
-    a2 = (h + (alpha + 1.0 + h * h) * ql * q) / (h * ql * q)
-    a3 = (h * ql + q) / (math.sqrt(h) * ql * q)
+    a1 = 1.0 / (ql * math.sqrt(h)) + math.sqrt(h) / q
+    a2 = (alpha + 1.0) / h + h + 1.0 / (ql * q)
+    a3 = 1.0 / (q * math.sqrt(h)) + math.sqrt(h) / ql
     f0 = BASS_FS_HZ * math.sqrt(h)
     return a1, a2, a3, f0
 
@@ -52,7 +54,7 @@ def bassman_coefficients() -> tuple[float, float, float, float]:
 def bassman_response(f_hz: float) -> complex:
     a1, a2, a3, f0 = bassman_coefficients()
     x = 1j * f_hz / f0
-    return x**4 / (x**4 + a1 * x**3 + a2 * x**2 + a3 * x + 1.0)
+    return x**4 / (x**4 + a3 * x**3 + a2 * x**2 + a1 * x + 1.0)
 
 
 def relative_db(response_fn, f_hz: float) -> float:
