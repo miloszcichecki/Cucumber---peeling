@@ -12,20 +12,20 @@ The 8 signal cards plus card guides, connectors and clearance must be checked ag
 
 ## 0A. Confirmed card count and proposed physical card order
 
-The agreed base build is **8 signal cards + 1 separate PSU card**. The optional expansion adds two Cab Sim cards, so the expanded build is **10 signal cards + 1 PSU card**. All boards use the common 60 × 90 mm outline.
+The agreed build is **8 signal cards + 1 separate PSU card**. The two Cab Sim cards each carry two complete, electrically independent Cab Sim circuits (four channels total). MIC-A carries two independent mic circuits (SM57 and MD421 emulations); MIC-RIBBON is a separate ribbon-voicing card. No extra Cab cards are required. All boards use the common 60 × 90 mm outline.
 
 Proposed physical order along the signal-card row, from the input end toward the output end (mechanical order only; it does not prescribe a serial signal path):
 
 | Position | Card | Role |
 |---:|---|---|
 | 1 | IN-BUF | Input buffer / isolated fan-out |
-| 2–3 | CAB-1 / CAB-2 | Base Cab Sim channels |
-| 4–5 | CAB-3 / CAB-4 | Optional expansion; omit in base build |
-| 6 | MIC-A | Two selectable conventional microphone voicings on one card (proposed allocation) |
-| 7 | MAN-1 | TL074 manipulator |
-| 8 | MAN-2 | TL074 manipulator; adjacent to MAN-1 |
-| 9 | MIC-RIBBON | Dedicated ribbon-microphone voicing card |
-| 10 | OUT | Output / level control |
+| 2 | CAB-A | Two independent Cab Sim circuits (CAB-1 and CAB-2) |
+| 3 | CAB-B | Two independent Cab Sim circuits (CAB-3 and CAB-4) |
+| 4 | MIC-A | Two independent microphone circuits: SM57 and MD421 emulations |
+| 5 | MAN-1 | TL074 manipulator |
+| 6 | MAN-2 | TL074 manipulator; adjacent to MAN-1 |
+| 7 | MIC-RIBBON | Dedicated ribbon-microphone emulation circuit |
+| 8 | OUT | Output / level control |
 
 This card-function split is a provisional interpretation of the requested arrangement: one Mic card carries two conventional mic emulations; the second is dedicated to ribbon voicing. Confirm the exact microphone count, selectable voicings and control allocation before the detailed schematic. In the base build the optional CAB-3/CAB-4 positions remain empty or are occupied by mechanically safe blanking plates; do not move high-impedance Mic cards into the transformer compartment.
 
@@ -59,7 +59,7 @@ IN-BUF — high input impedance / low output impedance
        LINE OUT
 ```
 
-This is a functional overview, not a finalized routing schematic. Before detailed schematics, define whether the four Cab channels are selected one-at-a-time or can run in parallel, whether two microphone voicings can run simultaneously, how each manipulator is assigned, and whether output selection or summing is required. No summing node may directly join two low-impedance op-amp outputs. Four Cab channels do not imply four complete independent Mic+Manipulator paths.
+This is a functional overview, not a finalized routing schematic. Before detailed schematics, define how the four independent Cab circuits are selected or routed, whether two microphone voicings can run simultaneously, how each manipulator is assigned, and whether output selection or summing is required. No summing node may directly join two low-impedance op-amp outputs. Four Cab channels do not imply four complete independent Mic+Manipulator paths.
 
 ## 2. Input buffer (IN-BUF)
 
