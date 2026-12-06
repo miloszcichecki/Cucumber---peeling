@@ -73,4 +73,6 @@ The central fixing hardware must not create a conductive closed turn around the 
 
 All PCBs, including the low-voltage PSU PCB, are intended to be manufacturable by home thermotransfer. 230 V AC primary wiring, fuse and mains switch remain a separately insulated chassis harness and are **not routed on a home-etched PCB**.
 
+Cab-specific design detail: [CAB_FENDER_2X_SIM_SPEC.md](CAB_FENDER_2X_SIM_SPEC.md).
+
 See [ARCHITECTURE.md](ARCHITECTURE.md), [PCB_GUIDELINES.md](PCB_GUIDELINES.md), [BOM_PRELIMINARY.csv](BOM_PRELIMINARY.csv), [VALIDATION_PLAN.md](VALIDATION_PLAN.md), and [REFERENCES.md](REFERENCES.md).
