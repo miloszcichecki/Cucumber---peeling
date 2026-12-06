@@ -4,6 +4,12 @@
 **Board outline:** 60 × 90 mm per card  
 **Rack:** 19-inch 2U, external depth 260–270 mm
 
+## 0. Mechanical orientation of 60 × 90 mm cards
+
+For the proposed upright card-row construction, orient every signal PCB with its **60 mm dimension vertical (within the 2U height)** and its **90 mm dimension front-to-back (within the 260–270 mm enclosure depth)**. The PCB planes are parallel to the chassis side walls and the cards are arrayed side-by-side across the rack width. Do not orient the 90 mm dimension vertically: 2U is only 88.9 mm external height and the usable internal height is smaller.
+
+The 8 signal cards plus card guides, connectors and clearance must be checked against the enclosure's measured internal width. The 60 mm card height must also clear the top/bottom rails and ventilation structure. Confirm the exact enclosure drawing before fixing mounting holes, card pitch or edge connectors. The PSU board and transformer compartment have separate mechanical locations and must not consume the signal-card insertion/removal path.
+
 ## 1. Signal flow
 
 ```text
