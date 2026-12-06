@@ -38,6 +38,8 @@ For each card and each supported supply mode:
 - [ ] Test all switch positions and confirm no floating inputs or audible switching pops.
 - [ ] Test component tolerance corners and active-device spread.
 - [ ] Confirm unused TL074 sections are terminated and stable.
+- [ ] In 12 V single-supply mode, verify the exact TL074 variant's input common-mode range and output swing at the worst negative/positive signal peaks; record margin to datasheet limits and THD/clipping onset.
+- [ ] Repeat the same level/headroom test in ±12 V mode; document any mode-dependent gain or headroom reduction.
 
 ## Gate 3 — connected system
 
