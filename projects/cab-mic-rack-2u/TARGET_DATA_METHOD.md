@@ -114,7 +114,31 @@ For each CAB profile, produce:
 
 Only after these deliverables are reviewed may R/C values, active-device count, BOM and PCB placement be frozen.
 
-## 8. Free references
+
+
+## 9. First free graph extraction — R0.1 (provisional)
+
+Two freely accessible manufacturer-format graph scans have been inspected visually:
+
+- C12N 8 Ω: Jensen/SICA sheet ZJ06141, dated 20/09/2016, hosted at https://www.electroharmonix.co.jp/jensen/img/vintage/c/jensen-c12n/jensen-c12n.pdf. The graph is explicitly labelled frequency response on IEC baffle (DIN 45575), 1 W, 1 m; the 400 Hz notch is explicitly attributed to the IEC-baffle measurement.
+- P10R 8 Ω: Jensen sheet ZJ05051, dated 25/03/2011, hosted at https://media.tubetown.net/info/datenblaetter/jensen/p10r.pdf. The graph is explicitly labelled frequency response on IEC baffle (DIN 45575), 1 W, 1 m, free-air impedance.
+
+The initial CSV points are **visual read-offs from the published raster charts**, not precision digitization from original measurement data. Values are rounded to whole dB and assigned conservative reading uncertainty. They are suitable for identifying broad response shape and planning further work, not for freezing a final analog transfer function.
+
+**Critical P10R revision mismatch:** the 2011 graph sheet reports Qts 1.50, Qms 23.55, Vas 31.6 L, Re 6.70 Ω and sensitivity 95.0 dB. The current Jensen 8 Ω P10R specification reports Qts 1.62, Qms 14.83, Vas 27.4 L, Re 6.68 Ω and sensitivity 94.2 dB. Do not treat the old graph and current T/S data as one internally consistent specimen. The old graph remains a legacy visual reference only until a current-revision free response chart is obtained or Jensen confirms the chart revision.
+
+**C12N revision check:** the 2016 C12N 8 Ω sheet agrees with the current Jensen values relevant here (Re 6.05 Ω, Fs 113 Hz, Qts 1.02, Vas 22.6 L, Le 0.90 mH, sensitivity 97.7 dB). It is therefore a usable current-compatible driver-curve baseline, with the limitations of graph read-off and IEC-baffle measurement.
+
+The plotted SPL curve is the loudspeaker's measured acoustic output on the stated IEC baffle at 1 W / 1 m. The measurement necessarily uses calibrated acoustic instrumentation; this is not the frequency response of a guitar microphone and must not be interpreted as a mic voicing curve. No guitar microphone model, polar response, placement, distance or proximity correction is included in the CSV.
+
+Files:
+- DRIVER_BASELINE.csv — current manufacturer T/S and sensitivity data, separate from plotted curve read-offs.
+- DRIVER_GRAPH_DIGITIZATION.csv — provisional graph points with source revision and uncertainty.
+- SOURCE_MANIFEST.csv — provenance and use limitations.
+
+No cabinet-size or open-back enclosure correction has been extracted yet. These driver curves are not final CAB-F1 / CAB-F2 cabinet targets.
+
+## 10. Free references
 
 - Jensen C12N current specification: https://www.jensentone.com/specification-sheet/16
 - Jensen P10R current specification: https://www.jensentone.com/specification-sheet/36
