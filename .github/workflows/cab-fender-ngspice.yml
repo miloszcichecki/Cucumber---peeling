@@ -108,6 +108,17 @@ jobs:
               raise SystemExit("FAIL: expected 331-point AC sweep was not completed")
           print("PASS: both independent low-frequency blocks meet equation-generated targets and output-level checks.")
           PY
+      - name: Run and cross-check both complete upper-band PEQ networks
+        shell: bash
+        run: |
+          set -euo pipefail
+          ngspice -b cabinet-simulators/CAB_FENDER_PEQ_PARALLEL_AC_TEST_R0.3.cir > artifacts/cab-fender/peq-r0.3.log 2>&1
+          if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix|Timestep too small)' artifacts/cab-fender/peq-r0.3.log; then
+            cat artifacts/cab-fender/peq-r0.3.log
+            exit 1
+          fi
+          cat artifacts/cab-fender/peq-r0.3.log
+          python3 cabinet-simulators/validate_peq_spice_r03.py artifacts/cab-fender/peq-r0.3.log
       - name: Dense ideal-network LF validation
         shell: bash
         run: |
