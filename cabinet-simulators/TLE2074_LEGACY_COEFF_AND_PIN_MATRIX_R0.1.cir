@@ -21,8 +21,12 @@ set noaskquit
 op
 ac dec 100 10 1Meg
 meas ac A_E6_NORMAL FIND vm(OUTA) AT=1k
+meas ac A_E6_NORMAL_REAL FIND real(v(OUTA)) AT=1k
 meas ac B_E6_SWAPPED FIND vm(OUTB) AT=1k
+meas ac B_E6_SWAPPED_REAL FIND real(v(OUTB)) AT=1k
 meas ac C_EM6_NORMAL FIND vm(OUTC) AT=1k
+meas ac C_EM6_NORMAL_REAL FIND real(v(OUTC)) AT=1k
 meas ac D_EM6_SWAPPED FIND vm(OUTD) AT=1k
+meas ac D_EM6_SWAPPED_REAL FIND real(v(OUTD)) AT=1k
 .endc
 .end
