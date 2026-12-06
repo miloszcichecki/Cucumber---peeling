@@ -14,7 +14,7 @@
 - [ ] Verify eight passive MIC networks are independent; test two 2P8T break-before-make selectors with same-network and different-network selections.
 - [ ] Verify each selector pole routes the Cab source only to its selected filter input and the selected filter output only to its own MAN input.
 - [ ] Define POSITION control law and ON-AXIS/OFF-AXIS transfer targets independently for MAN-1 and MAN-2.
-- [x] Locate free Jensen driver specification sheets and inspect C12N/P10R IEC-baffle response charts. Add provisional visual read-offs and source provenance; preserve uncertainty and flag the P10R 2011/current-spec mismatch.\n- [ ] Replace visual read-offs with calibrated pixel-level digitization when source chart images are available as files; do not overstate current P10R curve accuracy.\n- [ ] Find free, license-compatible cabinet-only response evidence or keep cabinet correction OPEN. Do not include microphone response or microphone axis/position in CAB targets.
+- [x] Locate free Jensen driver specification sheets and inspect C12N/P10R IEC-baffle response charts. Add provisional visual read-offs and source provenance; preserve uncertainty and flag the P10R 2011/current-spec mismatch.\n- [ ] Replace visual read-offs with calibrated pixel-level digitization when source chart images are available as files; do not overstate current P10R curve accuracy.\n- [ ] Find free, license-compatible cabinet-only response evidence or validate the provisional geometry model; keep the cabinet correction explicitly provisional until then. Do not include microphone response or microphone axis/position in CAB targets.
 - [ ] Define CAB targets from speaker + cabinet evidence only; define MIC targets separately from microphone evidence. Do not combine the two transfer functions at the target-definition stage.
 - [ ] Define source/load impedances, nominal/max signal levels, controls, switches and control laws.
 - [ ] Define bench supply input tolerance/current and rack transformer secondary/current budget.
@@ -96,7 +96,7 @@ For each card and each supported supply mode:
 - [ ] Keep open-back LF response OPEN until a validated finite-path transfer or actual cabinet-only measurement exists; do not substitute a sealed/ported alignment or arbitrary dipole corner.
 
 - [ ] Compare the 1 kHz-normalized driver-only curves in DRIVER_NORMALIZED_TARGET_PROVISIONAL.csv; retain uncertainty and P10R legacy status.
-- [ ] Fit/smooth broad LF, low-mid, upper-mid and HF sections; reject narrow features caused by chart raster read-off.
+- [x] Produce first broad LF/low-mid/presence/HF magnitude fit with 400 Hz IEC-baffle notch excluded; parameters remain provisional in CAB_FILTER_FIT_R0.1.csv.
 - [ ] Synthesize separate CAB-F1 and CAB-F2 low-order analog pole/zero networks; only then select E-series R/C values.
 - [ ] Confirm current-revision P10R response evidence before freezing CAB-F2 filter values.
 
@@ -107,10 +107,10 @@ For each card and each supported supply mode:
 - [ ] Verify CAB-F2 Sallen-Key HP candidate: 16.5 kΩ / 100 nF, Rg=10.0 kΩ, Rf=13.8 kΩ; f0=96.46 Hz, Q=1.6129.
 - [ ] Include Sallen-Key passband gain (2.02 / 2.38) in overall gain/headroom budget.
 - [ ] Exclude a fixed 350–500 Hz notch from CAB synthesis unless an actual cabinet-only target supports it; Jensen attributes the ~400 Hz notch to IEC-baffle measurement.
-- [ ] Digitize the 2017 current-compatible P10R IEC response graph before freezing CAB-F2 mid/high sections.
+- [x] Locate and visually digitize the 2015-01-30 current-compatible P10R 8 Ω IEC response chart; T/S values match current Jensen baseline. Keep ±2–4 dB read-off uncertainty and do not call it a cabinet response.
 - [ ] Validate LF sections with actual op-amp models, source/load corners, component tolerances and both supply modes.
 
-- [ ] Run CAB_DRIVER_HP_AC_TEST.cir in ngspice; verify calculated f0/Q and passband gains against AC response.
+- [x] Run isolated CAB_DRIVER_HP_AC_TEST.cir in ngspice and verify nominal AC response. This PASS applies only to the isolated ideal-op-amp LF candidate, not the complete CAB-F1/CAB-F2 response.
 - [ ] Repeat AC analysis with 1% R / 5% C corners from CAB_DRIVER_HP_TOLERANCE.csv.
 - [ ] Replace ideal VCVS op-amp with the selected manufacturer's macromodel; verify stability, output swing, common-mode range and THD.
 - [ ] Repeat under +12 V / V_REF=+6 V and ±12 V / 0 V modes; do not mark either mode PASS until actual device model limits are checked.
