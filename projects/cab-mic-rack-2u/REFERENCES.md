@@ -43,3 +43,22 @@ Important limitation: the Jensen plots are driver-on-IEC-baffle data, not finish
     - Describes systematic P10R captures in 1×10, 2×10 and 4×10 open-back cabinets, with multiple microphones and positions. The mic/position content must be separated from the Cab-only target before use.
 12. Tone Factor, **1965 Twin Reverb Jensen C12N 2×12 IR pack demo**: https://www.youtube.com/watch?v=JtDxPEsnibQ
     - Describes a vintage 1965 Twin Reverb 2×12 with original C12N speakers and multi-microphone/multi-position IR captures. Treat the resulting IRs as mic-plus-cab captures unless the microphone response is de-embedded.
+
+## Current Jensen driver specifications and systematic IR data
+
+13. Jensen, **C12N current specification sheet**: https://www.jensentone.com/specification-sheet/16
+    - Current 8 Ω version: Fs 113 Hz, Qts 1.02, Re 6.05 Ω, Le 0.90 mH at 1 kHz, sensitivity 97.7 dB (1 W/1 m). This current manufacturer sheet supersedes the older C12N PDF values previously recorded above.
+14. Jensen, **P10R current specification sheet**: https://www.jensentone.com/specification-sheet/36
+    - Current 8 Ω version: Fs 97 Hz, Qts 1.62, Re 6.68 Ω, Le 0.54 mH at 1 kHz, sensitivity 94.2 dB (1 W/1 m).
+15. Overloud / Jensen, **C12N SuperCabinet IR Library**: https://www.ilio.com/jensen-vintage-ceramic-c12n-supercabinet-ir-library
+    - 1728 IRs; C12N in 1×12 open-back, 2×12 open-back and 2×12 closed-back cabinets; 18 microphones, four horizontal positions and two distances. The product page has one sentence incorrectly describing C12N as AlNiCo; use Jensen's current driver specification sheet, which identifies it as ceramic/ferrite, for material and electrical data.
+16. Overloud / Jensen, **P10R SuperCabinet IR Library**: https://www.ilio.com/jensen-p10r-supercabinet-ir-library
+    - 864 IRs; P10R in 1×10, 2×10 and 4×10 open-back cabinets; 18 microphones, four horizontal positions, two distances and two angulations.
+17. Fender, **Tone Master '59 Bassman**: https://www.fender.com/products/tone-master-59-bassman
+    - Confirms four 10-inch Jensen P10R drivers and documents factory IR output with multiple microphone options. This is a modern product/capture chain and a cross-check, not an original 1959 cabinet measurement.
+18. Fender Support, **Tone Master Twin Reverb firmware and IR Manager update**: https://support.fender.com/hc/en-us/articles/42521979921051-Fender-Tone-Master-Twin-Reverb-Firmware-and-IR-Manager-App-Update
+    - Documents the Tone Master Twin's Jensen N-12K line-out IR capture variants using SM57 and Royer 121; N-12K is not the C12N reference driver, so use only as a workflow/microphone cross-check.
+19. Overloud / Jensen, **C12N IR Library export capability**: https://www.overloud.com/products/jensen-vintage-ceramic-c12n-supercab-ir-library
+    - Describes export of crafted IRs in WAV for hardware modelers/software loaders. Commercial library access and license terms apply.
+20. Tone Factor, **1965 Twin Reverb C12N 2×12 XR IR Pack**: https://www.tonefactor.co/product-page/65-twin-reverb-c12n-2x12-xr-ir-pack
+    - Secondary cross-check with nine microphones and four speaker positions. The pack includes enhanced and top-boost versions; use only the unaltered single-mic captures for any comparison.
