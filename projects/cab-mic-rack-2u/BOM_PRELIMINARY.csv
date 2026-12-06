@@ -1,0 +1,36 @@
+module,reference,description,qty_per_card,card_qty,total_qty,package_or_footprint,value_or_rating,status,notes
+IN-BUF,U1,low-noise audio op amp or JFET-input buffer,1,1,1,DIP-8 or THT adapter,TBD,OPEN,Select after source level impedance noise and supply-mode analysis
+IN-BUF,R*,input bias and branch isolation resistors,1 lot,1,1,THT 0.25W,1% initially,OPEN,Values depend on input impedance and switching matrix
+IN-BUF,C*,RF input and coupling capacitors,1 lot,1,1,THT film/ceramic,TBD,OPEN,Voltage and value after bandwidth and DC-bias design
+CAB-A/B,U1..,active filter op amp(s),TBD,2,TBD,DIP/THT adapter,TBD,OPEN,Do not assign profile filter values before target curves are supplied
+CAB-A/B,R*,filter network resistors,1 lot,2,2 lots,THT 0.25W,1% initial; tolerance study later,OPEN,Use measured transfer targets and E-series selection
+CAB-A/B,C*,filter network capacitors,1 lot,2,2 lots,THT film,5% initial; tighter only if sensitivity requires,OPEN,Film preferred in critical audio poles
+MIC-A/B,U1..,audio op amp(s),TBD,2,TBD,DIP/THT adapter,TBD,OPEN,Mic EQ topology and gain allocation not frozen
+MIC-A/B,R*,EQ and gain resistors,1 lot,2,2 lots,THT 0.25W,1% initial,OPEN,Include ribbon-mode gain/trim range
+MIC-A/B,C*,EQ capacitors,1 lot,2,2 lots,THT film,5% initial,OPEN,Values require named microphone target curves
+MIC-A/B,RV*,output level trimmer,1,2,2,THT multi-turn or sealed trimmer,TBD,OPEN,One trim per Mic card; choose range after level budget
+MANIP-A/B,U1,TL074 quad op amp,1,2,2,DIP-14,TL074 family,OPEN,Verify exact suffix supply range noise and output swing
+MANIP-A/B,RV*,controls/trimmers,1 lot,2,2 lots,THT panel or PCB mount,TBD,OPEN,Control law and count not specified
+MANIP-A/B,CDEC,local op-amp bypass,2,2,4,THT 100nF ceramic,100nF,PROVISIONAL,Place at supply pins
+MANIP-A/B,CBULK,local rail bulk,2,2,4,THT electrolytic,10-47uF,PROVISIONAL,Voltage/polarity according to mode and rail
+MANIP-A/B,JMODE,3-pin V_REF mode header + shunt,1,2,2,2.54mm THT,3-pin,PROVISIONAL,SINGLE selects buffered +6V; DUAL selects 0V; never hot-switch
+OUT,U1,output buffer / line driver,1,1,1,DIP-8 or THT adapter,TBD,OPEN,Select for required load and max output level
+OUT,R*,summing/isolation resistors,1 lot,1,1 lot,THT 0.25W,1%,OPEN,Only after A/B summing or selection is defined
+OUT,RV1,master output level potentiometer,1,1,1,THT panel mount,audio taper TBD,OPEN,Value/taper after load and control-law design
+PSU,T1,isolating toroidal transformer,1,1,1,chassis mount,VA and secondary TBD,OPEN,Select only after measured worst-case rail current and thermal budget
+PSU,F1,primary fuse and holder,1,1,1,certified insulated holder,230VAC rated,TBD,MANDATORY FUNCTION,Rating/type/time-current from transformer inrush and safety design
+PSU,SW1,mains switch,1,1,1,certified mains rated,230VAC rated,TBD,OPEN,Must interrupt line conductor
+PSU,PE1,protective-earth chassis stud,1,1,1,mechanical bond,M4 or approved,MANDATORY FUNCTION,Dedicated serrated washer and locking hardware
+PSU,JMODE,3-pin negative-rail selector,1,1,1,2.54mm THT or guarded header,center V_OPAminus; outer 0V and -12V,PROVISIONAL,Center-to-0V single; center-to-minus12 dual; only power disconnected
+PSU,BR1,bridge rectifier(s),1 lot,1,1 lot,THT,voltage/current TBD,OPEN,Secondary topology and current budget determine selection
+PSU,CRES,reservoir electrolytics,1 lot,1,1 lot,THT,capacitance/voltage TBD,OPEN,Ripple and inrush calculation required
+PSU,REG+,positive linear regulator,1,1,1,TO-220 or suitable module,+12V,OPEN,Check dropout thermal dissipation and stability
+PSU,REG-,negative linear regulator,1,1,1,TO-220 or suitable module,-12V,OPEN,Check dropout thermal dissipation and stability
+PSU,COUT,regulator output capacitors,1 lot,1,1 lot,THT,per regulator datasheet,OPEN,Follow exact regulator stability requirements
+PSU,LED1,rail indicator(s),1 lot,1,1 lot,THT,LED plus series resistor,TBD,OPTIONAL,Indicator current included in PSU load budget
+CHASSIS,ENC,19-inch 2U enclosure,1,1,1,rack 2U,depth 260-270mm,OPEN,Confirm usable internal depth and card guide dimensions
+CHASSIS,PART,steel transformer partition and cover,1,1,1,sheet steel,thickness TBD,OPEN,Deburred vent openings; no contact with transformer insulation or leads
+CHASSIS,GROMMET,cable grommets/bushings,1 lot,1,1 lot,insulating,for all penetrations,MANDATORY FUNCTION,Protect primary and secondary wiring from sharp edges
+CHASSIS,TOROID_MOUNT,insulated toroid mounting kit,1,1,1,manufacturer-approved,exact kit,MANDATORY FUNCTION,Prevent conductive closed loop/shorted turn around core
+CHASSIS,WIRE,twisted secondary pairs and insulated primary harness,1 lot,1,1 lot,certified wire,ratings TBD,OPEN,Separate routes; secure strain relief
+CHASSIS,VENT,vent grille/guard,1 lot,1,1 lot,metal,opening geometry TBD,OPEN,Deburred and finger-safe
