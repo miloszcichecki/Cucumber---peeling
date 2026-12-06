@@ -84,3 +84,6 @@ See [ARCHITECTURE.md](ARCHITECTURE.md), [PCB_GUIDELINES.md](PCB_GUIDELINES.md), 
 
  
 **First array-level result:** the ideal coherent broadside sensitivity at 1 W total is 100.71 dB SPL / 1 m for 2×C12N and 100.22 dB SPL / 1 m for 4×P10R. These are ideal normalization references, not measured cabinet sensitivities. See [CABINET_ARRAY_BASELINE.csv](CABINET_ARRAY_BASELINE.csv). Cabinet frequency-response targets remain OPEN.
+
+
+**Filter-design progress:** provisional 1 kHz-normalized driver curves are now available in [DRIVER_NORMALIZED_TARGET_PROVISIONAL.csv](DRIVER_NORMALIZED_TARGET_PROVISIONAL.csv). Initial synthesis is partitioned into LF, low-mid, presence and HF sections per independent CAB path; component values remain unapproved pending curve smoothing and source/load definition.
