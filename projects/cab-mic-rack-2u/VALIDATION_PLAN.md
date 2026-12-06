@@ -14,7 +14,7 @@
 - [ ] Verify eight passive MIC networks are independent; test two 2P8T break-before-make selectors with same-network and different-network selections.
 - [ ] Verify each selector pole routes the Cab source only to its selected filter input and the selected filter output only to its own MAN input.
 - [ ] Define POSITION control law and ON-AXIS/OFF-AXIS transfer targets independently for MAN-1 and MAN-2.
-- [ ] Execute TARGET_DATA_METHOD.md using free sources only: digitize Jensen C12N/P10R driver graphs, document uncertainty, and determine whether any license-compatible cabinet-only data support a cabinet-level correction. Do not require paid IR libraries; do not include microphone response or microphone axis/position in CAB targets.
+- [x] Locate free Jensen driver specification sheets and inspect C12N/P10R IEC-baffle response charts. Add provisional visual read-offs and source provenance; preserve uncertainty and flag the P10R 2011/current-spec mismatch.\n- [ ] Replace visual read-offs with calibrated pixel-level digitization when source chart images are available as files; do not overstate current P10R curve accuracy.\n- [ ] Find free, license-compatible cabinet-only response evidence or keep cabinet correction OPEN. Do not include microphone response or microphone axis/position in CAB targets.
 - [ ] Define CAB targets from speaker + cabinet evidence only; define MIC targets separately from microphone evidence. Do not combine the two transfer functions at the target-definition stage.
 - [ ] Define source/load impedances, nominal/max signal levels, controls, switches and control laws.
 - [ ] Define bench supply input tolerance/current and rack transformer secondary/current budget.
