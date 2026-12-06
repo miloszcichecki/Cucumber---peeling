@@ -14,6 +14,7 @@ import runpy
 ROOT = Path(__file__).resolve().parent
 LOG = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("artifacts/cab-fender/peq-r0.3.log")
 ns = runpy.run_path(str(ROOT / "validate_peq_parallel_r01.py"))
+lf = runpy.run_path(str(ROOT / "generate_lf_reference_targets.py"))
 freqs = [40, 70, 100, 150, 200, 500, 1000, 1500, 2000, 3000, 4000, 6000, 8000, 10000]
 text = LOG.read_text(errors="replace")
 
@@ -31,7 +32,12 @@ max_error = {"TWIN": 0.0, "BASS": 0.0}
 for profile, key in (("TWIN", "TWIN"), ("BASS", "BASSMAN")):
     actual = [measured(profile, f) for f in freqs]
     ref_actual = actual[freqs.index(1000)]
-    ideal = [abs(ns["circuit_response"](f, ns["PROFILES"][key])) for f in freqs]
+    upper = [abs(ns["circuit_response"](f, ns["PROFILES"][key])) for f in freqs]
+    lf_fn = lf["twin_response"] if key == "TWIN" else lf["bassman_response"]
+    lf_ref = abs(lf_fn(1000.0))
+    upper_ref = upper[freqs.index(1000)]
+    # Full deck includes the independent LF network before the upper-band PEQ.
+    ideal = [abs(lf_fn(f)) / lf_ref * upper[i] / upper_ref for i, f in enumerate(freqs)]
     ref_ideal = ideal[freqs.index(1000)]
     for f, a, i in zip(freqs, actual, ideal):
         err = 20.0 * math.log10((a / ref_actual) / (i / ref_ideal))
