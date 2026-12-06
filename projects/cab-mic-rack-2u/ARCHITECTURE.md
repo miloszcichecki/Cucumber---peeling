@@ -73,6 +73,8 @@ For each card:
 
 The exact TL074 suffix/package must be selected by availability, temperature range and manufacturer data. Do not substitute an unverified pin-compatible quad op amp solely because it fits the footprint.
 
+**Single-supply risk:** the legacy TL074 is not rail-to-rail. TI's TL07xx Rev. W datasheet specifies input common-mode lower limits above the negative rail (for the standard non-NS/PS package group, typically VCC− + 4 V; package/device conditions differ). With +12 V / 0 V rails and V_REF ≈ +6 V, a negative-going signal at the TL074 input may have only about 2 V peak of common-mode margin before reaching that limit. The output swing also does not reach either rail. Therefore the 12 V bench mode is not automatically full-level equivalent to ±12 V mode: validate the maximum signal at every TL074 input/output and THD/clipping in both modes. If the measured signal envelope exceeds the verified common-mode/swing limits, reduce/scale the signal, change the stage topology, or explicitly approve a suitable alternative device; do not assume the TL074 will pass.
+
 ## 6. Output card (OUT)
 
 Proposed functions:
