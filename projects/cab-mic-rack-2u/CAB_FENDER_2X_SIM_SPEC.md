@@ -22,19 +22,19 @@ The card does not simulate the amplifier circuit, microphone response, microphon
 
 - Reference family: Fender Twin Reverb blackface era, nominally 1963–1967.
 - Cabinet: open-back 2×12 combo.
-- Speaker reference: Jensen C12N, two 12-inch speakers.
+- Speaker reference: two Jensen C12N, 12-inch, **8 Ω each** as the provisional driver variant. If wired in parallel, nominal combined load is 4 Ω.\n- Jensen's 8 Ω C12N sheet gives Fs = 112 Hz and Qts = 0.92; these are individual-driver parameters, not the finished 2×12 cabinet response.
 - This is a declared historical reference, not a claim that every Twin Reverb year or surviving example had the same speakers. Twin Reverb production varied by era and options; JBL and Oxford variants are outside this first profile.
 
 ### CAB-F2 — Tweed Bassman 5F6-A 4×10
 
 - Reference family: Fender narrow-panel Tweed Bassman 5F6-A, nominally 1958–1960.
 - Cabinet: 4×10 combo with the characteristic relatively flexible/floating baffle construction.
-- Speaker reference: four Jensen P10R speakers as the baseline. Late examples may use P10Q; P10Q is not a second selectable profile in this first card revision.
+- Speaker reference: four Jensen P10R, 10-inch, **8 Ω each** as the provisional driver variant. If wired in parallel, nominal combined load is 2 Ω. Late examples may use P10Q; P10Q is not a second selectable profile in this first card revision.\n- Jensen's 8 Ω P10R sheet gives Fs = 97 Hz and Qts = 1.62; these are individual-driver parameters, not the finished 4×10 cabinet response.
 - Do not substitute a later blackface/silverface Bassman cabinet or a different 1×15 Bassman family.
 
 ### Evidence and remaining reference uncertainty
 
-Fender's Bassman history identifies the 5F6-A four-10-inch arrangement and late-model Jensen P10Q fitment. Jensen's vintage replacement table identifies Twin Reverb blackface 1963–1967 with C12N/Oxford variants and Tweed Bassman 1958–1960 with P10R/P10Q. The first prototype uses the named Jensen references above to make the target unambiguous. Exact speaker production variants, cone codes, cabinet dimensions, baffle details and measurement exemplars still require a reference specimen or credible measured data before component values are frozen.
+Fender's Bassman history identifies the 5F6-A four-10-inch arrangement and late-model Jensen P10Q fitment. Jensen's vintage replacement table identifies Twin Reverb blackface 1963–1967 with C12N/Oxford variants and Tweed Bassman 1958–1960 with P10R/P10Q. The first prototype uses the named Jensen references above to make the target unambiguous. Exact speaker production variants, cone codes, cabinet dimensions, baffle details and measurement exemplars still require a reference specimen or credible measured data before component values are frozen. The 8 Ω driver choice and parallel wiring are provisional assumptions to be checked against the exact historical amplifier/cabinet reference.
 
 References:
 - Fender, “Going Low: The History of the Bassman”: https://www.fender.com/articles/parts-and-accessories/going-low-the-history-of-the-bassman
@@ -71,7 +71,7 @@ For each profile, establish a target magnitude response and phase response over 
 - allowable magnitude/phase error;
 - nominal and worst-case component tolerances.
 
-Do not choose R/C values from a generic “guitar cabinet curve”. Do not copy one profile's values into the other. The Twin 2×12 and Bassman 4×10 targets must be derived separately from reliable measurements or explicitly approved reference curves.
+Do not choose R/C values from a generic “guitar cabinet curve”. Do not copy one profile's values into the other. The Twin 2×12 and Bassman 4×10 targets must be derived separately from reliable measurements or explicitly approved reference curves. Jensen's published frequency plots are individual-driver measurements on an IEC baffle; they are useful speaker baselines but are not measurements of the complete open-back Twin or Bassman cabinet. They cannot by themselves define the final Cab Sim transfer curve.
 
 The electrical network should reproduce the chosen cabinet/speaker transfer target under its declared source and load conditions. A passive/active hybrid is permitted. The final choice of filter topology, op-amp count and component values remains OPEN until target curves and signal-level limits exist.
 
@@ -119,8 +119,8 @@ Manufacturing rules:
 | Item | Status |
 |---|---|
 | One CAB-FENDER card with two independent simulations | CONFIRMED |
-| Twin Reverb 2×12 Jensen C12N reference | PROVISIONAL REFERENCE |
-| Tweed Bassman 5F6-A 4×10 Jensen P10R reference | PROVISIONAL REFERENCE |
+| Twin Reverb 2×12 Jensen C12N reference | PROVISIONAL REFERENCE |\n| C12N driver variant 8 Ω each / parallel 4 Ω total | PROVISIONAL ELECTRICAL ASSUMPTION |
+| Tweed Bassman 5F6-A 4×10 Jensen P10R reference | PROVISIONAL REFERENCE |\n| P10R driver variant 8 Ω each / parallel 2 Ω total | PROVISIONAL ELECTRICAL ASSUMPTION |
 | 60 × 90 mm outline and upright orientation | CONFIRMED |
 | THT / thermotransfer manufacturing constraint | CONFIRMED |
 | Source/load impedance and level envelope | OPEN |
