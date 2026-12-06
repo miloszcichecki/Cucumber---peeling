@@ -36,3 +36,10 @@ These sources establish the named historical reference families only. They do **
    - 8 Ω version: Fs 97 Hz, Qts 1.62; includes individual-driver frequency/impedance response measured on an IEC baffle.
 
 Important limitation: the Jensen plots are driver-on-IEC-baffle data, not finished Twin Reverb 2×12 or Tweed Bassman 4×10 cabinet measurements. Use them as component baselines only. Do not treat them as the final cabinet transfer target or double-count their response with later microphone simulation.
+
+10. Line 6, **POD Go 2.0 Owner's Manual — Cab Models**: https://line6.com/data/6/0a020a3f1149b654a85686fd57/application/pdf/POD%20Go%202.0%20Owner
+    - Lists a 2×12 Twin/C12N cabinet model and a 4×10 Tweed/P10R cabinet model. This corroborates the chosen cabinet/speaker families but does not publish the raw transfer data.
+11. Jensen P10R, **SuperCabinet IR Library**: https://www.ilio.com/jensen-p10r-supercabinet-ir-library
+    - Describes systematic P10R captures in 1×10, 2×10 and 4×10 open-back cabinets, with multiple microphones and positions. The mic/position content must be separated from the Cab-only target before use.
+12. Tone Factor, **1965 Twin Reverb Jensen C12N 2×12 IR pack demo**: https://www.youtube.com/watch?v=JtDxPEsnibQ
+    - Describes a vintage 1965 Twin Reverb 2×12 with original C12N speakers and multi-microphone/multi-position IR captures. Treat the resulting IRs as mic-plus-cab captures unless the microphone response is de-embedded.
