@@ -36,3 +36,8 @@ The 70 Hz HP1 fit hit the optimization boundary; widen the fitting range before 
 3. Check all internal node peaks with a declared +4 dBu maximum input as a provisional stress case; do not assume this level is the final rack contract.
 4. Evaluate a unity-passband MFB alternative if the Sallen-Key gain budget leaves inadequate single-supply headroom.
 5. Run 1% resistor / 5% capacitor corners and both +12 V single-supply and ±12 V modes before approving the topology.
+
+
+## ngspice result
+
+The rounded HP1/HP2/LP4 candidates now pass the ideal-op-amp section-level ngspice test. See [CAB_FILTER_RC_CANDIDATE_SPICE_RESULTS_R0.1.md](CAB_FILTER_RC_CANDIDATE_SPICE_RESULTS_R0.1.md). This does not include the low-mid/presence sections or real op-amp limits.
