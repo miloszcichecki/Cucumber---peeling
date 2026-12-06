@@ -1,5 +1,9 @@
-* Historical TI Boyle macromodel for one TLE2074 amplifier channel.
-* Source: TI TLE207x datasheet, Figure 72 (legacy revision).
+* Empirically adjusted ngspice compatibility transcription of TI Figure 72.
+* Uses FB=5.607E6 because that variant passed the ngspice 45.2 follower smoke test.
+* TI's printed Figure 72 literal is 5.607E-6; preserved separately in
+* TLE2074_TI_FIG72_LITERAL_R0.1.lib. The E6 adjustment is NOT yet verified
+* against TI's downloadable SLOJ114.ZIP model and is not a manufacturer model.
+* External subckt order per TI Figure 72: 1=IN+, 2=IN-, 3=V+, 4=V-, 5=OUT.
 * NOT a four-channel package model; no inter-channel crosstalk representation.
 .SUBCKT TLE2074 1 2 3 4 5
 C1      11  12  2.2E-12
