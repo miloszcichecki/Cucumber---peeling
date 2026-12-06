@@ -5,8 +5,11 @@ IN-BUF,C*,RF input and coupling capacitors,1 lot,1,1,THT film/ceramic,TBD,OPEN,V
 CAB-A/B,U1..,active filter op amp(s),TBD,2,TBD,DIP/THT adapter,TBD,OPEN,Do not assign profile filter values before target curves are supplied
 CAB-A/B,R*,filter network resistors,1 lot,2,2 lots,THT 0.25W,1% initial; tolerance study later,OPEN,Use measured transfer targets and E-series selection
 CAB-A/B,C*,filter network capacitors,1 lot,2,2 lots,THT film,5% initial; tighter only if sensitivity requires,OPEN,Film preferred in critical audio poles
-MIC-A/B,U1..,audio op amp(s),TBD,2,TBD,DIP/THT adapter,TBD,OPEN,Mic EQ topology and gain allocation not frozen
-MIC-A/B,R*,EQ and gain resistors,1 lot,2,2 lots,THT 0.25W,1% initial,OPEN,Include ribbon-mode gain/trim range
+CAB-C/D,U1..,optional active filter op amp(s) for expansion,1 card,2,2 cards,DIP/THT adapter,TBD,OPTIONAL,Adds Cab Sim channels 3 and 4; same connector pinout and electrical interface as CAB-A/B
+CAB-C/D,R*,optional filter network resistors,1 lot,2,2 lots,THT 0.25W,1% initial; tolerance study later,OPTIONAL,Values follow separate CAB-3/CAB-4 target transfer curves
+CAB-C/D,C*,optional filter network capacitors,1 lot,2,2 lots,THT film,5% initial; tighter only if sensitivity requires,OPTIONAL,Values follow separate CAB-3/CAB-4 target transfer curves
+MIC-A/B,U1..,audio op amp(s),TBD,2,TBD,DIP/THT adapter,TBD,OPEN,MIC-A provisionally carries two selectable conventional mic voicings; MIC-B is dedicated ribbon voicing; finalize circuit count after target curves
+MIC-A/B,R*,EQ and gain resistors,1 lot,2,2 lots,THT 0.25W,1% initial,OPEN,MIC-A conventional mic networks; MIC-B ribbon EQ/gain; include level trim and headroom
 MIC-A/B,C*,EQ capacitors,1 lot,2,2 lots,THT film,5% initial,OPEN,Values require named microphone target curves
 MIC-A/B,RV*,output level trimmer,1,2,2,THT multi-turn or sealed trimmer,TBD,OPEN,One trim per Mic card; choose range after level budget
 MANIP-A/B,U1,TL074 quad op amp,1,2,2,DIP-14,TL074 family,OPEN,Verify exact suffix supply range noise and output swing
