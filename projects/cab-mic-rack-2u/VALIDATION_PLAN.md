@@ -90,3 +90,7 @@ For each card and each supported supply mode:
 - [ ] Sweep CAB-F1 symmetric speaker X-centres over geometric fit bounds 153.5–157.65 mm and 464.65–468.8 mm; do not freeze exact coordinates without a dimensioned source.
 - [ ] Sweep CAB-F2 symmetric 2×2 speaker X/Y centres over geometric fit bounds in CABINET_GEOMETRY_MODEL.csv.
 - [ ] Include frame-clearance margin as a parameter; the current lower bounds permit zero frame-to-frame gap and are only hard geometric limits.
+
+- [ ] Verify the ideal fixed-total-power broadside array sensitivity arithmetic: 2×C12N = 100.71 dB SPL at 1 W total / 1 m; 4×P10R = 100.22 dB SPL at 1 W total / 1 m.
+- [ ] Do not add a simple baffle-step shelf directly to Jensen IEC-baffle curves; require an actual-baffle versus IEC-reference correction and compatible phase.
+- [ ] Keep open-back LF response OPEN until a validated finite-path transfer or actual cabinet-only measurement exists; do not substitute a sealed/ported alignment or arbitrary dipole corner.
