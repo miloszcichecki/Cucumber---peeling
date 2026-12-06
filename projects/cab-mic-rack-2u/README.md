@@ -54,7 +54,7 @@ The central fixing hardware must not create a conductive closed turn around the 
 
 - Block architecture: **PROPOSED**
 - Electrical schematics: **NOT DONE**
-- Filter transfer targets: **NOT SPECIFIED**
+- Filter transfer targets: **OPEN — manufacturer curves and systematic IR comparison identified; target extraction not yet run**
 - Microphone response targets: **NOT SPECIFIED**
 - BOM: **PRELIMINARY / incomplete**
 - PCB layout: **NOT DONE**
@@ -65,7 +65,7 @@ The central fixing hardware must not create a conductive closed turn around the 
 
 1. Complete CAB-FENDER and CAB-MARSHALL profile target specifications.
 2. Freeze the routing matrix and independent MAN-A/MAN-B controls.
-3. Define every Cab and Mic target transfer (magnitude, phase, level, source/load impedance).
+3. Execute [TARGET_DATA_METHOD.md](TARGET_DATA_METHOD.md), extract Cab and Mic target data, and define source/load impedance and signal levels.
 4. Draw and simulate each card at its real supply mode and connected loading.
 5. Freeze the PSU mode-jumper truth table and transformer/rectifier/regulator design.
 6. Build one prototype card at a time; measure response, noise, headroom, clipping, crosstalk and hum pickup.
@@ -74,5 +74,7 @@ The central fixing hardware must not create a conductive closed turn around the 
 All PCBs, including the low-voltage PSU PCB, are intended to be manufacturable by home thermotransfer. 230 V AC primary wiring, fuse and mains switch remain a separately insulated chassis harness and are **not routed on a home-etched PCB**.
 
 Cab-specific design detail: [CAB_FENDER_2X_SIM_SPEC.md](CAB_FENDER_2X_SIM_SPEC.md).
+
+Evidence-based target extraction method: [TARGET_DATA_METHOD.md](TARGET_DATA_METHOD.md).
 
 See [ARCHITECTURE.md](ARCHITECTURE.md), [PCB_GUIDELINES.md](PCB_GUIDELINES.md), [BOM_PRELIMINARY.csv](BOM_PRELIMINARY.csv), [VALIDATION_PLAN.md](VALIDATION_PLAN.md), and [REFERENCES.md](REFERENCES.md).
