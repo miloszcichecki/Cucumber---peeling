@@ -101,7 +101,7 @@ def main() -> None:
 
     fields = list(out_rows[0])
     with OUTPUT.open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\\n")
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(out_rows)
     print(f"Wrote {len(out_rows)} rows to {OUTPUT}")
