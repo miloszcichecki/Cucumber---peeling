@@ -186,7 +186,7 @@ The metal screen partition may be bonded to protective chassis earth. It must no
 
 ## 8. Toroid placement, shielding and thermal design
 
-- Locate the transformer compartment at the rear corner furthest from IN-BUF, MIC-A/MIC-B (especially ribbon voicing), and other high-impedance nodes. Exact side depends on the final connector and airflow layout.
+- Locate the transformer compartment at the rear corner furthest from IN-BUF, MIC-1/MIC-2 passive filter banks, and other high-impedance nodes. Exact side depends on the final connector and airflow layout.
 - Use a steel partition and, if needed, a steel cover to form a mechanically closed compartment. Ordinary steel reduces some field coupling but is not a guarantee of zero 50 Hz magnetic leakage.
 - Keep the transformer and its leads physically separated from all signal wiring. Twist each secondary pair tightly from transformer to PSU input. Keep primary wiring in a separate route.
 - The screen is chassis-bonded; it is not a signal-current return.
@@ -208,19 +208,7 @@ Use keyed connectors and separate pins for +12 V, 0 V, −12 V/V_OPA−, V_REF w
 - measured/approved magnitude and phase target curves for both CAB-FENDER profiles;
 - exact eight microphone response targets and their source/load impedances;
 - MIC selection matrix implementation and proof that simultaneous same-mic selection does not alter loading;
-- POSITION control law and ON/OFF-AXIS transfer targets for each independent manipulator;
-- trim range and nominal gain structure;
-- bench power connector and allowable input tolerance;
-- transformer VA/secondary voltage and current budget;
-- connector, potentiometer, switch and enclosure mechanical drawings.
-
-
-
-- total PCB count (8 including PSU or 8 signal + PSU);
-- number and type of inputs/outputs and their nominal/max levels;
-- A/B routing, bypass, summing and control law;
-- exact Cab profiles and target curves;
-- exact microphone references and ribbon target curve;
+- POSITION control law and ON-AXIS/OFF-AXIS transfer targets for each independent manipulator;
 - trim range and nominal gain structure;
 - bench power connector and allowable input tolerance;
 - transformer VA/secondary voltage and current budget;
