@@ -65,9 +65,9 @@ Each card uses one TL074 quad op amp, unless the detailed channel count proves o
 
 For each card:
 - provide local 100 nF ceramic bypass directly between each supply pin and 0 V/return, plus local bulk capacitance;
-- include a defined V_REF network in single-supply mode, buffered if it must carry signal-stage bias current;
-- in ±12 V mode set V_REF = 0 V;
-- use a clearly labelled 3-pin mode header with the center pin as the selected reference node and the two outer pins as SINGLE reference and DUAL reference. Verify continuity and polarity on the completed schematic;
+- do not create an independent V_REF divider on either manipulator; distribute the PSU's single buffered V_REF_BUS to both cards;
+- use a clearly labelled 3-pin mode header: center pin to the card's signal-reference node, one outer pin to global V_REF_BUS (SINGLE), the other to 0 V (DUAL);
+- both cards must be set to the same mode as the PSU. The mode is changed only with all power sources disconnected and capacitors discharged. Verify continuity and polarity on the completed schematic;
 - ensure no input is floating when controls/switches change state;
 - check TL074 input common-mode and output swing against the actual signal envelope; TL074 is not rail-to-rail.
 
@@ -103,11 +103,9 @@ The PSU's 3-pin jumper is provisionally assigned:
 
 Thus a shunt from center to 0 V selects single-supply operation; a shunt from center to −12 V selects dual-supply operation. The +12 V rail remains the positive op-amp supply in both modes. The PSU must prevent the unused negative rail from being exposed as a signal reference in single-supply mode. This is a proposed topology and must be checked for all connected boards before release.
 
-Each MANIP card's own reference jumper selects:
-- SINGLE: V_REF = buffered midpoint (nominal +6 V relative to 0 V);
-- DUAL: V_REF = 0 V.
+The PSU generates one common, buffered V_REF_BUS (nominal +6 V relative to 0 V) for the complete signal system in single-supply mode. Both MANIP cards receive this same bus. Each MANIP card's 3-pin reference jumper selects V_REF_BUS in SINGLE mode or 0 V in DUAL mode; both cards must match the PSU's selected rail mode. The PSU's separate 3-pin negative-rail selector chooses V_OPA− = 0 V (single) or −12 V (dual).
 
-Other cards must use the same signal-reference convention or be AC-coupled/level-shifted deliberately. Do not mix a +6 V-biased card output with a 0 V-centered card input without an explicit coupling/translation stage.
+All other cards must use the same signal-reference convention or be AC-coupled/level-shifted deliberately. Do not mix a +6 V-biased card output with a 0 V-centered card input without an explicit coupling/translation stage. The global V_REF_BUS must be buffered and sized for the total bias-network load; verify its stability and load regulation with all cards connected.
 
 ### 7.3 Rail generation
 
