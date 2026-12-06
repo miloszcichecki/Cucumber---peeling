@@ -64,14 +64,17 @@ Sources:
 - https://www.tedweber.com/media/cabdims.pdf
 - https://mojotone.com/products/fender-tweed-bassman-4x10-combo-guitar-amp-cabinet
 
-## 4. Correct modelling boundary
+## 4. Correct modelling boundary — cabinet only
 
-The next acoustic model must keep these effects separate:
+The two cabinet boards must reproduce one fixed, documented, mono cabinet-only tonal transfer function. Keep these source terms conceptually separate while building that target:
 
 1. Individual-driver response from the manufacturer IEC-baffle plot.
-2. Baffle/enclosure contribution: front-baffle dimensions, rear opening, cabinet depth and panel behaviour.
-3. Multi-driver spatial summation: two C12N drivers or four P10R drivers, with actual centre-to-centre spacing and listening/microphone axis.
-4. Any later microphone response. Microphone simulation is outside the present two-card scope and must not be silently folded into either cabinet profile.
+2. Cabinet/enclosure contribution: front-baffle and rear-opening behaviour, cabinet depth, panel/enclosure loading, and open-back or ported low-frequency behaviour where supported by evidence.
+3. The known electrical driver-array wiring and its effect on the equivalent driver/enclosure model.
+
+Do not introduce a variable listening or microphone coordinate, centre-to-centre spatial comb-filter model, angle/axis response, microphone directionality, microphone distance, proximity effect, room response or reverberation. Those are outside both cabinet boards. A fixed cabinet-only target is not a claim that the mono filter reproduces every spatial position around a multi-driver cabinet.
+
+Microphone simulation is a separate future module/board. The same microphone-simulator set and identical control scheme must be usable with either cabinet path. No microphone response may be silently folded into either cabinet profile.
 
 The nominal electrical array impedances (4 ohm Twin, 2 ohm Bassman) are not line-output loads and must not be inserted as fixed resistors into the audio transfer path.
 
@@ -95,7 +98,7 @@ This is an independent algebraic cross-check only. It does **not** convert the e
 
 1. Digitize the two manufacturer SPL plots against their logarithmic frequency and dB axes, retaining the plotted values as approximate source data with explicit digitization uncertainty.
 2. Establish baffle layout and driver centre spacing for each cabinet from a reliable drawing or clearly labelled reproduction geometry.
-3. Calculate the spatial-summation envelope versus frequency and axis; do not assume +6.02 dB / +12.04 dB at every frequency.
+3. Establish one fixed cabinet-only mono reference target from documented driver and enclosure evidence; do not create position- or axis-dependent response curves.
 4. Add a low-frequency cabinet/baffle model without treating Fs as a fixed electrical high-pass corner.
 5. Fit the minimum-order analog filter topology to the resulting target curves, with separate Twin and Bassman coefficient sets.
 6. Run the exact final decks in ngspice, export 401-point or denser AC data, compare against the digitized targets, and record max/RMS dB error before declaring either card validated.
