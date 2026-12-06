@@ -83,3 +83,14 @@ See `DRIVER_BASELINE.csv`, `DRIVER_GRAPH_DIGITIZATION.csv`, `SOURCE_MANIFEST.csv
 - Mojotone, narrow-panel Bassman cabinet reference dimensions and speaker complement: https://mojotone.com/blogs/fender-field-guide/fender-narrow-panel-tweed-bassman
 
 See `CABINET_GEOMETRY_BASELINE.csv`. These are reproduction/reference dimensions, not verified original factory drawings, and are not sufficient alone to derive a measured acoustic response.
+
+## Open-source cabinet/baffle modelling references
+
+21. KFilter6, open-source loudspeaker design application (GPL-3.0-or-later): https://github.com/erdies/kfilter6
+   - Documents a width-only simple baffle-step estimate and a geometry-aware rectangular-edge diffraction model using baffle width/height and driver-centre coordinates. The published simple midpoint rule is f0 = 115/W[m]. Its current hybrid magnitude blend is a software design/trust choice, not a fundamental acoustic law. Use as an inspectable engineering reference, not as measured guitar-cabinet truth.
+22. Juha Backman, **A Model of Open-Baffle Loudspeakers** (1999): https://espacenomeutente.altervista.org/wp-content/uploads/2021/03/A-Model-of-Open-Baffle-Loudspeakers-1999-Juha-Backman.pdf
+   - Explains finite open-baffle edge scattering and the low-frequency dipole limit, including approximately 6 dB/octave cancellation behaviour. The paper also discusses limitations of first-order scattering approximations. It does not supply the missing Twin/Bassman geometry.
+23. Society of Broadcast Engineers, **Audio Loudspeaker Systems — Baffle Design**: https://sbe.org/handbook/fundamentals/Audio/Audio-Loudspeakers.pdf
+   - Explains front/rear opposite-phase radiation and path-difference cancellation in open-rear cabinets. General theory only; not a measured response for either target combo.
+24. Tube Amp Doctor, **Blackface Twin Reverb replacement baffle**: https://www.tubeampdoctor.com/en/baffle-for-blackface-twin-reverb-style
+   - Reproduction baffle dimensions 24-1/2 × 16-9/16 × 1/2 in (622.3 × 420.7 × 12.7 mm), excluding optional trim strip.
