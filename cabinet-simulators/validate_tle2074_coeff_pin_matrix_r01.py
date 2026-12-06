@@ -6,7 +6,7 @@ s=Path(sys.argv[1]).read_text(errors="replace")
 names=("A_E6_NORMAL","B_E6_SWAPPED","C_EM6_NORMAL","D_EM6_SWAPPED")
 vals={}
 for n in names:
-    m=re.search(rf"(?im)^\\s*{n.lower()}\\s*=\\s*([0-9.eE+-]+)",s)
+    m=re.search(rf"(?im)^\s*{n.lower()}\s*=\s*([0-9.eE+-]+)",s)
     if not m: raise SystemExit(f"FAIL: missing {n}")
     vals[n]=float(m.group(1))
     if not math.isfinite(vals[n]): raise SystemExit(f"FAIL: non-finite {n}")
