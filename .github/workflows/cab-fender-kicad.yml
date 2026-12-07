@@ -8,13 +8,12 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: debian:bookworm
     steps:
       - uses: actions/checkout@v4
-      - name: Install KiCad CLI, footprint libraries and pcbnew Python
+      - name: Install current KiCad CLI, footprint libraries and pcbnew Python
         run: |
-          apt-get update
-          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends kicad kicad-footprints python3
+          sudo apt-get update
+          sudo apt-get install -y kicad kicad-footprints
           kicad-cli version
           /usr/bin/python3 -c 'import pcbnew; print("pcbnew", pcbnew.GetBuildVersion())'
       - name: Validate controlled cabinet manifest
