@@ -126,8 +126,8 @@ if lane_y1-lane_y0<80:
 COL_Y0=7.0
 COL_Y1=140.0
 zones={
- "TWIN":{"free":[(2.5,COL_Y0,25.0,COL_Y1-COL_Y0)]},
- "BASSMAN":{"free":[(30.5,COL_Y0,25.0,COL_Y1-COL_Y0)]}
+ "TWIN":{"free":[(2.5,COL_Y0,22.5,COL_Y1-COL_Y0)]},
+ "BASSMAN":{"free":[(33.0,COL_Y0,22.5,COL_Y1-COL_Y0)]}
 }
 placed=[]
 
@@ -147,8 +147,8 @@ fixed("U5",43.0,76.0,0,"BASSMAN")
 fixed("U3",29.0,96.0,90,None)
 
 # U3's Twin/Bassman bypass capacitors are placed on their respective sides.
-fixed("C31",24.8,96.0,0,"TWIN")
-fixed("C32",33.2,96.0,0,"BASSMAN")
+fixed("C31",22.0,96.0,0,"TWIN")
+fixed("C32",36.0,96.0,0,"BASSMAN")
 
 # Shared supply bulk and the single-point ground link occupy the tail of the card.
 fixed("C37",10.0,151.0,0,None)
@@ -214,12 +214,12 @@ setup.SetBoardThickness(mm(1.6))
 pcbnew.SaveBoard(OUT,board)
 
 with open(REPORT,"w",encoding="utf-8") as f:
-    f.write("CAB-FENDER R0.7 INDEPENDENT MODULE-LANE CANDIDATE\n")
+    f.write("CAB-FENDER R0.7 TWO-COLUMN MAIN PLACEMENT\n")
     f.write("Outline fixed at 58 x 175 mm; width/height-axis 58 mm unchanged, added 55 mm depth; top 5 mm retention band reserved.\n")
-    f.write("Twin band: x=2.5..55.5 mm, y=5..65 mm; Bassman band: x=2.5..55.5 mm, y=78..138 mm.\n")
-    f.write("U3: one physical DIP14 at y=71 mm boundary, rotated so Twin and Bassman pin banks face their own module bands.\n")
+    f.write("Twin column: x=2.5..25.0 mm, y=7..140 mm; Bassman column: x=33.0..55.5 mm, y=7..140 mm.\n")
+    f.write("U3: one physical DIP14 centred in the 8 mm central seam, rotated so Twin and Bassman pin banks face their own columns.\n")
     f.write("J1 remains an unverified 2x8 placeholder; its full body envelope is reserved.\n")
-    f.write("Shared nets only: +12V, -12V, PWR_0V, AGND. Signal paths remain disjoint.\n")
+    f.write("Shared nets only: +12V, -12V, PWR_0V, AGND. Twin and Bassman signal paths remain disjoint.\n")
     f.write("Placed references: %d / %d; F.Cu tracks: 0; vias: 0.\n"%(len(placed)+1,len(rows)))
     f.write("Single-sided F.Cu only: one copper layer, no B.Cu tracks/zones, no vias. This is a placement candidate only; DRC and routing are separate gates. Do not fabricate.\n\n")
     for ref,mod,x,y,w,h,angle in placed:
