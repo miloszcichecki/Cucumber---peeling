@@ -152,14 +152,15 @@ The mechanical and interconnect design must be sized for the intended complete c
 
 ### 8.4 Selector/interface board mounted at the front-panel selector
 
-The user accepts a compact PCB carrying the common input and output buffers if the component count remains small. Preferred concept for evaluation:
+The current pre-PCB electrical definition fixes the first-release selector architecture as follows:
 
-- The rotary selector is mounted through the front panel using its bushing/nut. Its solder terminals are electrically connected to a compact PCB carrying the minimum buffer and support components.
-- The PCB may be soldered to the selector terminals, but the selector bushing/PCB solder joints must not be the sole mechanical support for a board with meaningful mass or external cable loads. Add a small panel standoff, bracket, or other mechanical support if required.
-- Use short, controlled signal paths between selector contacts and buffer inputs/outputs. Keep the two selector poles' position mapping identical and preserve break-before-make switching.
-- Any external signal, power or control wiring leaving this small board must use keyed/polarized connectors or secured wiring with strain relief. Do not leave loose unsleeved leads.
-- Verify that the added buffers preserve the validated 680-ohm output isolation assumption, output loading, noise performance and stability. The existing R0.7 cabinet-card validation does not automatically validate this new shared interface stage.
-- Compare this selector-mounted board against a small separately mounted interface PCB near the selector. Choose based on mechanical support, serviceability, wiring length and noise—not convenience of soldering alone.
+- One central TLE2074AIN channel is used as a unity-gain input buffer before the cabinet selector.
+- The front-panel rotary switch is a mechanically ganged 2P8T break-before-make selector. Pole 1 routes the buffered input to one of eight logical cabinet circuits; pole 2 returns the selected circuit's output.
+- A shared output buffer is deliberately omitted. Each cabinet circuit already has its own final active stage and 680 Ω output isolator. Adding a buffer after the selector would change the validated output-stage loading/isolation arrangement and would require renewed stability/load validation.
+- The switch is mounted through the front panel using its bushing/nut. A short keyed/polarized harness connects its two commons and 16 throws to the selector/interface wiring.
+- The compact input-buffer PCB may be supported by the switch only if the mechanical load is negligible. Otherwise add a panel standoff/bracket; do not hang board mass or cable load from switch terminals and solder joints.
+- Use keyed/polarized connectors and strain relief for any external power, signal or control wiring.
+- Validate the input buffer, selector contact resistance/capacitance, harness capacitance, switching transient/pop and crosstalk at system level. Existing R0.7 cabinet-card results do not automatically validate these new interface elements.
 
 ### 8.5 Required next design artefacts before connector selection
 
