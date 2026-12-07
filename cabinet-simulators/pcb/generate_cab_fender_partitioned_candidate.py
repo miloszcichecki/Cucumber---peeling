@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent Twin/Bassman physical-lane candidate; does not overwrite the baseline board."""
+"""Generate the active 58 x 175 mm CAB-FENDER two-column KiCad placement."""
 import csv, os, re
 import pcbnew
 
@@ -214,15 +214,15 @@ setup.SetBoardThickness(mm(1.6))
 pcbnew.SaveBoard(OUT,board)
 
 with open(REPORT,"w",encoding="utf-8") as f:
-    f.write("CAB-FENDER R0.7 TWO-COLUMN MAIN PLACEMENT\\n")
-    f.write("Board outline: 58 x 175 mm. J1 edge datum at y=175 mm; component keepout above y=165 mm.\\n")
-    f.write("Twin column: x=2.5..25.0 mm, y=7..140 mm. Bassman column: x=33.0..55.5 mm, y=7..140 mm.\\n")
-    f.write("Central 8 mm seam reserved for shared U3 DIP14; C31/C32 bypass capacitors sit on their respective sides.\\n")
-    f.write("Shared supply parts C37/C38/R68 occupy the lower common power strip.\\n")
-    f.write("J1 remains an unverified 2x8 edge-contact placeholder; final card-edge copper geometry is not released.\\n")
-    f.write("Shared nets only: +12V, -12V, PWR_0V, AGND. Twin and Bassman signal paths remain disjoint.\\n")
-    f.write("Placed references: %d / %d; F.Cu tracks: 0; vias: 0.\\n"%(len(placed)+1,len(rows)))
-    f.write("Single-sided F.Cu only, no B.Cu tracks/zones, no vias. Placement is not routed and is not a fabrication release.\\n\\n")
+    f.write("CAB-FENDER R0.7 TWO-COLUMN MAIN PLACEMENT\n")
+    f.write("Board outline: 58 x 175 mm. J1 edge datum at y=175 mm; component keepout above y=165 mm.\n")
+    f.write("Twin column: x=2.5..25.0 mm, y=7..140 mm. Bassman column: x=33.0..55.5 mm, y=7..140 mm.\n")
+    f.write("Central 8 mm seam reserved for shared U3 DIP14; C31/C32 bypass capacitors sit on their respective sides.\n")
+    f.write("Shared supply parts C37/C38/R68 occupy the lower common power strip.\n")
+    f.write("J1 remains an unverified 2x8 edge-contact placeholder; final card-edge copper geometry is not released.\n")
+    f.write("Shared nets only: +12V, -12V, PWR_0V, AGND. Twin and Bassman signal paths remain disjoint.\n")
+    f.write("Placed references: %d / %d; F.Cu tracks: 0; vias: 0.\n"%(len(placed)+1,len(rows)))
+    f.write("Single-sided F.Cu only, no B.Cu tracks/zones, no vias. Placement is not routed and is not a fabrication release.\n\n")
     for ref,mod,x,y,w,h,angle in placed:
-        f.write("%s [%s] center=(%.2f,%.2f) bbox=(%.2f,%.2f) rot=%d\\n"%(ref,mod,x,y,w,h,angle))
+        f.write("%s [%s] center=(%.2f,%.2f) bbox=(%.2f,%.2f) rot=%d\n"%(ref,mod,x,y,w,h,angle))
 print("WROTE",OUT,"components",len(placed)+1,"Twin",len(items["TWIN"])+2,"Bassman",len(items["BASSMAN"])+2)
