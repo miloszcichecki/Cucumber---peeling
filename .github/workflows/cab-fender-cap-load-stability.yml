@@ -25,9 +25,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ngspice
           ngspice --version
-      - name: Generate load cases with 100 ohm output isolation
+      - name: Generate load cases with 680 ohm output isolation
         run: python cabinet-simulators/device-validation/generate_cap_load_screen.py
-      - name: Run all 100 pF to 4.7 nF external load cases
+      - name: Run all 100 pF to 4.7 nF external load cases (680 ohm isolated)
         shell: bash
         run: |
           set -uo pipefail
@@ -52,6 +52,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cab-fender-capacitive-load-screen-with-isolation
+          name: cab-fender-capacitive-load-screen-680-ohm
           path: artifacts/cab-fender-cap-load/
           if-no-files-found: error
