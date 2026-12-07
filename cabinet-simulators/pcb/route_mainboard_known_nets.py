@@ -210,17 +210,16 @@ add_route(pwr_positive,tp_plus,[
 add_route(pwr_negative,tp_minus,[
     pwr_negative.GetPosition(),
     pcbnew.VECTOR2I(pcbnew.FromMM(17.08),pcbnew.FromMM(7.20)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(80.00),pcbnew.FromMM(7.20)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(80.00),pcbnew.FromMM(22.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(88.00),pcbnew.FromMM(22.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(96.00),pcbnew.FromMM(7.20)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(96.00),pcbnew.FromMM(26.00)),
     tp_minus.GetPosition(),
 ])
 # PWR_0V runs at y=25 mm, then drops at x=84 mm to TP2; this clears J_INPUT.1 and TP3.
 add_route(c3_return,tp_return,[
     c3_return.GetPosition(),
     pcbnew.VECTOR2I(pcbnew.FromMM(13.04),pcbnew.FromMM(25.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(84.00),pcbnew.FromMM(25.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(84.00),pcbnew.FromMM(18.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(70.00),pcbnew.FromMM(25.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(70.00),pcbnew.FromMM(18.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(88.00),pcbnew.FromMM(18.00)),
     tp_return.GetPosition(),
 ])
@@ -276,8 +275,8 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("JP1 is a single-pad THT wire-link anchor at (3.50,70.00) mm; this one open jumper is documented and expected in copper DRC.\n")
 
     f.write("J_PWR.1-TP1.1: +12V test-point trunk via y=6.00 mm top corridor.\n")
-    f.write("J_PWR.3-TP3.1: -12V test-point trunk via y=7.20 mm top corridor and x=92 mm drop, outside the PWR_0V x=84 mm drop.\n")
-    f.write("J_PWR.2-TP2.1: PWR_0V test-point trunk via y=25.00 mm corridor above J_INPUT.1 and x=84 mm drop, clear of TP3.1 at x=88 mm.\n")
+    f.write("J_PWR.3-TP3.1: -12V test-point trunk via y=7.20 mm top corridor and x=96 mm outer drop, outside the PWR_0V x=70 mm drop.\n")
+    f.write("J_PWR.2-TP2.1: PWR_0V test-point trunk via y=25.00 mm corridor above J_INPUT.1 and x=70 mm drop, clear of the -12V x=96 mm outer branch.\n")
     f.write("TP4.1 joins the existing AGND trunk at (9.50,43.27) mm via x=9.50 mm direct branch.\n")
     f.write("R1.2 exits rightward past its own pad/body, then uses y=70.00 mm to x=76 mm, returns at y=44.00 mm and joins the AGND trunk; clear of BUFFER_OUT and OUTPUT trunks.\n")
     f.write("All 805 slot contacts and selector harness throws remain intentionally isolated; TP1-TP4 are connected.\n")
