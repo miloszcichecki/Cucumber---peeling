@@ -2,7 +2,8 @@
 
 Date: 2026-12-07  
 Project branch: `cab-fender-twin-bassman`  
-R0.5 filter baseline source commit before the R0.6 output-interface revision: `e0e7038f03070b9fb4fc72e74406afe2ef5c2948`\nThe branch HEAD contains subsequent R0.6 implementation and CI commits; use the branch HEAD and this file as the current index.  
+R0.5 filter baseline source commit before the R0.6 output-interface revision: `e0e7038f03070b9fb4fc72e74406afe2ef5c2948`
+The branch HEAD contains subsequent R0.6 implementation and CI commits; use the branch HEAD and this file as the current index.  
 Checkpoint recovered: `RESTORE_POINT_R3.35_2026-12-07.md`  
 Implementation baseline: **R0.6 output-isolated full cascade**  
 This file is the current index. If an older report disagrees with this file or the R0.6 device-validation files, use the newer R0.6 evidence identified below.
@@ -47,7 +48,8 @@ R0.6 upper-band MFB branches (R0.5 filter values carried forward; R_IN / R_FB / 
 - T3: 9.53 kOhm / 18.7 kOhm / 909 Ohm / 14.3 kOhm.
 - T4: 7.87 kOhm / 17.0 kOhm / 464 Ohm / 38.3 kOhm.
 - Summer feedback: 6.19 kOhm.
-- Final LP2: R1 = R2 = 2.21 kOhm; Rg = 10.5 kOhm; Rf = 5.11 kOhm; capacitors 10 nF / 10 nF.\n- Output interface: 680 ohm THT series resistor after the feedback node; 100 kOhm is the assumed external jack load.
+- Final LP2: R1 = R2 = 2.21 kOhm; Rg = 10.5 kOhm; Rf = 5.11 kOhm; capacitors 10 nF / 10 nF.
+- Output interface: 680 ohm THT series resistor after the feedback node; 100 kOhm is the assumed external jack load.
 
 ### Bassman 4x10
 
@@ -63,7 +65,8 @@ R0.6 upper-band MFB branches (R0.5 filter values carried forward; R_IN / R_FB / 
 - B3: 11.5 kOhm / 20.9 kOhm / 768 Ohm / 20.5 kOhm.
 - B4: 8.66 kOhm / 16.5 kOhm / 549 Ohm / 31.6 kOhm.
 - Summer feedback: 5.56 kOhm.
-- Final LP2: R1 = 2.64 kOhm; R2 = 2.61 kOhm; Rg = 10.0 kOhm; Rf = 5.11 kOhm; capacitors 10 nF / 10 nF.\n- Output interface: 680 ohm THT series resistor after the feedback node; 100 kOhm is the assumed external jack load.
+- Final LP2: R1 = 2.64 kOhm; R2 = 2.61 kOhm; Rg = 10.0 kOhm; Rf = 5.11 kOhm; capacitors 10 nF / 10 nF.
+- Output interface: 680 ohm THT series resistor after the feedback node; 100 kOhm is the assumed external jack load.
 
 ### Bassman geometry convention
 
