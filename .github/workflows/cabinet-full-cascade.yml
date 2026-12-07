@@ -1,0 +1,27 @@
+name: Cabinet full-cascade validation
+
+on:
+  push:
+    branches:
+      - cab-fender-twin-bassman
+    paths:
+      - 'cabinet-simulators/CAB_FENDER_FULL_CASCADE_AC_R0.4.cir'
+      - 'cabinet-simulators/validate_full_cascade_r04.py'
+      - '.github/workflows/cabinet-full-cascade.yml'
+
+jobs:
+  ngspice-full-cascade:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+      - name: Execute complete Twin and Bassman AC deck
+        working-directory: cabinet-simulators
+        run: ngspice -b CAB_FENDER_FULL_CASCADE_AC_R0.4.cir
+      - name: Run independent 2,001-point equation validator
+        working-directory: cabinet-simulators
+        run: python3 validate_full_cascade_r04.py
