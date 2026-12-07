@@ -21,13 +21,20 @@ jobs:
       - name: Validate controlled cabinet manifest
         run: |
           /usr/bin/python3 cabinet-simulators/pcb/validate_cab_fender_physical_netlist.py cabinet-simulators/pcb/CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.csv
+      - name: Validate MAINBOARD pad-level net isolation and selector mapping
+        run: |
+          /usr/bin/python3 cabinet-simulators/pcb/validate_mainboard_pad_netlist.py cabinet-simulators/pcb/MAINBOARD_PAD_NETLIST_R0.1.csv
       - name: Generate native KiCad daughtercard placement
         run: |
           /usr/bin/python3 cabinet-simulators/pcb/generate_cab_fender_placement.py
+      - name: Generate native KiCad MAINBOARD placement
+        run: |
+          /usr/bin/python3 cabinet-simulators/pcb/generate_mainboard_placement.py
       - name: Run KiCad DRC as diagnostic (unrouted placement is not a release)
         continue-on-error: true
         run: |
           kicad-cli pcb drc --severity-all --output cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_DRC_R0.1.txt cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb
+          kicad-cli pcb drc --severity-all --output cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_DRC_R0.1.txt cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb
       - name: Upload native KiCad placement and diagnostics
         uses: actions/upload-artifact@v4
         with:
@@ -36,6 +43,9 @@ jobs:
             cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb
             cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt
             cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_DRC_R0.1.txt
+            cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb
+            cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt
+            cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_DRC_R0.1.txt
       - name: Commit generated KiCad placement sources to the project branch
         if: success()
         continue-on-error: true
@@ -45,6 +55,9 @@ jobs:
           git add cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb
           git add cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt
           git add cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_DRC_R0.1.txt
+          git add cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb
+          git add cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt
+          git add cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_DRC_R0.1.txt
           if git diff --cached --quiet; then
             echo "Generated placement files are already current."
           else
