@@ -1,47 +1,62 @@
-# HONGQIWEI 805 CARD-EDGE SOCKET — connector decision update R0.1
+# HONGQIWEI 805 16P card-edge socket — connector decision R0.2
 
 Date: 2026-12-07
 Branch: `cab-fender-twin-bassman`
-Authority: user clarification 2026-12-07.
+Authority: user visual description and selected 16P variant; public listing cross-check.
 
-## User-specified connector family
+## Selected connector
 
-The user identifies the cabinet-card/backplane socket as the **HONGQIWEI 805 series, 3.96 mm pitch**, sourced from AliExpress. Treat this as the preferred connector family for the cabinet card and MAINBOARD mechanical interface. This replaces the earlier 2.54 mm provisional connector datum and generic J1 socket placeholder.
+- Family: HONGQIWEI 805
+- Variant: 16P
+- Pitch: 3.96 mm
+- Construction: card-edge socket with opposing spring contacts engaging the two faces of the daughtercard, visually described by the user as the same basic arrangement as EDAC.
+- Quantity/cost reported by user: six sockets for about 66 PLN delivered and inclusive of charges (about 11 PLN each). Four are required for the four MAINBOARD card slots; two remain spare.
 
-A current web listing matching the description is titled “805 Series 3.96mm Pitch PCB Slot Solder Card Edge Connectors 8-72 Pin 16styles Wholesale” and is associated with HONGQIWEI Components Store on AliExpress:
-- Product listing/reference: https://dipscout.com/product/805-series-3-96mm-pitch-pcb-slot-solder-card-edge-connectors-8-72-pin-16styles-wholesale-i3256805968019083
-- AliExpress item identifier reported by a listing mirror: 1005006154333835
-- Product family offers multiple pin-count variants; this listing alone does not establish which exact variant the user intends to buy.
+## Interpretation of 16P — important pin-count convention
 
-## What is fixed
+A matching public listing for an 805-series 16P, 3.96 mm card-edge socket reports:
+- overall size: 53 × 8.7 × 16.3 mm;
+- mounting-hole centre distance: 46 mm;
+- 16P, 3.96 mm pitch;
+- phosphor-copper contacts and gold-plated spring/mating contacts.
 
-- Manufacturer/store family: HONGQIWEI 805 series.
-- Nominal pitch: 3.96 mm.
-- Application: vertical cabinet daughtercard mating with a socket on the horizontal MAINBOARD/backplane.
-- This family is the design target; do not revert to 2.54 mm CONNFLY generic headers or EDAC 306 unless the user changes the decision.
+Source: https://www.harfington.com/en-gb/products/p-1311300
 
-## What remains OPEN — do not guess
+Given the card-edge construction and overall dimensions, the working interpretation is **8 contact positions on one PCB face + 8 opposing contact positions on the other PCB face = 16 contact fingers total**. This is not two parallel 8-contact rows on the same PCB face. The two sides of the PCB carry separate edge pads. The exact numbering convention (whether opposite-face contacts are numbered as paired positions or sequentially) must follow the actual 805 drawing/part sample.
 
-Before freezing the PCB footprint and card contact geometry, confirm:
-1. exact contact-count variant (e.g. 8P or 16P);
-2. whether contacts engage one or both faces of the daughtercard, and the exact contact numbering/orientation;
-3. slot width / accepted PCB thickness;
-4. body dimensions, mounting-tail spacing, board-to-card insertion depth and retention geometry;
-5. exact AliExpress listing/option or manufacturer drawing for the selected variant.
+The user's description of spring contacts on both sides of the card is consistent with this interpretation. This is the intended connector arrangement for the design.
 
-The current electrical card interface uses eight signal/power conductors: +12V, -12V, PWR_0V, TWIN_IN, TWIN_OUT, BASSMAN_IN, BASSMAN_OUT and AGND. The earlier “physical 2×8” description is not automatically equivalent to a 16-contact 805 connector. Do not assume 16P means two rows of eight or that an 8P version can serve two card faces without checking the actual drawing.
+## PCB interface consequences
 
-## PCB consequences
+- Four identical 805 16P sockets on MAINBOARD.
+- Each socket mates with a daughtercard having eight edge pads on each face.
+- The eight active electrical nets are assigned across the 16 physical contact fingers as duplicated/paired face contacts only where the actual connector contact map permits; do not assume opposing spring fingers are internally common. Each PCB face contact must be wired according to its physical pad number.
+- The second face is not an unused NC row by default. Both faces are part of the 16P mating interface and must be represented in the pad artwork and pin map.
+- If the system still needs eight unique nets, define the 16 physical pad mapping explicitly (e.g. duplicated nets on both faces or eight nets on one face with the opposing face treated according to actual contact numbering). Do not silently duplicate rails or grounds; decide the exact mapping before routing.
+- The connector footprint must include the actual through-hole solder tails and mounting holes, not just edge-pad pitch.
+- Daughtercard thickness, contact engagement length, pad width/length, board-edge position and any bevel/chamfer remain to be confirmed from an authoritative 805 drawing or physical sample. Do not copy EDAC dimensions merely because the spring mechanism looks similar.
 
-- MAINBOARD must carry four identical 805-series socket footprints, with exact pin numbering mirrored consistently across all four slots.
-- Daughtercard copper contact pattern, edge bevel/chamfer, thickness and insertion depth must match the chosen 805 socket drawing.
-- No final edge-contact artwork, card outline or 1:1 fabrication print until the exact option and mechanical dimensions are confirmed.
-- The existing 2.54 mm footprint proposal is superseded and must not be used.
-- Any single-sided/home-etched limitation must be reconciled with the actual 805 contact construction. If contacts engage both card faces, define how both faces are finished and how interconnects are achieved without assuming plated through holes.
+## Provisional dimensions from matching public listing (not yet fabrication authority)
 
-## Release status
+- Socket envelope: 53 × 8.7 × 16.3 mm
+- Mounting-hole centre spacing: 46 mm
+- Contact pitch: 3.96 mm
+- Contact plating described as gold-plated spring/mating contacts.
 
-Family and pitch: user-selected.
-Exact orderable variant and mating geometry: OPEN.
-Footprint: NOT FROZEN.
-Fabrication artwork: BLOCKED pending variant/drawing confirmation.
+These values are a useful mechanical CAD starting point only. Confirm hole diameter, body datum, slot width/accepted PCB thickness, contact-row offset and tail pitch before releasing footprints.
+
+## Decisions and release gates
+
+Fixed:
+- HONGQIWEI 805, 16P, 3.96 mm.
+- Opposing spring-contact card-edge construction, engaging both PCB faces.
+- Four sockets on MAINBOARD; six purchased, two spare (user-reported).
+
+Open:
+- authoritative pin numbering and exact contact-pad geometry;
+- slot width / daughtercard thickness;
+- mounting-hole diameter and exact hole coordinates relative to contact datum;
+- solder-tail pitch/diameter;
+- exact contact mapping for eight logical nets across 16 physical contacts.
+
+No final footprint, routed PCB, 1:1 edge-contact artwork or fabrication release is claimed until these details are reconciled. The 2.54 mm placeholder connector is superseded.
