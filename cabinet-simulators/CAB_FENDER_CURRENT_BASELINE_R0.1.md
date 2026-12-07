@@ -2,10 +2,10 @@
 
 Date: 2026-12-07  
 Project branch: `cab-fender-twin-bassman`  
-R0.5 baseline source commit before follow-up electrical-loading tests: `e0e7038f03070b9fb4fc72e74406afe2ef5c2948`\nThe branch HEAD contains subsequent CI/test/documentation commits; use the branch HEAD and this file as the current index.  
+R0.5 filter baseline source commit before the R0.6 output-interface revision: `e0e7038f03070b9fb4fc72e74406afe2ef5c2948`\nThe branch HEAD contains subsequent R0.6 implementation and CI commits; use the branch HEAD and this file as the current index.  
 Checkpoint recovered: `RESTORE_POINT_R3.35_2026-12-07.md`  
-Implementation baseline: **R0.5 optimized full cascade**  
-This file is the current index. If an older report disagrees with this file or the R0.5 device-validation files, use the newer R0.5 evidence identified below.
+Implementation baseline: **R0.6 output-isolated full cascade**  
+This file is the current index. If an older report disagrees with this file or the R0.6 device-validation files, use the newer R0.6 evidence identified below.
 
 ## 1. Scope — do not mix projects
 
@@ -18,18 +18,18 @@ Shared hardware concept: one +12 V / 0 V / -12 V supply bus, with local filterin
 
 ## 2. Authoritative current circuit files
 
-**Use these as the active R0.5 implementation:**
+**Use these as the active R0.6 implementation:**
 
-- `cabinet-simulators/device-validation/CAB_FENDER_FULL_CASCADE_AC_R0.5.cir` — complete ideal-op-amp reference cascade.
-- `cabinet-simulators/device-validation/CAB_FENDER_FULL_CASCADE_TLE2074_TI_R0.2.cir` — complete finite-device cascade using the TI model.
+- `cabinet-simulators/device-validation/CAB_FENDER_FULL_CASCADE_AC_R0.6.cir` — complete ideal-op-amp reference cascade with 680 ohm output isolators.
+- `cabinet-simulators/device-validation/CAB_FENDER_FULL_CASCADE_TLE2074_TI_R0.3.cir` — complete finite-device cascade using the TI model and 680 ohm output isolators.
 - `cabinet-simulators/TLE2074_TI_SLOJ114_LEVEL2_R0.1.lib` — TI SLOJ114 Level-2 model used by the device run.
-- `cabinet-simulators/device-validation/validate_full_cascade_r05.py` — independent 2,001-point equation reference.
-- `cabinet-simulators/device-validation/validate_full_cascade_ngspice_r05.py` — ngspice-vs-equation comparison.
-- `cabinet-simulators/device-validation/validate_tle2074_full_cascade_r02.py` — finite-device AC comparison.
+- `cabinet-simulators/device-validation/validate_full_cascade_r06.py` — independent 2,001-point equation reference including the output divider.
+- `cabinet-simulators/device-validation/validate_full_cascade_ngspice_r06.py` — ngspice-vs-equation comparison.
+- `cabinet-simulators/device-validation/validate_tle2074_full_cascade_r03.py` — finite-device AC comparison.
 - `cabinet-simulators/device-validation/run_revised_full_cascade_tolerance_r01.py` — 512-sample passive Monte Carlo used by CI.
-- `cabinet-simulators/device-validation/validate_tle2074_transient_r01.py` — transient swing and amplitude-linearity checks.
+- `cabinet-simulators/device-validation/validate_tle2074_transient_r02.py` — transient swing and amplitude-linearity checks at the isolated output jacks.
 
-R0.5 keeps the revised R3.34 low-frequency networks and the declared Bassman K-CBM reference geometry, while replacing/re-optimizing the upper-band PEQ values. R0.4 remains a historical baseline, not the current upper-band component set.
+R0.6 carries forward the R0.5 filter network unchanged (revised R3.34 low-frequency sections, reconciled upper-band PEQ values and Bassman K-CBM reference geometry) and adds 680 ohm series output isolators after the final-stage feedback nodes. The 100 kOhm output loads now sit at the external jack nodes. R0.5 is retained as the pre-isolator filter baseline; R0.4 is historical.
 
 ## 3. Current nominal design values
 
@@ -41,7 +41,7 @@ LF section:
 - HP2 Sallen-Key high-pass: 64.0 kOhm / 64.0 kOhm, 22 nF / 22 nF; K = 1 + 100 kOhm / 98.0 kOhm.
 - Loaded output divider: 9.09 kOhm series, 10.0 kOhm shunt, 100 kOhm load.
 
-R0.5 upper-band MFB branches (R_IN / R_FB / R_GND / R_SUM):
+R0.6 upper-band MFB branches (R0.5 filter values carried forward; R_IN / R_FB / R_GND / R_SUM):
 - T1: 11.8 kOhm / 24.9 kOhm / 3.09 kOhm / 24.9 kOhm.
 - T2: 16.2 kOhm / 34.0 kOhm / 825 Ohm / 35.7 kOhm.
 - T3: 9.53 kOhm / 18.7 kOhm / 909 Ohm / 14.3 kOhm.
@@ -71,13 +71,13 @@ Use the TAD K-CBM 4x10 reproduction as the documented partial-open reference. Th
 
 ## 4. Validation evidence — current status
 
-### R0.5 nominal full-band response
+### R0.6 nominal full-band response
 
-The R0.5 2,001-point analytical design gate reports:
+The R0.6 2,001-point analytical design gate reports:
 
 | Metric | Twin 2x12 | Bassman 4x10 |
 |---|---:|---:|
-| 1 kHz gain | 1.00675 V/V | 1.00884 V/V |
+| 1 kHz gain at external jack | 0.999947 V/V | 1.002034 V/V |
 | Full-band RMS error | 0.03718 dB | 0.05798 dB |
 | Maximum absolute error | 0.16781 dB | 0.12587 dB |
 | Frequency of maximum error | 2.851 kHz | 126.5 Hz |
@@ -86,31 +86,31 @@ Nominal channel mismatch at 1 kHz: +0.0180 dB.
 
 ### Executed ngspice and TI device validation
 
-GitHub Actions run **47723903208** completed successfully on 2026-12-07. It executed:
-1. the 2,001-point independent R0.5 equation gate;
-2. both complete ideal R0.5 cascades in ngspice;
+GitHub Actions run [47747977906](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47747977906) completed successfully. It executed:
+1. the 2,001-point independent R0.6 equation gate;
+2. both complete ideal R0.6 cascades in ngspice;
 3. the 512-sample passive tolerance Monte Carlo;
-4. both complete cascades using 20 TI SLOJ114 Level-2 TLE2074 channels at +/-12 V;
+4. both complete R0.3 cascades using 20 TI SLOJ114 Level-2 TLE2074 channels at +/-12 V;
 5. three TI transient/headroom and amplitude-linearity tests.
 
 The captured logs report:
-- Ideal R0.5 ngspice comparison: maximum deviation from the independent equations 0.1920% (Twin) and 0.0831% (Bassman).
+- Ideal R0.6 ngspice comparison: maximum deviation from the independent equations 0.1920% (Twin) and 0.0831% (Bassman).
 - TI finite-device AC comparison: maximum response deviation 0.0182 dB (Twin) and 0.0077 dB (Bassman).
 - The TI transient validator passed at 2 V peak / 1 kHz, 2 V peak / 4 kHz, and 4 V peak / 4 kHz. The largest measured internal peak was 9.5489 V at the Bassman HP2 output in the 4 V peak / 4 kHz test, below the validator's 10.5 V limit (0.9511 V margin). The 2 V tests used an 8.0 V limit.
 
-The latest branch also has a separate successful R0.4 full-cascade workflow run **47724365278**. It is useful as a regression check for R0.4 only; it does not replace the R0.5 device-validation run above.
+The R0.4 full-cascade workflow run **47724365278** remains a historical regression check only; it does not replace the R0.6 validation above.
 
-### R0.5 precision-map Monte Carlo
+### R0.6 precision-map Monte Carlo
 
-The executed R0.5 CI map is not an all-standard-parts map. It uses 28 resistors at 0.1%, 24 MFB resistors at 0.25%, 15 resistors at 1%, 23 capacitors at 1%, and 3 capacitors at 2.5%. The latest artifact log for run 47723903208 reports 512/512 samples inside the deliberately tighter R0.5 response gates:
+The executed R0.6 CI map is not an all-standard-parts map. It uses 28 resistors at 0.1%, 24 MFB resistors at 0.25%, 15 resistors at 1%, 23 capacitors at 1%, and 3 capacitors at 2.5%. The R0.6 artifact for run 47747977906 reports 512/512 samples inside the deliberately tighter response gates:
 - Twin: RMS max 0.1451 dB; maximum absolute response error max 0.3485 dB.
 - Bassman: RMS max 0.1756 dB; maximum absolute response error max 0.3824 dB.
 
-This proves the R0.5 design with that precision map. It does **not** mean those precision grades are mandatory for procurement.
+This proves the R0.6 filter network with that precision map. It does **not** mean those precision grades are mandatory for procurement.
 
 ### Additional practical-grade screen (exploratory, not yet a committed CI job)
 
-A separate 512-sample / 2,001-point calculation was run with every resistor varied independently by +/-1% and every capacitor by +/-5%, seed 20261207, across the complete 20 Hz–20 kHz ideal R0.5 cascades. Each realization was normalized at 1 kHz and compared with the declared target.
+A separate 512-sample / 2,001-point calculation was run with every resistor varied independently by +/-1% and every capacitor by +/-5%, seed 20261207, across the complete 20 Hz–20 kHz ideal R0.6 cascades (the output isolator is frequency-flat over the audio band at the nominal load). Each realization was normalized at 1 kHz and compared with the declared target.
 
 | Metric | Twin | Bassman |
 |---|---:|---:|
@@ -135,39 +135,39 @@ The binding practical preference from R3.35 is:
 - no mandatory 0.1% resistors, 1% film capacitors or matched capacitor pairs;
 - accept approximately 1 dB as a practical acoustic-response deviation where it does not compromise electrical safety, stability, driver protection or thermal limits.
 
-The R0.5 precision Monte Carlo is retained as engineering evidence, not as the purchase specification. Before BOM release, map the active nominal values to practical purchasable E-series parts and rerun the standard-grade tolerance screen in repository CI. Do not silently substitute precision parts as a condition of passing.
+The R0.6 precision Monte Carlo is retained as engineering evidence, not as the purchase specification. Before BOM release, map the active nominal values to practical purchasable E-series parts and rerun the standard-grade tolerance screen in repository CI. Do not silently substitute precision parts as a condition of passing.
 
 ## 6. Superseded / historical material — do not mix into the active design
 
 - R3.35 is the recovered restore point and procurement/tolerance decision snapshot. It is not the latest branch HEAD.
 - R3.34 is the previous LF design checkpoint. Its LF values remain the basis of R0.5, but its full-band PEQ values are superseded by R0.5.
-- R0.4 full-cascade deck and reports are historical regression references. Do not copy their upper-band values into the active R0.5 implementation.
+- R0.4 full-cascade deck and reports are historical regression references. R0.5 is the pre-isolator baseline; use R0.6 for the active complete circuit.
 - Earlier conflicting acoustic response tables are superseded by the reconciled target equations and generated target vectors.
 - The withdrawn Bassman 75.4 L vented alignment is not the active Bassman geometry reference.
-- Earlier TI full-cascade diagnostic R0.1 that showed gross gain error is superseded by the corrected TI R0.2 deck and the successful run 47723903208. Do not cite the first failed TI device run as the current result.
+- Earlier TI full-cascade diagnostic R0.1 and the pre-isolator TI R0.2 deck are historical; use TI R0.3 and the successful R0.6 validation run.
 - Do not use any older candidate PEQ or tolerance map unless a new checkpoint explicitly restores it.
 
 ## 7. Electrical loading and supply-budget follow-up
 
 ### TLE2074 rail-current budget
 
-The R0.5 combined Twin + Bassman cascade uses 20 TLE2074 amplifier channels total (10 per cabinet), corresponding to five quad packages if implemented with TLE2074s. TI Rev. D specifies 2.4 mA typical and 2.8 mA maximum supply current per amplifier at +/-15 V, no load. A conservative card-pair budget is therefore 56 mA per rail for the 20 channels, with a 50% design reserve giving approximately 84 mA per rail. This excludes the planned microphone and Master cards. The datasheet current specification is at +/-15 V; the actual +/-12 V macro-model OP current is being measured separately in the new CI screen. See [TI TLE207x datasheet, Rev. D](https://www.ti.com/lit/ds/symlink/tle2074.pdf).
+The R0.6 combined Twin + Bassman cascade uses 20 TLE2074 amplifier channels total (10 per cabinet), corresponding to five quad packages if implemented with TLE2074s. TI Rev. D specifies 2.4 mA typical and 2.8 mA maximum supply current per amplifier at +/-15 V, no load. A conservative card-pair budget is therefore 56 mA per rail for the 20 channels, with a 50% design reserve giving approximately 84 mA per rail. This excludes the planned microphone and Master cards. The datasheet current specification is at +/-15 V; the actual +/-12 V macro-model OP current is being measured separately in the new CI screen. See [TI TLE207x datasheet, Rev. D](https://www.ti.com/lit/ds/symlink/tle2074.pdf).
 
 ### Output capacitive-load finding
 
 The first no-isolator full-cascade test with 100 pF directly across each output showed high-frequency peaking above the 100 kHz reference: Twin +3.86 dB at approximately 4.17 MHz; Bassman +4.82 dB at approximately 3.94 MHz. This is an observed output-response peak, not a measured phase margin and not proof of sustained oscillation. It is sufficient reason not to close output-load stability yet.
 
-A test-only 680 ohm series output isolator has been added after each Sallen-Key feedback node, with the 100 kOhm output load and 100 pF–4.7 nF external capacitance on the jack side. GitHub Actions run [47747303409](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47747303409) passed all five load cases for both cascades. The worst high-frequency peak was +0.136 dB (Bassman at 100 pF); Twin had no peak above its 100 kHz reference, and all 470 pF–4.7 nF cases peaked at the 100 kHz boundary.
+The 680 ohm series output isolator is now part of the active R0.6 SPICE netlists after each final Sallen-Key feedback node, with the 100 kOhm output load at the jack. GitHub Actions run [47748035878](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47748035878) passed all five external-capacitance cases for both R0.6 cascades. The worst high-frequency peak was +0.136 dB (Bassman at 100 pF); Twin had no peak above its 100 kHz reference, and all 470 pF–4.7 nF cases peaked at the 100 kHz boundary.
 
 The same run measured the TI macro-model operating-point currents at +/-12 V: 34.000 mA from the positive rail and 33.999 mA from the negative rail for the 20-channel combined cascade. This is a model result, not a measured physical-board current. The conservative TI datasheet design budget remains 56 mA per rail (2.8 mA maximum x 20 channels at +/-15 V), with about 84 mA per rail recommended including 50% reserve.
 
 A simple loaded-divider calculation for the 680 ohm isolator and 100 kOhm input gives less than 0.07 dB attenuation at 20 kHz for 100–470 pF cable capacitance; at a 10 kOhm input and 470 pF it is about 0.58 dB. At the extreme 4.7 nF / 100 kOhm case the calculated 20 kHz attenuation is about 0.70 dB. This makes 680 ohm a practical output-interface candidate for normal line inputs.
 
-The 680 ohm isolator remains test-fixture-only and has not yet been integrated into the production R0.5 schematic or BOM. The cap-load screen is not a direct loop-gain/phase-margin measurement; loop stability across individual stages and component corners remains open.
+The 680 ohm isolator is part of the active R0.6 SPICE circuit, but still needs to be carried into the final schematic and BOM. The cap-load screen itself is not a direct loop-gain/phase-margin measurement; separate per-channel and loaded-final-stage loop-gain tests are recorded below.
 
 ### Per-channel loop-gain screen
 
-A 20-channel Middlebrook-style series-injection test was executed using the TI SLOJ114 Level-2 model at +/-12 V. GitHub Actions run [47747528092](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47747528092) completed successfully. The test broke each amplifier's output-to-feedback connection in turn, injected 1 V AC, and reconstructed the local loop gain from the measured op-amp output.
+A 20-channel Middlebrook-style series-injection test was executed using the TI SLOJ114 Level-2 model at +/-12 V. GitHub Actions run [47748036028](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47748036028) completed successfully. The test broke each amplifier's output-to-feedback connection in turn, injected 1 V AC, and reconstructed the local loop gain from the measured op-amp output.
 
 - All 20 amplifier loops had a 0 dB crossover between 3.94 MHz and 9.69 MHz.
 - Minimum measured phase margin: 66.40 degrees (Twin and Bassman LF unity buffers).
@@ -179,7 +179,7 @@ This is a strong small-signal local-loop result for the TI Level-2 model, but th
 
 ### Loaded final-stage loop-gain screen
 
-A second Middlebrook-style test measured the two final Sallen-Key output-stage loops with the 680 ohm isolator, 100 kOhm output load and external capacitance connected on the jack side. GitHub Actions run [47747664176](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47747664176) passed all six cases:
+A second Middlebrook-style test measured the two final Sallen-Key output-stage loops using the production R0.6 output interface, 100 kOhm output load and external capacitance connected on the jack side. GitHub Actions run [47748035884](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47748035884) passed all six cases:
 
 | Output stage | 100 pF | 470 pF | 1 nF |
 |---|---:|---:|---:|
@@ -190,14 +190,14 @@ All six cases exceeded the 45° screening threshold. No -180° phase crossing oc
 
 ## 8. Remaining release gates
 
-R0.5 has passed nominal analytical, ideal ngspice, TI finite-device AC, sampled precision-map tolerance, and the specified transient tests. The following are still open and must not be reported as passed:
+R0.6 has passed nominal analytical, ideal ngspice, TI finite-device AC, sampled precision-map tolerance, transient, 20-channel nominal loop-gain and loaded final-stage stability screens. The following are still open and must not be reported as passed:
 
-1. Full loop/stability assessment: phase margin/gain margin and capacitive-load stability across relevant output loads and component corners.
+1. Stability under component corners, temperature and physical hardware variation. Nominal TI-model phase-margin screens passed; gain margin was not bounded because no -180 degree crossing occurred within the 100 MHz sweep.
 2. Noise and distortion assessment, including realistic source/load conditions.
-3. Package/channel crosstalk and supply-current/thermal checks for the 20-channel implementation.
+3. Physical quad-package/channel crosstalk and thermal verification. The model operating point and conservative supply budget are documented, but package-level and board-level measurements remain open.
 4. Full practical-grade tolerance CI using the agreed 1% resistor / 5% capacitor procurement policy.
 5. Physical acoustic validation against actual cabinets/drivers; Bassman rear-opening geometry remains an explicit modelling convention.
 6. Final production schematic, Poland-available priced BOM, 60 x 90 mm PCB layout and DRC.
 7. Hardware prototype measurements.
 
-**Release status: NOT YET FABRICATION-RELEASED.** Do not reopen already-passed R0.5 AC and transient checks unless a later circuit change invalidates them. Continue with the remaining gates above.
+**Release status: NOT YET FABRICATION-RELEASED.** R0.6 is the active SPICE baseline. Do not reopen its passed AC, tolerance, transient and nominal stability checks unless a later circuit change invalidates them. Continue with the remaining gates above.
