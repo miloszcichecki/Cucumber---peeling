@@ -109,7 +109,9 @@ if len(assigned)!=len(rows) or len(set(assigned))!=len(rows):
 jrow=byref["J1"]; j=load_fp(jrow)
 j.SetOrientationDegrees(0)
 jbox=bbox(j); jw,jh=jbox[2],jbox[3]
-j.SetPosition(v2(BOARD_W/2,BOARD_H))\nboard.Add(j)\njbox=bbox(j)
+j.SetPosition(v2(BOARD_W/2,BOARD_H))
+board.Add(j)
+jbox=bbox(j)
 j_top=jbox[1]
 # Preserve a real clearance above the connector; no component may enter its envelope.
 lane_y0=7.0
