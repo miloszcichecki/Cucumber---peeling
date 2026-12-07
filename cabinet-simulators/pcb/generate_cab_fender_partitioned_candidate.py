@@ -196,7 +196,7 @@ for mod in ("TWIN","BASSMAN"):
         target_x=fx+GAP/2; target_y=fy+GAP/2
         fp.SetPosition(v2(target_x-bx,target_y-by))
         board.Add(fp)
-        placed.append((row["Ref"],mod,target_x,target_y,w,h,angle))
+        placed.append((row["Ref"],mod,target_x+w/2,target_y+h/2,w,h,angle))
         free=split(free,(fx,fy,pw,ph))
     zones[mod]["free"]=free
 
