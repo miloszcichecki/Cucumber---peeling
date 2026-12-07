@@ -119,6 +119,7 @@ add_detour("U4","10","U4","12","AGND",44.50,19.54,14.46)
 # Bassman B1_BP_N branch detours around C18.1 (B1_X).
 add_detour("R47","2","C18","2","B1_BP_N",55.40,42.02,34.12)
 add_detour("R37","1","U3","14","BASS_LF_HP2_OUT",33.50,81.34,88.38)
+add_detour("R30","1","C12","1","TW_LP_A",2.00,129.15,137.50)
 for ra,na,rb,nb,label in pairs:
     a=find_pad(ra,na); b=find_pad(rb,nb)
     if a.GetNetname()!=b.GetNetname():
@@ -143,9 +144,9 @@ text=text.replace("Tracks: 0. This is placement + assigned pad-net data only, no
 with open(report,"w",encoding="utf-8") as f:
     f.write(text)
 with open(report,"a",encoding="utf-8") as f:
-    f.write("\\nLOCAL ROUTING R0.1L — 38 direct links plus eight detours\\n")
+    f.write("\\nLOCAL ROUTING R0.1M — 38 direct links plus nine detours\\n")
     for ra,na,rb,nb,label in pairs:
         f.write(f"{ra}.{na}-{rb}.{nb} {label}: direct 0.50 mm F.Cu link.\\n")
-    f.write("The 38 direct links are local same-net pad connections; eight detours route C33.1-C35.1 (+12V) around C34.1; R5.2-R7.2 (AGND) around R6.2; R38.2-R40.2 (AGND) around R39.2; U2.12-U2.10, U5.5-U5.3 and U4.10-U4.12 (AGND) around their intervening -12V pins; R47.2-C18.2 (B1_BP_N) around C18.1. Longer signal runs, power distribution and AGND trunks remain open.\\n")
+    f.write("The 38 direct links are local same-net pad connections; nine detours route C33.1-C35.1 (+12V) around C34.1; R5.2-R7.2 (AGND) around R6.2; R38.2-R40.2 (AGND) around R39.2; U2.12-U2.10, U5.5-U5.3 and U4.10-U4.12 (AGND) around their intervening -12V pins; R47.2-C18.2 (B1_BP_N) around C18.1. Longer signal runs, power distribution and AGND trunks remain open.\\n")
     f.write("F.Cu only, 0.50 mm width, no vias. Eight J1 edge-finger clearances remain intentional placeholder DRC findings.\\n")
 print(f"ROUTED {len(list(board.GetTracks()))} verified local CAB-FENDER F.Cu links; 0 vias")
