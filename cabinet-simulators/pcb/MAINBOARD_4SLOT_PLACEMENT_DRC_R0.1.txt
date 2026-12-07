@@ -1,5 +1,5 @@
 ** Drc report for MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb **
-** Created on 2026-12-07T22:46:46+0000 **
+** Created on 2026-12-07T22:47:39+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 0 DRC violations **
@@ -20,7 +20,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(36.1400 mm, 79.4800 mm): PTH pad 1 [+12V] of J_SLOT3
-    @(13.0000 mm, 78.0000 mm): Track [+12V] on F.Cu, length 7.5000 mm
+    @(20.5000 mm, 78.0000 mm): Track [+12V] on F.Cu, length 4.0000 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(36.1400 mm, 79.4800 mm): PTH pad 1 [+12V] of J_SLOT3
