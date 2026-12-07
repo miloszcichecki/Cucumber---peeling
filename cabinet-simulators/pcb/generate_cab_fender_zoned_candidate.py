@@ -98,8 +98,24 @@ def split_free(free,used):
             keep.append(a)
     return keep
 
-# Main component field. Functional groups are placed in signal-flow order
-# with soft X-centre preferences; overflow is allowed within the common field.
+# Place the five IC packages in a dedicated top row in signal-flow order.
+# This keeps the largest footprints out of the passive packing field.
+ic_x={"U1":3.0,"U2":26.0,"U3":49.0,"U4":72.0,"U5":95.0}
+placed=[]
+for z in list(groups):
+    for item in list(groups[z]):
+        ref=item["row"]["Ref"]
+        if ref in ic_x:
+            fp=item["fp"]
+            bb=fp.GetBoundingBox(False,False)
+            tx,ty=ic_x[ref],7.5
+            fp.SetPosition(v2(tx-pcbnew.ToMM(bb.GetX()),ty-pcbnew.ToMM(bb.GetY())))
+            board.Add(fp)
+            placed.append((z,ref,tx,ty,item["w"],item["h"],0))
+            groups[z].remove(item)
+
+# Main passive field plus lower side bands. The centre-bottom J1 keepout is
+# preserved; the power-entry components use their own lower-left zone.
 main_free=[
     (2.5,6.5,115.0,41.5),
     (23.5,48.5,94.0,6.0),
@@ -108,7 +124,6 @@ main_free=[
 ]
 centres={"TWIN_LF_HP":13.0,"TWIN_MFB":34.0,"TWIN_SUM_BASS_LF":59.0,"BASS_MFB":85.0,"BASS_SUM_LP":108.0}
 order=list(centres)
-placed=[]
 for z in order:
     items=sorted(groups[z],key=lambda q:(-q["w"]*q["h"],-max(q["w"],q["h"]),q["row"]["Ref"]))
     for item in items:
