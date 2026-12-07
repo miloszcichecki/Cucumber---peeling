@@ -66,11 +66,14 @@ The mechanical arrangement is not changed by the fabrication update:
 ## 6. Connector research notes — not selected
 
 - EDAC 333/305 catalogue variants found in common distribution listings are generally gold-plated at the mating contacts. They are not approved for home-tinned card fingers without explicit manufacturer confirmation.
-- EDAC 357-041-421-158 is a tin-contact, through-hole, top-opening card-edge connector and accepts 1.37–1.78 mm cards, but the located part is 82 positions (2 × 41) at 3.96 mm pitch. This is far larger than the 12/14/16-position requirement and is not a practical candidate for the current card.
+- **Promising exact-size candidate: EDAC 357-012-420-202.** Distributor specifications identify it as 12 contacts (2 × 6), dual-readout, 3.96 mm pitch, 5.08 mm row spacing, through-hole solder tails, top-opening, and tin contact finish; it accepts 1.37–1.78 mm daughtercards. The manufacturer drawing gives a 12.01 mm body height and 46.79 mm overall length. This geometry appears compatible with the fixed top-entry arrangement and the nominal 1.6 mm card.
+- Important finish caveat: EDAC's generic 357-series page describes the normal series finish as gold on the mating area and tin on tails, while the 357 ordering guide says contact codes beginning with 4 denote overall tin-lead plating. The exact 420 code is listed by DigiKey as tin, but some distributors incorrectly/ambiguously list the same part as gold. Before selection, obtain written confirmation from EDAC or a distributor that the actual supplied 357-012-420-202 has tin/tin-lead mating contacts (not gold) and clarify whether the finish contains lead.
+- DigiKey EU shows the 357-012-420-202 as orderable with a 25-piece manufacturer pack at about €2.17 each before VAT; no stock and manufacturer lead time shown as 9 weeks. That MOQ makes the apparent unit price less attractive for a single prototype. A 1-piece local/EU source and exact availability still need checking.
+- The 357 family ordering guide allows dual-row contact counts including 12, 14 and higher. If 12-position 420-202 is unavailable or MOQ is prohibitive, investigate 357-014-420-202 and 357-016-420-202; do not assume those variants are stocked or cheaper.
 - E-tec ECC family documentation lists 4–120 contact counts and a 1.57 mm card, but the identified finish is gold over nickel in the contact area; it does not solve the home-tinned contact requirement.
 - KYOCERA AVX 9159-7X0 has tin-contact variants but the known family configuration is coplanar/linear, not yet proven compatible with the required perpendicular vertical daughtercard into horizontal backplane.
 - KYOCERA AVX 9159-650 is a perpendicular top-entry family but its known mating contact is gold plated and it does not meet the preferred DIY tin/tin contact requirement.
-- These are research leads only. No connector is selected and no card-edge footprint or card height may be frozen from them.
+- This EDAC candidate is not yet selected. Do not freeze the footprint, finger artwork or card height until exact finish, availability, mechanical drawing and a physical contact coupon are verified.
 
 ## 7. Release gates
 
