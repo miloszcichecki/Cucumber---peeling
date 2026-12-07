@@ -1,4 +1,5 @@
 name: CAB-FENDER E96 nominal-value substitution screen
+# Re-run with corrected candidate report output formatting.
 
 on:
   push:
