@@ -50,16 +50,18 @@ def zone(row):
         return "TWIN_LF_HP"
     if ref=="U2" or src.startswith("DECOUPLE_U2_") or re.search(r"_T[1-4]_(IN|GND|FB|OUT|INV)$",src):
         return "TWIN_MFB"
-    if ref=="U3" or src.startswith("DECOUPLE_U3_") or any(t in src for t in ("TW_DRY","T1_SUM","T2_SUM","T3_SUM","T4_SUM","TW_SUM","TW_LP","TW_OUT","BASS_DIP","BASS_HP2","BASS_ATTEN","BASS_LF_LOAD","B_LOAD","B_INV")):
-        return "TWIN_SUM_BASS_LF"
+    if ref=="U3" or src.startswith("DECOUPLE_U3_") or any(t in src for t in ("TW_DRY","T1_SUM","T2_SUM","T3_SUM","T4_SUM","TW_SUM","TW_LP","TW_OUT")):
+        return "TWIN_SUM_LP"
+    if any(t in src for t in ("BASS_DIP","BASS_HP2","BASS_ATTEN","BASS_LF_LOAD","B_LOAD","B_INV")):
+        return "BASS_LF_HP"
     if ref=="U4" or src.startswith("DECOUPLE_U4_") or re.search(r"_B[1-4]_(IN|GND|FB|OUT|INV)$",src):
         return "BASS_MFB"
     if ref=="U5" or src.startswith("DECOUPLE_U5_") or any(t in src for t in ("B_DRY","B1_SUM","B2_SUM","B3_SUM","B4_SUM","B_SUM","B_LP","B_OUT")):
         return "BASS_SUM_LP"
     raise RuntimeError("No functional zone for "+ref+" / "+src)
 
-zone_order={"POWER":-1,"TWIN_LF_HP":0,"TWIN_MFB":1,"TWIN_SUM_BASS_LF":2,"BASS_MFB":3,"BASS_SUM_LP":4}
-zone_centre={"TWIN_LF_HP":13.0,"TWIN_MFB":34.0,"TWIN_SUM_BASS_LF":59.0,"BASS_MFB":85.0,"BASS_SUM_LP":108.0,"POWER":18.0}
+zone_order={"POWER":-1,"TWIN_LF_HP":0,"TWIN_MFB":1,"TWIN_SUM_LP":2,"BASS_LF_HP":3,"BASS_MFB":4,"BASS_SUM_LP":5}
+zone_centre={"POWER":18.0,"TWIN_LF_HP":12.0,"TWIN_MFB":31.0,"TWIN_SUM_LP":50.0,"BASS_LF_HP":69.0,"BASS_MFB":88.0,"BASS_SUM_LP":107.0}
 
 items=[]
 for row in rows:
@@ -117,7 +119,7 @@ for item in items:
                 short=min(fw-pw,fh-ph); long=max(fw-pw,fh-ph)
                 area_fit=fw*fh-pw*ph
                 cx=fx+w/2
-                score=(area_fit,abs(cx-zone_centre[item["zone"]]),short,long,fy,fx)
+                score=(area_fit+80.0*abs(cx-zone_centre[item["zone"]]),short,long,fy,fx)
                 if best is None or score<best[0]: best=(score,fx,fy,w,h,angle,pw,ph)
     if best is None:
         raise RuntimeError("Functional-zone MaxRects overflow at "+item["row"]["Ref"]+
