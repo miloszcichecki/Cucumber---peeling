@@ -1,6 +1,6 @@
 MAINBOARD four-slot provisional KiCad placement R0.1
 Outline: 100 x 140 mm (legacy preliminary envelope; not mechanically frozen).
-Footprints placed: 20. Tracks: 24. Vias: 0.
+Footprints placed: 20. Tracks: 34. Vias: 0.
 Four HONGQIWEI 805 16P footprints are placeholders: 53 x 8.7 mm body, 3.96 mm pad pitch, provisional 3.96 mm row spacing, no mounting holes.
 The actual socket tail map, pad row spacing, mounting holes, PCB thickness and card-edge geometry remain OPEN.
 J_PWR, J_INPUT, J_OUTPUT and J_SEL are generic THT harness/terminal placeholders, not selected order codes.
@@ -29,7 +29,7 @@ TP4 centre=(88.00,34.00) bbox=(2.20,2.20) rot=0
 TP5 centre=(88.00,104.00) bbox=(2.20,2.20) rot=0
 TP6 centre=(88.00,114.00) bbox=(2.20,2.20) rot=0
 
-PARTIAL ROUTING R0.1H — verified local connections only
+PARTIAL ROUTING R0.1I — verified local connections only
 U6.2-U6.6: BUFFER_OUT unity-follower feedback, five F.Cu segments.
 J_PWR.2-C3.2-C4.1: PWR_0V local power-entry bypass return, two F.Cu segments.
 J_INPUT.2-J_OUTPUT.2: AGND local reference link, three F.Cu segments routed around J_OUTPUT signal pad.
@@ -38,5 +38,8 @@ J_PWR.3-C4.2: -12V power-entry feed, one F.Cu segment.
 U6.7-C1.1: +12V local buffer bypass, seven F.Cu segments routed below feedback-loop endpoint and around unused U6.5 pad.
 U6.4-C2.2: -12V local buffer bypass, four F.Cu segments routed around feedback loop.
 C1.2-C2.1: local PWR_0V bypass return link, one F.Cu segment.
+J_SEL.1-TP5.1: BUFFER_OUT selector-common test-point spur, three F.Cu segments routed outside J_SEL.
+J_SEL.10-J_OUTPUT.1: OUTPUT selector common to panel output jack, five F.Cu segments including shared trunk.
+J_SEL.10-TP6.1: OUTPUT selector-common test-point spur, two F.Cu segments.
 All 805 slot contacts, selector harness throws, supply distribution and external I/O remain unrouted.
 F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.
