@@ -80,6 +80,10 @@ for row in rows:
         continue
     fp=load_footprint(row["Footprint"])
     fp.SetReference(row["Ref"]); fp.SetValue(row["Value"])
+    # Keep dense passive references on F.Fab for the assembly drawing; do not
+    # create silkscreen collisions in this compact THT placement.
+    fp.Reference().SetLayer(pcbnew.F_Fab)
+    fp.Value().SetVisible(False)
     assign_nets(fp,parse_pinmap(row))
     bb=fp.GetBoundingBox(False,False)
     w=pcbnew.ToMM(bb.GetWidth()); h=pcbnew.ToMM(bb.GetHeight())
@@ -155,6 +159,8 @@ for item in items:
 row=next(r for r in rows if r["Ref"]=="J1")
 j=load_footprint(row["Footprint"])
 j.SetReference("J1"); j.SetValue(row["Value"])
+j.Reference().SetLayer(pcbnew.F_Fab)
+j.Value().SetVisible(False)
 assign_nets(j,parse_pinmap(row))
 j.SetOrientationDegrees(90)
 bb=j.GetBoundingBox(False,False)
