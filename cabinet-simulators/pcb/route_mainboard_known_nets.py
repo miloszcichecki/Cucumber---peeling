@@ -78,8 +78,8 @@ c4_negative=find_pad("C4","2")
 add_route(pwr_positive,c3_positive,[
     pwr_positive.GetPosition(),
     pcbnew.VECTOR2I(pcbnew.FromMM(6.92),pcbnew.FromMM(8.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(8.50),pcbnew.FromMM(8.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(8.50),pcbnew.FromMM(20.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(10.00),pcbnew.FromMM(8.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(10.00),pcbnew.FromMM(20.00)),
     c3_positive.GetPosition(),
 ])
 add_route(pwr_negative,c4_negative)
