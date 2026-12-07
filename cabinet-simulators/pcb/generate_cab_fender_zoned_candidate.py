@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Experimental functional-zone placement for CAB-FENDER R0.7.
-Creates a separate candidate board; does not overwrite the baseline placement.
-No copper routing or fabrication release is implied.
-Run under KiCad's pcbnew Python module.
+"""Soft functional-zone placement candidate for CAB-FENDER R0.7.
+All components are packed globally to avoid artificial per-zone overflow;
+a zone-centre penalty keeps the signal-flow groups locally clustered.
+The candidate is separate from the preserved baseline and is not routed.
 """
 import csv, os, re
 import pcbnew
@@ -34,16 +34,13 @@ net_names=set()
 for row in rows:
     for _,net in re.findall(r"(?:^|[;: ])(\d+)=([A-Za-z0-9_+\-]+)",row["PinNetMap"]):
         if net!="NC": net_names.add(net)
-for net in ["+12V","-12V","PWR_0V","AGND","TWIN_IN","TWIN_OUT","BASSMAN_IN","BASSMAN_OUT"]:
-    net_names.add(net)
 nets={}
 for name in sorted(net_names):
     obj=pcbnew.NETINFO_ITEM(board,name); board.Add(obj); nets[name]=obj
 
 def load_fp(fp_id):
     lib,name=fp_id.split(":",1)
-    path=os.path.join("/usr/share/kicad/footprints",lib+".pretty")
-    fp=pcbnew.FootprintLoad(path,name)
+    fp=pcbnew.FootprintLoad(os.path.join("/usr/share/kicad/footprints",lib+".pretty"),name)
     if fp is None: raise RuntimeError("Missing footprint: "+fp_id)
     return fp
 
@@ -56,7 +53,7 @@ def zone(row):
     if ref in ("C37","C38","R68"): return "POWER"
     if ref=="U1" or src.startswith("DECOUPLE_U1_") or src in ("C_TW_DIPOLE","R_TW_DIPOLE") or any(t in src for t in ("TW_HP2","TW_FB","TW_GND","TW_ATTEN","TW_LOAD","TW_INV")):
         return "TWIN_LF_HP"
-    if ref=="U2" or src.startswith("DECOUPLE_U2_") or re.search(r"_[T][1-4]_(IN|GND|FB|OUT|INV)$",src) or re.search(r"_T[1-4]_(OUT|INV)$",src):
+    if ref=="U2" or src.startswith("DECOUPLE_U2_") or re.search(r"_T[1-4]_(IN|GND|FB|OUT|INV)$",src):
         return "TWIN_MFB"
     if ref=="U3" or src.startswith("DECOUPLE_U3_") or any(t in src for t in ("TW_DRY","T1_SUM","T2_SUM","T3_SUM","T4_SUM","TW_SUM","TW_LP","TW_OUT","BASS_DIP","BASS_HP2","BASS_ATTEN","BASS_LF_LOAD","B_LOAD","B_INV")):
         return "TWIN_SUM_BASS_LF"
@@ -66,26 +63,22 @@ def zone(row):
         return "BASS_SUM_LP"
     raise RuntimeError("No functional zone for "+ref+" / "+src)
 
-zones={
- "TWIN_LF_HP":(2.5,6.5,18.0,41.5),
- "TWIN_MFB":(21.0,6.5,25.5,41.5),
- "TWIN_SUM_BASS_LF":(47.0,6.5,29.5,41.5),
- "BASS_MFB":(77.0,6.5,24.0,41.5),
- "BASS_SUM_LP":(101.5,6.5,16.0,41.5),
- "POWER":(3.0,48.5,19.0,8.5)
-}
-groups={k:[] for k in zones}
+rows_by_zone={k:[] for k in ("TWIN_LF_HP","TWIN_MFB","TWIN_SUM_BASS_LF","BASS_MFB","BASS_SUM_LP","POWER")}
 for row in rows:
     z=zone(row)
-    if z=="J1": continue
-    fp=load_fp(row["Footprint"])
-    fp.SetReference(row["Ref"]); fp.SetValue(row["Value"])
-    for pad in fp.Pads():
-        net=pinmap(row).get(pad.GetNumber())
-        if net in nets: pad.SetNet(nets[net])
-    bb=fp.GetBoundingBox(False,False)
-    w=pcbnew.ToMM(bb.GetWidth()); h=pcbnew.ToMM(bb.GetHeight())
-    groups[z].append({"row":row,"fp":fp,"w":w,"h":h})
+    if z!="J1": rows_by_zone[z].append(row)
+
+groups={k:[] for k in rows_by_zone}
+for z,items in rows_by_zone.items():
+    for row in items:
+        fp=load_fp(row["Footprint"])
+        fp.SetReference(row["Ref"]); fp.SetValue(row["Value"])
+        nets_for_pads=pinmap(row)
+        for pad in fp.Pads():
+            net=nets_for_pads.get(pad.GetNumber())
+            if net in nets: pad.SetNet(nets[net])
+        bb=fp.GetBoundingBox(False,False)
+        groups[z].append({"row":row,"fp":fp,"w":pcbnew.ToMM(bb.GetWidth()),"h":pcbnew.ToMM(bb.GetHeight())})
 
 def split_free(free,used):
     ux,uy,uw,uh=used; ur,ub=ux+uw,uy+uh; out=[]
@@ -105,25 +98,27 @@ def split_free(free,used):
             keep.append(a)
     return keep
 
+# Main component field. Functional groups are placed in signal-flow order
+# with soft X-centre preferences; overflow is allowed within the common field.
+main_free=[(2.5,6.5,115.0,41.5)]
+centres={"TWIN_LF_HP":13.0,"TWIN_MFB":34.0,"TWIN_SUM_BASS_LF":59.0,"BASS_MFB":85.0,"BASS_SUM_LP":108.0}
+order=list(centres)
 placed=[]
-for z,rect in zones.items():
-    x,y,w,h=rect
-    free=[rect]
-    items=sorted(groups[z],key=lambda q:(0 if q["row"]["Ref"].startswith("U") else 1,-q["w"]*q["h"],-max(q["w"],q["h"]),q["row"]["Ref"]))
+for z in order:
+    items=sorted(groups[z],key=lambda q:(-q["w"]*q["h"],-max(q["w"],q["h"]),q["row"]["Ref"]))
     for item in items:
-        best=None
         orientations=[(item["w"],item["h"],0)]
-        if abs(item["w"]-item["h"])>0.1:
-            orientations.append((item["h"],item["w"],90))
-        for fx,fy,fw,fh in free:
+        if abs(item["w"]-item["h"])>0.1: orientations.append((item["h"],item["w"],90))
+        best=None
+        for fx,fy,fw,fh in main_free:
             for pw0,ph0,angle in orientations:
                 pw,ph=pw0+GAP,ph0+GAP
                 if pw<=fw and ph<=fh:
-                    score=(fw*fh-pw*ph,min(fw-pw,fh-ph),max(fw-pw,fh-ph),fy,fx)
-                    if best is None or score<best[0]:
-                        best=(score,fx,fy,pw0,ph0,angle,pw,ph)
+                    cx=fx+pw0/2
+                    score=(abs(cx-centres[z]),fw*fh-pw*ph,min(fw-pw,fh-ph),fy,fx)
+                    if best is None or score<best[0]: best=(score,fx,fy,pw0,ph0,angle,pw,ph)
         if best is None:
-            raise RuntimeError("Zone overflow: "+z+" at "+item["row"]["Ref"]+"; items="+str(len(items)))
+            raise RuntimeError("Main-field overflow: "+z+" at "+item["row"]["Ref"]+"; items="+str(len(items)))
         _,fx,fy,pw0,ph0,angle,pw,ph=best
         fp=item["fp"]
         if angle: fp.SetOrientationDegrees(angle)
@@ -132,9 +127,30 @@ for z,rect in zones.items():
         fp.SetPosition(v2(tx-pcbnew.ToMM(bb.GetX()),ty-pcbnew.ToMM(bb.GetY())))
         board.Add(fp)
         placed.append((z,item["row"]["Ref"],tx,ty,pw0,ph0,angle))
-        free=split_free(free,(fx,fy,pw,ph))
+        main_free=split_free(main_free,(fx,fy,pw,ph))
 
-# Keep the existing 2x8 symbol only as a visual placeholder; real 805 edge geometry is OPEN.
+# Power-entry parts are deliberately isolated in the lower-left zone.
+power_free=[(3.0,48.5,19.0,8.5)]
+for item in sorted(groups["POWER"],key=lambda q:-q["w"]*q["h"]):
+    orientations=[(item["w"],item["h"],0),(item["h"],item["w"],90)]
+    best=None
+    for fx,fy,fw,fh in power_free:
+        for pw0,ph0,angle in orientations:
+            pw,ph=pw0+GAP,ph0+GAP
+            if pw<=fw and ph<=fh:
+                score=(fw*fh-pw*ph,min(fw-pw,fh-ph),fy,fx)
+                if best is None or score<best[0]: best=(score,fx,fy,pw0,ph0,angle,pw,ph)
+    if best is None: raise RuntimeError("Power-entry zone overflow at "+item["row"]["Ref"])
+    _,fx,fy,pw0,ph0,angle,pw,ph=best
+    fp=item["fp"]
+    if angle: fp.SetOrientationDegrees(angle)
+    bb=fp.GetBoundingBox(False,False)
+    tx,ty=fx+GAP/2,fy+GAP/2
+    fp.SetPosition(v2(tx-pcbnew.ToMM(bb.GetX()),ty-pcbnew.ToMM(bb.GetY())))
+    board.Add(fp); placed.append(("POWER",item["row"]["Ref"],tx,ty,pw0,ph0,angle))
+    power_free=split_free(power_free,(fx,fy,pw,ph))
+
+# J1 is a generic horizontal placeholder only; it is not the 805 mating footprint.
 jrow=next(r for r in rows if r["Ref"]=="J1")
 j=load_fp(jrow["Footprint"]); j.SetReference("J1"); j.SetValue("805 16P — MECHANICAL PLACEHOLDER")
 for pad in j.Pads():
@@ -147,17 +163,24 @@ tx=(W-jw)/2; ty=H-jh-0.35
 j.SetPosition(v2(tx-pcbnew.ToMM(bb.GetX()),ty-pcbnew.ToMM(bb.GetY())))
 board.Add(j)
 
-setup=board.GetDesignSettings()
-setup.SetCopperLayerCount(2)
-setup.SetBoardThickness(mm(1.6))
+board.GetDesignSettings().SetCopperLayerCount(2)
+board.GetDesignSettings().SetBoardThickness(mm(1.6))
 pcbnew.SaveBoard(OUT,board)
+# Emit measured group bounding boxes to show whether the intended zones remain local.
+bounds={}
+for z,ref,x,y,w,h,a in placed:
+    if z not in bounds: bounds[z]=[x,y,x+w,y+h,0]
+    b=bounds[z]; b[0]=min(b[0],x); b[1]=min(b[1],y); b[2]=max(b[2],x+w); b[3]=max(b[3],y+h); b[4]+=1
 with open(REPORT,"w",encoding="utf-8") as f:
-    f.write("CAB-FENDER R0.7 functional-zone placement candidate R0.1\n")
+    f.write("CAB-FENDER R0.7 soft functional-zone placement candidate R0.2\n")
+    f.write("Global MaxRects packing with soft signal-flow X-centre preferences.\n")
     f.write("No copper tracks/vias; not a fabrication release.\n")
-    f.write("Top 5 mm retention band preserved. J1 remains a non-mating placeholder.\n")
-    f.write("Zones: Twin LF/HP -> Twin MFB -> Twin summer/LP + Bassman LF/HP -> Bassman MFB -> Bassman summer/LP.\n")
-    f.write("Power entry zone contains C37/C38 and R68.\n")
-    f.write("Placed %d fitted devices plus J1.\n\n"%len(placed))
+    f.write("J1 is a generic horizontal placeholder, not a mating 805 footprint.\n")
+    f.write("Top 6.5 mm retention band preserved; C37/C38/R68 isolated at lower-left power-entry zone.\n")
+    f.write("Placed %d fitted devices plus J1.\n\n"%(len(placed)))
+    for z,b in bounds.items():
+        f.write("%s: count=%d bbox=(%.2f,%.2f)-(%.2f,%.2f)\n"%(z,b[4],b[0],b[1],b[2],b[3]))
+    f.write("\nRef,zone,x,y,width,height,rotation_deg\n")
     for z,ref,x,y,w,h,a in placed:
-        f.write("%s,%s,%.2f,%.2f,%.2f,%.2f,%d\n"%(z,ref,x,y,w,h,a))
-print("WROTE",OUT,"functional-zone placements",len(placed)+1)
+        f.write("%s,%s,%.2f,%.2f,%.2f,%.2f,%d\n"%(ref,z,x,y,w,h,a))
+print("WROTE",OUT,"soft functional-zone placements",len(placed)+1)
