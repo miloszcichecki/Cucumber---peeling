@@ -24,7 +24,7 @@ for deck in sorted(DECKS.glob("*.cir")):
     values = {}
     for key in ("AGGR", "VICTIM"):
         for freq in FREQS:
-            match = re.search(rf"(?im)^\\s*{key}_{freq}\\s*=\\s*([-+0-9.eE]+)", log)
+            match = re.search(rf"(?im)^\s*{key}_{freq}\s*=\s*([-+0-9.eE]+)", log)
             if not match:
                 raise SystemExit(f"Missing {key}_{freq} measurement in {deck.name}:\n{log[-3000:]}")
             values[f"{key}_{freq}"] = float(match.group(1))
