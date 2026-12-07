@@ -14,32 +14,35 @@ Complete the matched CAB-FENDER daughtercard and four-slot MAINBOARD/backplane a
 
 Native board: `pcb/MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb`
 
-- 20 footprints; approved placement preserved.
+- 21 footprints including the THT jumper anchor JP1; approved existing placement otherwise preserved.
 - Provisional outline 100 × 140 mm; not mechanically frozen.
-- 37 F.Cu track segments, 0 vias, no B.Cu tracks/zones.
-- Latest KiCad DRC: 0 geometric violations, 42 unconnected items.
-- Latest single-sided validator: PASS.
-- Latest placement/build workflow: run 47853229969, SUCCESS; step `Route verified MAINBOARD local feedback link` completed.
-- The BUFFER_OUT feedback branch now joins the J_SEL.1/TP5 spur to the U6 feedback node; this closes one previously missing same-net connection.
-- The four HONGQIWEI 805 16P footprints and J_PWR/J_INPUT/J_OUTPUT/J_SEL remain mechanical placeholders. Do not fabricate or route connector-facing copper until the physical 805 sample/drawing and exact tail map are verified.
+- 41 F.Cu track segments, 0 vias, no B.Cu tracks/zones.
+- Latest KiCad DRC: **0 geometric violations**, 41 unconnected pads.
+- Latest placement/build workflow: run 47860169916, SUCCESS.
+- Input trunk: J_INPUT.1 → JP1.1 → U6.3, four F.Cu segments in the x=3.50 mm left corridor.
+- R1.1 → JP1.1 is one intentional **25 mm insulated THT wire jumper** (18.42 mm straight pad spacing). This is the documented single open connection; it crosses feedback/bypass copper while insulated.
+- Existing U6 BUFFER_OUT feedback, local bypass links, AGND jack-sleeve link, selector common/test-point links remain.
+- Still open: four 805 slot connector interfaces, 16 isolated selector throws, slot rail/AGND distribution, TP1–TP4 and remaining external I/O.
+- Four HONGQIWEI 805 16P footprints and J_PWR/J_INPUT/J_OUTPUT/J_SEL remain mechanical placeholders. Do not fabricate or route connector-facing copper until the physical 805 sample/drawing and exact tail map are verified.
 - Preserve the existing footprint placement. Do not fan BUFFER_OUT to all slot inputs. Selector throws remain isolated.
-
-The current route script/report text is synchronized at R3.58. Continue only on known nets with route-by-route DRC; preserve F.Cu-only, 0.50 mm current track convention, no vias and explicit insulated THT jumpers for any future crossover.
 
 ## CAB-FENDER daughtercard — current verified state
 
 Native board: `pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb`
 
-- 112 controlled references; current report shows 111/112 placed plus temporary J1 placeholder handling.
-- Controlling mechanical envelope: 120 mm depth × 58 mm height, with a 5 mm copper/component-free top retention band.
-- The 160 × 78 mm generated candidate is rejected as outside this envelope; retain it only as a temporary component/net assignment source while the THT placement is re-packed.
-- Current placement has 0 tracks, 0 vias and diagnostic DRC 0 geometric violations / 226 unconnected items, but is NOT mechanically compliant and must not be routed or fabricated.
-- Preserve the R0.7 validated circuit source and TLE2074AIN PDIP-14 package allocation. Next daughtercard step is a new 120 × 58 mm placement with serviceable THT clearances, followed by a fresh KiCad DRC.
+- 112 controlled references; 111 components placed plus temporary J1 placeholder handling.
+- Controlling mechanical envelope: **58 mm × 120 mm** (58 mm card width × 120 mm depth), with a 5 mm copper/component-free top retention band.
+- The 160 × 78 mm candidate is rejected. Do not restore or fabricate it.
+- DRC-clean global placement candidate previously passed with 0 geometric violations; the current workflow adds three short F.Cu links and must be checked before accepting the new report.
+- New local routing script: `pcb/route_cab_fender_local_links.py`; intended links are U1.1–U1.2 (TWIN_BUF), U3.8–U3.9 (BASS_LF_BUF), and U4.1–U4.2 (BASS_OUT).
+- Current validation workflow: run 47860558176, still in progress at checkpoint time.
+- Preserve the R0.7 validated circuit source and TI TLE2074AIN PDIP-14 package allocation. The card is not fully routed and is not fabrication-ready.
 
 ## SM57 — latest CI evidence
 
-Latest workflow run 47847542700: SUCCESS. The run completed the following checks:
+Latest completed core regression: run 47859776280. All tests through the comparative noise analysis passed; the added dual-channel shared-rail crosstalk step failed because the 1 Ω feed case exceeded the 30 s per-deck timeout.
 
+Core evidence:
 - Thevenin source-level sweep and analytical loading regression: PASS.
 - Approximate on-axis target fit: 0.4615 dB RMS, PASS.
 - Behavioural XSPICE transfer deck and physical MFB candidate runs: PASS.
@@ -50,9 +53,11 @@ Latest workflow run 47847542700: SUCCESS. The run completed the following checks
 Integrated 20 Hz–20 kHz macro-model noise:
 - TLE2074AIN: 20.8045 µVrms output; 18.4464 µVrms input-referred.
 - OPA1656: 13.2349 µVrms output; 12.0798 µVrms input-referred.
-- TLE2074AIN output noise is 3.93 dB higher in this comparison. It remains the practical preferred candidate because it is the same PDIP-14 THT device used on CAB-FENDER and avoids the OPA1656 SOIC-8 adapter burden. This is a trade-off, not a noise-performance win.
+- TLE2074AIN output noise is 3.93 dB higher in this comparison. It remains the practical preferred candidate because it is the same PDIP-14 THT device used on CAB-FENDER and avoids the OPA1656 SOIC-8 adapter burden. This is a package/commonality trade-off, not a noise-performance win.
 
-The SM57 device is not production-frozen. Macro-model noise is comparative, the single-channel model does not model quad-package crosstalk/shared-rail coupling, and the pulse-tail screen is not a full loop-gain/phase-margin stability proof. Complete tolerance, hardware noise and final stability checks remain OPEN.
+The optimized shared-rail diagnostic rerun is run 47860868319: lower AC sweep density, both directions at 0.1/0.5 Ω, one direction at 1 Ω due channel symmetry, 60 s per-deck timeout. It is still in progress at checkpoint time.
+
+SM57 is not production-frozen. Full loop-gain/phase-margin proof, true quad-package internal crosstalk, shared-supply coupling acceptance, complete passive tolerance corners, hardware noise/listening checks and final source/load boundary remain OPEN.
 
 ## Manufacturing constraints
 
@@ -64,8 +69,10 @@ The SM57 device is not production-frozen. Macro-model noise is comparative, the 
 
 ## Resume order
 
-1. Continue MAINBOARD known-net routing without moving footprints; do not touch provisional 805-facing copper.
-2. Resolve and verify the remaining MAINBOARD open nets, then rerun KiCad DRC and single-sided validator.
-3. Re-pack CAB-FENDER THT components inside the controlling 120 × 58 mm envelope; the 160 × 78 mm candidate is rejected. Route only after this placement and connector mechanical gate.
-4. Continue SM57 with full stability/phase-margin, tolerance and dual-channel crosstalk/shared-supply validation.
-5. Save the next restore point within 15–20 minutes of substantive work and after each meaningful validation stage.
+1. Inspect CAB-FENDER workflow 47860558176 and accept the three local links only after DRC review.
+2. Inspect SM57 workflow 47860868319; if the 1 Ω case still times out, isolate it as a bounded stress diagnostic without blocking the 0.1/0.5 Ω results.
+3. Continue CAB-FENDER routing from exact pad coordinates, preserving F.Cu-only and documenting unavoidable insulated THT jumpers.
+4. Continue MAINBOARD only on verified connector geometry; do not route into provisional 805 contacts.
+5. Close SM57 loop stability, tolerance and crosstalk gates before production freeze.
+6. After these workstreams are closed, begin the Sennheiser MD421 project.
+7. Save restore points after meaningful validation stages and within 15–20 minutes of substantive work.
