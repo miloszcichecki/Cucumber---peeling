@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Add only the verified local TLE2071AIP unity-follower feedback link.
-No slot/805 connector copper is routed: its physical contact map is still open.
-The existing MAINBOARD placement is preserved without moving footprints.
+"""Route only short, verified MAINBOARD links from the controlled pad netlist.
+Keeps all footprints fixed; F.Cu only; no vias. The 805 pin geometry remains provisional.
 """
 import os
 import pcbnew
@@ -21,16 +20,27 @@ def find_pad(ref, number):
         raise RuntimeError(f"Expected one {ref}.{number}, got {len(found)}")
     return found[0]
 
+def add_route(pad_a, pad_b, waypoints=None):
+    if pad_a.GetNetname()!=pad_b.GetNetname():
+        raise RuntimeError(f"Net mismatch: {pad_a.GetNetname()} vs {pad_b.GetNetname()}")
+    pts=waypoints or [pad_a.GetPosition(),pad_b.GetPosition()]
+    for a,b in zip(pts,pts[1:]):
+        tr=pcbnew.PCB_TRACK(board)
+        tr.SetStart(a)
+        tr.SetEnd(b)
+        tr.SetLayer(pcbnew.F_Cu)
+        tr.SetWidth(pcbnew.FromMM(0.50))
+        tr.SetNet(pad_a.GetNet())
+        board.Add(tr)
+
+# U6 unity-follower feedback. Dog-leg around the DIP package body.
 p2=find_pad("U6","2")
 p6=find_pad("U6","6")
 if p2.GetNetname()!="BUFFER_OUT" or p6.GetNetname()!="BUFFER_OUT":
     raise RuntimeError("U6 feedback pads are not both on BUFFER_OUT")
 if len(list(board.GetTracks())):
     raise RuntimeError("Refusing to overwrite an already-routed MAINBOARD")
-
-# Coordinates are a deliberate dog-leg outside the DIP-8 body and pad rows.
-# The path remains on F.Cu; it does not cross the package or use a via.
-waypoints=[
+feedback=[
     p2.GetPosition(),
     pcbnew.VECTOR2I(pcbnew.FromMM(6.20),pcbnew.FromMM(68.73)),
     pcbnew.VECTOR2I(pcbnew.FromMM(6.20),pcbnew.FromMM(77.00)),
@@ -38,21 +48,35 @@ waypoints=[
     pcbnew.VECTOR2I(pcbnew.FromMM(17.80),pcbnew.FromMM(71.27)),
     p6.GetPosition(),
 ]
-for a,b in zip(waypoints,waypoints[1:]):
-    tr=pcbnew.PCB_TRACK(board)
-    tr.SetStart(a)
-    tr.SetEnd(b)
-    tr.SetLayer(pcbnew.F_Cu)
-    tr.SetWidth(pcbnew.FromMM(0.50))
-    tr.SetNet(p2.GetNet())
-    board.Add(tr)
+add_route(p2,p6,feedback)
+
+# Power-entry return to its local bypass capacitors.
+pwr_return=find_pad("J_PWR","2")
+c3_return=find_pad("C3","2")
+c4_return=find_pad("C4","1")
+add_route(pwr_return,c3_return)
+add_route(c3_return,c4_return)
+
+# Local connector reference link; selector signal poles remain untouched.
+input_gnd=find_pad("J_INPUT","2")
+output_gnd=find_pad("J_OUTPUT","2")
+add_route(input_gnd,output_gnd)
 
 pcbnew.SaveBoard(BOARD_PATH,board)
 report=os.path.join(ROOT,"MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt")
+with open(report,"r",encoding="utf-8") as f:
+    report_text=f.read()
+report_text=report_text.replace(
+    "Footprints placed: 20. Tracks: 0. Vias: 0.",
+    "Footprints placed: 20. Tracks: 8. Vias: 0."
+)
+with open(report,"w",encoding="utf-8") as f:
+    f.write(report_text)
 with open(report,"a",encoding="utf-8") as f:
-    f.write("\nPARTIAL ROUTING R0.1A — verified local connection only\n")
-    f.write("U6.2 (inverting input) to U6.6 (output): BUFFER_OUT unity-follower feedback.\n")
-    f.write("F.Cu only, 0.50 mm track, five straight segments, no vias, no footprint movement.\n")
-    f.write("All 805 slot contacts, selector harness throws, rails and external I/O remain unrouted.\n")
-    f.write("This is an engineering routing increment, NOT a fabrication release.\n")
-print("ROUTED U6.2-U6.6 BUFFER_OUT feedback: 5 F.Cu segments, 0 vias")
+    f.write("\\nPARTIAL ROUTING R0.1B — verified local connections only\\n")
+    f.write("U6.2-U6.6: BUFFER_OUT unity-follower feedback, five F.Cu segments.\\n")
+    f.write("J_PWR.2-C3.2-C4.1: PWR_0V local power-entry bypass return, two F.Cu segments.\\n")
+    f.write("J_INPUT.2-J_OUTPUT.2: AGND local reference link, one F.Cu segment.\\n")
+    f.write("All 805 slot contacts, selector harness throws, supply distribution and external I/O remain unrouted.\\n")
+    f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\\n")
+print("ROUTED 8 F.Cu segments across BUFFER_OUT, PWR_0V and local AGND; 0 vias")
