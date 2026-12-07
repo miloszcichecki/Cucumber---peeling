@@ -1,0 +1,46 @@
+name: CAB-FENDER capacitive output-load screening
+on:
+  push:
+    branches:
+      - cab-fender-twin-bassman
+    paths:
+      - ".github/workflows/cab-fender-cap-load-stability.yml"
+      - "cabinet-simulators/device-validation/**"
+      - "cabinet-simulators/TLE2074_TI_SLOJ114_LEVEL2_R0.1.lib"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capacitive-load-screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Generate load cases
+        run: python cabinet-simulators/device-validation/generate_cap_load_screen.py
+      - name: Run 100 pF to 4.7 nF external load sweep
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/cab-fender-cap-load
+          for deck in artifacts/cab-fender-cap-load/*.cir; do
+            tag="$(basename "$deck" .cir)"
+            log="artifacts/cab-fender-cap-load/$tag.log"
+            ngspice -b "$deck" > "$log" 2>&1
+            python cabinet-simulators/device-validation/validate_cap_load_screen.py "$log"
+          done
+      - name: Upload capacitive-load evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cab-fender-capacitive-load-screen
+          path: artifacts/cab-fender-cap-load/
+          if-no-files-found: error
