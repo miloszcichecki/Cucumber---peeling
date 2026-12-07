@@ -1,7 +1,7 @@
-# MICROPHONE CARD — SM57 + MD 421 CONCEPT R0.2
+# MICROPHONE CARD — SM57 + MD 421 CONCEPT R0.3
 
 Date: 2026-12-07
-Status: user-confirmed system operating plan; circuit topology and PCB still preliminary.
+Status: user-confirmed dual-mic operating and output plan; circuit topology and PCB still preliminary.
 
 ## User-confirmed staged operating plan
 
@@ -79,6 +79,45 @@ Position and axis are separate dimensions. Do not conflate radial position on th
 - Exact connector and mechanical compatibility with the MAINBOARD card interface.
 - Stage 2 output arrangement: two separate outputs, onboard blend, or downstream mixer.
 - Whether stage 2 needs one physical second card or a duplicated instance using a revised multi-channel board. The operating requirement is two independent microphone channels; the physical implementation can be optimized later.
+
+## Updated two-microphone and output architecture — user-confirmed 2026-12-07
+
+The user's latest decision supersedes the earlier assumption that Stage 1 operates only one microphone channel at a time.
+
+### Initial microphone card (first build)
+
+- Implement **two simultaneous, independent microphone signal paths**, designated MIC 1 and MIC 2.
+- Both paths receive the selected cabinet-simulator signal. The fan-out must be buffered/high-impedance so that neither path changes the cabinet simulator's intended response or loads the other path.
+- Each path must support the SM57 and MD 421 model choices. The two paths are independent audio channels; do not collapse them into one mono signal on the microphone card.
+- Initially use **one shared set of position/axis manipulators** for both channels. The same position and axis settings therefore apply to MIC 1 and MIC 2 in this first implementation. Keep the control interface modular so independent controls can be added later without redesigning the audio paths.
+- Do not implement the blend/pan control on the microphone card. Keep its two outputs separate and available as MIC 1 and MIC 2.
+
+### Separate downstream blend/master/monitor module
+
+A distinct output module is planned after the microphone card. It receives MIC 1 and MIC 2 and provides:
+
+1. Independent level control for MIC 1 output.
+2. Independent level control for MIC 2 output.
+3. A blend/panorama control setting the relative contribution of MIC 1 and MIC 2.
+4. A dedicated SUM output carrying the blended signal.
+5. A dedicated MONITOR output carrying the blended signal for listening.
+6. Independent output-level controls for SUM and MONITOR.
+
+The output routing must support both recording workflows without changing the monitoring path:
+
+- **Separate recording:** record MIC 1 and MIC 2 on two inputs while MONITOR continuously carries the blended signal.
+- **Blended recording:** record the SUM output while MONITOR carries the same blended mix.
+- The user may also record separate microphones and SUM simultaneously if the external recorder/interface has enough inputs.
+
+MIC 1, MIC 2, SUM and MONITOR must be electrically isolated/buffered as appropriate. Level controls and output loads must not cause cross-loading, alter the blend ratio unexpectedly, or make the monitor signal dependent on whether MIC 1/MIC 2/SUM are connected to a recorder. The blend stage should use a proper active summing/buffer topology rather than passively tying outputs together.
+
+### Power and module boundaries
+
+- Microphone card and blend/master/monitor module are separate functional PCBs/modules.
+- Both are intended to use the system's +12 V / PWR_0V / -12 V rails, subject to headroom and noise validation.
+- No power-supply PCB is included.
+- The first build is **two mic paths + one shared position/axis control set**. A later revision may add independent manipulators per microphone; reserve a clean control/interface boundary but do not populate a second control set now.
+- The cabinet card remains unchanged. Its selected output feeds the microphone-card input/fan-out only.
 
 ## Version discipline
 
