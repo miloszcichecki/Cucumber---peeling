@@ -42,7 +42,7 @@ def twin_lf(f):
 def bass_lf(f):
  s=1j*2*math.pi*f
  hp1=s/(s+1.0/(33.2e3*47e-9))
- hp2=sk_hp(f,75e3,22e-9,1.0+13.7e3/10e3)
+ hp2=sk_hp(f,75e3,22e-9,1.0+13.8e3/10e3)
  rsh=1.0/(1.0/10e3+1.0/100e3)
  return hp1*hp2*rsh/(12.4e3+rsh)
 
