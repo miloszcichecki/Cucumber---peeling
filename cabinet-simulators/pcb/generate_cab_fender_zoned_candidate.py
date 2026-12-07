@@ -67,6 +67,8 @@ for row in rows:
     z=zone(row)
     fp=load_fp(row["Footprint"])
     fp.SetReference(row["Ref"]); fp.SetValue(row["Value"])
+    fp.Reference().SetLayer(pcbnew.F_Fab)
+    fp.Value().SetVisible(False)
     pmap=pinmap(row)
     for pad in fp.Pads():
         n=pmap.get(pad.GetNumber())
@@ -133,6 +135,8 @@ for item in items:
 # J1 is a generic visual/electrical placeholder, not a mating 805 footprint.
 jrow=next(r for r in rows if r["Ref"]=="J1")
 j=load_fp(jrow["Footprint"]); j.SetReference("J1"); j.SetValue("805 16P — MECHANICAL PLACEHOLDER")
+j.Reference().SetLayer(pcbnew.F_Fab)
+j.Value().SetVisible(False)
 for pad in j.Pads():
     n=pinmap(jrow).get(pad.GetNumber())
     if n in nets: pad.SetNet(nets[n])
