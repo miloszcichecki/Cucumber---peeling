@@ -29,6 +29,11 @@ jobs:
           grep -q 'rms_94' /tmp/sm57-source-sweep.log
           grep -q 'rms_140' /tmp/sm57-source-sweep.log
           grep -q 'pk_140' /tmp/sm57-source-sweep.log
+      - name: Execute behavioural on-axis XSPICE transfer deck
+        working-directory: cabinet-simulators/microphone
+        run: |
+          ngspice -b SM57_ON_AXIS_FIT_XSPICE_R0.1.cir 2>&1 | tee /tmp/sm57-xspice-fit.log
+          grep -qi 'gain_1k' /tmp/sm57-xspice-fit.log
       - name: Validate digitized on-axis transfer fit independently
         run: |
           python3 cabinet-simulators/microphone/validate_sm57_fit.py
