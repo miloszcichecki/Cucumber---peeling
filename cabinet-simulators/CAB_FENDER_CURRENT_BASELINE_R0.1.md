@@ -177,6 +177,17 @@ A 20-channel Middlebrook-style series-injection test was executed using the TI S
 
 This is a strong small-signal local-loop result for the TI Level-2 model, but the model header specifies +/-15 V and the simulation was run at +/-12 V. It does not replace hardware measurements or the next required loop-gain rerun with the 680 ohm output isolator and external capacitive loads connected.
 
+### Loaded final-stage loop-gain screen
+
+A second Middlebrook-style test measured the two final Sallen-Key output-stage loops with the 680 ohm isolator, 100 kOhm output load and external capacitance connected on the jack side. GitHub Actions run [47747664176](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47747664176) passed all six cases:
+
+| Output stage | 100 pF | 470 pF | 1 nF |
+|---|---:|---:|---:|
+| Twin final LP2 phase margin | 83.34° | 84.16° | 84.21° |
+| Bassman final LP2 phase margin | 82.92° | 83.76° | 83.80° |
+
+All six cases exceeded the 45° screening threshold. No -180° phase crossing occurred in the 1 Hz–100 MHz sweep, so gain margin remains unquantified within that sweep. Together with the 20-channel un-loaded loop matrix and the full-cascade output-capacitance screen, this closes the model-based small-signal stability screening for the currently tested 680 ohm output interface. It does not replace physical measurements or component-corner verification.
+
 ## 8. Remaining release gates
 
 R0.5 has passed nominal analytical, ideal ngspice, TI finite-device AC, sampled precision-map tolerance, and the specified transient tests. The following are still open and must not be reported as passed:
