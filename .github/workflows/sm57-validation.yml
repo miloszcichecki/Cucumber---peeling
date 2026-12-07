@@ -1,0 +1,34 @@
+name: SM57 model regression
+on:
+  push:
+    branches:
+      - cab-fender-twin-bassman
+    paths:
+      - 'cabinet-simulators/microphone/**'
+      - '.github/workflows/sm57-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sm57-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Validate nominal source-level calculations
+        run: |
+          python3 cabinet-simulators/microphone/validate_sm57_source_sweep.py
+      - name: Execute Thevenin source-level transient sweep
+        working-directory: cabinet-simulators/microphone
+        run: |
+          ngspice -b SM57_SOURCE_LEVEL_SWEEP_R0.1.cir 2>&1 | tee /tmp/sm57-source-sweep.log
+          grep -q 'rms_94' /tmp/sm57-source-sweep.log
+          grep -q 'rms_140' /tmp/sm57-source-sweep.log
+          grep -q 'pk_140' /tmp/sm57-source-sweep.log
+      - name: Validate digitized on-axis transfer fit independently
+        run: |
+          python3 cabinet-simulators/microphone/validate_sm57_fit.py
