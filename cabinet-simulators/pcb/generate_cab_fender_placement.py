@@ -175,7 +175,7 @@ with open(os.path.join(ROOT,"CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt"),"w"
     f.write("Components placed: %d / %d (J1 temporary placeholder placed separately).\n"%(len(placed),len(rows)))
     f.write("Tracks: 0. This is placement + assigned pad-net data only, not a routed PCB.\n")
     f.write("DRC: not passed / not run as a release check. Do not fabricate.\n\n")
-    for ref,x0,y0,w0,h0 in placed: f.write("%s %.2f %.2f %.2f %.2f\n"%(ref,x0,y0,w0,h0))
+    for ref,x0,y0,w0,h0,angle in placed: f.write("%s %.2f %.2f %.2f %.2f\n"%(ref,x0,y0,w0,h0))
 print("WROTE",OUT,"components",len(placed)+1)
 
 # CI validation: KiCad package is expected to provide the pcbnew Python module.
