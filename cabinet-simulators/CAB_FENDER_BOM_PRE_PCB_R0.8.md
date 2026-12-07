@@ -116,8 +116,8 @@ For the negative-rail bulk capacitor, connect its positive terminal to analogue 
 |---|---:|---|---|
 | Rotary selector | 1 | Mechanically ganged 2P8T, break-before-make/non-shorting, suitable for low-level audio; front-panel mount | Exact model and terminal numbering open |
 | Selector harness connector pair | 1 pair | Keyed/polarized; carries both poles' commons and 16 throws (18 signal contacts minimum, plus any required shield/return contacts) | Pinout/connector open |
-| Cabinet-card edge socket | 1 per cabinet slot | Socket selected from datasheet before defining PCB fingers; compatible board thickness and finish | Exact model open |
-| Backplane PCB sections | 2 or more | Separate manageable home-etched sections with common external envelope, mounting datum and card-edge socket positions; cabinet slots on one section, microphone/OUTPUT/utility functions on another as defined later | Section dimensions, interconnect and pinout open |
+| Cabinet-card edge socket | 4 | One per cabinet slot on a single four-slot cabinet backplane; 12 required logical contacts per dual-simulation card; compatible with DIY card-edge finish | Exact 12-contact model open; former 28-contact PS44 candidate withdrawn |
+| Backplane PCB sections | 3 families / as required | One four-slot cabinet backplane; separate microphone backplane; separate OUTPUT/utility section(s). Connector counts and pinouts are family-specific, not interchangeable | Cabinet target 100 × 140 mm; mic/utility dimensions and all interconnects open |
 | Panel INPUT connector | 1 | Rack-panel mounted, compatible with chosen system-level input format | Exact type open |
 | Panel OUTPUT connector | 1 | Rack-panel mounted, compatible with chosen system-level output format | Exact type open |
 | Power connector(s) | As required | Keyed/polarized and rated for total rail current and return current | Exact family/pinout open |
@@ -146,3 +146,11 @@ Do not choose generic edge fingers before choosing the mating socket. Freeze soc
 - The future six cabinet simulations, eight microphone models, two independent microphone selectors, dedicated OUTPUT module, PSU module and utility/expansion module are system-capacity requirements, not parts to buy for the first Twin/Bassman build.
 - Do not substitute TL074ACN or another op-amp without a separate validation.
 - Do not alter R0.7 filter values or topologies based on procurement convenience.
+
+
+### 6.1 Revised cabinet edge interface and backplane partition (2026-12-07)
+
+- The cabinet card uses 12 required electrical contacts, with no arbitrary 16-contact spare reserve. The 28-contact Yamaichi PS44 candidate is withdrawn.
+- One cabinet backplane PCB carries all four cabinet-card sockets at 25 mm pitch; preliminary board envelope 100 × 140 mm on the 110 × 145 mm base plate.
+- Microphone and OUTPUT/utility functions use separate backplane PCB sections and independently sized edge connectors/pinouts.
+- Cross-family connector interchangeability is not required. Exact cabinet socket and compatible edge-pad finish remain open; tin-plated DIY fingers require datasheet confirmation and coupon testing.
