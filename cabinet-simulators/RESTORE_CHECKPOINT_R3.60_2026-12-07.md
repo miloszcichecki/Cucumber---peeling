@@ -33,7 +33,7 @@ Latest verified workflow: CAB-FENDER KiCad build run 47860169916, SUCCESS.
   - U1.1–U1.2, TWIN_BUF
   - U3.8–U3.9, BASS_LF_BUF
   - U4.1–U4.2, BASS_OUT
-- Workflow run 47860558176 is validating these links and the regenerated KiCad boards. Until its DRC report is fetched, treat the three-link result as a candidate, not PASS.
+- Workflow run 47860558176 FAILED at the route-script guard because the expected U1 net was mistyped as TWIN_BUF; the canonical physical netlist names it TW_BUF. The route script has been corrected in commit 3bf4951. Rerun 47862425272 is in progress; do not call the links validated until its DRC report is fetched.
 - Before local links, the placement-only DRC showed 226 unconnected pads. Remaining full-board routing is still substantial; this is not a routed/fabrication-ready board.
 
 ## SM57
@@ -41,7 +41,7 @@ Latest verified workflow: CAB-FENDER KiCad build run 47860169916, SUCCESS.
 - Existing core workflow tests passed: source-level sweep, on-axis transfer fit (0.4615 dB RMS), physical TLE2074 MFB, E96 synthesis, OPA1656 A/B comparison (max AC delta 0.0137 dB; transient difference about 2.1%), operating-envelope/headroom screen, capacitive-load pulse-tail screen and comparative noise analysis.
 - TLE2074AIN macro-model noise estimate: 20.8045 µVrms output / 18.4464 µVrms input-referred. OPA1656: 13.2349 / 12.0798 µVrms. TLE is selected for THT package commonality, not lower noise (+3.93 dB output-noise difference versus OPA1656).
 - 140 dB SPL-equivalent screen: worst internal stage SUM2 = 1.0795 Vpk; configured 9.5 Vpk guard not approached. Pulse tail 0.057 mV p-p for 0, 100 pF, 470 pF and 1 nF loads.
-- Dual-channel shared-rail crosstalk diagnostic timed out on the 1 Ω feed case at the 30 s limit. The current rerun (47860868319) reduces AC sweep density, tests both directions at 0.1/0.5 Ω and one direction at 1 Ω (identical-channel symmetry), with a 60 s per-deck timeout. It is still in progress.
+- Dual-channel shared-rail crosstalk diagnostic: 0.1 Ω and 0.5 Ω cases completed in both directions. The 1 Ω stress case exceeded 60 s and failed the job. The blocking regression has therefore been narrowed to 0.1/0.5 Ω only; the 1 Ω stress case is deferred, not passed. The updated regression is running as workflow 47862460217.
 - Open: full loop-gain/phase-margin proof, true quad-package internal crosstalk, shared-supply coupling acceptance, complete passive tolerance corners, hardware noise/listening checks and final source/load boundary. Do not production-freeze SM57.
 
 ## Manufacturing constraints
@@ -58,3 +58,9 @@ Latest verified workflow: CAB-FENDER KiCad build run 47860169916, SUCCESS.
 4. Continue MAINBOARD only on verified connector geometry; do not route into provisional 805 contacts.
 5. Close SM57 loop stability and crosstalk gates before production freeze.
 6. After these three workstreams are closed, begin the Sennheiser MD421 project.
+
+
+## Post-checkpoint recovery notes — 2026-12-07 16:07 CET
+- The prior statement that CAB-FENDER KiCad was still stuck installing was inaccurate: installation completed. The actual failure was a route-script expected-net typo (`TWIN_BUF` vs canonical `TW_BUF`).
+- MAINBOARD remains at its last verified DRC state from run 47860169916 until run 47862425272 completes.
+- Speaker card envelope remains 58 × 120 mm; do not use 160 × 78 mm.
