@@ -46,7 +46,7 @@ R1.1-JP1.1: intentional 25 mm insulated THT wire jumper (18.42 mm straight pad s
 JP1 is a single-pad THT wire-link anchor at (3.50,70.00) mm; this one open jumper is documented and expected in copper DRC.
 J_PWR.1-TP1.1: +12V test-point trunk via y=6.00 mm top corridor.
 J_PWR.3-TP3.1: -12V test-point trunk via y=7.20 mm top corridor and x=92 mm drop, outside the PWR_0V x=84 mm drop.
-J_PWR.2-TP2.1: PWR_0V test-point trunk via y=27.00 mm corridor above J_INPUT.1 and x=92 mm drop, outside the -12V x=80 mm branch.
+J_PWR.2-TP2.1: PWR_0V test-point trunk via y=25.00 mm corridor above J_INPUT.1 and x=84 mm drop, clear of TP3.1 at x=88 mm.
 TP4.1 joins the existing AGND trunk at (9.50,43.27) mm via x=9.50 mm direct branch.
 R1.2 exits rightward past its own pad/body, then uses y=70.00 mm to x=76 mm, returns at y=44.00 mm and joins the AGND trunk; clear of BUFFER_OUT and OUTPUT trunks.
 All 805 slot contacts and selector harness throws remain intentionally isolated; TP1-TP4 are connected.
