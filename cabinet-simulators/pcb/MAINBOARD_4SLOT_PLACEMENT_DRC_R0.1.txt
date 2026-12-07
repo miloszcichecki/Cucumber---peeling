@@ -1,10 +1,18 @@
 ** Drc report for MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb **
-** Created on 2026-12-07T14:26:01+0000 **
+** Created on 2026-12-07T14:27:44+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 0 DRC violations **
+** Found 2 DRC violations **
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(12.0000 mm, 33.2700 mm): Track [AGND] on F.Cu, length 10.0000 mm
+    @(12.0000 mm, 40.7300 mm): PTH pad 1 [OUTPUT] of J_OUTPUT
+[shorting_items]: Items shorting two nets (nets AGND and OUTPUT)
+    Local override; error
+    @(12.0000 mm, 33.2700 mm): Track [AGND] on F.Cu, length 10.0000 mm
+    @(12.0000 mm, 40.7300 mm): PTH pad 1 [OUTPUT] of J_OUTPUT
 
-** Found 54 unconnected pads **
+** Found 51 unconnected pads **
 [unconnected_items]: Missing connection between items
     Local override; error
     @(11.0449 mm, 23.0000 mm): PTH pad 1 [+12V] of C3
@@ -71,28 +79,24 @@
     @(40.1000 mm, 16.0200 mm): PTH pad 2 [-12V] of J_SLOT1
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(12.0000 mm, 33.2700 mm): PTH pad 2 [AGND] of J_INPUT
-    @(12.0000 mm, 43.2700 mm): PTH pad 2 [AGND] of J_OUTPUT
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(12.0000 mm, 43.2700 mm): PTH pad 2 [AGND] of J_OUTPUT
+    @(12.0000 mm, 33.2700 mm): Track [AGND] on F.Cu, length 10.0000 mm
     @(32.0800 mm, 70.0000 mm): PTH pad 2 [AGND] of R1
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(63.8600 mm, 48.0200 mm): PTH pad 8 [AGND] of J_SLOT2
-    @(88.0000 mm, 34.0000 mm): PTH pad 1 [AGND] of TP4
+    @(32.0800 mm, 70.0000 mm): PTH pad 2 [AGND] of R1
+    @(63.8600 mm, 80.0200 mm): PTH pad 8 [AGND] of J_SLOT3
 [unconnected_items]: Missing connection between items
     Local override; error
     @(63.8600 mm, 80.0200 mm): PTH pad 8 [AGND] of J_SLOT3
     @(63.8600 mm, 48.0200 mm): PTH pad 8 [AGND] of J_SLOT2
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(63.8600 mm, 80.0200 mm): PTH pad 8 [AGND] of J_SLOT3
     @(63.8600 mm, 112.0200 mm): PTH pad 8 [AGND] of J_SLOT4
+    @(63.8600 mm, 80.0200 mm): PTH pad 8 [AGND] of J_SLOT3
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(63.8600 mm, 80.0200 mm): PTH pad 8 [AGND] of J_SLOT3
-    @(32.0800 mm, 70.0000 mm): PTH pad 2 [AGND] of R1
+    @(88.0000 mm, 34.0000 mm): PTH pad 1 [AGND] of TP4
+    @(63.8600 mm, 48.0200 mm): PTH pad 8 [AGND] of J_SLOT2
 [unconnected_items]: Missing connection between items
     Local override; error
     @(88.0000 mm, 34.0000 mm): PTH pad 1 [AGND] of TP4
@@ -123,40 +127,32 @@
     @(88.0000 mm, 71.2700 mm): PTH pad 10 [OUTPUT] of J_SEL
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(12.0000 mm, 12.0000 mm): PTH pad 2 [PWR_0V] of J_PWR
-    @(13.0449 mm, 23.0000 mm): PTH pad 2 [PWR_0V] of C3
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(13.0449 mm, 23.0000 mm): PTH pad 2 [PWR_0V] of C3
-    @(18.0449 mm, 23.0000 mm): PTH pad 1 [PWR_0V] of C4
-[unconnected_items]: Missing connection between items
-    Local override; error
     @(17.7500 mm, 91.0000 mm): PTH pad 1 [PWR_0V] of C2
     @(13.2500 mm, 91.0000 mm): PTH pad 2 [PWR_0V] of C1
 [unconnected_items]: Missing connection between items
     Local override; error
+    @(44.0600 mm, 16.0200 mm): PTH pad 3 [PWR_0V] of J_SLOT1
+    @(13.0449 mm, 23.0000 mm): Track [PWR_0V] on F.Cu, length 5.0000 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(44.0600 mm, 16.0200 mm): PTH pad 3 [PWR_0V] of J_SLOT1
+    @(44.0600 mm, 48.0200 mm): PTH pad 3 [PWR_0V] of J_SLOT2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(44.0600 mm, 16.0200 mm): PTH pad 3 [PWR_0V] of J_SLOT1
+    @(88.0000 mm, 18.0000 mm): PTH pad 1 [PWR_0V] of TP2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(44.0600 mm, 48.0200 mm): PTH pad 3 [PWR_0V] of J_SLOT2
+    @(44.0600 mm, 80.0200 mm): PTH pad 3 [PWR_0V] of J_SLOT3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(44.0600 mm, 80.0200 mm): PTH pad 3 [PWR_0V] of J_SLOT3
     @(17.7500 mm, 91.0000 mm): PTH pad 1 [PWR_0V] of C2
-    @(44.0600 mm, 80.0200 mm): PTH pad 3 [PWR_0V] of J_SLOT3
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(18.0449 mm, 23.0000 mm): PTH pad 1 [PWR_0V] of C4
-    @(44.0600 mm, 16.0200 mm): PTH pad 3 [PWR_0V] of J_SLOT1
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(44.0600 mm, 48.0200 mm): PTH pad 3 [PWR_0V] of J_SLOT2
-    @(44.0600 mm, 16.0200 mm): PTH pad 3 [PWR_0V] of J_SLOT1
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(44.0600 mm, 80.0200 mm): PTH pad 3 [PWR_0V] of J_SLOT3
-    @(44.0600 mm, 48.0200 mm): PTH pad 3 [PWR_0V] of J_SLOT2
 [unconnected_items]: Missing connection between items
     Local override; error
     @(44.0600 mm, 80.0200 mm): PTH pad 3 [PWR_0V] of J_SLOT3
     @(44.0600 mm, 112.0200 mm): PTH pad 3 [PWR_0V] of J_SLOT4
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(88.0000 mm, 18.0000 mm): PTH pad 1 [PWR_0V] of TP2
-    @(44.0600 mm, 16.0200 mm): PTH pad 3 [PWR_0V] of J_SLOT1
 [unconnected_items]: Missing connection between items
     Local override; error
     @(55.9400 mm, 16.0200 mm): PTH pad 6 [S1_BASSMAN_IN] of J_SLOT1
