@@ -1,0 +1,84 @@
+* SM57 active MFB candidate using TI SLOJ114 TLE2074 Level-2 model
+* One microphone channel; eight amplifier sections mapped to two physical TLE2074AIN PDIP14 packages.
+* Model provenance: cabinet-simulators/TLE2074_TI_SLOJ114_LEVEL2_R0.1.lib
+* Macro-model is a single-channel PARTS 4.03 model replicated per section.
+* It does not model quad-package crosstalk or production spread.
+* Supply: +/-12 V. Source: 310 ohm Thevenin. Receiving load: 100 kohm.
+.title SM57 MFB active candidate — TLE2074AIN / TI SLOJ114 Level 2
+
+.include ../TLE2074_TI_SLOJ114_LEVEL2_R0.1.lib
+
+VCC VCC 0 DC 12
+VEE VEE 0 DC -12
+VSRC SRC 0 DC 0 AC 1 SIN(0 100m 1k)
+RSRC SRC MICIN 310
+
+* Input high-pass and buffer.
+C_IN MICIN HPIN 12n
+R_IN HPIN 0 102k
+* U1A: PDIP pin 1 OUT, 2 IN-, 3 IN+.
+XU1A HPIN BUFOUT VCC VEE BUFOUT TLE2074_TI_L2
+
+* Peak 1 MFB: f0 target 5.360 kHz, Q target 1.3335, |Am| target 1.3355.
+R1_P1 BUFOUT P1N 29.4k
+R3_P1 P1N 0 17.8k
+C1_P1 P1N MFB1RAW 1n
+C2_P1 P1N MFB1M 1n
+R2_P1 MFB1RAW MFB1M 78.7k
+* U1B: PDIP pin 7 OUT, 6 IN-, 5 IN+.
+XU1B 0 MFB1M VCC VEE MFB1RAW TLE2074_TI_L2
+
+* U1C buffers Peak 1 MFB output; PDIP pins 8 OUT, 9 IN-, 10 IN+.
+XU1C MFB1RAW MFB1BUF VCC VEE MFB1BUF TLE2074_TI_L2
+* U1D matched unity-difference summer: dry minus inverted MFB output.
+R_DRY_P1 BUFOUT SUM1P 10k
+R_GND_P1 SUM1P 0 10k
+R_MFB_N1 MFB1BUF SUM1M 10k
+R_FB_N1 SUM1 SUM1M 10k
+* PDIP pins 14 OUT, 13 IN-, 12 IN+.
+XU1D SUM1P SUM1M VCC VEE SUM1 TLE2074_TI_L2
+
+* Peak 2 MFB: f0 target 10.513 kHz, Q target 3.7553, |Am| target 0.6032.
+R1_P2 SUM1 P2N 93.1k
+R3_P2 P2N 0 2.05k
+C1_P2 P2N MFB2RAW 1n
+C2_P2 P2N MFB2M 1n
+R2_P2 MFB2RAW MFB2M 113k
+* U2A.
+XU2A 0 MFB2M VCC VEE MFB2RAW TLE2074_TI_L2
+* U2B buffers Peak 2 MFB output.
+XU2B MFB2RAW MFB2BUF VCC VEE MFB2BUF TLE2074_TI_L2
+* U2C matched unity-difference summer.
+R_DRY_P2 SUM1 SUM2P 10k
+R_GND_P2 SUM2P 0 10k
+R_MFB_N2 MFB2BUF SUM2M 10k
+R_FB_N2 SUM2 SUM2M 10k
+XU2C SUM2P SUM2M VCC VEE SUM2 TLE2074_TI_L2
+
+* Output low-pass, normalization divider and output buffer.
+R_LP SUM2 LP_NODE 16.2k
+C_LP LP_NODE 0 1n
+R_NORM_SER LP_NODE NORM_NODE 31.6k
+R_NORM_SH NORM_NODE 0 1Meg
+* U2D: PDIP pins 14 OUT, 13 IN-, 12 IN+.
+XU2D NORM_NODE OUT VCC VEE OUT TLE2074_TI_L2
+RLOAD_OUT OUT 0 100k
+
+.control
+set noaskquit
+op
+print v(VCC) v(VEE) v(BUFOUT) v(MFB1RAW) v(MFB1BUF) v(SUM1) v(MFB2RAW) v(MFB2BUF) v(SUM2) v(OUT)
+ac dec 100 20 20k
+meas ac GAIN_20 FIND vdb(OUT) AT=20
+meas ac GAIN_100 FIND vdb(OUT) AT=100
+meas ac GAIN_1K FIND vdb(OUT) AT=1000
+meas ac GAIN_5360 FIND vdb(OUT) AT=5360
+meas ac GAIN_10513 FIND vdb(OUT) AT=10513
+meas ac GAIN_15K FIND vdb(OUT) AT=15000
+meas ac GAIN_18K FIND vdb(OUT) AT=18000
+tran 2u 20m 0 2u
+meas tran VOUT_MAX MAX v(OUT) FROM=5m TO=20m
+meas tran VOUT_MIN MIN v(OUT) FROM=5m TO=20m
+.endc
+
+.end
