@@ -50,7 +50,7 @@ Ideal ngspice versus independent equations:
 - All 18 comparison frequencies passed.
 
 TI finite-device AC cascade:
-- 20 TI Level-2 TLE2074 channels at ±12 V. The selector input buffer is a separate TLE2071AIN single-op-amp device and requires its own system-level simulation.
+- 20 TI Level-2 TLE2074 channels at ±12 V. The selector input buffer is a separate TLE2071AIP single-op-amp device and requires its own system-level simulation.
 - Maximum deviation from ideal reference: Twin 0.0182 dB; Bassman 0.0077 dB.
 - Device AC gate PASS.
 
@@ -108,7 +108,7 @@ Run 47751003144 passed:
 ## 6. Pre-PCB schematic and BOM
 
 - Electrical schematic definition: [CAB_FENDER_PRE_PCB_SCHEMATIC_DEFINITION_R0.1.md](CAB_FENDER_PRE_PCB_SCHEMATIC_DEFINITION_R0.1.md). This defines the dual-simulation card, exact R0.7 block order, 20-channel cabinet-card IC allocation plus single-op-amp selector buffer, TI TLE2074AIN DIP14 pin mapping, ±12 V decoupling, common input buffer, 2P8T selector truth table and logical backplane signals.
-- Electrical BOM: [CAB_FENDER_BOM_PRE_PCB_R0.8.md](CAB_FENDER_BOM_CANDIDATE_R0.7.md), now revised to R0.8 content. It closes the first-release value/quantity list: 67 filter-card resistors + 1 MΩ input resistor + eight 1 MΩ empty-slot output bleeds, 26 signal capacitors, five TLE2074AIN quad packages on the cabinet card plus one TLE2071AIN single op-amp on the selector/interface board, 12 × 100 nF local bypass capacitors, 4 × 10 µF board bulk capacitors, five DIP14 sockets and one DIP8 socket.
+- Electrical BOM: [CAB_FENDER_BOM_PRE_PCB_R0.8.md](CAB_FENDER_BOM_PRE_PCB_R0.8.md), now revised to R0.8 content. It closes the first-release value/quantity list: 67 filter-card resistors + 1 MΩ input resistor + eight 1 MΩ empty-slot output bleeds, 26 signal capacitors, five TLE2074AIN quad packages on the cabinet card plus one TLE2071AIP single op-amp on the selector/interface board, 12 × 100 nF local bypass capacitors, 4 × 10 µF board bulk capacitors, five DIP14 sockets and one DIP8 socket.
 - The 2P8T selector is now mapped by logical simulation: positions 1–2 are Twin/Bassman on card 1; positions 3–8 map to future simulations on cards 2–4. Pole 1 routes the buffered input; pole 2 returns the selected per-card output.
 - A common output buffer is deliberately omitted from the first release. Each filter already has its own validated final stage and 680 Ω output isolator; adding a shared output buffer after the selector would change the validated output loading. Any later addition requires a fresh system-level validation.
 - BOM value/quantity closure is not the same as a fully priced purchasing basket. Exact Polish stock for all resistor values, connector/selector/socket part numbers, PSU parts and chassis hardware remain open.
@@ -142,7 +142,7 @@ Still open:
 3. Dimension the 2U top-loading chassis stack-up, including bottom sheet/reinforcement, backplane standoffs, backplane PCB, edge-socket body/mating depth, top retention strip, cover clearance and vertical card extraction. The former 60 mm card height remains provisional; no tall vertical guide rails are planned.
 4. Capture the schematic in the chosen CAD tool, verify symbol/footprint/pin mapping and run ERC. The current Markdown schematic definition is a circuit-level design specification, not yet a native CAD schematic file.
 5. Validate the new central input buffer, realistic input impedance/source, selector contact/harness effects, crosstalk, switching transients and complete output load/cable response.
-6. Verify maximum supply current, return-current paths and thermal rise for five TLE2074AIN quad packages plus one TLE2071AIN single op-amp and future populated modules. At the ±15 V datasheet conditions, the five TLE2074 packages budget 48.0 mA typical / 56.0 mA maximum per rail; the TLE2071 single buffer adds 2.48 / 2.92 mA. Combined: 50.48 / 58.92 mA per rail before signal load. Confirm the ±12 V operating point and margin. Final PSU design still requires output-load, transient, temperature and measurement margin.
+6. Verify maximum supply current, return-current paths and thermal rise for five TLE2074AIN quad packages plus one TLE2071AIP single op-amp and future populated modules. At the ±15 V datasheet conditions, the five TLE2074 packages budget 48.0 mA typical / 56.0 mA maximum per rail; the TLE2071 single buffer adds 2.48 / 2.92 mA. Combined: 50.48 / 58.92 mA per rail before signal load. Confirm the ±12 V operating point and margin. Final PSU design still requires output-load, transient, temperature and measurement margin.
 7. Route the PCB(s), complete ERC/DRC and verify the actual single-sided THT fabrication process, edge-contact finish and test access.
 8. Physical acoustic validation against the actual Twin and Bassman cabinets/drivers; Bassman rear-opening geometry remains a modelling convention.
 9. Hardware prototype measurements including noise and distortion.
