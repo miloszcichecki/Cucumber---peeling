@@ -121,37 +121,53 @@ ZONE_Y=7.0
 ZONE_H=103.0
 GAP=0.45
 
-def split_free_rects(free_rects, used):
+# MaxRects Best-Short-Side-Fit packing. Free rectangles may overlap; after
+# each placement, split every intersecting free rectangle and prune contained
+# rectangles. This avoids the severe fragmentation of the previous guillotine
+# splitter while retaining true footprint bounding boxes and a hard outline.
+ZONE_X0=2.5
+ZONE_Y=7.0
+ZONE_W=53.0
+ZONE_H=103.0
+GAP=0.45
+EPS=1e-6
+
+def prune_free(rects):
+    rects=[r for r in rects if r[2]>0.05 and r[3]>0.05]
+    keep=[]
+    for i,a in enumerate(rects):
+        ax,ay,aw,ah=a
+        contained=False
+        for j,b in enumerate(rects):
+            if i==j: continue
+            bx,by,bw,bh=b
+            if ax>=bx-EPS and ay>=by-EPS and ax+aw<=bx+bw+EPS and ay+ah<=by+bh+EPS:
+                contained=True
+                break
+        if not contained: keep.append(a)
+    return keep
+
+def split_maxrects(rects, used):
     ux,uy,uw,uh=used
     ur,ub=ux+uw,uy+uh
     out=[]
-    for fx,fy,fw,fh in free_rects:
+    for fx,fy,fw,fh in rects:
         fr,fb=fx+fw,fy+fh
-        if ux>=fr or ur<=fx or uy>=fb or ub<=fy:
+        if ux>=fr-EPS or ur<=fx+EPS or uy>=fb-EPS or ub<=fy+EPS:
             out.append((fx,fy,fw,fh)); continue
-        if ux>fx: out.append((fx,fy,ux-fx,fh))
-        if ur<fr: out.append((ur,fy,fr-ur,fh))
-        if uy>fy: out.append((fx,fy,fw,uy-fy))
-        if ub<fb: out.append((fx,ub,fw,fb-ub))
-    out=[r for r in out if r[2]>0.05 and r[3]>0.05]
-    keep=[]
-    for i,a in enumerate(out):
-        ax,ay,aw,ah=a; contained=False
-        for j,b in enumerate(out):
-            if i==j: continue
-            bx,by,bw,bh=b
-            if ax>=bx-1e-6 and ay>=by-1e-6 and ax+aw<=bx+bw+1e-6 and ay+ah<=by+bh+1e-6:
-                contained=True; break
-        if not contained: keep.append(a)
-    return keep
+        if ux>fx+EPS: out.append((fx,fy,ux-fx,fh))
+        if ur<fr-EPS: out.append((ur,fy,fr-ur,fh))
+        if uy>fy+EPS: out.append((fx,fy,fw,uy-fy))
+        if ub<fb-EPS: out.append((fx,ub,fw,fb-ub))
+    return prune_free(out)
 
 zone_names=["TWIN_LF","TWIN_MFB_T1_T4","TWIN_SUMMER_AND_BASSMAN_LF",
             "BASSMAN_LF_OUTPUT_AND_B1_B2","BASSMAN_B3_B4_AND_OUTPUT"]
 placed=[]
 free=[(ZONE_X0,ZONE_Y,ZONE_W,ZONE_H)]
-group=sorted(items,key=lambda q:(q["zone"],
+group=sorted(items,key=lambda q:(
     0 if q["is_ic"] else 1 if q["row"]["Ref"].startswith("C") else 2,
-    q["row"].get("SourceRef",""),q["row"]["Ref"]))
+    -max(q["w"],q["h"]),-(q["w"]*q["h"]),q["row"]["Ref"]))
 for item in group:
     best=None
     orientations=[(item["w"],item["h"],0)]
@@ -160,24 +176,27 @@ for item in group:
     for fx,fy,fw,fh in free:
         for w,h,angle in orientations:
             pw,ph=w+GAP,h+GAP
-            if pw<=fw and ph<=fh:
-                short=min(fw-pw,fh-ph); long=max(fw-pw,fh-ph)
-                score=(min(fw*fh-pw*ph,1e9),short,long,fy,fx)
+            if pw<=fw+EPS and ph<=fh+EPS:
+                leftover_h=abs(fh-ph)
+                leftover_w=abs(fw-pw)
+                score=(min(leftover_w,leftover_h),max(leftover_w,leftover_h),
+                       fy,fx)
                 if best is None or score<best[0]:
                     best=(score,fx,fy,w,h,angle,pw,ph)
     if best is None:
         raise RuntimeError("120 x 58 mm CAB-FENDER envelope overflow at "+
-            item["row"]["Ref"]+" in "+zone_names[item["zone"]]+
-            "; do not enlarge the board or shrink footprints without user approval.")
+            item["row"]["Ref"]+" (footprint %.2f x %.2f mm)"%(item["w"],item["h"])+
+            "; all components must remain THT and the outline must not be enlarged.")
     _,fx,fy,w,h,angle,pw,ph=best
     fp=item["fp"]
     if angle: fp.SetOrientationDegrees(angle)
     bb=fp.GetBoundingBox(False,False)
-    target_x=fx+GAP/2; target_y=fy+GAP/2
+    target_x=fx+GAP/2
+    target_y=fy+GAP/2
     fp.SetPosition(v2(target_x-pcbnew.ToMM(bb.GetX()),target_y-pcbnew.ToMM(bb.GetY())))
     board.Add(fp)
     placed.append((item["row"]["Ref"],zone_names[item["zone"]],target_x,target_y,w,h,angle))
-    free=split_free_rects(free,(fx,fy,pw,ph))
+    free=split_maxrects(free,(fx,fy,pw,ph))
 
 # Keep the current 2x8 header only as a visual/electrical placeholder for the future
 # HONGQIWEI 805 16P two-face card-edge interface. It is not a mating socket footprint.
