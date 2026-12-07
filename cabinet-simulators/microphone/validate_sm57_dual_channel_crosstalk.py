@@ -16,11 +16,11 @@ results = []
 
 for deck in sorted(DECKS.glob("*.cir")):
     run = subprocess.run(["ngspice", "-b", str(deck)], cwd=HERE,
-                         text=True, capture_output=True, timeout=30)
+                         text=True, capture_output=True, timeout=60)
     log = run.stdout + "\n" + run.stderr
     (DECKS / (deck.stem + ".log")).write_text(log, encoding="utf-8")
     if run.returncode:
-        raise SystemExit(f"ngspice failed for {deck.name}:\\n{log[-5000:]}")
+        raise SystemExit(f"ngspice failed for {deck.name}:\n{log[-5000:]}")
 
     values = {}
     for key in ("AGGR", "VICTIM"):
@@ -36,6 +36,7 @@ for deck in sorted(DECKS.glob("*.cir")):
         if isolation >= 0:
             raise SystemExit(f"Victim output is not below aggressor output in {deck.name} at {freq}: {isolation:.2f} dB")
         results.append((deck.stem, freq, isolation))
+        print(f"{deck.stem} {freq} Hz: {isolation:.2f} dB", flush=True)
 
 summary = DECKS / "SM57_DUAL_CHANNEL_SHARED_RAIL_CROSSTALK_SUMMARY_R0.1.csv"
 with summary.open("w", encoding="utf-8") as f:
