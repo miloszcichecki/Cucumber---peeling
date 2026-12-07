@@ -13,7 +13,7 @@ Circuit authority: R0.7 validated Twin/Bassman cascade and `CAB_FENDER_PRE_PCB_S
 
 **Total: 5 × TLE2074AIN (14-PDIP) + 1 × TLE2071AIP (8-PDIP).** Use five DIP14 sockets and one DIP8 socket. The validated cabinet cascade uses 20 TLE2074AIN sections; U6 is a separate single-amplifier system input buffer and is not included in the cabinet-only R0.7 device validation.
 
-Preferred procurement candidate: [DigiKey Poland — TI TLE2074AIN](https://www.digikey.pl/en/products/detail/texas-instruments/TLE2074AIN/1676874). Listing snapshot checked 2026-12-07: 334 in stock; 17.57 PLN net / 21.61 PLN gross each at quantity 1. Five TLE2074AIN units would be approximately 108.05 PLN gross before shipping at that snapshot. The correct orderable plastic-DIP A-grade part is TLE2071AIP (not TLE2071AIN); it needs a separate current Polish/EU stock and price check. TI lists a dedicated PSpice macro-model, SLOJ112, which must be imported/converted and tested in ngspice before the selector buffer is marked simulated. Refresh stock and price before order. TI's Level-2 macro-model is the simulation reference; confirm exact AIN grade/package limits against the current datasheet before purchasing.
+Preferred procurement candidate: [DigiKey Poland — TI TLE2074AIN](https://www.digikey.pl/en/products/detail/texas-instruments/TLE2074AIN/1676874). Listing snapshot checked 2026-12-07: 334 in stock; 17.57 PLN net / 21.61 PLN gross each at quantity 1. Five TLE2074AIN units would be approximately 108.05 PLN gross before shipping at that snapshot. The correct orderable plastic-DIP A-grade part is TLE2071AIP (not TLE2071AIN); it needs a separate current Polish/EU stock and price check. TI lists a dedicated PSpice macro-model, SLOJ112, which must be imported/converted and tested in ngspice before the selector buffer is marked simulated. Refresh stock and price before order. The TI Level-2 macro-model in the repository is the simulation reference for the five TLE2074AIN packages. The separate TI TLE2071/TLE2071A PSpice model SLOJ112 must be imported/converted and validated for the TLE2071AIP selector buffer.
 
 TME alternative: [TI TL074ACN, 14-DIP THT](https://www.tme.eu/pl/details/tl074acn/wzmacniacze-operacyjne-tht/texas-instruments/). It is **not** an approved drop-in substitute. It requires separate device-level AC, transient/headroom, stability, noise and supply-current validation.
 
@@ -135,7 +135,7 @@ Do not choose generic edge fingers before choosing the mating socket. Freeze soc
 - Total first-release fitted resistor count: 76.
 - Signal capacitor values and quantities are closed: 26 parts.
 - System IC count is corrected to five quad packages plus one single amplifier: five on the cabinet card plus one on the selector/interface board.
-- Decoupling and socket quantities are now included: 12 × 100 nF, 4 × 10 µF and 6 × DIP14 sockets.
+- Decoupling and socket quantities are now included: 12 × 100 nF, 4 × 10 µF and five DIP14 sockets plus one DIP8 socket.
 - The 1% resistor / 5% film-capacitor purchasing philosophy is retained. The R0.7 Monte Carlo passed at these ordinary tolerances; do not impose precision grades.
 - The listed TME film capacitors are concrete candidates. The TLE2074AIN remains the preferred validated device, with a Poland-localized DigiKey listing.
 - Exact stock/price for every resistor value has **not** yet been confirmed as one consolidated Polish basket. Do not describe the BOM as fully priced or order-ready until that check is complete.
