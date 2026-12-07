@@ -2,7 +2,7 @@
 
 Date: 2026-12-07  
 Circuit authority: R0.7 TI TLE2074AIN cascade  
-Mechanical authority: provisional 160 mm × 78 mm functional-zone candidate envelope (R3.56; not frozen)  
+Mechanical authority: 120 mm depth × 58 mm height card envelope (historical mechanical constraint; preserve the 5 mm top retention band; exact connector details remain open)  
 Status: **PCB input package and electrical placement constraints; routing/DRC not yet released.**
 
 ## 1. User-approved mechanical flexibility
@@ -18,7 +18,7 @@ For this iteration:
 
 The previous generic 2×8 / 2.54 mm placeholder is superseded. The current native placement generator still carries a generic 2×8 header solely as a temporary visual/electrical placeholder; it must not be used as the final mating footprint or fabricated.
 
-The 120 mm depth × 58 mm height card outline remains provisional. Preserve the 5 mm copper/component-free retention band along the top edge on both faces. Keep the card vertical in service and the backplane horizontal.
+The controlling card envelope is 120 mm depth × 58 mm height. The 160 mm × 78 mm candidate introduced in R3.56/R3.58 is rejected as outside the intended mechanical envelope and must not be used for routing or fabrication. Preserve the 5 mm copper/component-free retention band along the top edge on both faces. Keep the card vertical in service and the backplane horizontal. The present 160 × 78 mm generated placement is therefore superseded as a mechanical candidate; it is retained only as a component/net assignment source while the THT placement is re-packed inside 120 × 58 mm.
 
 ## 2. Circuit-to-CAD source mapping
 
@@ -94,4 +94,4 @@ Not yet completed:
 - toner-transfer artwork, drill drawing and board outline export;
 - physical connector coupon and mechanical stack-up verification.
 
-No fabrication-ready or DRC-PASS claim is made by this R0.1 document.
+No fabrication-ready or DRC-PASS claim is made by this R0.1 document. The current generated 160 × 78 mm placement is explicitly nonconforming to the 120 × 58 mm mechanical envelope and must be regenerated before any daughtercard copper routing.
