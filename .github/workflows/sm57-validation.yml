@@ -14,25 +14,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install ngspice
+      - name: Build XSPICE-enabled ngspice 47
         run: |
           sudo apt-get update
-          sudo apt-get install -y ngspice
-          ngspice --version
+          sudo apt-get install -y build-essential bison flex libtool autoconf automake libx11-dev libxaw7-dev libreadline-dev libfftw3-dev libncurses-dev
+          curl -L --fail --retry 3 -o /tmp/ngspice-47.tar.gz https://sourceforge.net/projects/ngspice/files/ng-spice-rework/47/ngspice-47.tar.gz/download
+          tar -xzf /tmp/ngspice-47.tar.gz -C /tmp
+          cd /tmp/ngspice-47
+          mkdir release
+          cd release
+          ../configure --with-x --enable-xspice --disable-debug --with-readline=yes
+          make -j2
+          sudo make install
+          sudo ldconfig
+          /usr/local/bin/ngspice --version
       - name: Validate nominal source-level calculations
         run: |
           python3 cabinet-simulators/microphone/validate_sm57_source_sweep.py
       - name: Execute Thevenin source-level transient sweep
         working-directory: cabinet-simulators/microphone
         run: |
-          ngspice -b SM57_SOURCE_LEVEL_SWEEP_R0.1.cir 2>&1 | tee /tmp/sm57-source-sweep.log
+          /usr/local/bin/ngspice -b SM57_SOURCE_LEVEL_SWEEP_R0.1.cir 2>&1 | tee /tmp/sm57-source-sweep.log
           grep -q 'rms_94' /tmp/sm57-source-sweep.log
           grep -q 'rms_140' /tmp/sm57-source-sweep.log
           grep -q 'pk_140' /tmp/sm57-source-sweep.log
       - name: Execute behavioural on-axis XSPICE transfer deck
         working-directory: cabinet-simulators/microphone
         run: |
-          ngspice -b SM57_ON_AXIS_FIT_XSPICE_R0.1.cir 2>&1 | tee /tmp/sm57-xspice-fit.log
+          /usr/local/bin/ngspice -b SM57_ON_AXIS_FIT_XSPICE_R0.1.cir 2>&1 | tee /tmp/sm57-xspice-fit.log
           grep -qi 'gain_1k' /tmp/sm57-xspice-fit.log
       - name: Validate digitized on-axis transfer fit independently
         run: |
