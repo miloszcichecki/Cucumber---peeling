@@ -157,7 +157,13 @@ The R0.5 combined Twin + Bassman cascade uses 20 TLE2074 amplifier channels tota
 
 The first no-isolator full-cascade test with 100 pF directly across each output showed high-frequency peaking above the 100 kHz reference: Twin +3.86 dB at approximately 4.17 MHz; Bassman +4.82 dB at approximately 3.94 MHz. This is an observed output-response peak, not a measured phase margin and not proof of sustained oscillation. It is sufficient reason not to close output-load stability yet.
 
-A test-only 100 ohm series output isolator has been added after each Sallen-Key feedback node, with the 100 kOhm output load and 100 pF–4.7 nF external capacitance on the jack side. The updated CI screen measures both rail currents and checks for more than 1 dB high-frequency output peaking. This isolator is a candidate only; it is not yet part of the production R0.5 schematic. Adopt it only after the corrected CI run passes and its audio-band effect is checked.
+A test-only 680 ohm series output isolator has been added after each Sallen-Key feedback node, with the 100 kOhm output load and 100 pF–4.7 nF external capacitance on the jack side. GitHub Actions run [47747303409](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47747303409) passed all five load cases for both cascades. The worst high-frequency peak was +0.136 dB (Bassman at 100 pF); Twin had no peak above its 100 kHz reference, and all 470 pF–4.7 nF cases peaked at the 100 kHz boundary.
+
+The same run measured the TI macro-model operating-point currents at +/-12 V: 34.000 mA from the positive rail and 33.999 mA from the negative rail for the 20-channel combined cascade. This is a model result, not a measured physical-board current. The conservative TI datasheet design budget remains 56 mA per rail (2.8 mA maximum x 20 channels at +/-15 V), with about 84 mA per rail recommended including 50% reserve.
+
+A simple loaded-divider calculation for the 680 ohm isolator and 100 kOhm input gives less than 0.07 dB attenuation at 20 kHz for 100–470 pF cable capacitance; at a 10 kOhm input and 470 pF it is about 0.58 dB. At the extreme 4.7 nF / 100 kOhm case the calculated 20 kHz attenuation is about 0.70 dB. This makes 680 ohm a practical output-interface candidate for normal line inputs.
+
+The 680 ohm isolator remains test-fixture-only and has not yet been integrated into the production R0.5 schematic or BOM. The cap-load screen is not a direct loop-gain/phase-margin measurement; loop stability across individual stages and component corners remains open.
 
 ## 8. Remaining release gates
 
