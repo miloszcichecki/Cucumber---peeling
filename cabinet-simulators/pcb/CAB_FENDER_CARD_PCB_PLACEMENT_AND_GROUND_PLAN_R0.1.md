@@ -2,7 +2,7 @@
 
 Date: 2026-12-07  
 Circuit authority: R0.7 TI TLE2074AIN cascade  
-Mechanical authority: 120 mm depth × 58 mm height card envelope (historical mechanical constraint; preserve the 5 mm top retention band; exact connector details remain open)  
+Mechanical authority: current active card envelope 58 mm × 175 mm (two modules side-by-side along the 175 mm length); supersedes the obsolete 120 × 58 mm line below; common daughtercard edge datum and shared top-retainer standard applies.  
 Status: **PCB input package and electrical placement constraints; routing/DRC not yet released.**
 
 ## 1. User-approved mechanical flexibility
@@ -18,7 +18,7 @@ For this iteration:
 
 The previous generic 2×8 / 2.54 mm placeholder is superseded. The current native placement generator still carries a generic 2×8 header solely as a temporary visual/electrical placeholder; it must not be used as the final mating footprint or fabricated.
 
-The controlling card envelope is 120 mm depth × 58 mm height. The 160 mm × 78 mm candidate introduced in R3.56/R3.58 is rejected as outside the intended mechanical envelope and must not be used for routing or fabrication. Preserve the 5 mm copper/component-free retention band along the top edge on both faces. Keep the card vertical in service and the backplane horizontal. The present 160 × 78 mm generated placement is therefore superseded as a mechanical candidate; it is retained only as a component/net assignment source while the THT placement is re-packed inside 120 × 58 mm.
+The active two-module card envelope is 58 mm × 175 mm, with Twin and Bassman circuits side-by-side along the 175 mm length. The older 120 × 58 mm line is superseded and must not constrain the current card. Keep the card vertical in service and the backplane horizontal. Preserve the shared top-retainer keepout defined by the common daughtercard standard; its final width/height is to be coordinated across all card types rather than independently set on this card.
 
 ## 2. Circuit-to-CAD source mapping
 
@@ -95,3 +95,10 @@ Not yet completed:
 - physical connector coupon and mechanical stack-up verification.
 
 No fabrication-ready or DRC-PASS claim is made by this R0.1 document. The current generated 160 × 78 mm placement is explicitly nonconforming to the 120 × 58 mm mechanical envelope and must be regenerated before any daughtercard copper routing.
+
+
+## 8. Common daughtercard connector datum and retention
+
+This card conforms to the system-wide mechanical contract in `COMMON_DAUGHTERCARD_EDGE_DATUM_AND_RETENTION_STANDARD_R0.1.md`. Its edge-contact start, contact sequence, seated position and top-retention land must use the same common datum as microphone, output, selector and power-interface cards. Do not set a card-specific connector setback. The complete installed card envelope must remain behind the front-panel inner plane with positive tolerance clearance. The shared continuous top retaining flat/bar must retain this card together with every other installed card without point-loading or bending the laminate.
+
+The 58 × 175 mm outline remains the active component-placement envelope; exact edge-contact copper geometry and connector mating depth remain open until the purchased connector drawing/sample is verified. This card is not mechanically or electrically released for fabrication.
