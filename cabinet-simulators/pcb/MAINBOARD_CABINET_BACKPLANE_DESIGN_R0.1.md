@@ -86,6 +86,7 @@ The input buffer is a new system-level stage and still requires real-device inpu
 
 - THT terminals, DIP sockets and serviceable components wherever practical.
 - Preserve the existing four-slot mechanical concept and card insertion/retention datum.
+- For the long 58 mm-wide daughtercard (current zoned candidate length 175 mm), use the existing lower 805 edge socket as the lower locating point and a simple approximately 30 mm-wide upper retaining flat/bar opposite it. No additional printed guide rails or new chassis penetrations are planned. This assumes rack installation, no routine internal cable handling, and all user-operated rotary controls/switches mounted to the enclosure rather than the plug-in cards. Keep the clamp clear of components, solder joints and copper; distribute pressure across the board edge rather than point-loading the laminate. Verify retention by a 1:1 mechanical mock-up before final fabrication.
 - Keep the four HONGQIWEI 805 16P socket footprints replaceable and provisional until exact pin numbering, card thickness, edge-pad geometry, tail positions and mounting-hole dimensions are verified.
 - Board outline, mounting-hole positions, selector harness connector, jack connectors, terminal-block order codes and card-socket footprints remain open pending chassis measurements and connector selection.
 - Use conservative home-etch clearances only after the actual copper process and board fabrication method are established.
