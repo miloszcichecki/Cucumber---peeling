@@ -203,8 +203,10 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("J_SEL.1-TP5.1: BUFFER_OUT selector-common test-point spur, three F.Cu segments routed at x=80 mm, left of J_SEL and clear of OUTPUT trunk at x=94 mm.\n")
     f.write("J_SEL.10-J_OUTPUT.1: OUTPUT selector common to panel output jack, five F.Cu segments including shared trunk.\n")
     f.write("J_SEL.10-TP6.1: OUTPUT selector-common test-point spur, two F.Cu segments.\n")
-    f.write("J_INPUT.1-R1.1-U6.3: input signal path, five F.Cu segments using the x=3.50 mm left corridor and a below-loop branch at y=77 mm.\n")
-    f.write("J_PWR.1/2/3 to TP1/TP2/TP3: +12V, PWR_0V and -12V service links, eleven F.Cu segments.\n")
+    f.write("J_INPUT.1-JP1.1-U6.3: input trunk, four F.Cu segments in the x=3.50 mm left corridor.\n")
+    f.write("R1.1-JP1.1: intentional 20 mm insulated THT wire jumper (INPUT); crosses BUFFER_OUT feedback and local rail-bypass copper without a PCB short.\n")
+    f.write("JP1 is a single-pad THT wire-link anchor at (3.50,70.00) mm; this one open jumper is documented and expected in copper DRC.\n")
+
     f.write("All 805 slot contacts, selector harness throws, slot rail distribution, TP1-TP4 and external I/O remain unrouted.\n")
     f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\n")
 print("ROUTED 41 F.Cu segments including input trunk and one documented THT jumper; 0 vias")
