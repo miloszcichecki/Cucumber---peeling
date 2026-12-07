@@ -1,4 +1,5 @@
 name: CAB FENDER R0.6 output-interface validation
+# Includes both precision-map and practical 1% resistor / 5% film-capacitor tolerance gates.
 
 on:
   push:
