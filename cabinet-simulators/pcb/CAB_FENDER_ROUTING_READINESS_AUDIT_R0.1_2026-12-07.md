@@ -1,10 +1,10 @@
 # CAB-FENDER ROUTING READINESS AUDIT R0.1 — 2026-12-07
 
 ## Decision
-Do **not** add long signal/power copper to the current CAB-FENDER placement. The 58 × 120 mm outline is correct, but the component placement is not yet a usable functional layout. Re-pack and validate the component groups before routing.
+Do **not** add long signal/power copper to the current CAB-FENDER placement. The 58 × 175 mm outline is correct, but the component placement is not yet a usable functional layout. Re-pack and validate the component groups before routing.
 
 ## Mechanical constraints retained
-- CAD outline: 58 mm wide × 120 mm long.
+- CAD outline: 58 mm wide × 175 mm long.
 - 5 mm copper/component-free top retention band.
 - 160 × 78 mm remains rejected.
 - THT parts and five TLE2074AIN PDIP-14 packages remain the electrical/package baseline.
@@ -32,12 +32,12 @@ All five groups begin at the same top coordinate and four of five span most of t
 - No fabrication artwork, drill set or manufacturing BOM is authorized.
 
 ## Required rework before routing
-1. Keep the 58 × 120 mm outline and 5 mm retention band fixed.
-2. Replace the global packing stage with an explicit placement strategy that minimizes cross-zone net length while retaining THT footprint clearances. Do not force five equal-width strips: area accounting shows the groups are dense and need a two-dimensional placement plan.
+1. Keep the 58 × 175 mm outline and 5 mm retention band fixed.
+2. Replace global packing with two side-by-side full-depth columns: Twin on the left and Bassman on the right, with a central shared-package seam and THT clearances.
 3. Put each TLE2074AIN and its associated 100 nF rail bypass pair close together; put C37/C38 and R68 at the power-entry/star region.
 4. Keep Twin and Bassman input/output sections separated; keep MFB feedback parts adjacent to their respective op-amp pins.
 5. Keep J1 as a visual placeholder only until the actual 805 contact/tail geometry and PCB thickness are confirmed.
 6. Generate a new native KiCad board and assembly placement report, then run DRC and inspect the ratsnest. Only after that begin long F.Cu routes and explicit insulated THT jumpers.
 
 ## Next action
-Build and compare at least two deterministic 2-D placement candidates inside the unchanged envelope. Score them by same-net Manhattan distance, high-impedance loop compactness, power-bypass distance, copper crossover demand and actual DRC. Keep the best candidate only if the geometry and all component clearances pass. Do not move or renumber the electrical netlist to make the placement look tidy.
+Generate and validate the two-column placement inside the 58 × 175 mm envelope. Score them by same-net Manhattan distance, high-impedance loop compactness, power-bypass distance, copper crossover demand and actual DRC. Keep the best candidate only if the geometry and all component clearances pass. Do not move or renumber the electrical netlist to make the placement look tidy.
