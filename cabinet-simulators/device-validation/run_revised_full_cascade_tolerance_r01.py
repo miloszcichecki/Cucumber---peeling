@@ -35,7 +35,7 @@ def upper_target(f,branches,lp):
 
 def sk_hp(f,r1,r2,c1,c2,k):
     s=1j*2*np.pi*np.asarray(f)
-    den=1.0+s*(r1*c1+r1*c2+(1.0-k)*r2*c2)+s*s*r1*r2*c1*c2
+    den=1.0+s*(r2*c2+r1*c2+(1.0-k)*r1*c1)+s*s*r1*r2*c1*c2
     return k*s*s*r1*r2*c1*c2/den
 
 def sk_lp(f,r1,r2,c1,c2,rg,rf):
@@ -87,10 +87,10 @@ def circuit(f,p,which):
 
 P={
 "R_TW_DIPOLE":31e3,"R_TW_HP2_1":64e3,"R_TW_HP2_2":64e3,"R_TW_FB":100e3,"R_TW_GND":98e3,
-"R_TW_ATTEN_SER":9.09e3,"R_TW_ATTEN_SHUNT":10e3,"R_TW_LOAD":100e3,"R_TW_INV_IN":10e3,"R_TW_INV_FB":10e3,"R_TW_DRY":10e3,"R_TW_SUM_FB":6.04e3,
-"R_TW_LP1":2.26e3,"R_TW_LP2":2.21e3,"R_TW_LP_G":10.2e3,"R_TW_LP_F":5.23e3,"R_TW_FINAL_LOAD":100e3,
+"R_TW_ATTEN_SER":9.09e3,"R_TW_ATTEN_SHUNT":10e3,"R_TW_LOAD":100e3,"R_TW_INV_IN":10e3,"R_TW_INV_FB":10e3,"R_TW_DRY":10e3,"R_TW_SUM_FB":6.19e3,
+"R_TW_LP1":2.21e3,"R_TW_LP2":2.21e3,"R_TW_LP_G":10.5e3,"R_TW_LP_F":5.11e3,"R_TW_FINAL_LOAD":100e3,
 "R_BASS_DIP":33.2e3,"R_BASS_HP2_1":75e3,"R_BASS_HP2_2":75e3,"R_BASS_HP2_FB":13.8e3,"R_BASS_HP2_GND":10e3,
-"R_BASS_ATTEN_SER":12.4e3,"R_BASS_ATTEN_SHUNT":10e3,"R_BASS_LF_LOAD":100e3,"R_B_LOAD":100e3,"R_B_INV_IN":10e3,"R_B_INV_FB":10e3,"R_B_DRY":10e3,"R_B_SUM_FB":5.49e3,
+"R_BASS_ATTEN_SER":12.4e3,"R_BASS_ATTEN_SHUNT":10e3,"R_BASS_LF_LOAD":100e3,"R_B_LOAD":100e3,"R_B_INV_IN":10e3,"R_B_INV_FB":10e3,"R_B_DRY":10e3,"R_B_SUM_FB":5.56e3,
 "R_B_LP1":2.64e3,"R_B_LP2":2.61e3,"R_B_LP_G":10e3,"R_B_LP_F":5.11e3,"R_B_FINAL_LOAD":100e3,
 "C_TW_DIPOLE":47e-9,"C_TW_HP2_1":22e-9,"C_TW_HP2_2":22e-9,"C_TW_LP1":10e-9,"C_TW_LP2":10e-9,
 "C_BASS_DIP":47e-9,"C_BASS_HP2_1":22e-9,"C_BASS_HP2_2":22e-9,"C_B_LP1":10e-9,"C_B_LP2":10e-9,
