@@ -228,6 +228,31 @@ add_route(tp_agnd,output_gnd,[
     pcbnew.VECTOR2I(pcbnew.FromMM(9.50),pcbnew.FromMM(34.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(9.50),pcbnew.FromMM(43.27)),
 ])
+# Four slot service rails use the inter-column copper corridors between adjacent
+# 805 pads. Each vertical bus is centred 1.98 mm from both neighbouring pad
+# centres; with 2.2 mm pads and 0.50 mm tracks this leaves 0.63 mm copper gap.
+# The bus therefore passes between both rows without touching the opposite-row
+# NC pads. External supply/ground feeds are deliberately a separate next step.
+def route_slot_rail(pad_number, lane_x, label):
+    pads=[find_pad(f"J_SLOT{i}",str(pad_number)) for i in range(1,5)]
+    names={p.GetNetname() for p in pads}
+    if names!={label}:
+        raise RuntimeError(f"{label}: unexpected slot rail nets {names}")
+    y1=pcbnew.ToMM(pads[0].GetPosition().y)
+    y4=pcbnew.ToMM(pads[3].GetPosition().y)
+    lane_start=pcbnew.VECTOR2I(pcbnew.FromMM(lane_x),pcbnew.FromMM(y1))
+    lane_end=pcbnew.VECTOR2I(pcbnew.FromMM(lane_x),pcbnew.FromMM(y4))
+    add_route(pads[0],pads[3],[pads[0].GetPosition(),lane_start,lane_end,pads[3].GetPosition()])
+    for pad in pads[1:3]:
+        y=pad.GetPosition().y
+        junction=pcbnew.VECTOR2I(pcbnew.FromMM(lane_x),y)
+        add_route(pad,pad,[pad.GetPosition(),junction])
+
+route_slot_rail(1,38.12,"+12V")
+route_slot_rail(2,42.08,"-12V")
+route_slot_rail(3,46.04,"PWR_0V")
+route_slot_rail(8,61.88,"AGND")
+
 # R1.2 input-bias return routes around J_SLOT2 and joins the AGND trunk.
 r1_agnd=find_pad("R1","2")
 add_route(r1_agnd,output_gnd,[
@@ -279,4 +304,4 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("R1.2 exits rightward past its own pad/body, then uses y=70.00 mm to x=76 mm, returns at y=44.00 mm and joins the AGND trunk; clear of BUFFER_OUT and OUTPUT trunks.\n")
     f.write("All 805 slot contacts and selector harness throws remain intentionally isolated; TP1-TP4 are connected.\n")
     f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\n")
-print(f"ROUTED {track_count} F.Cu segments including input trunk, four test points and one documented THT jumper; 0 vias")
+print(f"ROUTED {track_count} F.Cu segments including four inter-pad slot rail buses, input trunk, four test points and one documented THT jumper; 0 vias")
