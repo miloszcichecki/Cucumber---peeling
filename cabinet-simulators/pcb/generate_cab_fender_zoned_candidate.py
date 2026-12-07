@@ -67,12 +67,12 @@ def zone(row):
     raise RuntimeError("No functional zone for "+ref+" / "+src)
 
 zones={
- "TWIN_LF_HP":(2.5,7.0,21.0,38.0),
- "TWIN_MFB":(24.0,7.0,21.0,38.0),
- "TWIN_SUM_BASS_LF":(45.5,7.0,29.0,38.0),
- "BASS_MFB":(75.5,7.0,21.0,38.0),
- "BASS_SUM_LP":(97.0,7.0,20.5,38.0),
- "POWER":(3.0,46.0,22.0,10.0)
+ "TWIN_LF_HP":(2.5,6.5,24.0,39.5),
+ "TWIN_MFB":(27.5,6.5,22.0,39.5),
+ "TWIN_SUM_BASS_LF":(50.5,6.5,26.0,39.5),
+ "BASS_MFB":(77.5,6.5,22.0,39.5),
+ "BASS_SUM_LP":(100.5,6.5,17.0,39.5),
+ "POWER":(3.0,47.0,22.0,9.0)
 }
 groups={k:[] for k in zones}
 for row in rows:
@@ -140,7 +140,7 @@ j=load_fp(jrow["Footprint"]); j.SetReference("J1"); j.SetValue("805 16P — MECH
 for pad in j.Pads():
     net=pinmap(jrow).get(pad.GetNumber())
     if net in nets: pad.SetNet(nets[net])
-j.SetOrientationDegrees(90)
+j.SetOrientationDegrees(0)
 bb=j.GetBoundingBox(False,False)
 jw=pcbnew.ToMM(bb.GetWidth()); jh=pcbnew.ToMM(bb.GetHeight())
 tx=(W-jw)/2; ty=H-jh-0.35
