@@ -98,8 +98,7 @@ CMINUS_BULK VN_RAIL 0 47u
 {b}
 .control
 set noaskquit
-op
-ac dec 100 20 20k
+ac dec 20 20 20k
 meas ac AGGR_1K FIND vdb({'A_OUT' if active == 'A' else 'B_OUT'}) AT=1000
 meas ac VICTIM_1K FIND vdb({'B_OUT' if active == 'A' else 'A_OUT'}) AT=1000
 meas ac AGGR_5360 FIND vdb({'A_OUT' if active == 'A' else 'B_OUT'}) AT=5360
