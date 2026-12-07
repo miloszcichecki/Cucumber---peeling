@@ -81,28 +81,17 @@ for row in rows:
     is_cap=row["Ref"].startswith("C")
     items.append({"row":row,"zone":z,"fp":fp,"w":w,"h":h,"is_ic":is_ic,"is_cap":is_cap})
 
-# Anchor all five dual-op-amp packages across the top edge in signal-flow order.
-# Rotate them to a low-profile row; this prevents the auto-packer clustering all ICs.
-placed=[]
-ic_x={"U1":3.0,"U2":26.0,"U3":49.0,"U4":72.0,"U5":95.0}
-for item in list(items):
-    if item["is_ic"]:
-        ref=item["row"]["Ref"]
-        fp=item["fp"]; fp.SetOrientationDegrees(90)
-        bb=fp.GetBoundingBox(False,False)
-        tx,ty=ic_x[ref],6.0
-        fp.SetPosition(v2(tx-pcbnew.ToMM(bb.GetX()),ty-pcbnew.ToMM(bb.GetY())))
-        board.Add(fp)
-        placed.append((ref,item["zone"],tx,ty,pcbnew.ToMM(bb.GetWidth()),pcbnew.ToMM(bb.GetHeight()),90))
-        items.remove(item)
-
-# Preserve the proven component priority for the remaining passives.
+# Preserve the proven MaxRects footprint priority, with signal-flow locality
+# as a soft preference only. No package is forced into an arbitrary fixed row.
 zone_counts={z:sum(1 for q in items if q["zone"]==z) for z in zone_order}
-items.sort(key=lambda q:(0 if q["is_cap"] else 1,0 if q["zone"]=="POWER" else 1,
+items.sort(key=lambda q:(0 if q["is_ic"] else 1 if q["is_cap"] else 2,
+                         0 if q["zone"]=="POWER" else 1,
                          -zone_counts[q["zone"]],zone_order[q["zone"]],
                          -max(q["w"],q["h"]),-(q["w"]*q["h"]),q["row"]["Ref"]))
 
 free=[(3.0,6.0,114.0,41.0),(3.0,47.5,45.0,9.5),(72.0,47.5,45.0,9.5)]
+placed=[]
+
 def split_free_rects(free_rects,used):
     ux,uy,uw,uh=used; ur,ub=ux+uw,uy+uh; out=[]
     for fx,fy,fw,fh in free_rects:
@@ -121,10 +110,6 @@ def split_free_rects(free_rects,used):
             keep.append(a)
     return keep
 
-# Reserve the anchored IC row before packing passives.
-for ref,z,x,y,w,h,a in placed:
-    free=split_free_rects(free,(x-GAP/2,y-GAP/2,w+GAP,h+GAP))
-
 for item in items:
     best=None
     orientations=[(item["w"],item["h"],0)]
@@ -137,7 +122,7 @@ for item in items:
                 short=min(fw-pw,fh-ph); long=max(fw-pw,fh-ph)
                 area_fit=fw*fh-pw*ph
                 cx=fx+w/2
-                score=(area_fit+200.0*abs(cx-zone_centre[item["zone"]]),short,long,fy,fx)
+                score=(area_fit+80.0*abs(cx-zone_centre[item["zone"]]),short,long,fy,fx)
                 if best is None or score<best[0]: best=(score,fx,fy,w,h,angle,pw,ph)
     if best is None:
         raise RuntimeError("Functional-zone MaxRects overflow at "+item["row"]["Ref"]+
