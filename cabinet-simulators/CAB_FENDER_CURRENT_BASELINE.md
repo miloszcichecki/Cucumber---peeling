@@ -110,10 +110,10 @@ Run 47751003144 passed:
 See CAB_FENDER_BOM_CANDIDATE_R0.7.md. It contains the 67 fitted resistor values, 26 signal capacitors, five quad op-amps and current Polish/EU distributor candidates.
 
 Confirmed candidate examples:
-- TI TLE2074AIN, 14-PDIP, through-hole, active part: DigiKey Poland listed 334 in stock at the time checked.
-- KEMET R82EC2100AA50J, 10 nF / 100 V / ±5% / THT: TME listed 15,129 in stock.
-- TDK B32529C0223J000, 22 nF / 63 V / ±5% / THT: TME listed 7,783 in stock.
-- TDK B32529C0473J000, 47 nF / 63 V / ±5% / THT: TME listed 3,416 in stock.
+- TI TLE2074AIN, 14-PDIP, through-hole, active part: DigiKey France listed 299 in stock at the time checked.
+- KEMET R82EC2100AA50J, 10 nF / 100 V / ±5% / THT: TME listed 12,676 in stock.
+- TDK B32529C0223J000, 22 nF / 63 V / ±5% / THT: TME listed 7,130 in stock.
+- TDK B32529C0473J000, 47 nF / 63 V / ±5% / THT: TME listed 2,238 in stock.
 - Resistors: use 1% / 0.25 W axial metal-film THT family such as Yageo MFR-25 or equivalent. Individual stock confirmation for every nominal value remains a BOM task.
 
 The two 100 kΩ external output loads are test assumptions, not fitted board components. Supply decoupling, DIP14 sockets, connectors, local bulk filtering and mechanical hardware must be added to the physical BOM/schematic.
