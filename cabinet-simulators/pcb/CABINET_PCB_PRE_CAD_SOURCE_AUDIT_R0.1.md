@@ -16,8 +16,9 @@ The corrected physical manifest was independently rechecked against the current 
 - J1 logical active-face mapping is 1=+12V, 2=-12V, 3=PWR_0V, 4=IN_TWIN, 5=TW_JACK, 6=IN_BASS, 7=BASS_JACK, 8=AGND.
 - J1 logical opposite-face positions 9–16 are marked NC.
 - Input/output endpoint checks pass for C1, C14, R33 and R67.
+- 65 distinct net names occur in the manifest; every functional net has at least two mapped pad endpoints. The only one-endpoint name is the deliberate `NC` range on J1 opposite-face positions 9–16.
 
-Result: **PASS — manifest consistency**. This does not prove that the circuit values/topology are correct, that pads are correctly placed in a footprint, or that copper connects the pads.
+Result: **PASS — manifest consistency and endpoint-count audit**. This does not prove that the circuit values/topology are correct, that pads are correctly placed in a footprint, or that copper connects the pads.
 
 ## MAINBOARD four-slot interface map
 
