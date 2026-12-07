@@ -80,28 +80,34 @@ The first card carries both complete cabinet circuits. Each circuit has ten acti
 
 Use five socketed 14-pin DIP packages. The following channel allocation is a proposed schematic reference designator map; it does not alter any electrical stage connections:
 
-| IC/channel | Function |
-|---|---|
-| U1A | Twin LF buffer |
-| U1B | Twin LF HP2 active stage |
-| U1C | Twin splitter buffer |
-| U1D | Twin input inverter |
-| U2A | Twin T1 MFB section |
-| U2B | Twin T2 MFB section |
-| U2C | Twin T3 MFB section |
-| U2D | Twin T4 MFB section |
-| U3A | Twin signed summer |
-| U3B | Twin final LP2 stage |
-| U3C | Bassman LF buffer |
-| U3D | Bassman LF HP2 active stage |
-| U4A | Bassman LF output buffer |
-| U4B | Bassman input inverter |
-| U4C | Bassman B1 MFB section |
-| U4D | Bassman B2 MFB section |
-| U5A | Bassman B3 MFB section |
-| U5B | Bassman B4 MFB section |
-| U5C | Bassman signed summer |
-| U5D | Bassman final LP2 stage |
+| IC/channel | TLE2074AIN DIP14 pins (OUT, IN−, IN+) | Function |
+|---|---|---|
+| U1A | 1, 2, 3 | Twin LF buffer |
+| U1B | 7, 6, 5 | Twin LF HP2 active stage |
+| U1C | 8, 9, 10 | Twin splitter buffer |
+| U1D | 14, 13, 12 | Twin input inverter |
+| U2A | 1, 2, 3 | Twin T1 MFB section |
+| U2B | 7, 6, 5 | Twin T2 MFB section |
+| U2C | 8, 9, 10 | Twin T3 MFB section |
+| U2D | 14, 13, 12 | Twin T4 MFB section |
+| U3A | 1, 2, 3 | Twin signed summer |
+| U3B | 7, 6, 5 | Twin final LP2 stage |
+| U3C | 8, 9, 10 | Bassman LF buffer |
+| U3D | 14, 13, 12 | Bassman LF HP2 active stage |
+| U4A | 1, 2, 3 | Bassman LF output buffer |
+| U4B | 7, 6, 5 | Bassman input inverter |
+| U4C | 8, 9, 10 | Bassman B1 MFB section |
+| U4D | 14, 13, 12 | Bassman B2 MFB section |
+| U5A | 1, 2, 3 | Bassman B3 MFB section |
+| U5B | 7, 6, 5 | Bassman B4 MFB section |
+| U5C | 8, 9, 10 | Bassman signed summer |
+| U5D | 14, 13, 12 | Bassman final LP2 stage |
+
+For every U1–U5 and U6 package:
+- pin 4 = +12 V;
+- pin 11 = −12 V;
+- each package gets a 100 nF bypass from pin 4 to analogue 0 V and a separate 100 nF bypass from analogue 0 V to pin 11.
+- the DIP14 package pinout is the TI TLE2074/TLE2074A J/N/W pinout (top view): A = pins 1/2/3, B = 7/6/5, C = 8/9/10, D = 14/13/12. Verify pin-1 orientation and symbol/footprint mapping against the TI datasheet before PCB capture.
 
 Unused quad sections are not expected on the cabinet card: all 20 amplifier sections are allocated. Keep the actual TLE2074AIN pinout from the TI datasheet when drawing the symbol/footprint; do not infer package pin numbers from the abstract channel names.
 
@@ -144,7 +150,7 @@ Use the exact R0.7 component values and topology in the same R0.7 AC deck:
 - Provide local bulk filtering on each PCB: one 10 µF capacitor from +12 V to 0 V and one 10 µF from 0 V to −12 V. Use a voltage rating with suitable margin for a 12 V rail (25 V minimum for the proposed electrolytics).
 - Observe electrolytic polarity: positive terminal to +12 V for the positive-rail capacitor; positive terminal to 0 V for the negative-rail capacitor.
 - Power-return and audio-reference routing must be designed as a deliberate star/plane/trace topology; do not assume the connector's single 0 V contact can carry all return currents without a voltage-drop check.
-- The PSU must be verified for the simultaneous worst-case load of all populated modules plus selector/interface electronics. Do not declare the supply current closed from the AC transfer-function simulation alone.
+- The TI product data lists typical quiescent current of about 1.625 mA per amplifier channel. Six quad packages therefore imply approximately 39 mA typical quiescent current per supply rail for 24 channels, before signal/output load current, startup margin and future populated modules. This is a planning estimate, not a worst-case supply rating. The PSU must be sized from maximum datasheet limits and measured simultaneous load of all populated modules; do not declare supply current closed from the AC transfer-function simulation alone.
 
 ## 5. Selector/interface board — preliminary schematic
 
