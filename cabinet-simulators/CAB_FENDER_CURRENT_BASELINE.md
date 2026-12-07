@@ -34,8 +34,8 @@ The cap-load and loop-gain generators in device-validation use the R0.4 TI deck.
 
 ## 3. R0.7 nominal response and SPICE validation
 
-GitHub Actions run 47750725474 completed successfully:
-https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47750725474
+GitHub Actions run 47751003144 completed successfully:
+https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47751003144
 
 | Metric | Twin 2×12 | Bassman 4×10 |
 |---|---:|---:|
@@ -58,7 +58,7 @@ TI finite-device AC cascade:
 
 The active procurement gate is ordinary THT 1% resistors and 5% film capacitors. No hand selection or mandatory 0.1% / 0.25% resistor grades.
 
-Run 47750725474 executed 512 deterministic independent samples, seed 20261207, across 2,001 points from 20 Hz to 20 kHz. It varied 67 fitted resistors by ±1% and 26 capacitors by ±5%; the two 100 kΩ external jack loads were held fixed.
+Run 47751003144 executed 512 deterministic independent samples, seed 20261207, across 2,001 points from 20 Hz to 20 kHz. It varied 67 fitted resistors by ±1% and 26 capacitors by ±5%; the two 100 kΩ external jack loads were held fixed.
 
 | Metric | Twin | Bassman |
 |---|---:|---:|
@@ -82,11 +82,11 @@ This is an independent-uniform tolerance screen, not an exhaustive simultaneous-
 
 ### Full 20-channel loop-gain screen
 
-Run 47750669202 passed all 20 TI op-amp feedback loops. Minimum phase margin was 66.40° (Bassman LF buffer); maximum was 82.47° (Twin summer). No −180° crossing occurred in the 1 Hz–100 MHz sweep, so a finite gain-margin number was not available in that sweep.
+Run 47751003156 passed all 20 TI op-amp feedback loops. Minimum phase margin was 66.40° (Bassman LF buffer); maximum was 82.47° (Twin summer). No −180° crossing occurred in the 1 Hz–100 MHz sweep, so a finite gain-margin number was not available in that sweep.
 
 ### Loaded final-stage loop gain
 
-Run 47750669141 passed all six cases:
+Run 47751003170 passed all six cases:
 - Twin and Bassman final LP stages with 100 pF, 470 pF and 1 nF loads.
 - Minimum phase margin: 82.92°.
 - Maximum phase margin: 84.21°.
@@ -94,11 +94,11 @@ Run 47750669141 passed all six cases:
 
 ### Capacitive output-load screen
 
-Run 47750669139 passed both outputs with 680 Ω series isolation and 100 pF, 470 pF, 1 nF, 2.2 nF and 4.7 nF external capacitive loads. No case showed more than 1 dB high-frequency output peaking. This is a full-cascade output-response screen; it complements but does not replace the direct loop-gain tests.
+Run 47751003155 passed both outputs with 680 Ω series isolation and 100 pF, 470 pF, 1 nF, 2.2 nF and 4.7 nF external capacitive loads. No case showed more than 1 dB high-frequency output peaking. This is a full-cascade output-response screen; it complements but does not replace the direct loop-gain tests.
 
 ### Transient/headroom
 
-Run 47750725474 passed:
+Run 47751003144 passed:
 - 2 Vpk at 1 kHz: maximum internal/output peak 4.8261 V; limit 8.0 V.
 - 2 Vpk at 4 kHz: maximum peak 4.7755 V; limit 8.0 V.
 - 4 Vpk at 4 kHz: maximum peak 9.5489 V; limit 10.5 V.
