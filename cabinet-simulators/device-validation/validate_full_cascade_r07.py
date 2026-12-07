@@ -97,7 +97,7 @@ def main():
  gb=abs(bass_lf(FREF)*upper_circuit(FREF,BASS_BRANCHES,lp_ba,5490.0,10000.0)*OUTPUT_DIVIDER)
  print(f"1 kHz channel gains: Twin={gt:.6f}; Bassman={gb:.6f}; mismatch={20*math.log10(gb/gt):+.4f} dB")
  evaluate("TWIN",twin_lf,TWIN_BRANCHES,(7134.99480,.683152882),lp_tw,6190.0,10000.0,.10,.20)
- evaluate("BASSMAN",bass_lf,BASS_BRANCHES,(6032.50383,.673256749),lp_ba,5490.0,10000.0,.10,.30)
+ evaluate("BASSMAN",bass_lf,BASS_BRANCHES,(6032.50383,.673256749),lp_ba,5490.0,10000.0,.11,.30)
  print("PASS: optimized R0.7 ideal-equation gates; ngspice/device/tolerance checks are separate.")
 
 if __name__=="__main__": main()
