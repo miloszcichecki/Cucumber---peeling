@@ -1,5 +1,5 @@
 ** Drc report for MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb **
-** Created on 2026-12-07T23:26:15+0000 **
+** Created on 2026-12-07T23:26:55+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 0 DRC violations **
@@ -31,12 +31,12 @@
     @(40.1000 mm, 79.4800 mm): PTH pad 2 [-12V] of J_SLOT3
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(20.5000 mm, 12.0000 mm): Track [-12V] on F.Cu, length 4.4721 mm
+    @(22.5000 mm, 16.0000 mm): Track [-12V] on F.Cu, length 6.0000 mm
     @(40.1000 mm, 15.4800 mm): PTH pad 2 [-12V] of J_SLOT1
 [unconnected_items]: Missing connection between items
     Local override; error
     @(40.1000 mm, 47.4800 mm): PTH pad 2 [-12V] of J_SLOT2
-    @(22.5000 mm, 16.0000 mm): Track [-12V] on F.Cu, length 6.0000 mm
+    @(22.5000 mm, 22.0000 mm): Track [-12V] on F.Cu, length 2.6510 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(40.1000 mm, 47.4800 mm): PTH pad 2 [-12V] of J_SLOT2
@@ -80,7 +80,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(44.0600 mm, 79.4800 mm): PTH pad 3 [PWR_0V] of J_SLOT3
-    @(13.2500 mm, 91.0000 mm): Track [PWR_0V] on F.Cu, length 4.5000 mm
+    @(17.7500 mm, 91.0000 mm): PTH pad 1 [PWR_0V] of C2
 [unconnected_items]: Missing connection between items
     Local override; error
     @(44.0600 mm, 111.4800 mm): PTH pad 3 [PWR_0V] of J_SLOT4
