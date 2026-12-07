@@ -110,7 +110,8 @@ Run 47751003144 passed:
 See CAB_FENDER_BOM_CANDIDATE_R0.7.md. It contains the 67 fitted resistor values, 26 signal capacitors, five quad op-amps and current Polish/EU distributor candidates.
 
 Confirmed candidate examples:
-- TI TLE2074AIN, 14-PDIP, through-hole, active part: DigiKey France listed 299 in stock at the time checked.
+- TI TLE2074AIN, 14-PDIP, through-hole, active part: DigiKey Poland listing showed 334 in stock on 2026-12-07; 17.57 PLN net / 21.61 PLN gross each at qty 1. This is a Polish-localized listing, not TME; refresh before purchase. https://www.digikey.pl/en/products/detail/texas-instruments/TLE2074AIN/1676874
+- TME alternative TL074ACN, 14-DIP THT, appeared in stock (snapshot approx. 965 pcs) at about 5.33 PLN gross each. It is not approved as a drop-in replacement: lower GBW/slew rate and higher offset/current require a separate full device-level validation before adoption.
 - KEMET R82EC2100AA50J, 10 nF / 100 V / ±5% / THT: TME listed 12,676 in stock.
 - TDK B32529C0223J000, 22 nF / 63 V / ±5% / THT: TME listed 7,130 in stock.
 - TDK B32529C0473J000, 47 nF / 63 V / ±5% / THT: TME listed 2,238 in stock.
