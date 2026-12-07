@@ -1,6 +1,6 @@
 # ACTIVE PROJECT STATE — CAB-FENDER PCB PAIR
 
-**Current restore point:** `ACTIVE_RESTORE_POINT_R3.39_2026-12-07.md`
+**Current restore point:** `ACTIVE_RESTORE_POINT_R3.40_2026-12-07.md`
 
 **Current scope authority:** `ACTIVE_PROJECT_SCOPE_AND_RELEASE_ORDER_R3.36.md`
 
