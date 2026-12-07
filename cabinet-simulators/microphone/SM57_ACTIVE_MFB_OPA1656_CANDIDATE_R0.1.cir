@@ -1,8 +1,8 @@
 * SM57 active MFB realization candidate — one microphone channel
 * TI OPA1656 Rev A macro-model from ngspice upstream examples; not the latest TI Rev C PSpice model.
-* Supplies: +/-12 V. Source: 310 ohm Thevenin, 100 kohm receiving load.
+* Supplies: +/-12 V. Source: 310 ohm Thevenin; input HP buffer presents 102 kohm.
 * Candidate MFB values are first E96 synthesis; this deck validates the real op-amp circuit.
-.title SM57 MFB active candidate R0.2
+.title SM57 MFB active candidate R0.3
 
 .include models/OPA1656_DUAL_NGSPICE_WRAPPER_R0.1.lib
 
@@ -10,53 +10,51 @@ VCC VCC 0 DC 12
 VEE VEE 0 DC -12
 VSRC SRC 0 DC 0 AC 1
 RSRC SRC MICIN 310
-RLOAD_MIC MICIN 0 100k
 
-* U1A input buffer presents the 100k microphone load.
-* U1B buffers the HP node so the MFB and differential-summer networks do not load the RC corner.
-XU1 BUFOUT BUFOUT MICIN VEE HPBUFOUT HPBUFOUT HPIN VCC OPA1656c
+* U1A combines the microphone load, first-order HP and input buffer.
+* 102k / 12nF with 310 ohm source gives fc about 129.6 Hz.
+C_IN MICIN HPIN 12n
+R_IN HPIN 0 102k
 
-* First-order input high-pass: 12.4k / 100nF, nominal fc = 128.3 Hz.
-C_HP BUFOUT HPIN 100n
-R_HP HPIN 0 12.4k
+* U1B is Peak 1 inverting MFB band-pass.
+XU1 BUFOUT BUFOUT HPIN VEE 0 MFB1M MFB1RAW VCC OPA1656c
 
 * Peak 1 MFB: f0 target 5.360 kHz, Q target 1.3335, |Am| target 1.3355.
-R1_P1 HPBUFOUT P1N 29.4k
+R1_P1 BUFOUT P1N 29.4k
 R3_P1 P1N 0 17.8k
-C1_P1 P1N MFB1OUT 1n
+C1_P1 P1N MFB1RAW 1n
 C2_P1 P1N MFB1M 1n
-R2_P1 MFB1OUT MFB1M 78.7k
+R2_P1 MFB1RAW MFB1M 78.7k
 
-* U2A is the inverting MFB stage. U2B is a matched unity-difference summer:
-* SUM1 = HPBUFOUT - MFB1OUT = dry + positive-phase band-pass contribution.
-R_DRY_P1 HPBUFOUT SUM1P 10k
+* U2A buffers the MFB output so the differential summer does not load the MFB feedback node.
+* U2B computes SUM1 = BUFOUT - MFB1BUF = dry + positive-phase band-pass contribution.
+R_DRY_P1 BUFOUT SUM1P 10k
 R_GND_P1 SUM1P 0 10k
-R_MFB_N1 MFB1OUT SUM1M 10k
+R_MFB_N1 MFB1BUF SUM1M 10k
 R_FB_N1 SUM1 SUM1M 10k
-XU2 MFB1OUT MFB1M 0 VEE SUM1P SUM1M SUM1 VCC OPA1656c
+XU2 MFB1BUF MFB1BUF MFB1RAW VEE SUM1P SUM1M SUM1 VCC OPA1656c
 
 * Peak 2 MFB: f0 target 10.513 kHz, Q target 3.7553, |Am| target 0.6032.
 R1_P2 SUM1 P2N 93.1k
 R3_P2 P2N 0 2.05k
-C1_P2 P2N MFB2OUT 1n
+C1_P2 P2N MFB2RAW 1n
 C2_P2 P2N MFB2M 1n
-R2_P2 MFB2OUT MFB2M 113k
+R2_P2 MFB2RAW MFB2M 113k
 
-* U3A is the inverting MFB stage. U3B restores the positive dry-plus-band-pass sum.
+* U3A is Peak 2 MFB; U3B buffers its output before the difference summer.
 R_DRY_P2 SUM1 SUM2P 10k
 R_GND_P2 SUM2P 0 10k
-R_MFB_N2 MFB2OUT SUM2M 10k
+R_MFB_N2 MFB2BUF SUM2M 10k
 R_FB_N2 SUM2 SUM2M 10k
-XU3 MFB2OUT MFB2M 0 VEE SUM2P SUM2M SUM2 VCC OPA1656c
+XU3 MFB2RAW MFB2M 0 VEE MFB2RAW MFB2BUF MFB2BUF VCC OPA1656c
 
-* First-order output low-pass. Divider gives 0.96937, then U4A buffers 100k load.
+* First-order output low-pass. Divider gives 0.96937, then U4B buffers 100k load.
 R_LP SUM2 LP_NODE 16.2k
 C_LP LP_NODE 0 1n
 R_NORM_SER LP_NODE NORM_NODE 31.6k
 R_NORM_SH NORM_NODE 0 1Meg
-XU4 OUT OUT NORM_NODE VEE 0 0 NC_OUT VCC OPA1656c
+XU4 SUM2 SUM2M SUM2P VEE NORM_NODE OUT OUT VCC OPA1656c
 RLOAD_OUT OUT 0 100k
-R_UNUSED NC_OUT 0 1G
 
 .control
 set noaskquit
