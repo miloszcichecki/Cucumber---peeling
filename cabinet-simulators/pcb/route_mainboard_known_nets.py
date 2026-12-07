@@ -147,26 +147,26 @@ add_route(sel_output,tp_output,[
 ])
 
 # Verified input-buffer signal path. Pad coordinates are from the current
-# generated MAINBOARD KiCad DRC report, not estimated from nominal body centres.
-# Route on the far-left corridor (x=5.50 mm), clear of the AGND jack-sleeve
-# link at x=9.50 mm and outside the provisional 805 connector fields.
+# generated MAINBOARD KiCad DRC report. Keep left of the BUFFER_OUT feedback
+# loop (x=6.20 mm), route above its y=62.50 mm crossbar, then approach U6.3
+# from below the loop endpoint. This avoids all feedback copper crossings.
 input_jack=find_pad("J_INPUT","1")
 r1_input=find_pad("R1","1")
 u6_input=find_pad("U6","3")
 input_trunk=[
     input_jack.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(5.50),pcbnew.FromMM(30.73)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(5.50),pcbnew.FromMM(63.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(5.50),pcbnew.FromMM(71.27)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(4.80),pcbnew.FromMM(30.73)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(4.80),pcbnew.FromMM(73.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(8.195),pcbnew.FromMM(73.00)),
     u6_input.GetPosition(),
 ]
 add_route(input_jack,u6_input,input_trunk)
-# R1.1 branches into the same trunk at (5.50,63.00); only the two branch
-# segments are added here, avoiding duplicate copper on the shared trunk.
+# R1.1 branches into the same trunk at (4.80,60.50), above the BUFFER_OUT
+# feedback crossbar. Only branch copper is added; no duplicated trunk segment.
 branch_points=[
     r1_input.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(21.92),pcbnew.FromMM(63.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(5.50),pcbnew.FromMM(63.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(21.92),pcbnew.FromMM(60.50)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(4.80),pcbnew.FromMM(60.50)),
 ]
 for a,b in zip(branch_points,branch_points[1:]):
     tr=pcbnew.PCB_TRACK(board)
@@ -184,7 +184,7 @@ report_text=report_text.replace(
 )
 report_text=report_text.replace(
     "Footprints placed: 20. Tracks: 0. Vias: 0.",
-    "Footprints placed: 20. Tracks: 43. Vias: 0."
+    "Footprints placed: 20. Tracks: 44. Vias: 0."
 )
 with open(report,"w",encoding="utf-8") as f:
     f.write(report_text)
@@ -201,8 +201,8 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("J_SEL.1-TP5.1: BUFFER_OUT selector-common test-point spur, three F.Cu segments routed at x=80 mm, left of J_SEL and clear of OUTPUT trunk at x=94 mm.\n")
     f.write("J_SEL.10-J_OUTPUT.1: OUTPUT selector common to panel output jack, five F.Cu segments including shared trunk.\n")
     f.write("J_SEL.10-TP6.1: OUTPUT selector-common test-point spur, two F.Cu segments.\n")
-    f.write("J_INPUT.1-R1.1-U6.3: input signal path, six F.Cu segments using the left-side x=5.50 mm corridor.\n")
+    f.write("J_INPUT.1-R1.1-U6.3: input signal path, seven F.Cu segments using the x=4.80 mm left corridor and a below-loop approach to U6.3.\n")
     f.write("J_PWR.1/2/3 to TP1/TP2/TP3: +12V, PWR_0V and -12V service links, eleven F.Cu segments.\n")
     f.write("All 805 slot contacts, selector harness throws, slot rail distribution, TP1-TP4 and external I/O remain unrouted.\n")
     f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\n")
-print("ROUTED 43 F.Cu segments including input jack-to-buffer path; 0 vias")
+print("ROUTED 44 F.Cu segments including revised input jack-to-buffer path; 0 vias")
