@@ -7,7 +7,7 @@ import csv, re, sys, os
 import pcbnew
 
 ROOT=os.path.dirname(os.path.abspath(__file__))
-MANIFEST=os.path.join(ROOT,"CAB_FENDER_CARD_R07_COMPONENT_NETLIST_R0.1.csv")
+MANIFEST=os.path.join(ROOT,"CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.csv")
 OUT=os.path.join(ROOT,"CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb")
 BOARD_W, BOARD_H = 120.0, 58.0
 TOP_KEEP=5.0
@@ -44,6 +44,16 @@ def lib_and_name(fp):
     if ":" not in fp: raise ValueError("Bad footprint id "+fp)
     return fp.split(":",1)
 
+def load_footprint(fp_id):
+    lib, name = lib_and_name(fp_id)
+    lib_path = os.path.join("/usr/share/kicad/footprints", lib + ".pretty")
+    if not os.path.isdir(lib_path):
+        raise RuntimeError("KiCad footprint library directory not found: " + lib_path)
+    fp = pcbnew.FootprintLoad(lib_path, name)
+    if fp is None:
+        raise RuntimeError("KiCad footprint not found in " + lib_path + ": " + name)
+    return fp
+
 def get_bbox(fp):
     bb=fp.GetBoundingBox(False,False)
     return (pcbnew.ToMM(bb.GetWidth()),pcbnew.ToMM(bb.GetHeight()))
@@ -74,10 +84,7 @@ ordered.sort(key=priority)
 x=3.0; y=TOP_KEEP+1.5; shelf_h=0.0
 placed=[]
 for row in ordered:
-    lib,name=lib_and_name(row["Footprint"])
-    fp=pcbnew.FootprintLoad(lib,name)
-    if fp is None:
-        raise RuntimeError("KiCad footprint not found: "+row["Footprint"])
+    fp=load_footprint(row["Footprint"])
     fp.SetReference(row["Ref"]); fp.SetValue(row["Value"])
     assign_nets(fp,parse_pinmap(row))
     w,h=get_bbox(fp)
@@ -97,9 +104,7 @@ for row in ordered:
 
 # Interface is kept as a mechanically isolated placeholder at the bottom centre.
 row=next(r for r in rows if r["Ref"]=="J1")
-lib,name=lib_and_name(row["Footprint"])
-j=pcbnew.FootprintLoad(lib,name)
-if j is None: raise RuntimeError("KiCad footprint not found: "+row["Footprint"])
+j=load_footprint(row["Footprint"])
 j.SetReference("J1"); j.SetValue(row["Value"])
 assign_nets(j,parse_pinmap(row))
 j.SetPosition(v2(BOARD_W/2,BOARD_H-4.5))
