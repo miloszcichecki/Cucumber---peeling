@@ -315,3 +315,17 @@ This subsection makes the mechanical meaning of Section 13 explicit and takes pr
 - The upper end of the card is independently restrained by the shared horizontal aluminium comb bar and its grooves. The bottom socket provides electrical contact and lower support; the top comb bar limits lateral rocking and accidental lift. Neither part is to compensate for a misaligned or mechanically incompatible other part.
 - A candidate is acceptable only if the complete assembly permits straight top-down insertion and straight upward extraction without binding, scraping the card, imposing side-load on contacts, or requiring the bar to force the card into the socket. Confirm this with the exact socket drawing, PCB thickness/finger specification, backplane mounting arrangement and a physical fit test before freezing the PCB.
 - The previous flexibility statement remains valid only for **socket mounting orientation**. It does not relax the fixed top-down card insertion direction.
+
+
+### 13.2 Fixed backplane and socket mounting geometry — user correction (2026-12-07)
+
+This subsection supersedes any interpretation in Sections 13 and 13.1 that the socket may be mounted vertically, at an angle, or in another orientation on a vertical backplane.
+
+- The cabinet backplane PCB is **horizontal** in the chassis.
+- The card-edge socket is mounted **horizontally on the horizontal backplane PCB**, at the card slot position, with its card-entry slot facing upward. The socket body/contact arrangement is supported by the horizontal backplane; the card-engaging slot projects upward.
+- Each cabinet card is vertical when installed. Its lower edge is inserted directly downward from above into the upward-facing slot of the socket.
+- The card is removed by lifting it vertically upward after removing the top cover and shared aluminium comb retainer.
+- Thus the required assembly is a horizontal backplane PCB plus an upward-facing card-edge socket plus a vertical daughtercard. Do not select a socket arrangement that requires a vertical backplane, side insertion, front insertion or angled card entry.
+- “Connector type is unrestricted” means the card-edge connector family/design may be chosen freely **within this fixed mounting geometry**. It does not mean the socket mounting orientation or the backplane plane is free to change.
+- The bottom socket provides electrical contact and lower-card support. The shared horizontal aluminium comb bar engages the top edge of the vertical card to limit lateral rocking and accidental lift. The retainer must not force a misaligned card into the socket.
+- Before freezing a candidate, verify its manufacturer's mechanical drawing confirms horizontal mounting on the backplane PCB, upward-facing card entry, the intended card thickness/contact arrangement, and straight top-down insertion/removal. Confirm the assembled geometry with a physical fit check.
