@@ -139,7 +139,7 @@ Limits: independent uniform tolerances do not prove all-components-at-one-extrem
 
 ### Nearest-E96 nominal substitution screen — NOT ADOPTED
 
-A separate candidate screen rounded the non-standard nominal values to nearby E96 1% values (Twin HP2 63.4 kOhm / 63.4 kOhm and 97.6 kOhm; selected Bassman PEQ/summer/LP values 13.7 kOhm, 16.9 kOhm, 11.0 kOhm, 19.6 kOhm, 21.0 kOhm, 5.62 kOhm and 2.61 kOhm). This candidate was not accepted:
+A separate candidate screen ([CI run 47748977272](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47748977272)) rounded the non-standard nominal values to nearby E96 1% values (Twin HP2 63.4 kOhm / 63.4 kOhm and 97.6 kOhm; selected Bassman PEQ/summer/LP values 13.7 kOhm, 16.9 kOhm, 11.0 kOhm, 19.6 kOhm, 21.0 kOhm, 5.62 kOhm and 2.61 kOhm). This candidate was not accepted:
 - Twin worst sampled error: 1.605 dB; 99.80% of samples met the current practical gate.
 - Bassman worst sampled error: 1.615 dB; 99.41% of samples met the current practical gate.
 - The 100% yield gate was not met.
