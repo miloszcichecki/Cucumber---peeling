@@ -1,0 +1,72 @@
+* SM57 active MFB realization candidate — one microphone channel
+* TI OPA1656 Rev A macro-model from ngspice upstream examples; not the latest TI Rev C PSpice model.
+* Supplies: +/-12 V. Source: 310 ohm Thevenin, 100 kohm receiving load.
+* Candidate MFB values are first E96 synthesis only; physical circuit remains unvalidated.
+.title SM57 MFB active candidate R0.1
+
+.include models/OPA1656_DUAL_NGSPICE_WRAPPER_R0.1.lib
+
+VCC VCC 0 DC 12
+VEE VEE 0 DC -12
+VSRC SRC 0 DC 0 AC 1
+RSRC SRC MICIN 310
+RLOAD_MIC MICIN 0 100k
+
+* U1A input buffer; U1B Peak 1 inverting MFB band-pass.
+XU1 BUFOUT BUFOUT MICIN VEE 0 MFB1M MFB1OUT VCC OPA1656c
+
+* First-order high-pass; R_HP works with the MFB1 low-frequency input resistance.
+C_HP BUFOUT HPIN 100n
+R_HP HPIN 0 16.65k
+
+* Peak 1 MFB: f0 target 5.360 kHz, Q target 1.3335, |Am| target 1.3355.
+R1_P1 HPIN P1N 29.4k
+R3_P1 P1N 0 17.8k
+C1_P1 P1N MFB1OUT 1n
+C2_P1 P1N MFB1M 1n
+R2_P1 MFB1OUT MFB1M 78.7k
+
+* U2A restores the MFB phase; U2B forms unity-coefficient dry + band-pass sum.
+RINV_P1 MFB1OUT INV1M 10k
+RFB_P1 BPF1 INV1M 10k
+RDRY_P1 HPIN SUM1P 10k
+RBPF_P1 BPF1 SUM1P 10k
+RG_P1 SUM1M 0 10k
+RF_P1 SUM1 SUM1M 10k
+XU2 BPF1 INV1M 0 VEE SUM1P SUM1M SUM1 VCC OPA1656c
+
+* Peak 2 MFB: f0 target 10.513 kHz, Q target 3.7553, |Am| target 0.6032.
+R1_P2 SUM1 P2N 93.1k
+R3_P2 P2N 0 2.05k
+C1_P2 P2N MFB2OUT 1n
+C2_P2 P2N MFB2M 1n
+R2_P2 MFB2OUT MFB2M 113k
+
+* U3A restores the MFB phase; U3B forms unity-coefficient dry + band-pass sum.
+RINV_P2 MFB2OUT INV2M 10k
+RFB_P2 BPF2 INV2M 10k
+RDRY_P2 SUM1 SUM2P 10k
+RBPF_P2 BPF2 SUM2P 10k
+RG_P2 SUM2M 0 10k
+RF_P2 SUM2 SUM2M 10k
+XU3 SUM2 SUM2M SUM2P VEE 0 MFB2M MFB2OUT VCC OPA1656c
+
+* First-order output low-pass. Normalization divider gives 0.96937, then U4B buffers 100k load.
+R_LP SUM2 LP_NODE 16.2k
+C_LP LP_NODE 0 1n
+R_NORM_SER LP_NODE NORM_NODE 31.6k
+R_NORM_SH NORM_NODE 0 1Meg
+XU4 OUT OUT NORM_NODE VEE 0 0 0 VCC OPA1656c
+RLOAD_OUT OUT 0 100k
+
+.control
+set noaskquit
+ac dec 100 20 20k
+let response_db = db(v(OUT))
+meas ac GAIN_1K FIND vdb(OUT) AT=1000
+meas ac GAIN_5360 FIND vdb(OUT) AT=5360
+meas ac GAIN_10513 FIND vdb(OUT) AT=10513
+wrdata /tmp/sm57_active_mfb_ac.dat v(OUT)
+.endc
+
+.end
