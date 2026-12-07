@@ -106,7 +106,7 @@ agnd_detour=[
 add_route(input_gnd,output_gnd,agnd_detour)
 
 # Verified selector common connections to the panel output and accessible test points.
-# Route outside the J_SEL footprint on the right-hand side; no slot throw is fanned out.
+# Route outside the J_SEL footprint on the left-hand side (x=80 mm); no slot throw is fanned out.
 sel_buffer=find_pad("J_SEL","1")
 tp_buffer=find_pad("TP5","1")
 buffer_spur=[
@@ -159,7 +159,7 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("U6.7-C1.1: +12V local buffer bypass, seven F.Cu segments routed below feedback-loop endpoint and around unused U6.5 pad.\n")
     f.write("U6.4-C2.2: -12V local buffer bypass, four F.Cu segments routed around feedback loop.\n")
     f.write("C1.2-C2.1: local PWR_0V bypass return link, one F.Cu segment.\n")
-    f.write("J_SEL.1-TP5.1: BUFFER_OUT selector-common test-point spur, three F.Cu segments routed at x=92 mm, clear of OUTPUT trunk at x=94 mm.\n")
+    f.write("J_SEL.1-TP5.1: BUFFER_OUT selector-common test-point spur, three F.Cu segments routed at x=80 mm, left of J_SEL and clear of OUTPUT trunk at x=94 mm.\n")
     f.write("J_SEL.10-J_OUTPUT.1: OUTPUT selector common to panel output jack, five F.Cu segments including shared trunk.\n")
     f.write("J_SEL.10-TP6.1: OUTPUT selector-common test-point spur, two F.Cu segments.\n")
     f.write("All 805 slot contacts, selector harness throws, supply distribution and external I/O remain unrouted.\n")

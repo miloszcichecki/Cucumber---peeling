@@ -2,7 +2,7 @@
 
 Date: 2026-12-07  
 Circuit authority: R0.7 TI TLE2074AIN cascade  
-Mechanical authority: provisional 120 mm × 58 mm daughtercard envelope  
+Mechanical authority: provisional 160 mm × 78 mm functional-zone candidate envelope (R3.56; not frozen)  
 Status: **PCB input package and electrical placement constraints; routing/DRC not yet released.**
 
 ## 1. User-approved mechanical flexibility
