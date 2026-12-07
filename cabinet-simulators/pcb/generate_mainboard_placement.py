@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Generate provisional native KiCad placement for the four-slot MAINBOARD.
+All connector footprints are explicit placeholders; no routing or fab release is implied.
+"""
+import csv, os
+import pcbnew
+
+ROOT=os.path.dirname(os.path.abspath(__file__))
+MANIFEST=os.path.join(ROOT,"MAINBOARD_PAD_NETLIST_R0.1.csv")
+OUT=os.path.join(ROOT,"MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb")
+BOARD_W,BOARD_H=100.0,140.0
+
+def mm(v): return pcbnew.FromMM(float(v))
+def v2(x,y): return pcbnew.VECTOR2I(mm(x),mm(y))
+
+with open(MANIFEST,newline="",encoding="utf-8") as f:
+    rows=list(csv.DictReader(f))
+padnets={}
+for r in rows:
+    padnets.setdefault(r["Ref"],{})[r["Pad"]]=r["Net"]
+
+board=pcbnew.BOARD()
+board.SetFileName(OUT)
+# Provisional 100 x 140 mm outline from the coordinated-layout checkpoint.
+pts=[(0,0),(BOARD_W,0),(BOARD_W,BOARD_H),(0,BOARD_H)]
+for a,b in zip(pts,pts[1:]+pts[:1]):
+    edge=pcbnew.PCB_SHAPE()
+    edge.SetShape(pcbnew.SHAPE_T_SEGMENT)
+    edge.SetStart(v2(*a)); edge.SetEnd(v2(*b))
+    edge.SetLayer(pcbnew.Edge_Cuts); edge.SetWidth(mm(0.05))
+    board.Add(edge)
+
+nets=sorted({n for m in padnets.values() for n in m.values() if n not in ("NC","")})
+net_objects={}
+for name in nets:
+    n=pcbnew.NETINFO_ITEM(board,name); board.Add(n); net_objects[name]=n
+
+def load_fp(fp_id):
+    lib,name=fp_id.split(":",1)
+    if lib=="Cabinet_Simulator_Placeholders":
+        libpath=os.path.join(ROOT,"footprints","Cabinet_Simulator_Placeholders.pretty")
+    else:
+        libpath=os.path.join("/usr/share/kicad/footprints",lib+".pretty")
+    if not os.path.isdir(libpath):
+        raise RuntimeError("Footprint library missing: "+libpath)
+    fp=pcbnew.FootprintLoad(libpath,name)
+    if fp is None:
+        raise RuntimeError("Footprint missing: "+fp_id)
+    return fp
+
+def add_component(ref,value,fp_id,x,y,angle=0):
+    fp=load_fp(fp_id)
+    fp.SetReference(ref); fp.SetValue(value)
+    if angle: fp.SetOrientationDegrees(angle)
+    mapping=padnets.get(ref,{})
+    for pad in fp.Pads():
+        net=mapping.get(pad.GetNumber())
+        if net and net not in ("NC","") and net in net_objects:
+            pad.SetNet(net_objects[net])
+    bb=fp.GetBoundingBox(False,False)
+    # x,y are intended footprint bounding-box centre coordinates.
+    px=pcbnew.ToMM(bb.GetX()); py=pcbnew.ToMM(bb.GetY())
+    w=pcbnew.ToMM(bb.GetWidth()); h=pcbnew.ToMM(bb.GetHeight())
+    fp.SetPosition(v2(x-w/2-px,y-h/2-py))
+    board.Add(fp)
+    return (ref,x,y,w,h,angle)
+
+placed=[]
+# Four identical 805 16P socket placeholders; 32 mm slot pitch is a layout datum only.
+slot_y=[18.0,50.0,82.0,114.0]
+for slot,y in enumerate(slot_y,1):
+    placed.append(add_component(f"J_SLOT{slot}","805 16P PLACEHOLDER",
+        "Cabinet_Simulator_Placeholders:HONGQIWEI_805_16P_PLACEHOLDER",50.0,y))
+
+# Power, panel and selector harness connectors remain provisional THT footprints.
+placed.append(add_component("J_PWR","3P 5.08 TERMINAL PLACEHOLDER",
+    "Cabinet_Simulator_Placeholders:TB_3P_5.08_PLACEHOLDER",12.0,12.0))
+placed.append(add_component("J_INPUT","INPUT JACK HARNESS PLACEHOLDER",
+    "Cabinet_Simulator_Placeholders:HEADER_1X02_2.54_PLACEHOLDER",12.0,32.0))
+placed.append(add_component("J_OUTPUT","OUTPUT JACK HARNESS PLACEHOLDER",
+    "Cabinet_Simulator_Placeholders:HEADER_1X02_2.54_PLACEHOLDER",12.0,42.0))
+placed.append(add_component("J_SEL","2P8T SELECTOR HARNESS PLACEHOLDER",
+    "Cabinet_Simulator_Placeholders:HEADER_1X18_2.54_PLACEHOLDER",88.0,70.0))
+
+# Central input buffer and local bias/rail components.
+placed.append(add_component("U6","TLE2071AIP",
+    "Package_DIP:DIP-8_W7.62mm",12.0,70.0))
+placed.append(add_component("R1","1M",
+    "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",27.0,70.0))
+placed.append(add_component("C1","100n",
+    "Capacitor_THT:C_Disc_D3.0mm_P2.50mm",12.0,91.0))
+placed.append(add_component("C2","100n",
+    "Capacitor_THT:C_Disc_D3.0mm_P2.50mm",19.0,91.0))
+placed.append(add_component("C3","10u/25V",
+    "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",12.0,23.0))
+placed.append(add_component("C4","10u/25V",
+    "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",19.0,23.0))
+
+setup=board.GetDesignSettings()
+setup.SetCopperLayerCount(2)
+setup.SetBoardThickness(mm(1.6))
+pcbnew.SaveBoard(OUT,board)
+
+report=os.path.join(ROOT,"MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt")
+with open(report,"w",encoding="utf-8") as f:
+    f.write("MAINBOARD four-slot provisional KiCad placement R0.1\\n")
+    f.write("Outline: 100 x 140 mm (legacy preliminary envelope; not mechanically frozen).\\n")
+    f.write("Footprints placed: %d. Tracks: 0. Vias: 0.\\n"%len(placed))
+    f.write("Four HONGQIWEI 805 16P footprints are placeholders: 53 x 8.7 mm body, 3.96 mm pad pitch, provisional 3.96 mm row spacing, no mounting holes.\\n")
+    f.write("The actual socket tail map, pad row spacing, mounting holes, PCB thickness and card-edge geometry remain OPEN.\\n")
+    f.write("J_PWR, J_INPUT, J_OUTPUT and J_SEL are generic THT harness/terminal placeholders, not selected order codes.\\n")
+    f.write("U6 is TLE2071AIP; Pole 1 common is BUFFER_OUT; Pole 2 common is OUTPUT.\\n")
+    f.write("Slot-specific input/output nets are isolated by the 2P8T selector map.\\n")
+    f.write("No copper routing, ERC, or fabrication release is included. Do not fabricate.\\n\\n")
+    for ref,x,y,w,h,a in placed:
+        f.write("%s centre=(%.2f,%.2f) bbox=(%.2f,%.2f) rot=%d\\n"%(ref,x,y,w,h,a))
+print("WROTE",OUT,"footprints",len(placed),"nets",len(nets))
