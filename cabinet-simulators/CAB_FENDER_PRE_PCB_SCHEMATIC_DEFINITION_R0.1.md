@@ -224,3 +224,7 @@ The cabinet-only R0.7 simulation evidence remains valid for the unchanged Twin/B
 - complete ±12 V current and thermal test.
 
 No fabrication-ready claim is permitted until those checks and the mechanical/PCB DRC gates are complete.
+
+## 10. Superseding physical interface and ground architecture — 2×8 (2026-12-07)
+
+This section supersedes the earlier 12-contact, duplicated-return and spare-contact statements in Sections 4 and 6. The physical card interface is 2×8; one 8-contact row is used and the other row remains NC. The active row carries +12 V, −12 V, PWR_0V, Twin IN, Twin OUT, Bassman IN, Bassman OUT and a separate AGND conductor. The separate AGND conductor preserves the user's inter-board audio-ground wiring requirement. AGND and PWR_0V must remain distinct across the harness; their single-point bond location is not yet assigned. Do not short them by default or route power-decoupling current through AGND. Verify the PSU star, both main-board grounds, jack sleeves, shields, chassis bond, supply return drop and op-amp reference before choosing the bond point. See CAB_FENDER_2X8_INTERFACE_AND_GROUNDING_R0.1.md. This interface correction does not alter the validated R0.7 Twin/Bassman filter networks.
