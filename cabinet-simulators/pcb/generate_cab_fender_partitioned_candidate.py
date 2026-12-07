@@ -109,7 +109,7 @@ if len(assigned)!=len(rows) or len(set(assigned))!=len(rows):
 jrow=byref["J1"]; j=load_fp(jrow)
 j.SetOrientationDegrees(0)
 jbox=bbox(j); jw,jh=jbox[2],jbox[3]
-j.SetPosition(v2(BOARD_W/2,BOARD_H))
+j.SetPosition(v2(BOARD_W/2,BOARD_H-jh/2))
 board.Add(j)
 jbox=bbox(j)
 j_top=jbox[1]
@@ -198,7 +198,11 @@ all_boxes=[]
 for fp in board.GetFootprints():
     bx,by,w,h=bbox(fp)
     ref=fp.GetReference()
-    if bx<0.5 or by<0.5 or bx+w>BOARD_W-0.5 or by+h>BOARD_H-0.5:
+    if ref=="J1":
+        outside=(bx<0.5 or by<0.5 or bx+w>BOARD_W-0.5 or by+h>BOARD_H+EPS)
+    else:
+        outside=(bx<0.5 or by<0.5 or bx+w>BOARD_W-0.5 or by+h>BOARD_H-0.5)
+    if outside:
         raise RuntimeError("Footprint outside board edge: "+ref)
     all_boxes.append((ref,bx,by,w,h))
 for i,a in enumerate(all_boxes):
