@@ -176,7 +176,27 @@ R_B_FINAL_LOAD BASS_FINAL 0 100k
 
 .control
 set noaskquit
+op
+print v(TW_HP1) v(TW_BUF) v(TW_HP2_OUT) v(TW_OUT) v(TW_SPLIT) v(TW_INV_OUT) v(T1_OUT) v(T2_OUT) v(T3_OUT) v(T4_OUT) v(TW_SUM_OUT) v(TW_FINAL)
+print v(BASS_LF_HP1) v(BASS_LF_BUF) v(BASS_LF_HP2_OUT) v(BASS_LF_OUT) v(BASS_OUT) v(B_INV_OUT) v(B1_BP_OUT) v(B2_BP_OUT) v(B3_BP_OUT) v(B4_BP_OUT) v(B_SUM_OUT) v(BASS_FINAL)
 ac dec 100 20 20k
+meas ac TW_BUF_1K FIND vm(TW_BUF) AT=1k
+meas ac TW_HP2_1K FIND vm(TW_HP2_OUT) AT=1k
+meas ac TW_SPLIT_1K FIND vm(TW_SPLIT) AT=1k
+meas ac TW_INV_1K FIND vm(TW_INV_OUT) AT=1k
+meas ac T1_1K FIND vm(T1_OUT) AT=1k
+meas ac T2_1K FIND vm(T2_OUT) AT=1k
+meas ac T3_1K FIND vm(T3_OUT) AT=1k
+meas ac T4_1K FIND vm(T4_OUT) AT=1k
+meas ac TW_SUM_1K FIND vm(TW_SUM_OUT) AT=1k
+meas ac BASS_BUF_1K FIND vm(BASS_LF_BUF) AT=1k
+meas ac BASS_HP2_1K FIND vm(BASS_LF_HP2_OUT) AT=1k
+meas ac BASS_OUT_1K FIND vm(BASS_OUT) AT=1k
+meas ac B1_1K FIND vm(B1_BP_OUT) AT=1k
+meas ac B2_1K FIND vm(B2_BP_OUT) AT=1k
+meas ac B3_1K FIND vm(B3_BP_OUT) AT=1k
+meas ac B4_1K FIND vm(B4_BP_OUT) AT=1k
+meas ac BASS_SUM_1K FIND vm(B_SUM_OUT) AT=1k
 meas ac TWIN_1K FIND vm(TW_FINAL) AT=1k
 meas ac TWIN_1500 FIND vm(TW_FINAL) AT=1.5k
 meas ac TWIN_2K FIND vm(TW_FINAL) AT=2k
