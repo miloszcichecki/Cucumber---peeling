@@ -54,6 +54,11 @@ def add_component(ref,value,fp_id,x,y,angle=0):
     # Keep identifiers in the assembly/layout layer, not on copper-transfer silkscreen.
     fp.Reference().SetLayer(pcbnew.F_Fab)
     fp.Value().SetVisible(False)
+    # Move footprint outlines/courtyard-like silk artwork to F.Fab.
+    # F.SilkS is deliberately blank for copper-transfer fabrication.
+    for graphic in fp.GraphicalItems():
+        if graphic.GetLayer()==pcbnew.F_SilkS:
+            graphic.SetLayer(pcbnew.F_Fab)
     if angle: fp.SetOrientationDegrees(angle)
     mapping=padnets.get(ref,{})
     for pad in fp.Pads():
