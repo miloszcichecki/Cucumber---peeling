@@ -133,3 +133,65 @@ Before ordering any candidate, confirm with the supplier using the complete manu
 4. current availability, lead time and delivered price to Poland.
 
 No connector, footprint, card-edge artwork or card-height dimension is frozen by this sourcing snapshot.
+
+
+## 10. Pause checkpoint — connector search handed back to user (2026-12-07)
+
+Status: **PAUSED — waiting for user to identify/find the previously purchased AliExpress connector.** This is a sourcing/mechanical-selection pause only. The validated electrical R0.7 baseline and all completed simulation results remain unchanged.
+
+### 10.1 User's latest clarification (binding)
+
+- User has previously purchased exactly two suitable card-edge sockets/connectors for an AP500 system from AliExpress.
+- The mating/contact surface was visibly bright, shiny silver-coloured, similar in appearance to chrome or nickel; it was definitely **not gold**.
+- User recalls that the surface did not show the same oxidation behaviour they associate with ordinary tin, but does not know the actual coating or substrate.
+- Do not infer the plating chemistry from appearance. Possible finishes may include nickel or another silver-coloured contact finish; exact manufacturer material/coating must be identified from the part marking, listing, drawing or supplier confirmation.
+- The user accepts a suitable non-gold contact finish. Gold is not a requirement and should not be treated as necessary.
+- The functional goal is a durable, corrosion-resistant mating interface for repeated manual card insertion/removal, with stable electrical contact. Verify contact suitability from manufacturer data where possible; appearance alone is not proof of corrosion resistance or contact life.
+- User will independently search AliExpress for the previously purchased connector and may provide a link, screenshot, product name or photograph later.
+
+### 10.2 Mechanical preference reaffirmed
+
+- Prefer an EDAC-style card-edge socket / card-edge connector with a guided slot that receives the PCB edge. This is materially preferred over small pin-and-hole board-to-board connectors such as Harwin M20.
+- Reason: the socket guides the card during vertical insertion/removal, is easier to mate, and reduces the risk of bending or damaging small exposed pins during alignment.
+- Harwin M20 is **rejected as the preferred architecture** for this card. Do not revive it as the default low-cost solution.
+- Preserve the existing arrangement: socket on horizontal backplane with entry slot facing upward; vertical daughtercard lowered into and lifted out of the slot; upper comb bar supports the card. No hot swap.
+
+### 10.3 Revised connector search and acceptance order
+
+Search connector contact counts in this exact order:
+1. 12 positions
+2. 14 positions
+3. 16 positions
+4. 18 positions
+5. 20 positions
+
+Use the smallest count that meets the 12-net electrical requirement and mechanical criteria. Do not select more contacts merely for speculative reserve capacity.
+
+Procurement:
+- Target price: **no more than PLN 20 for one socket**, ideally substantially less.
+- Prefer one- or two-piece ordering, especially AliExpress if no economical Polish/EU source exists.
+- Compare actual delivered cost to Poland, including shipping, VAT/import charges where applicable, MOQ and quantity breaks.
+- China/AliExpress is permitted as a last resort; it is now an explicitly accepted search route because the user previously sourced this type there in two-piece quantity.
+
+Technical acceptance:
+- EDAC-style guided card-entry socket, not small exposed alignment pins.
+- Correct top-entry / vertical daughtercard into horizontal backplane geometry.
+- THT mounting on the backplane.
+- Suitable mating-contact finish **other than gold** is acceptable. Candidate silver-coloured finish may be nickel or another coating; confirm exact material and suitability where possible.
+- Card thickness range must accept the planned nominal 1.6 mm PCB.
+- Obtain dimensional drawing and contact/pinout information before footprint freeze.
+- Confirm rated insertion cycles, contact resistance/current rating, and corrosion/environmental claims where manufacturer information exists.
+- Keep the single-sided DIY PCB, component placement, 5 mm top-edge keepout and comb-bar constraints unchanged.
+
+### 10.4 Resume instructions
+
+When the user returns with an AliExpress candidate:
+1. Identify exact product/part number and distinguish the socket from any matching card-edge plug.
+2. Check contact count, pitch, row spacing, card thickness, top-entry geometry, THT tail arrangement, body dimensions and pin numbering against the mechanical arrangement.
+3. Identify the actual mating-contact finish; do not call it nickel/chrome solely from its silver appearance.
+4. Check whether one or two pieces can be ordered and calculate realistic delivered cost to Poland.
+5. Compare against EDAC 357 candidates and the required order 12 → 14 → 16 → 18 → 20.
+6. Only then freeze connector footprint, pinout assignment, card height and backplane socket position.
+7. Resume the physical component mapping and single-sided placement plan without changing or re-running the validated R0.7 electrical baseline unless an electrical change is required.
+
+Do not restart the cabinet simulations, do not change the validated Twin/Bassman filter values, and do not claim a connector, footprint, PCB layout or fabrication release has been selected/completed during this pause.
