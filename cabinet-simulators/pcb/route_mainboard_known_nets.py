@@ -76,6 +76,10 @@ report_text=report_text.replace(
     "No copper routing, ERC, or fabrication release is included. Do not fabricate.",
     "Partial F.Cu routing only; no fabrication release. Do not fabricate."
 )
+report_text=report_text.replace(
+    "Footprints placed: 20. Tracks: 0. Vias: 0.",
+    "Footprints placed: 20. Tracks: 10. Vias: 0."
+)
 with open(report,"w",encoding="utf-8") as f:
     f.write(report_text)
 with open(report,"a",encoding="utf-8") as f:
