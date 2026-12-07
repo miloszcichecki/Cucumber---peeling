@@ -60,23 +60,29 @@ add_route(c3_return,c4_return)
 # Local connector reference link; selector signal poles remain untouched.
 input_gnd=find_pad("J_INPUT","2")
 output_gnd=find_pad("J_OUTPUT","2")
-add_route(input_gnd,output_gnd)
+agnd_detour=[
+    input_gnd.GetPosition(),
+    pcbnew.VECTOR2I(pcbnew.FromMM(9.50),pcbnew.FromMM(33.27)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(9.50),pcbnew.FromMM(43.27)),
+    output_gnd.GetPosition(),
+]
+add_route(input_gnd,output_gnd,agnd_detour)
 
 pcbnew.SaveBoard(BOARD_PATH,board)
 report=os.path.join(ROOT,"MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt")
 with open(report,"r",encoding="utf-8") as f:
     report_text=f.read()
 report_text=report_text.replace(
-    "Footprints placed: 20. Tracks: 0. Vias: 0.",
-    "Footprints placed: 20. Tracks: 8. Vias: 0."
+    "Footprints placed: 20. Tracks: 10. Vias: 0.",
+    "Footprints placed: 20. Tracks: 10. Vias: 0."
 )
 with open(report,"w",encoding="utf-8") as f:
     f.write(report_text)
 with open(report,"a",encoding="utf-8") as f:
-    f.write("\\nPARTIAL ROUTING R0.1B — verified local connections only\\n")
+    f.write("\\nPARTIAL ROUTING R0.1C — verified local connections only\\n")
     f.write("U6.2-U6.6: BUFFER_OUT unity-follower feedback, five F.Cu segments.\\n")
     f.write("J_PWR.2-C3.2-C4.1: PWR_0V local power-entry bypass return, two F.Cu segments.\\n")
-    f.write("J_INPUT.2-J_OUTPUT.2: AGND local reference link, one F.Cu segment.\\n")
+    f.write("J_INPUT.2-J_OUTPUT.2: AGND local reference link, three F.Cu segments routed around J_OUTPUT signal pad.\\n")
     f.write("All 805 slot contacts, selector harness throws, supply distribution and external I/O remain unrouted.\\n")
     f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\\n")
-print("ROUTED 8 F.Cu segments across BUFFER_OUT, PWR_0V and local AGND; 0 vias")
+print("ROUTED 10 F.Cu segments across BUFFER_OUT, PWR_0V and local AGND; 0 vias")
