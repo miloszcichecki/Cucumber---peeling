@@ -1,43 +1,26 @@
-# CAB-FENDER ROUTING READINESS AUDIT R0.1 — 2026-12-07
+# CAB-FENDER R0.7 TWO-COLUMN PLACEMENT / ROUTING AUDIT — 2026-12-07
 
-## Decision
-Do **not** add long signal/power copper to the current CAB-FENDER placement. The 58 × 175 mm outline is correct, but the component placement is not yet a usable functional layout. Re-pack and validate the component groups before routing.
+## Controlling mechanical envelope
+- Board outline is **58 × 175 mm**. The earlier 58 × 120 mm note was obsolete and is withdrawn.
+- Five TLE2074AIN PDIP-14 packages and the controlled THT component manifest remain the electrical/package baseline.
+- The design requirement is two side-by-side functional columns on one card: Twin on the left, Bassman on the right.
+- U3 is the shared boundary package; its Twin and Bassman bypass capacitors remain on their respective sides.
+- J1 is a placeholder for the purchased 2×8 edge-contact connector. Do not invent a connector family or substitute EDAC geometry.
+- Mainboard 805 footprint: 3.96 mm contact pitch along each row and 5.04 mm pad-row spacing (nominal connector measurement 5.08 mm). The 5.04 mm value is the current PCB footprint datum.
 
-## Mechanical constraints retained
-- CAD outline: 58 mm wide × 175 mm long.
-- 5 mm copper/component-free top retention band.
-- 160 × 78 mm remains rejected.
-- THT parts and five TLE2074AIN PDIP-14 packages remain the electrical/package baseline.
-- J1 is still a generic 2×8 placeholder, not a validated HONGQIWEI 805 edge connector. No edge fingers or connector copper may be released from it.
+## Required placement structure
+- Twin column: x=2.5..25.0 mm, y=7..140 mm.
+- Bassman column: x=33.0..55.5 mm, y=7..140 mm.
+- Central seam: 8 mm for the shared U3 DIP14 and its two bypass capacitors.
+- Shared supply components C37/C38/R68 are placed in the lower common power region.
+- J1 connector datum remains at the card edge; no copper fingers or mechanical release until its actual dimensions are checked against the purchased part.
 
-## Evidence from the current generated placement
-The generator assigns each component a functional-zone label, but the active MaxRects packing uses one global free-rectangle pool. The placement report therefore does not keep each functional zone physically together.
+## Electrical and fabrication constraints
+- Single-sided F.Cu only; no B.Cu tracks, no vias.
+- Crossovers must be explicit insulated THT wire links and documented.
+- Twin and Bassman signal nets remain isolated. Only +12V, -12V, PWR_0V and AGND are shared where the controlled netlist specifies.
+- The placement generator is now the two-column partitioned generator used by CI. The older global-packing generator is not the active build path.
+- Local links are only a routing start. Full signal and power routing, DRC clearance/short checks, unconnected-pad closure and final connector mechanics remain required before fabrication.
 
-Measured component bounding-box extents from `CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt`:
-
-| Functional group | Components | Y extent (mm) |
-|---|---:|---:|
-| TWIN_LF | 19 | 7.22–109.08 |
-| TWIN_MFB_T1_T4 | 27 | 7.22–74.59 |
-| TWIN_SUMMER_AND_BASSMAN_LF | 23 | 7.22–87.35 |
-| BASSMAN_LF_OUTPUT_AND_B1_B2 | 18 | 7.22–95.57 |
-| BASSMAN_B3_B4_AND_OUTPUT | 24 | 7.22–107.62 |
-
-All five groups begin at the same top coordinate and four of five span most of the board length. This is global area packing, not sequential signal-flow placement. Long nets consequently cross functional blocks and the current ratsnest is not a sound basis for hand-routing.
-
-## Current copper / DRC boundary
-- Three previously inserted direct local F.Cu links remain: U1.1–U1.2 (TW_BUF), U3.8–U3.9 (BASS_LF_BUF), U4.1–U4.2 (BASS_OUT).
-- Track width 0.50 mm; no vias.
-- The latest DRC is useful as a geometric/placement diagnostic, but the 223 unconnected pads mean the card is not routed.
-- No fabrication artwork, drill set or manufacturing BOM is authorized.
-
-## Required rework before routing
-1. Keep the 58 × 175 mm outline and 5 mm retention band fixed.
-2. Replace global packing with two side-by-side full-depth columns: Twin on the left and Bassman on the right, with a central shared-package seam and THT clearances.
-3. Put each TLE2074AIN and its associated 100 nF rail bypass pair close together; put C37/C38 and R68 at the power-entry/star region.
-4. Keep Twin and Bassman input/output sections separated; keep MFB feedback parts adjacent to their respective op-amp pins.
-5. Keep J1 as a visual placeholder only until the actual 805 contact/tail geometry and PCB thickness are confirmed.
-6. Generate a new native KiCad board and assembly placement report, then run DRC and inspect the ratsnest. Only after that begin long F.Cu routes and explicit insulated THT jumpers.
-
-## Next action
-Generate and validate the two-column placement inside the 58 × 175 mm envelope. Score them by same-net Manhattan distance, high-impedance loop compactness, power-bypass distance, copper crossover demand and actual DRC. Keep the best candidate only if the geometry and all component clearances pass. Do not move or renumber the electrical netlist to make the placement look tidy.
+## Release gate
+No fabrication release until the active two-column KiCad board has zero shorts and clearance violations, all required nets are routed or have documented insulated wire links, and J1 mechanics are verified against the actual purchased connector.
