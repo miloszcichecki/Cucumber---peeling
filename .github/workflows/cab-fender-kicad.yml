@@ -27,8 +27,7 @@ jobs:
       - name: Generate native KiCad daughtercard placement
         run: |
           /usr/bin/python3 cabinet-simulators/pcb/generate_cab_fender_placement.py
-      - name: Generate experimental functional-zone daughtercard candidate
-        continue-on-error: true
+      - name: Generate functional-zone daughtercard candidate
         run: |
           /usr/bin/python3 cabinet-simulators/pcb/generate_cab_fender_zoned_candidate.py
       - name: Generate native KiCad MAINBOARD placement
