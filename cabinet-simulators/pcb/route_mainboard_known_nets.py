@@ -111,8 +111,8 @@ sel_buffer=find_pad("J_SEL","1")
 tp_buffer=find_pad("TP5","1")
 buffer_spur=[
     sel_buffer.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(80.00),pcbnew.FromMM(48.41)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(80.00),pcbnew.FromMM(104.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(90.00),pcbnew.FromMM(48.41)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(90.00),pcbnew.FromMM(104.00)),
     tp_buffer.GetPosition(),
 ]
 add_route(sel_buffer,tp_buffer,buffer_spur)
@@ -121,9 +121,9 @@ add_route(sel_buffer,tp_buffer,buffer_spur)
 # The branch runs below J_SLOT2's provisional body, then joins the feedback track
 # at its existing x=6.20, y=62.50 endpoint. No slot throw is fanned out.
 buffer_feedback_branch=[
-    pcbnew.VECTOR2I(pcbnew.FromMM(80.00),pcbnew.FromMM(48.41)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(80.00),pcbnew.FromMM(58.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(6.20),pcbnew.FromMM(58.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(90.00),pcbnew.FromMM(48.41)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(90.00),pcbnew.FromMM(32.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(6.20),pcbnew.FromMM(32.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(6.20),pcbnew.FromMM(62.50)),
 ]
 add_route(sel_buffer,tp_buffer,buffer_feedback_branch)
@@ -199,8 +199,9 @@ add_route(pwr_negative,tp_minus,[
 add_route(pwr_return,tp_return,[
     pwr_return.GetPosition(),
     pcbnew.VECTOR2I(pcbnew.FromMM(13.0449),pcbnew.FromMM(28.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(84.00),pcbnew.FromMM(28.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(84.00),pcbnew.FromMM(18.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(90.00),pcbnew.FromMM(28.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(90.00),pcbnew.FromMM(18.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(88.00),pcbnew.FromMM(18.00)),
     tp_return.GetPosition(),
 ])
 # Join the existing AGND trunk at its (9.50,43.27) mm branch point.
