@@ -116,3 +116,12 @@ This document fixes the MAINBOARD functional partition and the PSU screw-termina
 - Apply the same datum and clearance check to the future microphone card before freezing its outline. A shorter microphone PCB is acceptable only if its seated envelope and retention land remain compatible; it must not protrude forward either.
 - Do not freeze MAINBOARD's final outline or its front-to-back chassis position until the front-panel inner plane, panel thickness/returns, socket seating datum, fully mated card position and maximum component envelope are represented in one dimensioned horizontal plan/section. The current 100 × 140 mm MAINBOARD outline is still provisional and may be shifted/reworked to satisfy this rule.
 - Required release check: a 1:1 mechanical stack-up or CAD assembly must show positive clearance between the entire installed card envelope and the front-panel inner plane, including tolerance. A flush/touching fit is not accepted.
+
+
+## 7.2 Common daughtercard edge datum and shared retainer — binding system rule (2026-12-08)
+
+All plug-in card sockets on MAINBOARD shall share one straight connector line, common orientation and common fully-mated seating datum. Every daughtercard (CAB-FENDER, microphone, speaker, output, selector, power-interface and future cards) shall begin its edge-contact region at the same defined coordinate relative to its front-facing end. No card may introduce a card-specific connector setback or projection. The common system contract is `COMMON_DAUGHTERCARD_EDGE_DATUM_AND_RETENTION_STANDARD_R0.1.md`.
+
+Provide one continuous removable top retaining flat/bar across the full card-bank width. It is a withdrawal stop, not a clamp: use broad/smooth or compliant retention lands and a controlled stop so it prevents upward card movement without bending PCBs or contacting components, solder joints or copper. All cards insert downward and extract upward with the front panel installed; power is disconnected before service.
+
+Define a common front-panel inner reference plane F0 and card-front datum C0. Every fully seated card's complete envelope must remain behind F0 with positive tolerance clearance. The final numeric setback, retainer height, pad thickness and socket-line coordinate remain open pending actual chassis and connector dimensions. Do not freeze mechanical geometry or claim fabrication readiness until one coordinated 1:1 assembly drawing verifies every card and the continuous retainer.
