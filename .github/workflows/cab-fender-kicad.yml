@@ -36,6 +36,9 @@ jobs:
       - name: Route verified local CAB-FENDER THT links
         run: |
           /usr/bin/python3 cabinet-simulators/pcb/route_cab_fender_local_links.py
+      - name: Generate independent Twin and Bassman physical-lane candidate
+        run: |
+          /usr/bin/python3 cabinet-simulators/pcb/generate_cab_fender_partitioned_candidate.py
       - name: Generate native KiCad MAINBOARD placement
         run: |
           /usr/bin/python3 cabinet-simulators/pcb/generate_mainboard_placement.py
@@ -44,11 +47,12 @@ jobs:
           /usr/bin/python3 cabinet-simulators/pcb/route_mainboard_known_nets.py
       - name: Enforce single-sided F.Cu-only copper contract
         run: |
-          /usr/bin/python3 cabinet-simulators/pcb/validate_single_sided_boards.py cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb
+          /usr/bin/python3 cabinet-simulators/pcb/validate_single_sided_boards.py cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_R0.1.kicad_pcb cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb
       - name: Run KiCad DRC as diagnostic (unrouted placement is not a release)
         continue-on-error: true
         run: |
           kicad-cli pcb drc --severity-all --output cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_DRC_R0.1.txt cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb
+          kicad-cli pcb drc --severity-all --output cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_DRC_R0.1.txt cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_R0.1.kicad_pcb
           kicad-cli pcb drc --severity-all --output cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_DRC_R0.1.txt cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb
       - name: Upload native KiCad placement and diagnostics
         uses: actions/upload-artifact@v4
@@ -59,6 +63,9 @@ jobs:
             cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb
             cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt
             cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_DRC_R0.1.txt
+            cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_R0.1.kicad_pcb
+            cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_REPORT_R0.1.txt
+            cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_DRC_R0.1.txt
             cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb
             cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt
             cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_DRC_R0.1.txt
