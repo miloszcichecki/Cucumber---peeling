@@ -31,9 +31,9 @@ Do not use the screw terminal to carry AGND as a fourth connection. AGND is a se
 
 ## 3. Cabinet-card interfaces
 
-Provide four replaceable 2×8 card-interface footprints/connectors. The present CAD datum is 2.54 mm pitch and 2.54 mm row spacing; these are provisional geometry only and do not freeze the purchased mating connector.
+Provide four replaceable **HONGQIWEI 805 16P card-edge socket interfaces**, 3.96 mm contact pitch, one per cabinet-card slot. The 16P convention is eight contact positions on one PCB face plus eight opposing positions on the other PCB face; it is not a 2×8 header on one face. The selected logical mapping uses one active face and leaves the opposing face NC.
 
-For each card, one 8-contact row carries:
+Active-face functional order:
 1. +12V
 2. -12V
 3. PWR_0V
@@ -43,7 +43,7 @@ For each card, one 8-contact row carries:
 7. BASSMAN_OUT
 8. AGND
 
-The second 8-contact row is entirely NC. Do not duplicate rail contacts or silently convert the connector into a 12-contact/16-contact electrical interface. Keep each connector block mechanically replaceable so the mating socket can be changed without moving or modifying the R0.7 filter network.
+The opposing eight contact positions are NC. Do not assume opposing spring contacts are internally common. Exact manufacturer pin numbering, selected face/orientation, accepted card thickness, pad width/length, bevel and socket tail geometry remain OPEN pending the actual connector drawing or sample. Keep the 805 interface as a replaceable mechanical block; do not move or modify the R0.7 filter network to accommodate connector changes. The earlier generic 2×8 / 2.54 mm header datum is superseded and is not the final connector footprint.
 
 The cabinet card retains its own configurable R68 0 Ω link between PWR_0V and AGND as documented in the card placement/ground plan. MAINBOARD must not add another automatic AGND↔PWR_0V bond. The final system bond location must be resolved from the PSU, MAINBOARD, card, jack-sleeve, shield and chassis paths before harness assembly.
 
@@ -86,7 +86,7 @@ The input buffer is a new system-level stage and still requires real-device inpu
 
 - THT terminals, DIP sockets and serviceable components wherever practical.
 - Preserve the existing four-slot mechanical concept and card insertion/retention datum.
-- Keep the 2×8 card-interface blocks replaceable and do not freeze card-edge finish or mating socket until the exact connector drawing is checked.
+- Keep the four HONGQIWEI 805 16P socket footprints replaceable and provisional until exact pin numbering, card thickness, edge-pad geometry, tail positions and mounting-hole dimensions are verified.
 - Board outline, mounting-hole positions, selector harness connector, jack connectors, terminal-block order codes and card-socket footprints remain open pending chassis measurements and connector selection.
 - Use conservative home-etch clearances only after the actual copper process and board fabrication method are established.
 - No unverified plated vias or hidden second copper layer may be assumed in a single-sided home-etched design.
