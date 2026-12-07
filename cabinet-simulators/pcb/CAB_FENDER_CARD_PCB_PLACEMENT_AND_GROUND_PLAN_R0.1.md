@@ -80,7 +80,7 @@ Keep parallel MFB branches compact and matched in layout where practical. Do not
 - Use 0.40 mm minimum signal track as the initial routing rule; use 0.60 mm for +12 V, −12 V and PWR_0V distribution, subject to current/temperature and etch-process checks.
 - Use 0.40 mm minimum clearance as an initial conservative home-etch rule; widen around connector contacts and board edges.
 - Do not use a ground pour as a substitute for deliberate AGND/PWR_0V separation. If a pour is added, it must be assigned to exactly one of those nets and respect the single R68 bond.
-- Put component reference and value text on the component side, outside the retention band and solderable pad keepouts.
+- Keep reference designators, values and footprint outlines on F.Fab for the separate assembly/layout print. F.SilkS is deliberately blank and is not part of the toner-transfer artwork.
 - Provide accessible test pads for +12 V, −12 V, PWR_0V, AGND, TWIN_IN, TWIN_OUT, BASSMAN_IN and BASSMAN_OUT where space allows.
 
 ## 7. Release gates
