@@ -78,11 +78,12 @@ for row in rows:
         pin, net = pair.split("=", 1)
         if net == "NC" or expected_net_module(net) == "SHARED":
             continue
-        if module == "BOUNDARY":
-            module = "TWIN" if int(pin) in (1, 2, 5, 6, 7) else "BASSMAN"
-        if module == "INTERFACE":
-            module = expected_net_module(net)
-        net_modules[net].add(module)
+        pin_module = module
+        if pin_module == "BOUNDARY":
+            pin_module = "TWIN" if int(pin) in (1, 2, 5, 6, 7) else "BASSMAN"
+        if pin_module == "INTERFACE":
+            pin_module = expected_net_module(net)
+        net_modules[net].add(pin_module)
 
 for net, owners in net_modules.items():
     assert len(owners) == 1, f"signal net {net} crosses module boundary: {sorted(owners)}"
