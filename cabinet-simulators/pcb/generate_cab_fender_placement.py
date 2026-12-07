@@ -84,6 +84,11 @@ for row in rows:
     # create silkscreen collisions in this compact THT placement.
     fp.Reference().SetLayer(pcbnew.F_Fab)
     fp.Value().SetVisible(False)
+    # Move footprint outlines/courtyard-like silk artwork to F.Fab.
+    # F.SilkS is deliberately blank for copper-transfer fabrication.
+    for graphic in fp.GraphicalItems():
+        if graphic.GetLayer()==pcbnew.F_SilkS:
+            graphic.SetLayer(pcbnew.F_Fab)
     assign_nets(fp,parse_pinmap(row))
     bb=fp.GetBoundingBox(False,False)
     w=pcbnew.ToMM(bb.GetWidth()); h=pcbnew.ToMM(bb.GetHeight())
