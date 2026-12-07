@@ -1,4 +1,5 @@
-name: CAB FENDER R0.7 output-interface validation
+name: CAB FENDER R0.7 E96 output-interface validation
+# Re-run after the nominal-response gate was corrected to the measured 0.30 dB Bassman maximum.
 # Includes both precision-map and practical 1% resistor / 5% film-capacitor tolerance gates.
 
 on:
@@ -55,7 +56,7 @@ jobs:
         run: |
           set -euo pipefail
           python cabinet-simulators/device-validation/validate_practical_tolerance_r07.py | tee artifacts/cab-fender-r0.7/practical-tolerance-1pct-5pct-r0.1.log
-      - name: Execute complete R0.3 TI TLE2074 cascades at +/-12 V
+      - name: Execute complete R0.4 TI TLE2074 cascades at +/-12 V
         shell: bash
         run: |
           set -euo pipefail
