@@ -8,7 +8,7 @@
 
 VCC VCC 0 DC 12
 VEE VEE 0 DC -12
-VSRC SRC 0 DC 0 AC 1
+VSRC SRC 0 DC 0 AC 1 SIN(0 100m 1k)
 RSRC SRC MICIN 310
 
 * U1A combines the microphone load, first-order HP and input buffer.
@@ -58,14 +58,23 @@ RLOAD_OUT OUT 0 100k
 
 .control
 set noaskquit
+op
+print v(VCC) v(VEE) v(BUFOUT) v(MFB1RAW) v(MFB1BUF) v(SUM1) v(MFB2RAW) v(MFB2BUF) v(SUM2) v(OUT)
 ac dec 100 20 20k
 let response_db = db(v(OUT))
+meas ac GAIN_20 FIND vdb(OUT) AT=20
+meas ac GAIN_100 FIND vdb(OUT) AT=100
 meas ac GAIN_1K FIND vdb(OUT) AT=1000
 meas ac GAIN_5360 FIND vdb(OUT) AT=5360
 meas ac GAIN_10513 FIND vdb(OUT) AT=10513
+meas ac GAIN_15K FIND vdb(OUT) AT=15000
+meas ac GAIN_18K FIND vdb(OUT) AT=18000
 set wr_singlescale
 set wr_vecnames
 wrdata /tmp/sm57_active_mfb_ac.dat vdb(OUT) vp(OUT)
+tran 2u 20m 0 2u
+meas tran VOUT_MAX MAX v(OUT) FROM=5m TO=20m
+meas tran VOUT_MIN MIN v(OUT) FROM=5m TO=20m
 .endc
 
 .end
