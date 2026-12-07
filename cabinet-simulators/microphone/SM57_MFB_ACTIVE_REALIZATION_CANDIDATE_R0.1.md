@@ -70,33 +70,36 @@ With equal source resistors, the non-inverting input receives `(V_DRY + V_BPF)/2
 
 This equal-ratio summer is common to both peaks. Its source loading and finite op-amp behaviour still need to be checked in the complete SPICE circuit. These values are not a released BOM.
 
-## 5. First-order ends
+## 5. First-order ends and source/load treatment
 
-Initial THT RC candidates:
-- Input HP: 100 nF + 12.4 kΩ, nominal fc ≈128.3 Hz (target 129.37 Hz).
-- Final LP: 1.0 nF + 15.8 kΩ, nominal fc ≈10.07 kHz (target 10.00 kHz).
+The physical candidate deck now includes the source and receiving load:
+- Microphone source: 310 Ω Thevenin resistance and 100 kΩ receiving load.
+- U1A is an input follower, so the 100 kΩ load is presented to the microphone independently of the filter networks.
+- Input HP: 100 nF series capacitor and 16.65 kΩ shunt resistor. The shunt resistor works in parallel with the Peak 1 low-frequency input resistance (R1+R3 = 47.2 kΩ), giving approximately 12.31 kΩ effective resistance and fc ≈129.3 Hz.
+- Final LP: 16.2 kΩ series resistor and 1.0 nF shunt capacitor. The following 31.6 kΩ / 1 MΩ normalization divider loads this node; the resulting effective time-constant resistance is about 15.95 kΩ and fc ≈9.98 kHz.
+- The normalization divider ratio is 1 MΩ / (1 MΩ + 31.6 kΩ) = 0.96937, then U4B buffers the 100 kΩ output load.
 
-These are first-order estimates only. Source/load impedances and buffering must be represented in the physical deck. The overall 0.969386966 normalization is intentionally left as a calibrated final-stage gain/trim; do not add an arbitrary passive divider before the output load is frozen.
+These are calculated first-pass values. The physical deck must confirm the complete response, including interactions with the real MFB input impedances and finite op-amp behavior.
 
 ## 6. Amplifier candidate and channel budget
 
-OPA1656 is a possible candidate, not yet selected:
+OPA1656 remains a candidate, not a released selection:
 - dual-channel device;
 - 53 MHz typical GBW;
 - ±2.25 V to ±18 V supply range;
-- 3.9 mA typical quiescent current per channel;
-- TI publishes a Rev. C PSpice model.
+- 3.9 mA typical quiescent current per channel.
+- TI product page lists a Rev. C PSpice model. A TI Rev. A macro-model from the ngspice upstream examples is now archived under `models/OPA1656_TI_MODEL_REV_A_2019.lib`, with a dual-package pin-order wrapper in `models/OPA1656_DUAL_NGSPICE_WRAPPER_R0.1.lib`.
 
-At seven amplifier sections per microphone channel, plan four dual OPA1656 packages per channel (one spare section per channel). Full dual-channel population therefore reserves eight dual packages. This is a package-count estimate only; the actual TI model must be imported and run before selecting the part.
+The one-channel physical candidate uses eight amplifier sections: input buffer, two MFB stages, two phase-restoration inverters, two dry-plus-band-pass summers and output buffer. This is four dual packages per channel, with no spare amplifier section. Full MIC1 + MIC2 population reserves eight dual packages. The current candidate deck uses the archived Rev. A model; the latest TI Rev. C PSpice model still needs a compatibility/import audit before final device selection.
 
-Do not substitute a generic ideal op-amp or an invented macro-model for the final AC, transient, noise, headroom and stability validation.
+Do not substitute a generic ideal op-amp or an invented macro-model for final AC, transient, noise, headroom and stability validation.
 
 ## 7. Required next validation
 
-1. Obtain and archive the official TI OPA1656 Rev. C PSpice model, then verify compatibility with the chosen ngspice version.
-2. Build the literal MFB + inverter + weighted-summer SPICE stages using the values above.
-3. Run each stage alone: DC operating point, AC center frequency/Q/gain/phase, and transient at the largest intended signal.
-4. Cascade HP → Peak 1 → Peak 2 → LP and compare complex response against the 22 in-band digitized Shure points.
+1. Run the new physical candidate deck with the archived TI Rev. A OPA1656 model; resolve any parser, operating-point or convergence problems.
+2. Check each MFB stage, inverter, summer, input buffer and output buffer independently: DC operating point, AC center frequency/Q/gain/phase and transient response.
+3. Compare the complete HP → Peak 1 → Peak 2 → LP cascade against the 22 in-band digitized Shure points; retune only from measured/simulated errors.
+4. Obtain and audit the latest TI Rev. C PSpice model and compare it against the archived Rev. A model before finalizing OPA1656.
 5. Sweep 1% resistor corners and the actual capacitor tolerance/matching; inspect frequency, Q, peak height, normalization and worst-case response.
 6. Verify ±12 V headroom, noise, stability, output load and MIC1/MIC2 independence with the real macro-model.
 
@@ -105,7 +108,8 @@ Do not substitute a generic ideal op-amp or an invented macro-model for the fina
 - Mathematical transfer fit: PASS (approximate graph digitization; RMS residual 0.4615 dB over 40 Hz–15 kHz).
 - E96 MFB component synthesis: calculated candidate only.
 - Physical active filter: OPEN.
-- Official OPA1656 macromodel simulation: OPEN.
+- TI Rev. A OPA1656 model archived; physical cascade simulation: RUNNING / not yet PASS.
+- Latest TI Rev. C PSpice model compatibility: OPEN.
 - Tolerance/corner validation: OPEN.
 - MIC2 duplication and crosstalk validation: OPEN.
 - No production BOM, PCB footprint allocation or fabrication release is authorized by this note.
