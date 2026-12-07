@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Recalculate the first SM57 MFB E96 candidate and unity dry-plus-BPF summer."""
 import math
+import csv
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+POINTS = HERE / "SM57_ON_AXIS_DIGITIZED_APPROX_R0.1.csv"
 
 C = 1e-9
 SECTIONS = [
