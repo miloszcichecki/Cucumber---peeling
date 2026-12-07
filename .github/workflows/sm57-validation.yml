@@ -38,6 +38,11 @@ jobs:
           grep -q 'rms_94' /tmp/sm57-source-sweep.log
           grep -q 'rms_140' /tmp/sm57-source-sweep.log
           grep -q 'pk_140' /tmp/sm57-source-sweep.log
+      - name: Probe XSPICE s_xfer AC capability with minimal reference deck
+        working-directory: cabinet-simulators/microphone
+        run: |
+          /usr/local/bin/ngspice -b SM57_XSPICE_S_XFER_AC_PROBE_R0.1.cir 2>&1 | tee /tmp/sm57-xspice-probe.log
+          grep -qi 'GAIN_1K' /tmp/sm57-xspice-probe.log
       - name: Execute behavioural on-axis XSPICE transfer deck
         working-directory: cabinet-simulators/microphone
         run: |
