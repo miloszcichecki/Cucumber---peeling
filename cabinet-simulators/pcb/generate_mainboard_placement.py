@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate provisional native KiCad placement for the four-slot MAINBOARD.
-All connector footprints are explicit placeholders; no routing or fab release is implied.
+Fabrication intent is SINGLE-SIDED: F.Cu only; B.Cu must remain unused.
+All crossovers require documented insulated THT wire links; no routing/fab release implied.
 """
 import csv, os
 import pcbnew
@@ -115,7 +116,7 @@ for ref,net,x,y in [
 
 
 setup=board.GetDesignSettings()
-setup.SetCopperLayerCount(2)
+setup.SetCopperLayerCount(2)  # KiCad internal stack minimum; use F.Cu only for single-sided fabrication.
 setup.SetBoardThickness(mm(1.6))
 pcbnew.SaveBoard(OUT,board)
 
