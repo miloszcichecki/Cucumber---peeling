@@ -31,6 +31,8 @@ for cap,tag in zip(loads,tags):
     deck += """
 .control
 set noaskquit
+op
+print i(VCCP) i(VCCN)
 ac dec 200 10 100Meg
 meas ac TW_100K FIND vm(TW_JACK) AT=100k
 meas ac TW_HF_MAX MAX vm(TW_JACK) FROM=100k TO=100Meg
