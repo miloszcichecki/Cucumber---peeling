@@ -1,8 +1,8 @@
 MAINBOARD four-slot provisional KiCad placement R0.1
 Outline: 100 x 140 mm (legacy preliminary envelope; not mechanically frozen).
-Footprints placed: 21. Tracks: 67. Vias: 0.
-Four HONGQIWEI 805 16P footprints are placeholders: 53 x 8.7 mm body, 3.96 mm pad pitch, 5.04 mm footprint row spacing (for the user's nominal 5.08 mm connector), no mounting holes.
-The actual socket tail map, mounting holes, PCB thickness and card-edge geometry remain OPEN; the footprint row spacing is set to 5.04 mm and still requires a physical insertion-fit check.
+Footprints placed: 21. Tracks: 71. Vias: 0.
+Four HONGQIWEI 805 16P footprints use TYPE-A THT placeholder geometry: 3.96 mm pitch along rows, 5.00 mm nominal row spacing, 1.5 mm drills, 2.2 mm pads, 53 x 8.7 mm body.
+Adopted row spacing follows the user-reviewed TYPE-A listing/photo assessment; exact tail numbering/orientation, mounting features, PCB thickness and insertion geometry remain to be verified against the physical part. Connector-facing copper remains intentionally unrouted.
 J_PWR, J_INPUT, J_OUTPUT and J_SEL are generic THT harness/terminal placeholders, not selected order codes.
 U6 is TLE2071AIP; Pole 1 common is BUFFER_OUT; Pole 2 common is OUTPUT.
 Slot-specific input/output nets are isolated by the 2P8T selector map.
