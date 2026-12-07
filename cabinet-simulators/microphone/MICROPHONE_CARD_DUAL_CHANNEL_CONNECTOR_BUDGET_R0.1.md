@@ -37,10 +37,11 @@ If the two model selectors are mounted directly on the microphone card, two cont
 
 - Retain the HONGQIWEI 805 family as the first mechanical candidate, but distinguish total contacts from contacts available on one PCB face.
 - The already selected **805 16P is a 2×8 arrangement: eight spring contacts engage one PCB face and eight engage the opposite face**. The cabinet MAINBOARD uses eight active conductors on one face and leaves the opposite face NC. This remains appropriate for the cabinet cards, but does not provide 10–12 contacts on one face.
-- For a single-sided THT card with 10–12 active interface conductors on one face, a **30P 805 (15 contacts per face)** is the safer family-size candidate. A 24P 805 (12 per face) is the minimum if the 12-contact working count is confirmed and no spare is needed. Exact 24P/30P body and tail geometry must be measured from the actual part before footprint release.
+- Based on the user's actual two-channel interface count, reserve **at least 10 active contacts on the used PCB face** before remote model-selection controls. With two independent MODEL1_SEL and MODEL2_SEL lines carried on the same connector, plan for **12 active contacts**.
+- Therefore the nominal connector class is **805 20P (2×10) minimum** if selectors are local or separate, and **805 24P (2×12) target** if both remote selector lines are included. A **30P (2×15)** is only needed if the final pinout grows beyond 12 contacts or a larger spare margin is deliberately wanted.
+- The 805 16P (2×8) is not sufficient for the full microphone-card interface as currently counted.
 - Do not use both faces as active contacts while retaining a single-sided copper manufacturing rule. That would require backside edge pads and a deliberately engineered two-face contact/connection strategy.
 - Keep the existing four MAINBOARD slot interfaces unchanged: 805 16P, eight active logical conductors on one selected face, eight opposing NC positions.
-
 
 ## Separate manipulator-card interface
 
