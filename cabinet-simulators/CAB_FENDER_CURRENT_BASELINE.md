@@ -162,3 +162,8 @@ Do not reopen passed R0.7 AC, transient, loop-gain or load tests unless a circui
 - Microphone cards use a separate microphone backplane; OUTPUT/utility modules use a separate section/backplane. Their connector families and contact counts are selected independently from their own pin budgets. Cross-family card interchangeability is not a requirement.
 - Shared 2U mounting/retention geometry may be reused where practical, but do not force identical connector types or electrical pinouts across module families.
 - Tin-finished DIY edge pads are allowed as a candidate. The selected socket must be demonstrably compatible; gold-contact socket + tin-finished card pads is not assumed acceptable. Test an actual coupon before final card-edge artwork.
+
+
+### Connector research update — tin/tin 12-contact candidate
+
+KYOCERA AVX 9159-7X0 is a promising finish/contact-count candidate: the datasheet offers a 12-contact open-side variant, tin-plated spring contacts over nickel, compatibility with tin-plated mating pads, 1.5 ± 0.15 mm card thickness and 1.5 A/contact for 10–12 positions. Tin-plating durability is specified at 20 mating cycles. This is closer to the desired DIY finish than the former gold-contact PS44 proposal. However, the product family is a linear/coplanar PCB-mating connector; its suitability for the required vertical daughtercard into horizontal backplane arrangement, its mounting footprint and mechanical retention are not yet established. It is not selected/frozen. Source: KYOCERA AVX 9159-7X0 datasheet https://datasheets.kyocera-avx.com/9159-7X0.pdf and product page https://www.kyocera-avx.com/product/9159-7x0-series/.
