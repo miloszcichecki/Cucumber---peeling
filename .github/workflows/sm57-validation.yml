@@ -69,4 +69,9 @@ jobs:
           printf 'set ngbehavior=ps\\n' > "$HOME/.spiceinit"
           /usr/local/bin/ngspice -b SM57_ACTIVE_MFB_OPA1656_CANDIDATE_R0.1.cir 2>&1 | tee /tmp/sm57-active-mfb.log
           grep -qi 'GAIN_1K' /tmp/sm57-active-mfb.log
+          grep -qi 'VOUT_MAX' /tmp/sm57-active-mfb.log
+          grep -qi 'VOUT_MIN' /tmp/sm57-active-mfb.log
           test -s /tmp/sm57_active_mfb_ac.dat
+      - name: Compare TLE2074 and OPA1656 physical MFB results numerically
+        run: |
+          python3 cabinet-simulators/microphone/validate_sm57_opamp_ab.py
