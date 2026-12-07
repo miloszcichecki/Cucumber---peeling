@@ -71,6 +71,9 @@ for row in rows:
     fp.SetReference(row["Ref"]); fp.SetValue(row["Value"])
     fp.Reference().SetLayer(pcbnew.F_Fab)
     fp.Value().SetVisible(False)
+    for graphic in fp.GraphicalItems():
+        if graphic.GetLayer()==pcbnew.F_SilkS:
+            graphic.SetLayer(pcbnew.F_Fab)
     pmap=pinmap(row)
     for pad in fp.Pads():
         n=pmap.get(pad.GetNumber())
@@ -142,6 +145,9 @@ jrow=next(r for r in rows if r["Ref"]=="J1")
 j=load_fp(jrow["Footprint"]); j.SetReference("J1"); j.SetValue("805 16P — MECHANICAL PLACEHOLDER")
 j.Reference().SetLayer(pcbnew.F_Fab)
 j.Value().SetVisible(False)
+for graphic in j.GraphicalItems():
+    if graphic.GetLayer()==pcbnew.F_SilkS:
+        graphic.SetLayer(pcbnew.F_Fab)
 for pad in j.Pads():
     n=pinmap(jrow).get(pad.GetNumber())
     if n in nets: pad.SetNet(nets[n])
