@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic 512-sample passive-tolerance Monte Carlo for optimized R0.5 Twin/Bassman."""
+"""Deterministic 512-sample passive-tolerance Monte Carlo for the R0.6 Twin/Bassman filter network (constant output-divider factor cancels after 1 kHz normalization)."""
 import math
 import numpy as np
 
