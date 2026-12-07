@@ -48,7 +48,7 @@ The reference chassis internal PCB-slot height remains 79.7 mm. The provisional 
 | Screw-head/fastener allowance | 2.0 mm |
 | Top-cover clearance | 2.0 mm |
 
-The earlier 58.0 mm card height and 2.2 mm remaining margin were calculated using the withdrawn PS44 geometry. They are retained only as a **layout placeholder**, not a guaranteed maximum or fabrication dimension.
+The earlier 58.0 mm card height and 2.2 mm remaining margin were calculated using the withdrawn PS44 geometry and a 2.0 mm cover allowance. They are withdrawn as a height calculation. The new design reserves at least **5.0 mm clearance above the installed retention bar and its fasteners**; card height must be recalculated after the vertical socket and bar cross-section are selected.
 
 The newly identified KYOCERA AVX 9159-7X0 tin-contact family is not yet a replacement for the stack-up: it is specified for linear/coplanar PCB mating, and its suitability for the required perpendicular vertical daughtercard/backplane arrangement has not been established. Do not use its 11 mm body length as a vertical socket-height allowance.
 
@@ -168,3 +168,14 @@ Toner-transfer copper alone is not a durable contact finish. Tinning the pads is
 7. Verify retention bar contact land, screw locations, cover clearance and card extraction with a 1:1 mechanical mock-up.
 
 After these checks, the mechanical and interface definition is ready for native schematic capture and PCB placement/routing. This document does not claim that a PCB has been laid out, routed or DRC-checked.
+
+
+## 10. Top retention bar — user mechanical clarification (2026-12-07)
+
+- Reserve **at least 5.0 mm free vertical clearance above the complete installed retention-bar/fastener envelope to the inside of the top cover**. The former 2.0 mm cover clearance is rejected as too tight.
+- The preferred first-build solution is one simple aluminium flat bar/strip with slots or notches machined to clear/engage the four cabinet cards. It should be manufacturable with ordinary home workshop operations; do not make a 3D-printed part a prerequisite.
+- Keep the design adaptable: the single bar may later be split into three or four shorter pieces if assembly/service or machining makes that simpler. Both configurations should use the same card retention datum.
+- Each card must have a defined top retention land. The bar contacts only this land, not components, solder joints, test points or connector tails.
+- The PCB retention land must be **bare FR-4/copper-free**: no copper, tracks, pours, pads, vias or solder joints on either face in the complete bar-contact footprint plus manufacturing/tolerance margin. Prefer soldermask-free FR-4 in the actual contact patch. The exact land width/height and bar-notch profile remain open until the bar cross-section and card spacing are dimensioned.
+- The bar is a hold-down/anti-lift restraint, not a lever to force a misaligned card into its connector. Card must be fully seated in the edge socket before the bar is secured; use only light retention force.
+- Select aluminium flat-bar thickness/width, slot depth, notch width, screw positions and any insulating interface only after the actual connector/card height and 2U stack-up are frozen. Deburr and round all edges near FR-4.
