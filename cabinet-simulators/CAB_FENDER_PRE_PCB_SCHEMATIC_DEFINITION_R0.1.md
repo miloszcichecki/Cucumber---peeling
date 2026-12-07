@@ -66,7 +66,7 @@ If later measurements show that the selector/contact/cable load needs buffering,
 The selector/interface board contains one unity-gain non-inverting input buffer:
 - input connector -> high-impedance input node;
 - 1.00 MΩ input resistor from input node to 0 V;
-- TLE2074AIN channel wired as a voltage follower;
+- TLE2071AIN single op-amp wired as a voltage follower;
 - follower output -> pole-1 common;
 - input and output grounds return to the analogue 0 V reference.
 
@@ -76,7 +76,7 @@ A dedicated input coupling capacitor is not included in the baseline because the
 
 ## 3. Dual-simulation cabinet card — channel allocation
 
-The first card carries both complete cabinet circuits. Each circuit has ten active amplifier sections; total: 20 sections, five TLE2074AIN quad packages.
+The first card carries both complete cabinet circuits. Each circuit has ten active amplifier sections; total: 20 sections, five TLE2074AIN quad packages. The separate selector/interface board uses one TLE2071AIN single amplifier in DIP-8.
 
 Use five socketed 14-pin DIP packages. The following channel allocation is a proposed schematic reference designator map; it does not alter any electrical stage connections:
 
@@ -103,7 +103,7 @@ Use five socketed 14-pin DIP packages. The following channel allocation is a pro
 | U5C | 8, 9, 10 | Bassman signed summer |
 | U5D | 14, 13, 12 | Bassman final LP2 stage |
 
-For every U1–U5 and U6 package:
+For U1–U5 TLE2074AIN packages and the U6 TLE2071AIN package:
 - pin 4 = +12 V;
 - pin 11 = −12 V;
 - each package gets a 100 nF bypass from pin 4 to analogue 0 V and a separate 100 nF bypass from analogue 0 V to pin 11.
@@ -157,12 +157,12 @@ Use the exact R0.7 component values and topology in the same R0.7 AC deck:
 Reference designators:
 - J1: INPUT jack/connector.
 - R1: 1.00 MΩ input impedance resistor from J1 signal to analogue 0 V.
-- U6A: TLE2074AIN unity-gain input buffer.
+- U6: TLE2071AIN single op-amp, DIP-8, unity-gain input buffer.
 - J2: keyed harness to the front-panel 2P8T switch (pole commons and eight throws per pole; reserve keyed/polarized mating).
 - J3: cabinet-card/backplane interface for the selected input and eight returned outputs, as appropriate to the final backplane topology.
 - J4: OUTPUT jack/connector.
-- U6B–U6D: unused, with each unused amplifier section terminated in a stable datasheet-recommended configuration; do not leave inputs floating.
-- C_U6P and C_U6N: 100 nF local rail bypass.
+- No spare amplifier channels are present on the selector/interface board.
+- C_U6P and C_U6N: 100 nF local rail bypass at U6 supply pins.
 - C_BULK_P and C_BULK_N: 10 µF local rail bulk capacitors.
 
 The rotary switch is front-panel mounted and remains mechanically independent of the PCB. The switch-to-interface harness is keyed and strain-relieved. The PCB must not hang from the switch terminals or solder joints; use a chassis standoff/bracket if the board mass or harness load requires it.
