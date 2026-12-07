@@ -20,6 +20,8 @@ for slot in range(1,5):
 u6=by["U6"]
 assert u6=={1:"NC",2:"BUFFER_OUT",3:"INPUT",4:"-12V",5:"NC",6:"BUFFER_OUT",7:"+12V",8:"NC"},u6
 assert by["J_PWR"]=={1:"+12V",2:"PWR_0V",3:"-12V"}
+assert {f"TP{i}" for i in range(1,7)} <= set(by)
+assert [by[f"TP{i}"][1] for i in range(1,7)]==["+12V","PWR_0V","-12V","AGND","BUFFER_OUT","OUTPUT"]
 assert by["J_SEL"][1]=="BUFFER_OUT" and by["J_SEL"][10]=="OUTPUT"
 expected_inputs=[]
 expected_outputs=[]
