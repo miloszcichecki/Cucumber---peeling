@@ -8,9 +8,9 @@ Use the R0.7 values in CAB_FENDER_CURRENT_BASELINE.md and the R0.7 SPICE deck on
 
 | Refdes | Part | Qty | Package | Procurement candidate |
 |---|---|---:|---|---|
-| U1–U5 | Texas Instruments TLE2074AIN | 5 | 14-PDIP, THT, quad JFET op-amp | DigiKey Poland: https://www.digikey.pl/en/products/detail/texas-instruments/TLE2074AIN/1676874 |
+| U1–U5 | Texas Instruments TLE2074AIN | 5 | 14-PDIP, THT, quad JFET op-amp | DigiKey Poland: https://www.digikey.fr/en/products/detail/texas-instruments/TLE2074AIN/1676874 |
 
-DigiKey listing checked: 334 in stock; 17.57 PLN net / 21.6111 PLN gross per unit. Five units are approximately 108.06 PLN gross at that listed price. Stock and pricing can change. The TI Level-2 SPICE model used in simulation is the generic TLE2074 model; final purchasing sign-off should confirm the AIN grade/package and datasheet limits against the exact model assumptions.
+DigiKey France listing checked: 299 in stock; €4.08 net / €4.896 gross per unit. Five units are approximately €24.48 gross at that listed price. TI identifies TLE2074AIN as an active 14-PDIP production part. Stock and pricing can change. The TI Level-2 SPICE model used in simulation is the generic TLE2074 model; final purchasing sign-off should confirm the AIN grade/package and datasheet limits against the exact model assumptions.
 
 ## 2. Fitted resistors — 67 total
 
@@ -80,9 +80,9 @@ All are film THT, ±5%. The listed candidates meet the value, voltage and footpr
 | 47 nF | 2 | TDK B32529C0473J000, 63 VDC, 5 mm pitch | https://www.tme.eu/pl/details/b32529c0473j000/kondensatory-foliowe-tht/tdk/ |
 
 Stock when checked:
-- KEMET 10 nF: 15,129 in TME; 1.31 PLN gross each at quantity 1, 0.73 PLN gross each from quantity 10.
-- TDK 22 nF: 7,783 in TME.
-- TDK 47 nF: 3,416 in TME.
+- KEMET 10 nF: 12,676 in TME; 1.31 PLN gross each at quantity 1, 0.74 PLN gross each from quantity 10.
+- TDK 22 nF: 7,130 in TME.
+- TDK 47 nF: 2,238 in TME.
 
 ## 4. Physical support parts — not yet frozen
 
