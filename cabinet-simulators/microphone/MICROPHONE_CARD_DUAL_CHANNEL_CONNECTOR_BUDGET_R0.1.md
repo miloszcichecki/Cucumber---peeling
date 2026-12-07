@@ -15,31 +15,28 @@ Status: architecture estimate only; not a frozen pinout or fabrication interface
 
 ## Preliminary electrical pin budget
 
-For one two-channel microphone-model card, the minimum backplane interface is:
+For one two-channel microphone-model card, use the user's expanded planning count as the working interface budget:
 
 | Function | Contacts | Notes |
 |---|---:|---|
-| +12 V | 1 | Analogue supply |
-| -12 V | 1 | Analogue supply |
+| +12 V, -12 V | 2 | Analogue rails |
 | PWR_0V | 1 | Supply return |
-| AGND | 1 | Signal reference; star relationship to PWR_0V is handled on the system side |
-| CAB_SIM_IN | 1 | One selected cabinet signal, buffered/fanned out locally to both channels |
-| MIC1_OUT | 1 | Independent channel 1 output to its manipulator path |
-| MIC2_OUT | 1 | Independent channel 2 output to its manipulator path |
-| MODEL1_SEL | 1 | Independent SM57/MD421 selection for MIC 1, if selection is remote |
-| MODEL2_SEL | 1 | Independent SM57/MD421 selection for MIC 2, if selection is remote |
-| RESERVED | 3 | Future enable/status/control or additional interface margin |
-| **Planning total** | **12** | 9 used + 3 reserved when model selection is remote |
+| MIC1_IN, MIC2_IN | 2 | Separate channel input contacts; whether they carry duplicated feeds from one CAB_SIM source or independent feeds remains open |
+| MIC1_OUT+, MIC1_OUT-, MIC2_OUT+, MIC2_OUT- | 4 | Four contacts only if each microphone output is a differential/balanced pair; confirm before freezing |
+| AGND | 1 | Separate audio reference/shield return |
+| MODEL1_SEL, MODEL2_SEL | 2 | Independent SM57/MD421 selection if remote |
+| **Working total** | **12** | Based on two inputs and two differential output pairs, with remote model selection; no spare contacts |
 
-If the two model selectors are mounted directly on the microphone card, the backplane requirement falls to 7 used contacts plus 1 spare. The model-select controls must not be conflated with the separate position/axis controls.
+If the two model selectors are mounted directly on the microphone card, two contacts are freed. If the two outputs are single-ended rather than differential pairs, two contacts are also freed. The position/axis controls remain on the separate manipulator system and are not included here.
 
 ## Connector recommendation
 
-- Retain the HONGQIWEI 805 family as the first mechanical candidate so the card system can share one connector family.
-- Do not copy the cabinet-card 8-active-contact pinout blindly. The microphone card needs two separate audio outputs and may need two independent model-select control lines.
-- **Preferred first-build arrangement for a single-sided card:** use eight active contacts on one selected face: +12 V, -12 V, PWR_0V, AGND, CAB_SIM_IN, MIC1_OUT, MIC2_OUT and one spare. Put the two remote model-select lines on a separate 3-pin THT header (MODEL1_SEL, MODEL2_SEL, AGND). If the model switches are mounted directly on the card, that small header is not needed.
-- **Alternative if one connector must carry everything:** budget 12 active contacts and use a 16-contact connector class, but this requires a verified two-face edge-pad implementation. Do not assume the opposing spring contacts are internally common.
-- Keep the existing cabinet-card decision unchanged: its current 805 interface remains eight active logical conductors on the selected face and eight opposing NC positions until its mechanical sample is verified.
+- Retain the HONGQIWEI 805 family as the first mechanical candidate, but distinguish total contacts from contacts available on one PCB face.
+- The already selected **805 16P is a 2×8 arrangement: eight spring contacts engage one PCB face and eight engage the opposite face**. The cabinet MAINBOARD uses eight active conductors on one face and leaves the opposite face NC. This remains appropriate for the cabinet cards, but does not provide 10–12 contacts on one face.
+- For a single-sided THT card with 10–12 active interface conductors on one face, a **30P 805 (15 contacts per face)** is the safer family-size candidate. A 24P 805 (12 per face) is the minimum if the 12-contact working count is confirmed and no spare is needed. Exact 24P/30P body and tail geometry must be measured from the actual part before footprint release.
+- Do not use both faces as active contacts while retaining a single-sided copper manufacturing rule. That would require backside edge pads and a deliberately engineered two-face contact/connection strategy.
+- Keep the existing four MAINBOARD slot interfaces unchanged: 805 16P, eight active logical conductors on one selected face, eight opposing NC positions.
+
 
 ## Separate manipulator-card interface
 
