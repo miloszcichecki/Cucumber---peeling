@@ -52,7 +52,6 @@ set noaskquit
 ac dec 100 20 20k
 let response_db = db(v(OUT))
 meas ac GAIN_1K FIND vdb(OUT) AT=1000
-plot response_db
 .endc
 
 .end
