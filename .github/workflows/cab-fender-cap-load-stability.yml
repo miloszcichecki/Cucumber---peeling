@@ -1,5 +1,5 @@
 name: CAB-FENDER capacitive output-load screening
-# Rerun after correcting the test fixture's SPICE resistor node order and correcting the SPICE resistor node order.
+# Rerun after correcting the test fixture's SPICE resistor node order and testing a stronger 470-ohm output isolation candidate.
 on:
   push:
     branches:
