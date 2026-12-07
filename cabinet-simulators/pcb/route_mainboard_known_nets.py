@@ -111,8 +111,8 @@ sel_buffer=find_pad("J_SEL","1")
 tp_buffer=find_pad("TP5","1")
 buffer_spur=[
     sel_buffer.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(48.41)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(104.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(80.00),pcbnew.FromMM(48.41)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(80.00),pcbnew.FromMM(104.00)),
     tp_buffer.GetPosition(),
 ]
 add_route(sel_buffer,tp_buffer,buffer_spur)
@@ -150,7 +150,7 @@ report_text=report_text.replace(
 with open(report,"w",encoding="utf-8") as f:
     f.write(report_text)
 with open(report,"a",encoding="utf-8") as f:
-    f.write("\nPARTIAL ROUTING R0.1I — verified local connections only\n")
+    f.write("\nPARTIAL ROUTING R0.1J — verified local connections only\n")
     f.write("U6.2-U6.6: BUFFER_OUT unity-follower feedback, five F.Cu segments.\n")
     f.write("J_PWR.2-C3.2-C4.1: PWR_0V local power-entry bypass return, two F.Cu segments.\n")
     f.write("J_INPUT.2-J_OUTPUT.2: AGND local reference link, three F.Cu segments routed around J_OUTPUT signal pad.\n")
@@ -164,4 +164,4 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("J_SEL.10-TP6.1: OUTPUT selector-common test-point spur, two F.Cu segments.\n")
     f.write("All 805 slot contacts, selector harness throws, supply distribution and external I/O remain unrouted.\n")
     f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\n")
-print("ROUTED 34 F.Cu segments across BUFFER_OUT, PWR_0V, AGND and local +/-12V power entry; 0 vias")
+print("ROUTED 34 F.Cu segments across BUFFER_OUT, OUTPUT, PWR_0V, AGND and local +/-12V power entry; 0 vias")
