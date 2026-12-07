@@ -49,6 +49,11 @@ jobs:
         run: |
           set -euo pipefail
           python cabinet-simulators/device-validation/run_revised_full_cascade_tolerance_r01.py | tee artifacts/cab-fender-r0.6/passive-tolerance-mc-r0.1.log
+      - name: Run practical 1 percent resistor and 5 percent film-capacitor Monte Carlo
+        shell: bash
+        run: |
+          set -euo pipefail
+          python cabinet-simulators/device-validation/validate_practical_tolerance_r06.py | tee artifacts/cab-fender-r0.6/practical-tolerance-1pct-5pct-r0.1.log
       - name: Execute complete R0.3 TI TLE2074 cascades at +/-12 V
         shell: bash
         run: |
