@@ -75,3 +75,6 @@ jobs:
       - name: Compare TLE2074 and OPA1656 physical MFB results numerically
         run: |
           python3 cabinet-simulators/microphone/validate_sm57_opamp_ab.py
+      - name: Screen TLE2074 headroom and capacitive-load ringing
+        run: |
+          python3 cabinet-simulators/microphone/validate_sm57_operating_envelope.py
