@@ -34,7 +34,7 @@ def module_for_ref(ref):
     raise AssertionError(f"unassigned reference {ref}")
 
 def expected_net_module(net):
-    if net in {"+12V", "-12V", "PWR_0V", "AGND", "IN_SHARED", "NC"}:
+    if net in {"+12V", "-12V", "PWR_0V", "AGND", "NC"}:
         return "SHARED"
     if net in {"IN_TWIN", "TW_JACK"} or net.startswith(("TW_", "T1_", "T2_", "T3_", "T4_")):
         return "TWIN"
@@ -95,8 +95,8 @@ assert module_for_ref("R68") == "SHARED_POWER_GROUND"
 assert module_for_ref("J1") == "INTERFACE"
 
 print("PASS: all 112 references assigned exactly once.")
-print("PASS: Twin and Bassman filter/summing paths are disjoint; one IN_SHARED node intentionally feeds both independent modules.")
-print("PASS: Shared connections are +12V, -12V, PWR_0V, AGND and the single IN_SHARED feed; outputs remain separate.")
+print("PASS: Twin and Bassman signal paths are fully independent, with separate input and output nets.")
+print("PASS: Only supply rails and ground/reference are shared; no audio signal net crosses modules.")
 print("PASS: U3 remains one physical DIP14; pins 1/2/5/6/7 are Twin and 8/9/10/12/13/14 are Bassman.")
-print("PASS: J1 exposes one shared IN_SHARED contact and separate TW_JACK/BASS_JACK output contacts.")
+print("PASS: J1 exposes separate IN_TWIN/TW_JACK and IN_BASS/BASS_JACK contacts.")
 print("NOTE: this is an electrical partition audit, not a placement, routing, DRC or manufacturing release.")
