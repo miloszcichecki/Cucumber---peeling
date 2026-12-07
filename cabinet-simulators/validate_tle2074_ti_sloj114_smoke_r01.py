@@ -6,7 +6,7 @@ bad=re.search(r"(?im)(Error:|Fatal error|unknown device|singular matrix|Timestep
 if bad:
     raise SystemExit("FAIL: ngspice reported an error: "+bad.group(0))
 for name in ("GAIN_1K","GAIN_10K","GAIN_100K"):
-    m=re.search(rf"(?im)^\\s*{name}\\s*=\\s*([0-9.eE+-]+)",s)
+    m=re.search(rf"(?im)^\s*{name}\s*=\s*([0-9.eE+-]+)",s)
     if not m:
         raise SystemExit(f"FAIL: missing {name} measurement")
     value=float(m.group(1))
