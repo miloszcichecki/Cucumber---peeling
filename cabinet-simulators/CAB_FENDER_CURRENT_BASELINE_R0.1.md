@@ -47,7 +47,7 @@ R0.6 upper-band MFB branches (R0.5 filter values carried forward; R_IN / R_FB / 
 - T3: 9.53 kOhm / 18.7 kOhm / 909 Ohm / 14.3 kOhm.
 - T4: 7.87 kOhm / 17.0 kOhm / 464 Ohm / 38.3 kOhm.
 - Summer feedback: 6.19 kOhm.
-- Final LP2: R1 = R2 = 2.21 kOhm; Rg = 10.5 kOhm; Rf = 5.11 kOhm; capacitors 10 nF / 10 nF.
+- Final LP2: R1 = R2 = 2.21 kOhm; Rg = 10.5 kOhm; Rf = 5.11 kOhm; capacitors 10 nF / 10 nF.\n- Output interface: 680 ohm THT series resistor after the feedback node; 100 kOhm is the assumed external jack load.
 
 ### Bassman 4x10
 
@@ -57,13 +57,13 @@ LF section:
 - HP2 Sallen-Key high-pass: 75.0 kOhm / 75.0 kOhm, 22 nF / 22 nF; K = 1 + 13.8 kOhm / 10.0 kOhm.
 - Loaded output divider: 12.4 kOhm series, 10.0 kOhm shunt, 100 kOhm load; followed by the buffered output stage.
 
-R0.5 upper-band MFB branches (R_IN / R_FB / R_GND / R_SUM):
+R0.6 upper-band MFB branches (R0.5 filter values carried forward; R_IN / R_FB / R_GND / R_SUM):
 - B1: 15.0 kOhm / 30.9 kOhm / 4.42 kOhm / 26.7 kOhm.
 - B2: 10.9 kOhm / 19.8 kOhm / 1.74 kOhm / 15.0 kOhm.
 - B3: 11.5 kOhm / 20.9 kOhm / 768 Ohm / 20.5 kOhm.
 - B4: 8.66 kOhm / 16.5 kOhm / 549 Ohm / 31.6 kOhm.
 - Summer feedback: 5.56 kOhm.
-- Final LP2: R1 = 2.64 kOhm; R2 = 2.61 kOhm; Rg = 10.0 kOhm; Rf = 5.11 kOhm; capacitors 10 nF / 10 nF.
+- Final LP2: R1 = 2.64 kOhm; R2 = 2.61 kOhm; Rg = 10.0 kOhm; Rf = 5.11 kOhm; capacitors 10 nF / 10 nF.\n- Output interface: 680 ohm THT series resistor after the feedback node; 100 kOhm is the assumed external jack load.
 
 ### Bassman geometry convention
 
@@ -140,7 +140,7 @@ The R0.6 precision Monte Carlo is retained as engineering evidence, not as the p
 ## 6. Superseded / historical material — do not mix into the active design
 
 - R3.35 is the recovered restore point and procurement/tolerance decision snapshot. It is not the latest branch HEAD.
-- R3.34 is the previous LF design checkpoint. Its LF values remain the basis of R0.5, but its full-band PEQ values are superseded by R0.5.
+- R3.34 is the previous LF design checkpoint. Its LF values remain the basis of R0.5 and R0.6; the R0.5 PEQ revision superseded earlier upper-band candidates, and R0.6 carries those filter values forward with the new output interface.
 - R0.4 full-cascade deck and reports are historical regression references. R0.5 is the pre-isolator baseline; use R0.6 for the active complete circuit.
 - Earlier conflicting acoustic response tables are superseded by the reconciled target equations and generated target vectors.
 - The withdrawn Bassman 75.4 L vented alignment is not the active Bassman geometry reference.
@@ -151,19 +151,19 @@ The R0.6 precision Monte Carlo is retained as engineering evidence, not as the p
 
 ### TLE2074 rail-current budget
 
-The R0.6 combined Twin + Bassman cascade uses 20 TLE2074 amplifier channels total (10 per cabinet), corresponding to five quad packages if implemented with TLE2074s. TI Rev. D specifies 2.4 mA typical and 2.8 mA maximum supply current per amplifier at +/-15 V, no load. A conservative card-pair budget is therefore 56 mA per rail for the 20 channels, with a 50% design reserve giving approximately 84 mA per rail. This excludes the planned microphone and Master cards. The datasheet current specification is at +/-15 V; the actual +/-12 V macro-model OP current is being measured separately in the new CI screen. See [TI TLE207x datasheet, Rev. D](https://www.ti.com/lit/ds/symlink/tle2074.pdf).
+The R0.6 combined Twin + Bassman cascade uses 20 TLE2074 amplifier channels total (10 per cabinet), corresponding to five quad packages if implemented with TLE2074s. TI Rev. D specifies 2.4 mA typical and 2.8 mA maximum supply current per amplifier at +/-15 V, no load. A conservative card-pair budget is therefore 56 mA per rail for the 20 channels, with a 50% design reserve giving approximately 84 mA per rail. This excludes the planned microphone and Master cards. The datasheet current specification is at +/-15 V; the actual +/-12 V macro-model OP current was measured in run 47748035878. See [TI TLE207x datasheet, Rev. D](https://www.ti.com/lit/ds/symlink/tle2074.pdf).
 
 ### Output capacitive-load finding
 
-The first no-isolator full-cascade test with 100 pF directly across each output showed high-frequency peaking above the 100 kHz reference: Twin +3.86 dB at approximately 4.17 MHz; Bassman +4.82 dB at approximately 3.94 MHz. This is an observed output-response peak, not a measured phase margin and not proof of sustained oscillation. It is sufficient reason not to close output-load stability yet.
+The first no-isolator full-cascade test with 100 pF directly across each output showed high-frequency peaking above the 100 kHz reference: Twin +3.86 dB at approximately 4.17 MHz; Bassman +4.82 dB at approximately 3.94 MHz. This is an observed output-response peak, not a measured phase margin and not proof of sustained oscillation. It motivated the 680 ohm output-isolator revision.
 
 The 680 ohm series output isolator is now part of the active R0.6 SPICE netlists after each final Sallen-Key feedback node, with the 100 kOhm output load at the jack. GitHub Actions run [47748035878](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47748035878) passed all five external-capacitance cases for both R0.6 cascades. The worst high-frequency peak was +0.136 dB (Bassman at 100 pF); Twin had no peak above its 100 kHz reference, and all 470 pF–4.7 nF cases peaked at the 100 kHz boundary.
 
 The same run measured the TI macro-model operating-point currents at +/-12 V: 34.000 mA from the positive rail and 33.999 mA from the negative rail for the 20-channel combined cascade. This is a model result, not a measured physical-board current. The conservative TI datasheet design budget remains 56 mA per rail (2.8 mA maximum x 20 channels at +/-15 V), with about 84 mA per rail recommended including 50% reserve.
 
-A simple loaded-divider calculation for the 680 ohm isolator and 100 kOhm input gives less than 0.07 dB attenuation at 20 kHz for 100–470 pF cable capacitance; at a 10 kOhm input and 470 pF it is about 0.58 dB. At the extreme 4.7 nF / 100 kOhm case the calculated 20 kHz attenuation is about 0.70 dB. This makes 680 ohm a practical output-interface candidate for normal line inputs.
+A simple loaded-divider calculation for the 680 ohm isolator and 100 kOhm input gives less than 0.07 dB attenuation at 20 kHz for 100–470 pF cable capacitance; at a 10 kOhm input and 470 pF it is about 0.58 dB. At the extreme 4.7 nF / 100 kOhm case the calculated 20 kHz attenuation is about 0.70 dB. The 680 ohm series resistor is therefore the active R0.6 line-output component; the 100 kOhm jack load in the SPICE deck is an assumed external input load, not a mandatory shunt resistor to fit on the PCB.
 
-The 680 ohm isolator is part of the active R0.6 SPICE circuit, but still needs to be carried into the final schematic and BOM. The cap-load screen itself is not a direct loop-gain/phase-margin measurement; separate per-channel and loaded-final-stage loop-gain tests are recorded below.
+The 680 ohm isolator is part of the active R0.6 SPICE circuit and must be carried into the final schematic and BOM. The cap-load screen itself is not a direct loop-gain/phase-margin measurement; separate per-channel and loaded-final-stage loop-gain tests are recorded below.
 
 ### Per-channel loop-gain screen
 
@@ -175,7 +175,7 @@ A 20-channel Middlebrook-style series-injection test was executed using the TI S
 - All 20 channels exceeded the screening threshold of 45 degrees.
 - No -180 degree phase crossing occurred in the 1 Hz–100 MHz sweep, so no finite gain-margin value was extracted. Do not describe this as an infinite gain margin.
 
-This is a strong small-signal local-loop result for the TI Level-2 model, but the model header specifies +/-15 V and the simulation was run at +/-12 V. It does not replace hardware measurements or the next required loop-gain rerun with the 680 ohm output isolator and external capacitive loads connected.
+This is a strong small-signal local-loop result for the TI Level-2 model, but the model header specifies +/-15 V and the simulation was run at +/-12 V. It does not replace hardware measurements or component-corner verification. The separate loaded final-stage loop-gain rerun with the 680 ohm isolator and external capacitive loads is recorded below.
 
 ### Loaded final-stage loop-gain screen
 
