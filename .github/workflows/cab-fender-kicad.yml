@@ -1,6 +1,6 @@
 name: CAB-FENDER KiCad placement build
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}-placement-v2
+  group: ${{ github.workflow }}-${{ github.ref }}-placement-v3
   cancel-in-progress: false
 permissions:
   contents: write
@@ -13,13 +13,13 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Install current KiCad CLI, footprint libraries and pcbnew Python
         run: |
-          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update
-          sudo apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y kicad kicad-footprints
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 update
+          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 install -y --no-install-recommends kicad kicad-footprints
           kicad-cli version
           /usr/bin/python3 -c 'import pcbnew; print("pcbnew", pcbnew.GetBuildVersion())'
       - name: Validate controlled cabinet manifest
