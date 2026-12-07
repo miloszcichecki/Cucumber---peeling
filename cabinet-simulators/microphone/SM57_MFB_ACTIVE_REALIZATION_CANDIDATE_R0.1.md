@@ -56,6 +56,8 @@ Nominal component-only errors relative to the target:
 
 These are first-pass ideal-op-amp calculations. Capacitor tolerance, actual op-amp open-loop response, noise gain, output loading and parasitics are not included.
 
+The complete E96 cascade was also evaluated with ideal op-amps, including the 310 Ω / 100 kΩ source-load pair, the HP network loaded by the Peak 1 input resistance, the loaded LP network and the normalization divider. Relative to 1 kHz, the 22-point 40 Hz–15 kHz RMS residual is 0.4550 dB; maximum absolute residual is 0.9771 dB at 9 kHz. This is a reproducible mathematical candidate result, not a physical OPA1656 simulation or microphone-accuracy claim.
+
 ## 4. Candidate dry-plus-band-pass summer
 
 The MFB stage itself is designed for center-gain magnitude K. After the unity inverter restores its phase, the signal presented to the summer is already `+K·H_BP,norm(s)`. The summer must therefore add the two signals with unity coefficients; it must not apply K a second time.
