@@ -46,3 +46,6 @@ jobs:
       - name: Validate digitized on-axis transfer fit independently
         run: |
           python3 cabinet-simulators/microphone/validate_sm57_fit.py
+      - name: Validate MFB E96 component synthesis and summer
+        run: |
+          python3 cabinet-simulators/microphone/validate_sm57_mfb_candidate.py
