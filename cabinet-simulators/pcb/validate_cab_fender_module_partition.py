@@ -38,7 +38,7 @@ def expected_net_module(net):
         return "SHARED"
     if net in {"IN_TWIN", "TW_JACK"} or net.startswith(("TW_", "T1_", "T2_", "T3_", "T4_")):
         return "TWIN"
-    if net in {"IN_BASS", "BASS_JACK"} or net.startswith(("BASS_", "B_INV_", "B1_", "B2_", "B3_", "B4_")):
+    if net in {"IN_BASS", "BASS_JACK"} or net.startswith(("BASS_", "B_", "B1_", "B2_", "B3_", "B4_")):
         return "BASSMAN"
     raise AssertionError(f"unclassified net {net}")
 
