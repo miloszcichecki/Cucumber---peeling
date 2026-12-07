@@ -154,3 +154,7 @@ Do not choose generic edge fingers before choosing the mating socket. Freeze soc
 - One cabinet backplane PCB carries all four cabinet-card sockets at 25 mm pitch; preliminary board envelope 100 × 140 mm on the 110 × 145 mm base plate.
 - Microphone and OUTPUT/utility functions use separate backplane PCB sections and independently sized edge connectors/pinouts.
 - Cross-family connector interchangeability is not required. Exact cabinet socket and compatible edge-pad finish remain open; tin-plated DIY fingers require datasheet confirmation and coupon testing.
+
+### Connector research note
+
+KYOCERA AVX 9159-7X0 is a possible 12-contact tin/tin edge interface because its datasheet specifies tin-plated BeCu contacts and tin-plated mating pads, 1.5 ± 0.15 mm PCB thickness, 1.5 A/contact for 10–12 contacts, and 20 tin-plated mating cycles. It is not approved yet: its linear/coplanar geometry may not fit the perpendicular vertical-card backplane architecture. Do not assign a part number to the purchase BOM until orientation, footprint, mounting and retention are checked.
