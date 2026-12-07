@@ -31,7 +31,7 @@ nets={}
 for row in rows:
     for net in re.findall(r"\d+=([A-Za-z0-9_+\-]+)",row["PinNetMap"]):
         if net!="NC": nets.setdefault(net,None)
-for net in ("+12V","-12V","PWR_0V","AGND","TWIN_IN","TWIN_OUT","BASSMAN_IN","BASSMAN_OUT"):
+for net in ("+12V","-12V","PWR_0V","AGND","IN_TWIN","TW_JACK","IN_BASS","BASS_JACK"):
     nets.setdefault(net,None)
 for name in sorted(nets):
     obj=pcbnew.NETINFO_ITEM(board,name); board.Add(obj); nets[name]=obj
@@ -109,11 +109,11 @@ if len(assigned)!=len(rows) or len(set(assigned))!=len(rows):
 jrow=byref["J1"]; j=load_fp(jrow)
 j.SetOrientationDegrees(0)
 jbox=bbox(j); jw,jh=jbox[2],jbox[3]
-jbox=put_center(j,(BOARD_W)/2,BOARD_H-jh/2-0.45,90)
+j.SetPosition(v2(BOARD_W/2,BOARD_H))\nboard.Add(j)\njbox=bbox(j)
 j_top=jbox[1]
 # Preserve a real clearance above the connector; no component may enter its envelope.
 lane_y0=7.0
-lane_y1=min(98.0,j_top-1.0)
+lane_y1=min(165.0,j_top-1.0)
 if lane_y1-lane_y0<80:
     raise RuntimeError("J1 placeholder leaves insufficient usable placement height: %.2f mm"%(lane_y1-lane_y0))
 
