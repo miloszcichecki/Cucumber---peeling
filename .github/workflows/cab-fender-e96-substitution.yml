@@ -1,0 +1,35 @@
+name: CAB-FENDER E96 nominal-value substitution screen
+
+on:
+  push:
+    branches:
+      - cab-fender-twin-bassman
+    paths:
+      - ".github/workflows/cab-fender-e96-substitution.yml"
+      - "cabinet-simulators/device-validation/validate_e96_nominal_practical_r06.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e96-substitution:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install NumPy
+        run: python -m pip install numpy
+      - name: Evaluate nearest E96 nominal values with practical tolerances
+        run: |
+          mkdir -p artifacts/cab-fender-e96
+          python cabinet-simulators/device-validation/validate_e96_nominal_practical_r06.py | tee artifacts/cab-fender-e96/e96-practical-tolerance.log
+      - name: Upload E96 substitution evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cab-fender-e96-substitution-screen
+          path: artifacts/cab-fender-e96/
+          if-no-files-found: error
