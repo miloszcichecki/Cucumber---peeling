@@ -7,7 +7,7 @@ log=Path(sys.argv[1]).read_text(encoding="utf-8",errors="replace")
 bad=re.search(r"(?im)(Error:|Fatal error|unknown device|no such vector|singular matrix|Timestep too small)",log)
 if bad: raise SystemExit("FAIL: ngspice reported "+bad.group(0))
 def meas(name):
-    m=re.search(rf"(?im)^\\s*{name}\\s*=\\s*([0-9.eE+-]+)",log)
+    m=re.search(rf"(?im)^\s*{name}\s*=\s*([0-9.eE+-]+)",log)
     if not m: raise SystemExit(f"FAIL: missing measurement {name}")
     x=float(m.group(1))
     if not math.isfinite(x) or x<=0: raise SystemExit(f"FAIL: invalid measurement {name}={x}")
