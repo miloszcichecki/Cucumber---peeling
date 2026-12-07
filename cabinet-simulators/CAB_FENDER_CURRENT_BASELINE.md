@@ -29,7 +29,7 @@ The cap-load and loop-gain generators in device-validation use the R0.4 TI deck.
 - Bassman: retain the previously validated nominal LF and upper-band values. In particular, keep the 13.8 kΩ HP2 gain resistor, B2 10.9 kΩ / 19.8 kΩ, B3 feedback 20.9 kΩ, summer feedback 5.56 kΩ and LP1 2.64 kΩ. Do not copy the rejected nearest-E96 Bassman substitutions.
 - Output interface: 680 Ω THT series isolator after each final feedback node. The 100 kΩ jack load in the SPICE deck represents the external receiving input and is not a mandatory onboard shunt resistor.
 - Supply: shared +12 V / 0 V / −12 V bus with local filtering on each simulator card.
-- Mechanical envelope target: 60 × 90 mm shared project board; final routing and DRC are not yet released.
+- Mechanical interface target: shared card-edge datum and insertion orientation across cabinet/microphone modules. Earlier 60 × 90 mm PCB envelope is provisional, not frozen; card height must be derived from the actual 2U rack cross-section, backplane socket stack-up and extraction clearance. Final routing and DRC are not yet released.
 - Bassman geometry: TAD K-CBM reproduction, using L_eff = 0.5334 m as a documented partial-open dipole modelling convention. It is not a measured rear-opening path. Do not restore the withdrawn 75.4 L vented-box alignment.
 
 ## 3. R0.7 nominal response and SPICE validation
