@@ -88,9 +88,9 @@ placed.append(add_component("U6","TLE2071AIP",
 placed.append(add_component("R1","1M",
     "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",27.0,70.0))
 placed.append(add_component("C1","100n",
-    "Capacitor_THT:C_Disc_D3.0mm_P2.50mm",12.0,91.0))
+    "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm",12.0,91.0))
 placed.append(add_component("C2","100n",
-    "Capacitor_THT:C_Disc_D3.0mm_P2.50mm",19.0,91.0))
+    "Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm",19.0,91.0))
 placed.append(add_component("C3","10u/25V",
     "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",12.0,23.0))
 placed.append(add_component("C4","10u/25V",
