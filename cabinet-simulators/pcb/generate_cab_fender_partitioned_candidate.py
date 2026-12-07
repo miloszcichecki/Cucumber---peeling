@@ -231,7 +231,7 @@ with open(REPORT,"w",encoding="utf-8") as f:
     f.write("CAB-FENDER R0.7 TWO-COLUMN MAIN PLACEMENT\n")
     f.write("Board outline: 58 x 175 mm. J1 edge datum at y=175 mm; component keepout above y=165 mm.\n")
     f.write("Twin column: x=2.5..25.0 mm, y=7..140 mm. Bassman column: x=33.0..55.5 mm, y=7..140 mm.\n")
-    f.write("Central 8 mm seam reserved for shared U3 DIP14; C31/C32 bypass capacitors sit on their respective sides.\n")
+    f.write("Central 8 mm nominal seam; U3 DIP14 is 9.78 mm wide with a 0.45 mm local clearance moat into both columns; C31/C32 sit on their respective sides.\n")
     f.write("Shared supply parts C37/C38/R68 occupy the lower common power strip.\n")
     f.write("J1 remains an unverified 2x8 edge-contact placeholder; final card-edge copper geometry is not released.\n")
     f.write("Shared nets only: +12V, -12V, PWR_0V, AGND. Twin and Bassman signal paths remain disjoint.\n")
