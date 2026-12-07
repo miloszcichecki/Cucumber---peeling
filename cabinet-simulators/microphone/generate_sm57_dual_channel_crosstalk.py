@@ -31,14 +31,11 @@ REFS = ["VSRC","RSRC","C_IN","R_IN","XU1A","R1_P1","R3_P1","C1_P1",
 
 def make_channel(tag: str, active: bool) -> str:
     # Prefix node names globally, but preserve SPICE element designators.
-    # A name beginning with A/B is interpreted as an XSPICE code-model device,
-    # so XU1A must become X_A_U1A (not A_XU1A), and VSRC -> V_A_SRC.
+    # XSPICE device names must begin with X; voltage sources with V, etc.
     s = body
     for name in sorted(NODES, key=len, reverse=True):
-        s = re.sub(r"\b + re.escape(name) + r"\b, tag + "_" + name, s)
-    refmap = {}
-    for name in REFS:
-        refmap[name] = name[0] + "_" + tag + "_" + name[1:]
+        s = re.sub(r"\b" + re.escape(name) + r"\b", tag + "_" + name, s)
+    refmap = {name: name[0] + "_" + tag + "_" + name[1:] for name in REFS}
     out = []
     for line in s.splitlines():
         if not line.strip():
@@ -46,14 +43,11 @@ def make_channel(tag: str, active: bool) -> str:
         t = line.split()
         if t and t[0] in refmap:
             t[0] = refmap[t[0]]
+        if t and t[0] == refmap.get("VSRC") and not active:
+            line = " ".join(t).replace("AC 1", "AC 0").replace("SIN(0 100m 1k)", "SIN(0 0 1k)")
+        else:
             line = " ".join(t)
-        if t and t[0] == refmap.get("VSRC"):
-            # The quiet channel has zero AC drive and zero transient excitation.
-            if not active:
-                line = line.replace("AC 1", "AC 0").replace("SIN(0 100m 1k)", "SIN(0 0 1k)")
         if t and t[0].startswith("X_" + tag + "_"):
-            # XSPICE instance names retain X; map the two physical DIP packages
-            # to independent supply pins inside this channel.
             ref = t[0]
             package = "1" if ref.endswith(("X_A_U1A","X_A_U1B","X_A_U1C","X_A_U1D",
                                             "X_B_U1A","X_B_U1B","X_B_U1C","X_B_U1D")) else "2"
