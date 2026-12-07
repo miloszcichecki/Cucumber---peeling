@@ -57,35 +57,36 @@ Deterministic independent-uniform Monte Carlo: 512 samples, seed 20261207, 2,001
 |---|---:|---:|
 | Critical summer/inverter, LF/LP2 gain-setting and divider resistors | 28 | ±0.1% |
 | MFB branch R_IN/R_FB/R_GND resistors | 24 | ±0.5% |
-| Remaining resistors | 13 | ±1% |
-| LF/LP2 capacitors and selected high-sensitivity MFB capacitors | 22 | ±1% |
-| Remaining MFB capacitors | 4 | ±2.5% |
+| Remaining resistors | 15 | ±1% |
+| LF/LP2 capacitors and selected high-sensitivity MFB capacitors | 23 | ±1% |
+| Remaining MFB capacitors | 3 | ±2.5% |
 
 ### 512-sample results
 
 | Metric | Twin | Bassman |
 |---|---:|---:|
-| RMS error p50 | 0.06645 dB | 0.09097 dB |
-| RMS error p95 | 0.10975 dB | 0.13295 dB |
-| RMS error maximum | 0.14069 dB | 0.16656 dB |
-| Maximum absolute error p50 | 0.19335 dB | 0.21636 dB |
-| Maximum absolute error p95 | 0.29796 dB | 0.31699 dB |
-| Maximum absolute error p99 | 0.33902 dB | 0.36544 dB |
-| Maximum absolute error in 512 samples | 0.39403 dB | 0.44878 dB |
+| RMS error p50 | 0.0663 dB | 0.0899 dB |
+| RMS error p95 | 0.1068 dB | 0.1309 dB |
+| RMS error p99 | 0.1241 dB | 0.1574 dB |
+| RMS error maximum | 0.1453 dB | 0.1783 dB |
+| Maximum absolute error p50 | 0.1972 dB | 0.2156 dB |
+| Maximum absolute error p95 | 0.2823 dB | 0.3210 dB |
+| Maximum absolute error p99 | 0.3200 dB | 0.3493 dB |
+| Maximum absolute error in 512 samples | 0.3841 dB | 0.3740 dB |
 
 - Samples meeting Twin tolerance gate RMS <=0.15 dB / max <=0.40 dB: 512/512.
 - Samples meeting Bassman tolerance gate RMS <=0.20 dB / max <=0.65 dB: 512/512.
-- Inter-channel 1 kHz gain mismatch: p95 +0.0697 dB; p99 +0.0892 dB; sampled range -0.0603 to +0.0989 dB.
-- 1 kHz gain deviation from each cabinet's nominal: Twin -0.0590 to +0.0474 dB; Bassman -0.0819 to +0.0866 dB.
+- Inter-channel 1 kHz gain mismatch: p95 +0.0725 dB; p99 +0.0898 dB; sampled range -0.0751 to +0.0959 dB.
+- 1 kHz gain deviation from each cabinet's nominal: Twin -0.0455 to +0.0375 dB; Bassman -0.0859 to +0.0858 dB.
 
 ## 5. Interpretation and limits
 
 R0.5 materially improves nominal fit and leaves sampled passive-tolerance margin. The tolerance map is a practical THT candidate, not an exhaustive simultaneous-corner proof. The Monte Carlo uses independent uniform tolerances; it does not model correlated lots, temperature coefficients, aging, speaker spread or PCB parasitics.
 
-The R0.5 nominal result is an analytical design result. Release remains conditional on the focused GitHub Actions run executing:
+The R0.5 focused GitHub Actions run 47723381418 completed successfully. It executed:
 1. the 2,001-point independent equation gate;
-2. the complete ideal R0.5 ngspice deck against its analytic equations;
-3. the 512-sample tolerance script;
-4. the complete 20-channel TI SLOJ114 Level-2 TLE2074 cascade at +/-12 V.
+2. the complete ideal R0.5 ngspice deck against its analytic equations (Twin max deviation 0.1920%; Bassman 0.0831%);
+3. the 512-sample tolerance script (512/512 pass for both cabinets);
+4. the complete 20-channel TI SLOJ114 Level-2 TLE2074 cascade at +/-12 V (Twin max deviation 0.0182 dB; Bassman 0.0077 dB).
 
 Transient/headroom, phase-margin, noise/distortion, package crosstalk, thermal and physical acoustic measurements remain separate gates.
