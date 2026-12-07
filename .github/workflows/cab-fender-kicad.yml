@@ -24,6 +24,9 @@ jobs:
       - name: Validate controlled cabinet manifest
         run: |
           /usr/bin/python3 cabinet-simulators/pcb/validate_cab_fender_physical_netlist.py cabinet-simulators/pcb/CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.csv
+      - name: Enforce independent Twin and Bassman signal-module partition
+        run: |
+          /usr/bin/python3 cabinet-simulators/pcb/validate_cab_fender_module_partition.py cabinet-simulators/pcb/CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.csv
       - name: Validate MAINBOARD pad-level net isolation and selector mapping
         run: |
           /usr/bin/python3 cabinet-simulators/pcb/validate_mainboard_pad_netlist.py cabinet-simulators/pcb/MAINBOARD_PAD_NETLIST_R0.1.csv
