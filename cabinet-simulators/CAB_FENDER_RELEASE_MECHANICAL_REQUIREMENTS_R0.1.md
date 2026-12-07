@@ -66,7 +66,7 @@ Use keyed, pluggable screw-terminal or equivalent polarized connectors where pra
 ## 6. Mechanical architecture — top-loading card cage is preferred, pending dimensional verification
 
 User's preferred direction (2026-12-07):
-- Four separate vertical cards inserted and removed from above after removing the enclosure's top cover, using the common 60 x 90 mm card format defined below.
+- Modular vertical cards inserted and removed from above after removing the enclosure's top cover, all using the common 60 x 90 mm card format defined below. The final card count is governed by the expanded system inventory in Section 8, not by the initial four-card prototype.
 - Cards sit in simple side guides/slots fixed to the enclosure or a small card cage; the guides provide alignment and take mechanical loads.
 - At the bottom (or lower rear edge) each card mates with a fixed backplane using a suitable card-edge socket. The connector is electrical, not the primary structural support.
 - To service one card, disconnect power, remove the top cover, release any simple retention bar, and lift only the required card vertically. No need to remove neighbouring cards.
@@ -106,7 +106,7 @@ B. Side-guide top-loading cards with backplane edge sockets: preferred concept b
 C. Individual cards with keyed wire harnesses: electrically straightforward, but increases cable count, routing volume and assembly work; use only if a suitable card-edge connector/finish proves impractical.
 
 Four-card orientation:
-- Compare the actual enclosure layout and dimensions before freezing slot pitch. Include card width/height, connector body and insertion depth, finger area, guide thickness, top-cover opening, extraction clearance, wire bend radius, selector/backplane location, ventilation and mounting access.
+- Compare the actual enclosure layout and dimensions before freezing slot pitch. Include the complete expanded card inventory, card width/height, connector body and insertion depth, finger area, guide thickness, top-cover opening, extraction clearance, wire bend radius, selector/backplane location, ventilation, PSU and transformer separation, and mounting access.
 - Do not assume horizontal vs vertical arrangement by intuition alone; produce a dimensioned mechanical envelope and compare total volume and service access.
 - No board outline or slot pitch is frozen until the enclosure's usable internal dimensions and exact connector family are known.
 
@@ -121,3 +121,53 @@ Four-card orientation:
 7. Keep mechanical orientation and edge-card/backplane choice open until the rack envelope and extraction/service method are compared.
 
 This addendum records user requirements and engineering proposals; it does not supersede the R0.7 electrical baseline or the binding R1.2 cabinet-only scope/interface contract.
+
+
+## 8. Expanded system inventory and backplane capacity — user requirements captured 2026-12-07
+
+The mechanical and interconnect design must be sized for the intended complete cabinet/microphone simulator system, not just the first four cabinet cards. This is a capacity requirement; it does not yet freeze the exact number of physical card slots or the connector pin count.
+
+### 8.1 Functional module inventory
+
+- Six cabinet/speaker simulations are planned in total. The current Twin and Bassman work is to be extended by three additional speaker-simulation PCBs. The exact mapping of six speaker models to physical cards/modules must be made explicit in the system block diagram before slot count is frozen; do not silently assume one speaker simulation equals one PCB.
+- Eight microphone models/positions are planned. The user wants two independently selectable microphone paths, each with its own front-panel selector and level/control arrangement. Each path must be able to select any of the eight microphone options; both paths may select the same microphone option simultaneously, including with different placement/position settings. The number of physical microphone PCBs and the distribution of microphone models across those PCBs remain to be defined.
+- Provide a dedicated OUTPUT board/module.
+- Provide a dedicated PSU board/module and a defined mounting/clearance area for it. The mains transformer is mechanically separate and bolted to the enclosure; its location, wiring route, magnetic-field separation and safety clearances must be included in the enclosure plan.
+- Reserve capacity and physical envelope for at least one further utility/expansion board whose function is not yet fixed. Do not consume all backplane capacity with the currently named modules.
+
+### 8.2 Edge connector and backplane capacity
+
+- The card-edge interconnect must carry all required module power rails and all module-specific signal inputs/outputs, plus required audio reference/return and any control/identification lines established by the final architecture.
+- Do not size the edge connector exactly to the presently known minimum. After producing a complete per-card pin budget, add a deliberate spare-contact reserve for future signals and revisions. The reserve must be explicit in the pinout table; do not choose an arbitrary pin count before the inventory and current budget are known.
+- Allocate separate contacts for power returns and audio/reference returns where the grounding architecture requires them. Do not assume one shared 0 V contact is adequate without calculating current, voltage drop and return-current paths. Duplicate rail contacts where required by current rating and connector datasheet.
+- Keep high-current PSU distribution, sensitive low-level microphone signals, and switching/control lines arranged to limit coupling. The final pin assignment must consider adjacency, ground guards/returns, crosstalk, connector current ratings and simultaneous worst-case module loading.
+- Use the selected socket datasheet to set actual contact count, pitch, PCB thickness, finger geometry, keying/notch and insertion requirements. Only then finalize the backplane and card-edge artwork.
+- Because individual cards mate directly with the backplane, no per-card ribbon-cable or loose plug harness is required for normal module I/O. External front-panel controls and chassis connectors may still use keyed harnesses to the appropriate interface/selector board.
+
+### 8.3 Card spacing and mechanical density
+
+- Closely spaced slots are acceptable in principle because the edge connector/backplane removes the need to plug and unplug individual cable assemblies at every card. This is not permission to minimize spacing blindly.
+- Establish minimum slot pitch from the widest component/connector on each card, card thickness and tolerance, side-guide width, insertion/removal clearance, thermal dissipation, access to test points, and the ability to remove one card without disturbing its neighbours.
+- Check whether tall electrolytics, DIP sockets, trim controls or test clips project into the neighbouring-card envelope. Component placement should keep the card edges and guide zones clear.
+- Keep the 60 x 90 mm common card envelope unless a documented mechanical or electrical exception is approved. The number and spacing of slots are not frozen until the actual enclosure envelope is measured.
+
+### 8.4 Selector/interface board mounted at the front-panel selector
+
+The user accepts a compact PCB carrying the common input and output buffers if the component count remains small. Preferred concept for evaluation:
+
+- The rotary selector is mounted through the front panel using its bushing/nut. Its solder terminals are electrically connected to a compact PCB carrying the minimum buffer and support components.
+- The PCB may be soldered to the selector terminals, but the selector bushing/PCB solder joints must not be the sole mechanical support for a board with meaningful mass or external cable loads. Add a small panel standoff, bracket, or other mechanical support if required.
+- Use short, controlled signal paths between selector contacts and buffer inputs/outputs. Keep the two selector poles' position mapping identical and preserve break-before-make switching.
+- Any external signal, power or control wiring leaving this small board must use keyed/polarized connectors or secured wiring with strain relief. Do not leave loose unsleeved leads.
+- Verify that the added buffers preserve the validated 680-ohm output isolation assumption, output loading, noise performance and stability. The existing R0.7 cabinet-card validation does not automatically validate this new shared interface stage.
+- Compare this selector-mounted board against a small separately mounted interface PCB near the selector. Choose based on mechanical support, serviceability, wiring length and noise—not convenience of soldering alone.
+
+### 8.5 Required next design artefacts before connector selection
+
+1. A system block diagram showing all six speaker simulations, eight microphone options, two independent mic-selection paths, OUTPUT, PSU, transformer and the reserved expansion module.
+2. A physical-card inventory mapping each function to a 60 x 90 mm card (including any combined functions) and giving the resulting slot count.
+3. A per-card edge-connector pin budget: power rails and currents, audio inputs/outputs, returns, control/ID, test/service needs and explicit spare contacts.
+4. A preliminary enclosure envelope with card stack, selector location, PSU area, transformer mounting, ventilation and cable entry.
+5. A shortlist of real card-edge sockets with datasheets and Polish/EU availability. Select the socket only after the pin budget and board thickness constraints are known.
+
+Until these artefacts exist, connector family, contact count, pitch, pin numbering, slot pitch and enclosure layout remain OPEN. The requirements above extend the earlier four-card concept; they do not alter the validated R0.7 electrical filters or their simulation results.
