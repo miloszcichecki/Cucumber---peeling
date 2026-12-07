@@ -30,25 +30,38 @@ REFS = ["VSRC","RSRC","C_IN","R_IN","XU1A","R1_P1","R3_P1","C1_P1",
         "C_LP","R_NORM_SER","R_NORM_SH","XU2D","RLOAD_OUT"]
 
 def make_channel(tag: str, active: bool) -> str:
+    # Prefix node names globally, but preserve SPICE element designators.
+    # A name beginning with A/B is interpreted as an XSPICE code-model device,
+    # so XU1A must become X_A_U1A (not A_XU1A), and VSRC -> V_A_SRC.
     s = body
     for name in sorted(NODES, key=len, reverse=True):
-        s = re.sub(r"\b" + re.escape(name) + r"\b", tag + "_" + name, s)
-    for name in sorted(REFS, key=len, reverse=True):
-        s = re.sub(r"\b" + re.escape(name) + r"\b", tag + "_" + name, s)
+        s = re.sub(r"\\b" + re.escape(name) + r"\\b", tag + "_" + name, s)
+    refmap = {}
+    for name in REFS:
+        refmap[name] = name[0] + "_" + tag + "_" + name[1:]
     out = []
     for line in s.splitlines():
-        if line.startswith(tag + "_XU"):
-            t = line.split()
-            package = "1" if t[0].endswith(("XU1A","XU1B","XU1C","XU1D")) else "2"
+        if not line.strip():
+            continue
+        t = line.split()
+        if t and t[0] in refmap:
+            t[0] = refmap[t[0]]
+            line = " ".join(t)
+        if t and t[0] == refmap.get("VSRC"):
+            # The quiet channel has zero AC drive and zero transient excitation.
+            if not active:
+                line = line.replace("AC 1", "AC 0").replace("SIN(0 100m 1k)", "SIN(0 0 1k)")
+        if t and t[0].startswith("X_" + tag + "_"):
+            # XSPICE instance names retain X; map the two physical DIP packages
+            # to independent supply pins inside this channel.
+            ref = t[0]
+            package = "1" if ref.endswith(("X_A_U1A","X_A_U1B","X_A_U1C","X_A_U1D",
+                                            "X_B_U1A","X_B_U1B","X_B_U1C","X_B_U1D")) else "2"
             t[3] = f"{tag}_PKG{package}P"
             t[4] = f"{tag}_PKG{package}N"
             line = " ".join(t)
-        if line.startswith(tag + "_VSRC"):
-            line = line.replace("AC 1", "AC 1" if active else "AC 0")
-            if not active:
-                line = line.replace("SIN(0 100m 1k)", "SIN(0 0 1k)")
         out.append(line)
-    return "\n".join(out)
+    return "\\n".join(out)
 
 def package_rails(tag: str) -> str:
     lines = []
