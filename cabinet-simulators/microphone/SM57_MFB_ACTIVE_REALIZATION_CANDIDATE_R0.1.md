@@ -56,15 +56,19 @@ Nominal component-only errors relative to the target:
 
 These are first-pass ideal-op-amp calculations. Capacitor tolerance, actual op-amp open-loop response, noise gain, output loading and parasitics are not included.
 
-## 4. Candidate summer ratios
+## 4. Candidate dry-plus-band-pass summer
 
-For each peak, use a 10.0 kΩ dry input resistor and a band-pass input resistor near `10 kΩ/K`. Set the non-inverting gain near `1+K` with `Rg=10.0 kΩ` and `Rf=K·Rg`.
+The MFB stage itself is designed for center-gain magnitude K. After the unity inverter restores its phase, the signal presented to the summer is already `+K·H_BP,norm(s)`. The summer must therefore add the two signals with unity coefficients; it must not apply K a second time.
 
-Initial E96 values:
-- Peak 1: R_DRY=10.0 kΩ, R_BPF=7.50 kΩ, Rg=10.0 kΩ, Rf=13.3 kΩ.
-- Peak 2: R_DRY=10.0 kΩ, R_BPF=16.5 kΩ, Rg=10.0 kΩ, Rf=6.04 kΩ.
+Use a non-inverting two-input summer:
+- R_DRY = 10.0 kΩ from the dry signal to the non-inverting node.
+- R_BPF = 10.0 kΩ from the phase-restored MFB output to the same node.
+- Rg = 10.0 kΩ from the inverting node to AGND.
+- Rf = 10.0 kΩ from output to the inverting node.
 
-The exact assembled summer coefficients must be recalculated from the selected E96 ratios and then included in the complete cascade fit. Do not treat these values as a released BOM.
+With equal source resistors, the non-inverting input receives `(V_DRY + V_BPF)/2`; gain 2 restores the exact sum. Thus the ideal summer gives `V_OUT = V_DRY + V_BPF`, preserving the intended `1 + K·H_BP,norm(s)` section.
+
+This equal-ratio summer is common to both peaks. Its source loading and finite op-amp behaviour still need to be checked in the complete SPICE circuit. These values are not a released BOM.
 
 ## 5. First-order ends
 
