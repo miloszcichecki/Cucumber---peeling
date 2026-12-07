@@ -192,3 +192,13 @@ After these checks, the mechanical and interface definition is ready for native 
 - Retain the distinct minimum 5 mm vertical clearance from the installed bar/fasteners to the inside of the top cover.
 - Connector orientation is open: a top-entry vertical socket is not mandatory. A horizontal, vertical, angled or API-500-like card-edge connector may be used if insertion/removal, contact reliability, current rating, mechanical support, board thickness/finish and the 2U service envelope all pass. Re-evaluate the earlier AVX 9159-650 only as one candidate, not as the required geometry. Do not assume 9159-7X0 is suitable without confirming its actual mating and mounting arrangement against this revised layout.
 - Re-open the connector shortlist across TME first and other Polish distributors only for documented gaps. Compare real datasheets and orderable part numbers; do not select by orientation label alone.
+
+
+## 12. Fixed socket mounting arrangement — clarified 2026-12-07
+
+- The cabinet backplane PCB is mounted flat/horizontally.
+- The edge-card socket is mounted on that horizontal PCB with its card-entry slot facing upward. The socket is not mounted on a vertical backplane and is not tilted.
+- The daughtercard is vertical in service and is lowered straight down by its bottom edge into the upward-facing socket. It is lifted straight up for removal after the common top comb bar is removed.
+- The connector family may be selected freely, but its actual body/contact geometry must support this exact arrangement. Catalogue words such as “vertical” or “horizontal” are not sufficient: inspect the manufacturer's mechanical drawing and 3D model.
+- The bottom socket supplies electrical contact and lower-card support; the shared aluminium comb bar engages the top edge and limits rocking/lift. The bar must not force a misaligned card into the socket.
+- Recalculate the vertical stack-up using the selected socket's actual height above the horizontal backplane, card insertion depth, and extraction travel. The 58 mm card height remains provisional until then.
