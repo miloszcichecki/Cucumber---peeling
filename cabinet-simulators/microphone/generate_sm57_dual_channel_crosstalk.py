@@ -18,7 +18,8 @@ body = text.split(".control", 1)[0]
 body = "\n".join(line for line in body.splitlines()
                  if line.strip() and not line.lstrip().startswith("*")
                  and not line.lower().startswith(".include")
-                 and not line.lower().startswith(".title"))
+                 and not line.lower().startswith(".title")
+                 and line.split()[0].upper() not in ("VCC", "VEE"))
 
 NODES = ["MFB1RAW","MFB1BUF","MFB1M","MFB2RAW","MFB2BUF","MFB2M",
          "NORM_NODE","BUFOUT","MICIN","HPIN","SUM1P","SUM1M","SUM1",
