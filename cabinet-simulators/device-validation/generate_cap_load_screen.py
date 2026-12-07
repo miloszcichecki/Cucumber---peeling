@@ -8,7 +8,7 @@ SOURCE=ROOT/"cabinet-simulators/device-validation/CAB_FENDER_FULL_CASCADE_TLE207
 OUT=ROOT/"artifacts/cab-fender-cap-load"
 loads=(100e-12,470e-12,1e-9,2.2e-9,4.7e-9)
 text=SOURCE.read_text(encoding="utf-8")
-text=re.sub(r"(?is)\.control.*?\.endc\s*", "", text)
+text=re.sub(r"(?is)\.control.*?\.endc\s*\.end\s*$", "", text)
 if ".control" in text.lower():
     raise SystemExit("FAIL: could not remove original control block")
 OUT.mkdir(parents=True,exist_ok=True)
