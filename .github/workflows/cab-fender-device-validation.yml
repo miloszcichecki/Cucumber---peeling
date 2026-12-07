@@ -1,0 +1,48 @@
+name: CAB FENDER TI device-level validation
+
+on:
+  push:
+    branches:
+      - cab-fender-twin-bassman
+    paths:
+      - ".github/workflows/cab-fender-device-validation.yml"
+      - "cabinet-simulators/device-validation/**"
+      - "cabinet-simulators/TLE2074_TI_SLOJ114_LEVEL2_R0.1.lib"
+      - "cabinet-simulators/validate_full_cascade_r04.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ti-device-cascade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Run full Twin and Bassman cascades with TI SLOJ114 Level-2 model at +/-12 V
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/cab-fender-device
+          ngspice -b cabinet-simulators/device-validation/CAB_FENDER_FULL_CASCADE_TLE2074_TI_R0.1.cir > artifacts/cab-fender-device/ti-full-cascade-r0.1.log 2>&1
+          if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix|Timestep too small)' artifacts/cab-fender-device/ti-full-cascade-r0.1.log; then
+            cat artifacts/cab-fender-device/ti-full-cascade-r0.1.log
+            exit 1
+          fi
+          cat artifacts/cab-fender-device/ti-full-cascade-r0.1.log
+          python3 cabinet-simulators/device-validation/validate_tle2074_full_cascade_r01.py artifacts/cab-fender-device/ti-full-cascade-r0.1.log
+          cp CAB_FENDER_FULL_CASCADE_TLE2074_TI_R0.1.raw artifacts/cab-fender-device/
+      - name: Upload device-level evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cab-fender-ti-device-validation-r0.1
+          path: artifacts/cab-fender-device/
+          if-no-files-found: error
