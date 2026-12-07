@@ -1,17 +1,17 @@
 MAINBOARD four-slot provisional KiCad placement R0.1
-Outline: 100 x 140 mm (legacy preliminary envelope; not mechanically frozen).
+Outline: 252 x 140 mm (provisional widened backplane for four-card inline bank; chassis envelope still requires verification).
 Footprints placed: 21. Tracks: 67. Vias: 0.
-Four HONGQIWEI 805 16P footprints use TYPE-A THT placeholder geometry: 3.96 mm pitch along rows, 5.04 mm footprint row spacing for the user's nominal 5.08 mm connector, 1.5 mm drills, 2.2 mm pads, 53 x 8.7 mm body.
-Footprint row spacing is set to 5.04 mm against the user's nominal 5.08 mm purchased connector; verify insertion fit against the physical part before fabrication. Exact tail numbering/orientation, mounting features, PCB thickness and insertion geometry remain mechanical checks. Connector-facing copper remains intentionally unrouted.
+Four HONGQIWEI 805 16P footprints use TYPE-A THT placeholder geometry: 3.96 mm contact pitch, 5.04 mm opposing-row spacing, 1.5 mm drills, 2.2 mm pads, 53 x 8.7 mm body. All socket centres share Y=125.00 mm and are spaced 64.00 mm along X (58 mm card width + 6 mm nominal gap).
+All four card-edge sockets now lie on one straight line with identical orientation and mating datum. The 252 x 140 mm outline is provisional, not a chassis-frozen size. Verify socket dimensions, actual connector pin numbering, board thickness and insertion geometry against the physical part before fabrication. Connector-facing copper remains intentionally unrouted.
 J_PWR, J_INPUT, J_OUTPUT and J_SEL are generic THT harness/terminal placeholders, not selected order codes.
 U6 is TLE2071AIP; Pole 1 common is BUFFER_OUT; Pole 2 common is OUTPUT.
 Slot-specific input/output nets are isolated by the 2P8T selector map.
 Partial F.Cu routing only; no fabrication release. Do not fabricate.
 
-J_SLOT1 centre=(50.00,18.00) bbox=(53.12,8.82) rot=0
-J_SLOT2 centre=(50.00,50.00) bbox=(53.12,8.82) rot=0
-J_SLOT3 centre=(50.00,82.00) bbox=(53.12,8.82) rot=0
-J_SLOT4 centre=(50.00,114.00) bbox=(53.12,8.82) rot=0
+J_SLOT1 centre=(30.00,125.00) bbox=(53.12,8.82) rot=0
+J_SLOT2 centre=(94.00,125.00) bbox=(53.12,8.82) rot=0
+J_SLOT3 centre=(158.00,125.00) bbox=(53.12,8.82) rot=0
+J_SLOT4 centre=(222.00,125.00) bbox=(53.12,8.82) rot=0
 J_PWR centre=(12.00,12.00) bbox=(16.12,8.12) rot=0
 J_INPUT centre=(12.00,32.00) bbox=(4.12,5.20) rot=0
 J_OUTPUT centre=(12.00,42.00) bbox=(4.12,5.20) rot=0
