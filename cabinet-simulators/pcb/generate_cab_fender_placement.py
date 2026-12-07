@@ -87,8 +87,8 @@ for row in rows:
     items.append({"row":row,"fp":fp,"w":w,"h":h,"is_ic":is_ic})
 
 # Place largest footprints first; THT resistor/capacitor orientation may rotate 90 degrees.
-items.sort(key=lambda q:(-(q["w"]*q["h"]), q["row"]["Ref"]))
-gap=0.45
+items.sort(key=lambda q:(0 if q["is_ic"] else 1 if q["row"]["Ref"].startswith("C") else 2, -max(q["w"],q["h"]), -(q["w"]*q["h"]), q["row"]["Ref"]))
+gap=0.35
 free=[(3.0,6.0,114.0,41.0), (3.0,47.5,45.0,9.5), (72.0,47.5,45.0,9.5)]  # reserve the lower-centre 24 mm for J1 placeholder
 placed=[]
 
@@ -130,7 +130,8 @@ for item in items:
             if pw<=fw and ph<=fh:
                 short=min(fw-pw,fh-ph)
                 long=max(fw-pw,fh-ph)
-                score=(short,long,fy,fx)
+                area_fit=fw*fh-pw*ph
+                score=(area_fit,short,long,fy,fx)
                 if best is None or score<best[0]:
                     best=(score,fx,fy,w,h,angle,pw,ph)
     if best is None:
