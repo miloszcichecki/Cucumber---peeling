@@ -73,16 +73,16 @@ report=os.path.join(ROOT,"MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt")
 with open(report,"r",encoding="utf-8") as f:
     report_text=f.read()
 report_text=report_text.replace(
-    "Footprints placed: 20. Tracks: 10. Vias: 0.",
-    "Footprints placed: 20. Tracks: 10. Vias: 0."
+    "No copper routing, ERC, or fabrication release is included. Do not fabricate.",
+    "Partial F.Cu routing only; no fabrication release. Do not fabricate."
 )
 with open(report,"w",encoding="utf-8") as f:
     f.write(report_text)
 with open(report,"a",encoding="utf-8") as f:
-    f.write("\\nPARTIAL ROUTING R0.1C — verified local connections only\\n")
-    f.write("U6.2-U6.6: BUFFER_OUT unity-follower feedback, five F.Cu segments.\\n")
-    f.write("J_PWR.2-C3.2-C4.1: PWR_0V local power-entry bypass return, two F.Cu segments.\\n")
-    f.write("J_INPUT.2-J_OUTPUT.2: AGND local reference link, three F.Cu segments routed around J_OUTPUT signal pad.\\n")
-    f.write("All 805 slot contacts, selector harness throws, supply distribution and external I/O remain unrouted.\\n")
-    f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\\n")
+    f.write("\nPARTIAL ROUTING R0.1C — verified local connections only\n")
+    f.write("U6.2-U6.6: BUFFER_OUT unity-follower feedback, five F.Cu segments.\n")
+    f.write("J_PWR.2-C3.2-C4.1: PWR_0V local power-entry bypass return, two F.Cu segments.\n")
+    f.write("J_INPUT.2-J_OUTPUT.2: AGND local reference link, three F.Cu segments routed around J_OUTPUT signal pad.\n")
+    f.write("All 805 slot contacts, selector harness throws, supply distribution and external I/O remain unrouted.\n")
+    f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\n")
 print("ROUTED 10 F.Cu segments across BUFFER_OUT, PWR_0V and local AGND; 0 vias")
