@@ -58,7 +58,7 @@ def zone(row):
         return "BASS_SUM_LP"
     raise RuntimeError("No functional zone for "+ref+" / "+src)
 
-zone_order={"TWIN_LF_HP":0,"TWIN_MFB":1,"TWIN_SUM_BASS_LF":2,"BASS_MFB":3,"BASS_SUM_LP":4,"POWER":5}
+zone_order={"POWER":-1,"TWIN_LF_HP":0,"TWIN_MFB":1,"TWIN_SUM_BASS_LF":2,"BASS_MFB":3,"BASS_SUM_LP":4}
 zone_centre={"TWIN_LF_HP":13.0,"TWIN_MFB":34.0,"TWIN_SUM_BASS_LF":59.0,"BASS_MFB":85.0,"BASS_SUM_LP":108.0,"POWER":18.0}
 
 items=[]
@@ -79,7 +79,7 @@ for row in rows:
 
 # Preserve the proven component priority: ICs, then capacitors, then resistors.
 # Functional group order and centre preference keep each signal-flow block local.
-items.sort(key=lambda q:(zone_order[q["zone"]],0 if q["is_ic"] else 1 if q["is_cap"] else 2,
+items.sort(key=lambda q:(0 if q["is_ic"] else 1 if q["is_cap"] else 2,zone_order[q["zone"]],
                          -max(q["w"],q["h"]),-(q["w"]*q["h"]),q["row"]["Ref"]))
 
 free=[(3.0,6.0,114.0,41.0),(3.0,47.5,45.0,9.5),(72.0,47.5,45.0,9.5)]
