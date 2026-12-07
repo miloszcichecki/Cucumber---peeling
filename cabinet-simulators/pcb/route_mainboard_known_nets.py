@@ -215,11 +215,11 @@ add_route(pwr_negative,tp_minus,[
     pcbnew.VECTOR2I(pcbnew.FromMM(88.00),pcbnew.FromMM(22.00)),
     tp_minus.GetPosition(),
 ])
-# PWR_0V takes a lower y=30 mm corridor, clear of the -12V test-point branch.
+# PWR_0V takes a y=27 mm corridor above the J_INPUT signal pad, clear of the -12V branch.
 add_route(c3_return,tp_return,[
     c3_return.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(13.04),pcbnew.FromMM(30.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(30.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(13.04),pcbnew.FromMM(27.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(27.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(18.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(88.00),pcbnew.FromMM(18.00)),
     tp_return.GetPosition(),
@@ -277,7 +277,7 @@ with open(report,"a",encoding="utf-8") as f:
 
     f.write("J_PWR.1-TP1.1: +12V test-point trunk via y=6.00 mm top corridor.\n")
     f.write("J_PWR.3-TP3.1: -12V test-point trunk via y=7.20 mm top corridor and x=92 mm drop, outside the PWR_0V x=84 mm drop.\n")
-    f.write("J_PWR.2-TP2.1: PWR_0V test-point trunk via y=30.00 mm lower corridor and x=92 mm drop, outside the -12V x=80 mm branch.\n")
+    f.write("J_PWR.2-TP2.1: PWR_0V test-point trunk via y=27.00 mm corridor above J_INPUT.1 and x=92 mm drop, outside the -12V x=80 mm branch.\n")
     f.write("TP4.1 joins the existing AGND trunk at (9.50,43.27) mm via x=9.50 mm direct branch.\n")
     f.write("R1.2 exits rightward past its own pad/body, then uses y=70.00 mm to x=76 mm, returns at y=44.00 mm and joins the AGND trunk; clear of BUFFER_OUT and OUTPUT trunks.\n")
     f.write("All 805 slot contacts and selector harness throws remain intentionally isolated; TP1-TP4 are connected.\n")
