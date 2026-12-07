@@ -74,14 +74,13 @@ All fitted filter-card resistors: axial THT metal-film, 1%, nominal 0.25 W minim
 
 The two 680 Ω resistors are the individual Twin and Bassman output isolators and remain on the cabinet card. The 100 kΩ loads at the outputs in the SPICE deck represent external receiving-input assumptions; they are not fitted shunt resistors.
 
-## 3. Additional selector/interface resistors — 9 total
+## 3. Additional selector/interface resistors — 1 total
 
 | Refdes | Value | Qty | Type / purpose |
 |---|---:|---:|---|
 | R1 | 1.00 MΩ | 1 | THT metal-film, 1%, 0.25 W; input impedance from input node to analogue 0 V |
-| R2–R9 | 1.00 MΩ | 8 | THT metal-film, 1%, 0.25 W; one from each 2P8T pole-2 throw to analogue 0 V, so an unpopulated card selection does not leave OUTPUT floating |
 
-**Total fitted resistors across the first cabinet card and selector/interface board: 76.** This comprises 67 R0.7 filter-card resistors plus one 1 MΩ input resistor and eight 1 MΩ empty-slot output bleed resistors. The eight bleed resistors add a light 1 MΩ load to each selected module output; verify the combined receiving load during system-level validation.
+**Total fitted resistors across the first cabinet card and selector/interface board: 68.** This comprises 67 R0.7 filter-card resistors plus one 1 MΩ input-impedance resistor. No per-throw output bleed resistors are fitted; positions without a populated card are intentionally unused and may produce silence or an undefined/noisy output if selected.
 
 ## 4. Signal capacitors — 26 total
 
@@ -131,8 +130,8 @@ Do not choose generic edge fingers before choosing the mating socket. Freeze soc
 ## 7. Current procurement position
 
 - Filter-card resistor values and quantities are closed against the R0.7 active netlist: 67 parts.
-- Interface resistors: 1 × 1.00 MΩ input resistor plus 8 × 1.00 MΩ selector-output bleed resistors.
-- Total first-release fitted resistor count: 76.
+- Interface resistor: 1 × 1.00 MΩ input-impedance resistor.
+- Total first-release fitted resistor count: 68 (67 filter-card + 1 input).
 - Signal capacitor values and quantities are closed: 26 parts.
 - System IC count is corrected to five quad packages plus one single amplifier: five on the cabinet card plus one on the selector/interface board.
 - Decoupling and socket quantities are now included: 12 × 100 nF, 4 × 10 µF and five DIP14 sockets plus one DIP8 socket.
