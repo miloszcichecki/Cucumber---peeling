@@ -137,6 +137,15 @@ This supports ordinary 1% THT resistors and 5% film capacitors without hand sele
 
 Limits: independent uniform tolerances do not prove all-components-at-one-extreme corners, correlated manufacturing lots, temperature coefficients, aging or hardware yield. This test also varies around the current nominal values; it does not yet validate substitutions caused by E24/E96 nominal-value rounding or actual Polish stock availability. Those are part of BOM closure.
 
+### Nearest-E96 nominal substitution screen — NOT ADOPTED
+
+A separate candidate screen rounded the non-standard nominal values to nearby E96 1% values (Twin HP2 63.4 kOhm / 63.4 kOhm and 97.6 kOhm; selected Bassman PEQ/summer/LP values 13.7 kOhm, 16.9 kOhm, 11.0 kOhm, 19.6 kOhm, 21.0 kOhm, 5.62 kOhm and 2.61 kOhm). This candidate was not accepted:
+- Twin worst sampled error: 1.605 dB; 99.80% of samples met the current practical gate.
+- Bassman worst sampled error: 1.615 dB; 99.41% of samples met the current practical gate.
+- The 100% yield gate was not met.
+
+Therefore these rounded candidate values must not be copied into the active R0.6 netlists or BOM. Keep the validated R0.6 nominal values until exact stocked values or series-combination substitutions are checked and revalidated. This is a procurement-candidate failure, not a failure of the active R0.6 design, which passed its own 1% / 5% tolerance gate.
+
 ## 5. Procurement rule — do not over-specify parts
 
 The binding practical preference from R3.35 is:
