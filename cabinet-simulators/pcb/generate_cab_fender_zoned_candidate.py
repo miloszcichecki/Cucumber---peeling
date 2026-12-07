@@ -11,7 +11,7 @@ MANIFEST=os.path.join(ROOT,"CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.
 OUT=os.path.join(ROOT,"CAB_FENDER_CARD_R07_ZONED_CANDIDATE_R0.1.kicad_pcb")
 REPORT=os.path.join(ROOT,"CAB_FENDER_CARD_R07_ZONED_CANDIDATE_REPORT_R0.1.txt")
 W,H=120.0,58.0
-GAP=0.30
+GAP=0.35
 
 def mm(x): return pcbnew.FromMM(float(x))
 def v2(x,y): return pcbnew.VECTOR2I(mm(x),mm(y))
@@ -86,10 +86,9 @@ for row in rows:
 
 # Preserve the proven MaxRects footprint priority, with signal-flow locality
 # as a soft preference only. No package is forced into an arbitrary fixed row.
-zone_counts={z:sum(1 for q in items if q["zone"]==z) for z in zone_order}
+# Match the known-fitting baseline sort exactly; zone preference is only
+# a tie-breaker in the placement score, never a hard packing constraint.
 items.sort(key=lambda q:(0 if q["is_ic"] else 1 if q["is_cap"] else 2,
-                         0 if q["zone"]=="POWER" else 1,
-                         -zone_counts[q["zone"]],zone_order[q["zone"]],
                          -max(q["w"],q["h"]),-(q["w"]*q["h"]),q["row"]["Ref"]))
 
 free=[(3.0,6.0,114.0,41.0),(3.0,47.5,45.0,9.5),(72.0,47.5,45.0,9.5)]
@@ -125,7 +124,7 @@ for item in items:
                 short=min(fw-pw,fh-ph); long=max(fw-pw,fh-ph)
                 area_fit=fw*fh-pw*ph
                 cx=fx+w/2
-                score=(area_fit+80.0*abs(cx-zone_centre[item["zone"]]),short,long,fy,fx)
+                score=(area_fit,abs(cx-zone_centre[item["zone"]]),short,long,fy,fx)
                 if best is None or score<best[0]: best=(score,fx,fy,w,h,angle,pw,ph)
     if best is None:
         raise RuntimeError("Functional-zone MaxRects overflow at "+item["row"]["Ref"]+
