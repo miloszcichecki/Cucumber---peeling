@@ -1,8 +1,8 @@
 MAINBOARD four-slot provisional KiCad placement R0.1
 Outline: 100 x 140 mm (legacy preliminary envelope; not mechanically frozen).
-Footprints placed: 21. Tracks: 71. Vias: 0.
-Four HONGQIWEI 805 16P footprints use TYPE-A THT placeholder geometry: 3.96 mm pitch along rows, 5.00 mm nominal row spacing, 1.5 mm drills, 2.2 mm pads, 53 x 8.7 mm body.
-Adopted row spacing follows the user-reviewed TYPE-A listing/photo assessment; exact tail numbering/orientation, mounting features, PCB thickness and insertion geometry remain to be verified against the physical part. Connector-facing copper remains intentionally unrouted.
+Footprints placed: 21. Tracks: 69. Vias: 0.
+Four HONGQIWEI 805 16P footprints use TYPE-A THT placeholder geometry: 3.96 mm pitch along rows, 5.04 mm footprint row spacing for the user's nominal 5.08 mm connector, 1.5 mm drills, 2.2 mm pads, 53 x 8.7 mm body.
+Footprint row spacing is set to 5.04 mm against the user's nominal 5.08 mm purchased connector; verify insertion fit against the physical part before fabrication. Exact tail numbering/orientation, mounting features, PCB thickness and insertion geometry remain mechanical checks. Connector-facing copper remains intentionally unrouted.
 J_PWR, J_INPUT, J_OUTPUT and J_SEL are generic THT harness/terminal placeholders, not selected order codes.
 U6 is TLE2071AIP; Pole 1 common is BUFFER_OUT; Pole 2 common is OUTPUT.
 Slot-specific input/output nets are isolated by the 2P8T selector map.
@@ -46,7 +46,7 @@ R1.1-JP1.1: intentional 25 mm insulated THT wire jumper (18.42 mm straight pad s
 JP1 is a single-pad THT wire-link anchor at (3.50,70.00) mm; this one open jumper is documented and expected in copper DRC.
 J_PWR.1-TP1.1: +12V test-point trunk via y=6.00 mm top corridor.
 J_PWR.3-TP3.1: -12V test-point trunk via y=7.20 mm top corridor and x=92 mm drop, outside the PWR_0V x=84 mm drop.
-J_PWR.2-TP2.1: PWR_0V test-point trunk via y=30.00 mm lower corridor and x=92 mm drop, outside the -12V x=80 mm branch.
+J_PWR.2-TP2.1: PWR_0V test-point trunk via y=27.00 mm corridor above J_INPUT.1 and x=92 mm drop, outside the -12V x=80 mm branch.
 TP4.1 joins the existing AGND trunk at (9.50,43.27) mm via x=9.50 mm direct branch.
 R1.2 exits rightward past its own pad/body, then uses y=70.00 mm to x=76 mm, returns at y=44.00 mm and joins the AGND trunk; clear of BUFFER_OUT and OUTPUT trunks.
 All 805 slot contacts and selector harness throws remain intentionally isolated; TP1-TP4 are connected.
