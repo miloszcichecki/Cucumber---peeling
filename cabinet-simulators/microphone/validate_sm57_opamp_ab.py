@@ -16,7 +16,7 @@ def measurement(path: Path, name: str) -> float:
     if not path.is_file():
         raise SystemExit(f"FAIL: missing simulation log: {path}")
     data = path.read_text(errors="replace")
-    pattern = rf"(?im)^\\s*{re.escape(name)}\\s*=\\s*([-+]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[-+]?\\d+)?)"
+    pattern = rf"(?im)^\s*{re.escape(name)}\s*=\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?)"
     match = re.search(pattern, data)
     if not match:
         raise SystemExit(f"FAIL: {name} not found in {path}")
