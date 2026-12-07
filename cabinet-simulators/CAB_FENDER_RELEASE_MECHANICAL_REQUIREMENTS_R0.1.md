@@ -222,10 +222,10 @@ Until these artefacts exist, connector family, contact count, pitch, pin numberi
 
 ### 10.1 Empty cabinet slots and selector operation
 
-- Initial hardware populates only cabinet selector positions 1 (Twin) and 2 (Bassman). Positions 3–8 address future cards and produce silence while those cards are absent.
+- Initial hardware populates only cabinet selector positions 1 (Twin) and 2 (Bassman). Positions 3–8 address future cards and are not intended operating positions until those cards are installed.
 - Pole 1 routes the input buffer output to the selected circuit input. Selecting an absent card therefore routes the input to an open, unpopulated input.
-- Pole 2 routes the selected circuit output to OUTPUT. To prevent an absent-card selection leaving the output node floating, fit one 1.00 MΩ bleed resistor from each of the eight pole-2 throws to analogue 0 V on the selector/interface wiring. When the card is present this is only a light parallel load; verify it together with the external receiving input in the system-level output test.
-- The switch is break-before-make. Do not short unused throws together or install dummy cabinet circuits merely to make the selector work.
+- Pole 2 routes the selected circuit output to OUTPUT. No per-throw bleed resistors, dummy loads or shorting links are fitted. Selecting an empty position may produce silence or pick up hum/switching noise; it is not expected to damage the circuit.
+- The switch is break-before-make. The initial operating procedure uses only positions 1 and 2.
 
 ### 10.2 No full-height side guides; common top retention
 
