@@ -16,11 +16,12 @@ results = []
 
 for deck in sorted(DECKS.glob("*.cir")):
     run = subprocess.run(["ngspice", "-b", str(deck)], cwd=HERE,
-                         text=True, capture_output=True)
+                         text=True, capture_output=True, timeout=30)
     log = run.stdout + "\n" + run.stderr
     (DECKS / (deck.stem + ".log")).write_text(log, encoding="utf-8")
     if run.returncode:
-        raise SystemExit(f"ngspice failed for {deck.name}:\n{log[-5000:]}")
+        raise SystemExit(f"ngspice failed for {deck.name}:\\n{log[-5000:]}")
+
     values = {}
     for key in ("AGGR", "VICTIM"):
         for freq in FREQS:
