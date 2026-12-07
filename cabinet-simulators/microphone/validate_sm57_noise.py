@@ -22,7 +22,8 @@ def run_noise(label, source):
 set noaskquit
 op
 noise v(OUT) VSRC dec 100 20 20000
-setplot noise1
+* ngspice stores integrated totals in noise2, not the spectral plot noise1.
+setplot noise2
 print onoise_total
 print inoise_total
 .endc"""
