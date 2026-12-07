@@ -1,6 +1,6 @@
 MAINBOARD four-slot provisional KiCad placement R0.1
 Outline: 100 x 140 mm (legacy preliminary envelope; not mechanically frozen).
-Footprints placed: 21. Tracks: 41. Vias: 0.
+Footprints placed: 21. Tracks: 60. Vias: 0.
 Four HONGQIWEI 805 16P footprints are placeholders: 53 x 8.7 mm body, 3.96 mm pad pitch, provisional 3.96 mm row spacing, no mounting holes.
 The actual socket tail map, pad row spacing, mounting holes, PCB thickness and card-edge geometry remain OPEN.
 J_PWR, J_INPUT, J_OUTPUT and J_SEL are generic THT harness/terminal placeholders, not selected order codes.
@@ -44,5 +44,10 @@ J_SEL.10-TP6.1: OUTPUT selector-common test-point spur, two F.Cu segments.
 J_INPUT.1-JP1.1-U6.3: input trunk, four F.Cu segments in the x=3.50 mm left corridor.
 R1.1-JP1.1: intentional 25 mm insulated THT wire jumper (18.42 mm straight pad spacing) (INPUT); crosses BUFFER_OUT feedback and local rail-bypass copper without a PCB short.
 JP1 is a single-pad THT wire-link anchor at (3.50,70.00) mm; this one open jumper is documented and expected in copper DRC.
-All 805 slot contacts, selector harness throws, slot rail distribution, TP1-TP4 and external I/O remain unrouted.
+J_PWR.1-TP1.1: +12V test-point trunk via y=6.00 mm top corridor.
+J_PWR.3-TP3.1: -12V test-point trunk via y=7.20 mm top corridor and x=92 mm drop.
+J_PWR.2-TP2.1: PWR_0V test-point trunk via y=28.00 mm lower corridor.
+TP4.1 joins the existing AGND trunk at (9.50,43.27) mm via x=96 mm right corridor.
+R1.2 exits rightward past its own pad/body, then uses y=76.00 mm and x=20.50 mm left corridor to reach AGND; clear of J_SLOT2 and the INPUT pad.
+All 805 slot contacts and selector harness throws remain intentionally isolated; TP1-TP4 are connected.
 F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.
