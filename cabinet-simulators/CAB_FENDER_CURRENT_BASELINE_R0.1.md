@@ -2,7 +2,7 @@
 
 Date: 2026-12-07  
 Project branch: `cab-fender-twin-bassman`  
-Current branch HEAD at writing: `e0e7038f03070b9fb4fc72e74406afe2ef5c2948`  
+R0.5 baseline source commit before follow-up electrical-loading tests: `e0e7038f03070b9fb4fc72e74406afe2ef5c2948`\nThe branch HEAD contains subsequent CI/test/documentation commits; use the branch HEAD and this file as the current index.  
 Checkpoint recovered: `RESTORE_POINT_R3.35_2026-12-07.md`  
 Implementation baseline: **R0.5 optimized full cascade**  
 This file is the current index. If an older report disagrees with this file or the R0.5 device-validation files, use the newer R0.5 evidence identified below.
