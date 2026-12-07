@@ -81,33 +81,26 @@ The 120 mm depth is a PCB-placement envelope, not a claim that the component pla
 - Use local anti-wobble features only if the physical prototype demonstrates a need. They must not become tall side guides or obstruct vertical extraction.
 - The retention bar is fixed to chassis structure, not to the backplane PCB or connector solder tails.
 
-## 6. Segmented cabinet backplane and base plate
+## 6. Cabinet backplane and base plate
 
-Do not make one large home-etched cabinet backplane PCB.
+The cabinet family uses **one common backplane PCB for all four cabinet-card slots**. Do not split it into four independent one-slot strips: the four card sockets and their cabinet-family signal/power distribution belong on one manageable home-etched board.
 
 Use:
 1. One common metal base plate, nominal **110 × 145 × 1.5 mm**, fixed to the chassis floor or suitable chassis supports.
-2. Four separate, identical, single-slot backplane PCB strips, nominal **25 × 140 × 1.6 mm**, one per future cabinet-card slot.
-3. One card-edge socket per strip.
-4. One keyed/polarized interconnect from each strip to the cabinet power/audio distribution board or harness.
-5. Standoffs of 5.0 mm between the metal base plate and each backplane PCB strip.
+2. One cabinet backplane PCB, preliminary envelope **100 × 140 × 1.6 mm**, carrying four card-edge sockets.
+3. Four socket centerlines at **25.0 mm pitch**, giving 75 mm between the first and fourth centerlines and a nominal 100 mm-wide cabinet-card bank including edge margins.
+4. A separate keyed/polarized interconnect from the cabinet backplane to the system power/audio distribution or selector/interface board.
+5. Standoffs between the metal base plate and backplane PCB; retain the provisional 5.0 mm height only until the exact socket footprint and solder-tail clearance are checked.
 
-This keeps each home-etched backplane section small and replaceable. The four strips mount side-by-side at 25 mm slot pitch on the common metal base plate. Their external mounting datum and connector orientation are identical. The distribution harness/board is separate; do not rely on mechanical contact or the metal base plate for signal-ground continuity.
+The 100 × 140 mm board is a packaging target, not a routed layout. It must accommodate four socket footprints, mounting holes, connector tails, the keyed distribution connection, clearances and practical hand-etching margins. If placement does not fit, increase the backplane outline or base plate before reducing socket spacing below the component/extraction clearance requirement.
 
-The 25 × 140 mm strip is a packaging target. Confirm the socket terminal footprint, mounting holes and keyed harness footprint fit before artwork. If the chosen socket footprint needs more than 25 mm strip width, widen all four strips equally and recalculate the cabinet bank width.
+Microphone and OUTPUT/utility functions use **separate backplane PCB sections**. They are not required to share the cabinet backplane's connector family, contact count or electrical pinout. Use short keyed/polarized interconnects between the separate backplane sections and the system distribution/interface board. Do not rely on the metal base plate for signal-ground continuity.
 
-## 7. Edge socket candidate and interface budget
+## 7. Cabinet edge socket and 12-contact interface
 
-Candidate family: **Yamaichi PS44**, 180-degree through-hole card-edge connector, 2.54 mm pitch:
-- accepts nominal 1.6 mm PCB;
-- 3 A rated contact current;
-- 500 mating cycles stated for the specified board thickness;
-- gold-over-nickel socket contacts;
-- 28-contact variant listed with approximately 56.77 mm overall length.
+The previous Yamaichi PS44 28-contact proposal is **withdrawn**. It is unnecessarily large for the current cabinet-card interface.
 
-Candidate order-code pattern for the 28-contact / 14-pair solder-dip version is PS44-44D-1411. Treat this as a candidate, not an order-ready part number, until Yamaichi/distributor confirms the exact code, current drawing and availability.
-
-### 7.1 Logical pin budget per dual-simulation card
+### 7.1 Logical contact budget per dual-simulation card
 
 | Function | Contacts |
 |---|---:|
@@ -120,41 +113,54 @@ Candidate order-code pattern for the 28-contact / 14-pair solder-dip version is 
 | Bassman output (after its 680 Ω isolator) | 1 |
 | Analogue signal return, Twin | 1 |
 | Analogue signal return, Bassman | 1 |
-| **Used contacts** | **12** |
-| **Reserved contacts in a 28-contact connector** | **16** |
+| **Total required** | **12** |
+| **Deliberate spare contacts** | **0** |
 
-The 16 spare contacts are intentional expansion margin; allocate them later to extra returns/guards, module identification, diagnostics or future control signals. Do not silently consume them during routing.
+These are twelve electrical contacts/nets, not twelve pairs plus another reserve bank. The previous proposal for 16 spare contacts is deleted. This 12-contact budget is the cabinet-family interface for each dual-simulation card. It is not a pinout standard imposed on microphone or utility cards.
 
-The two duplicated contacts per supply rail are a conservative distribution arrangement. At the present five-TLE2074 card load, the connector's stated 3 A/contact rating is far above expected current; final pin allocation still requires a rail-current and return-path check for all four populated cards.
+The duplicated supply and power-return contacts remain in the budget. Before freezing pin numbering, verify current sharing, contact ratings, return-current paths and adjacency to low-level audio signals. If that analysis shows a need for more contacts, revise the budget explicitly rather than adding an arbitrary reserve.
 
-### 7.2 Critical DIY edge-finger acceptance check
+### 7.2 Connector selection and DIY contact finish
 
-The PS44 socket uses gold-plated contacts. The card-edge PCB finish and thickness must be compatible with the actual contact system. Toner-transfer copper alone is not an acceptable finished mating surface. Before freezing the card fingers:
-- obtain written confirmation that the selected socket permits the proposed card-pad finish, or select a connector compatible with a tin-finished DIY edge;
-- otherwise use professionally fabricated gold fingers for the card edge while retaining DIY fabrication for the rest of the board, or choose a non-edge connector interface;
-- make and test a small contact coupon with the actual socket before committing the full card PCB.
+No exact cabinet socket is frozen yet. Select a real 12-contact (or electrically equivalent 12-net) socket that:
+- accepts the actual card thickness, targeted at 1.6 mm;
+- has a suitable through-hole/backplane mounting arrangement if practical;
+- fits the 25 mm slot pitch and 2U vertical stack;
+- has a contact plating system compatible with the card-edge finish we can reliably produce;
+- has a datasheet defining finger geometry, insertion depth, chamfer, keying and pin numbering.
 
-Do not draw final card-edge pads from a generic footprint or assume HASL/tinned copper is acceptable without confirmation.
+The earlier Yamaichi PS44-44D-1411 28-contact candidate is rejected for this 12-contact cabinet interface.
+
+Tin-finished DIY edge pads remain an allowed design direction, but **compatibility is not yet proven**. A quick market scan found 12-contact, single-sided, 1.57 mm through-hole EDAC connector variants, but the listed mating contacts are gold plated; that does not establish suitability for tin-plated card fingers. A KYOCERA AVX 00-9159 listing shows tin-plated mating contacts for a 1.6 mm card, but the surfaced 10-contact example is a 2 mm-pitch right-angle SMT part, not yet a suitable drop-in backplane solution. Therefore:
+- do not assume gold-to-tin or tin-to-tin compatibility without the connector manufacturer's finish specification;
+- prefer a socket explicitly offered with tin-plated mating contacts if a suitable 12-contact THT version can be sourced;
+- otherwise compare professionally applied edge fingers or a different connector architecture;
+- make a contact coupon and test insertion/contact resistance after selecting the actual socket.
+
+Toner-transfer copper alone is not a durable contact finish. Tinning the pads is possible as a fabrication process, but the resulting thickness, flatness, adhesion, oxidation and wear must be checked against the selected socket. Do not use ordinary uneven HASL or hand-applied solder as an assumed precision edge finish.
 
 ## 8. What is now fixed for PCB entry
 
-- 2U reference vertical envelope: 79.7 mm minimum internal PCB height.
-- Cabinet card maximum height: 58.0 mm.
+- 2U reference vertical envelope: 79.7 mm minimum internal PCB height, subject to the actual chassis.
+- Cabinet card maximum height target: 58.0 mm.
 - Cabinet card depth target: 120.0 mm.
-- Card thickness target: 1.6 mm at the edge connector.
-- Four cabinet slots, 25.0 mm pitch.
-- Common top retention bar; no full-height side guides.
+- Card thickness target: 1.6 mm at the edge interface, subject to the selected socket.
+- Four cabinet slots at 25.0 mm pitch.
+- One cabinet backplane PCB for all four slots, preliminary target 100 × 140 × 1.6 mm.
+- Separate microphone backplane and separate OUTPUT/utility backplane section(s); their connector counts and families will be independently sized.
 - Common metal base plate target: 110 × 145 × 1.5 mm.
-- Four identical small backplane strips: 25 × 140 × 1.6 mm, one slot per strip.
-- Logical per-card pin budget: 12 used + 16 reserved in a 28-contact candidate interface.
+- Cabinet-card interface: 12 required electrical contacts per dual-simulation card, with no arbitrary 16-contact reserve.
+- Common top retention bar; no full-height side guides.
+
 
 ## 9. Remaining acceptance checks before final card-edge artwork
 
 1. Confirm the actual chassis internal height and base-plate mounting arrangement against the chosen enclosure or fabricated chassis. The 79.7 mm figure is the design reference, not a universal property of all 2U cases.
-2. Confirm exact PS44 order code and current mechanical drawing; verify the socket can be sourced.
-3. Confirm card-pad finish compatibility with DIY fabrication or select a professional edge-finger finish / alternate connector.
+2. Select and verify a 12-contact cabinet socket; the 28-contact PS44 proposal is withdrawn. Confirm availability, board thickness, THT footprint, current rating and exact mechanical drawing.
+3. Confirm card-pad finish compatibility with the chosen socket. Tin-plated pads are permitted as a candidate, but require manufacturer compatibility evidence and a physical coupon test.
 4. Verify the 120 × 58 mm component placement envelope in PCB CAD before routing. If component fit fails, increase depth first; do not exceed 58 mm height.
-5. Check the four 25 × 140 mm backplane strips, their keyed harnesses, mounting holes and connector tails against the metal base plate in a mechanical drawing.
-6. Verify retention bar contact land, screw locations, cover clearance and card extraction with a 1:1 mechanical mock-up.
+5. Check the single 100 × 140 mm four-slot cabinet backplane, four socket footprints at 25 mm pitch, mounting holes and distribution connector against the 110 × 145 mm base plate.
+6. Define independent connector/pin budgets for microphone and OUTPUT/utility backplanes after their circuits are known.
+7. Verify retention bar contact land, screw locations, cover clearance and card extraction with a 1:1 mechanical mock-up.
 
 After these checks, the mechanical and interface definition is ready for native schematic capture and PCB placement/routing. This document does not claim that a PCB has been laid out, routed or DRC-checked.
