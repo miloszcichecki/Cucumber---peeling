@@ -100,7 +100,7 @@ for row in rows:
         zone=0
     elif row["Ref"]=="U2" or src.startswith(("R_T1_","R_T2_","R_T3_","R_T4_","C_T1_","C_T2_","C_T3_","C_T4_")) or src in ("DECOUPLE_U2_POS","DECOUPLE_U2_NEG"):
         zone=1
-    elif row["Ref"]=="U3" or src.startswith(("R_TW_DRY","R_T1_SUM","R_T2_SUM","R_T3_SUM","R_T4_SUM","R_TW_SUM","R_TW_LP","C_TW_LP","C_BASS_DIP","R_BASS_DIP","C_BASS_HP2","R_BASS_HP2","R_BASS_ATTEN","DECOUPLE_U3_")):
+    elif row["Ref"]=="U3" or src.startswith(("R_TW_DRY","R_T1_SUM","R_T2_SUM","R_T3_SUM","R_T4_SUM","R_TW_SUM","R_TW_LP","R_TW_OUT","C_TW_LP","C_BASS_DIP","R_BASS_DIP","C_BASS_HP2","R_BASS_HP2","R_BASS_ATTEN","R_BASS_LF_LOAD","DECOUPLE_U3_")):
         zone=2
     elif row["Ref"]=="U4" or src.startswith(("R_B_LOAD","R_B_INV","R_B1_","R_B2_","C_B1_","C_B2_","DECOUPLE_U4_")):
         zone=3
