@@ -63,65 +63,64 @@ Use keyed, pluggable screw-terminal or equivalent polarized connectors where pra
 - Include test-point pads that can be probed without removing adjacent boards.
 - Do not declare the PCB fabrication-ready until copper clearance, annular rings, drill sizes, connector access, mounting geometry and DRC are checked for the actual toner-transfer process.
 
-## 6. Mechanical architecture — top-loading card cage is preferred, pending dimensional verification
+## 6. Mechanical architecture — top-loading cards, no vertical guide-height deduction
 
-User's preferred direction (2026-12-07):
-- Modular vertical cards inserted and removed from above after removing the enclosure's top cover, all using the common 60 x 90 mm card format defined below. The final card count is governed by the expanded system inventory in Section 8, not by the initial four-card prototype.
-- Cards sit in simple side guides/slots fixed to the enclosure or a small card cage; the guides provide alignment and take mechanical loads.
-- At the bottom (or lower rear edge) each card mates with a fixed backplane using a suitable card-edge socket. The connector is electrical, not the primary structural support.
-- To service one card, disconnect power, remove the top cover, release any simple retention bar, and lift only the required card vertically. No need to remove neighbouring cards.
-- Keep signal and power paths short by placing the backplane/selector interface close to the card connectors. This also avoids a bundle of long individual flying leads.
+The user's binding preference is **top-loading cards only**:
+- Remove the enclosure top cover and lift an individual card vertically out of its bottom edge socket.
+- The front panel, rotary selectors and other front-panel controls remain installed; card service must not require removing the front panel.
+- Do not use a 500-series-style front insertion/removal arrangement for this design. That would make the front panel/guide construction unnecessarily complicated and would conflict with the preferred service method.
+- No tall vertical guide rails are required. If small alignment features are used at all, they are local anti-wobble/alignment features only; do not deduct a full guide height from the 2U vertical card budget.
+- Use one continuous top retention strip/bar across the installed cards. It is screwed down after the prototype configuration is validated. It prevents accidental lift-out during transport/inversion; it is not a routine card extraction mechanism.
+- Cards are not hot-swappable. Disconnect power before opening the enclosure or inserting/removing a card.
 
-Standard card format confirmed by user (2026-12-07):
-- The earlier 60 mm card height x 90 mm depth/length is a provisional envelope, not a released dimension. The system is intended for a 2U rack enclosure; therefore the usable internal vertical height must be calculated after allowing for the bottom backplane, edge-socket body, PCB seating, guides, top retention, enclosure skins and card extraction clearance. Reduce card height if required.
-- Prefer a common card interface and repeatable mechanical format for cabinet, microphone, selector and expansion modules, but do not force every module to use an identical PCB outline if doing so wastes 2U space or creates unnecessary complexity. Keep the card-edge mating datum and electrical interface common wherever practical.
-- All cards use the same edge-connector position, orientation and mating geometry. Exact finger count/pitch and connector family remain open until a specific socket is selected from its datasheet.
-- The card is pushed fully home into its edge socket. The socket's fully-mated position defines insertion depth; no separate bottom stop or additional depth limiter is required unless the selected connector datasheet or mechanical test shows one is needed.
-- Side guides are deliberately minimal: their job is only to prevent lateral wobble and keep the card aligned with the socket. They are not intended to set insertion depth or carry connector insertion force.
-- A single continuous top retention strip/bar may span all cards. It can be secured with ordinary screws; tool-free or frequent release is not required.
-- During prototype bring-up and the first validation period, the retention strip may be omitted while the enclosure remains stationary and the cards are not exposed to handling or inversion. The top cover can be placed over the assembly during stationary tests; it need not serve as the card retainer.
-- After the complete device has passed validation and the card configuration is considered final, fit and screw down the common retention strip, then close and fasten the enclosure. Thereafter card access is expected only for repair or modification.
-- Side guides/enclosure supports, rather than the edge contacts, should take lateral handling loads. The card-edge socket provides electrical contact and the final seated position.
-- Mandatory service rule: disconnect the power source before opening the enclosure or inserting/removing any card. No hot-swap operation is supported. Energized measurements with the enclosure open are an exceptional service/debug procedure for a competent operator, not a normal operating or card-handling mode.
-- The retention strip is intended as a final mechanical transport/inversion safeguard, not as a routine card extraction mechanism.
+### 6.1 2U vertical stack-up
 
-Edge contacts and finish:
-- Gold plating is NOT a mandatory requirement. The intended use is low insertion-cycle count: cards are installed during assembly/service and are not expected to be frequently hot-swapped.
-- Evaluate a card-edge socket with tin-plated contacts and PCB fingers with a compatible, suitably smooth tin-based finish. Do not assume bare exposed copper from toner transfer is a durable contact finish: copper oxidizes and repeated insertion can abrade it.
-- HASL/tin-lead or lead-free hot-air leveling may be too uneven for some fine-pitch edge sockets; verify contact coplanarity, board thickness, pad dimensions, insertion force and finish compatibility with the actual connector datasheet.
-- If an inexpensive chemical tin finish or other practical finish is used, verify its compatibility and storage/oxidation limitations. Gold may remain an optional premium solution, not a design requirement.
-- A toner-transfer single-sided PCB can define the contact geometry, but toner transfer alone does not provide a reliable plated contact surface. Keep soldermask, silkscreen, solder and component leads clear of the contact zone. Confirm whether the selected board shop/process can finish the edge fingers; if DIY-only, test a coupon and mating connector before committing all cards.
-- Select the exact connector first, then freeze pitch, number of contacts, board thickness, finger width/length, edge setback/chamfer if required, insertion depth, keying/notch and pin numbering. Never design generic fingers and search for a socket afterwards.
+Nominal external 2U height is 88.9 mm, but usable internal height must be calculated from the selected chassis, not assumed. Derive maximum PCB/card height from a dimensioned vertical section including:
+1. bottom chassis sheet thickness and any folded lip/reinforcement;
+2. standoff height between chassis floor and backplane PCB;
+3. backplane PCB thickness;
+4. edge-socket body height, seating geometry and fully mated insertion depth;
+5. the lower card-edge/finger region and any required clearance;
+6. usable card PCB height above the socket;
+7. top retention strip thickness and screw heads;
+8. top cover thickness/clearance and the vertical lift needed to disengage the card from the socket.
 
-Mechanical support and service:
-- Use two side guides per card where possible, plus a simple top retention bar or captive fastener to prevent vibration/lift-out. Guides should be removable or accessible without dismantling the entire stack.
-- Provide a positive orientation/keying feature so a card cannot be inserted backwards or into the wrong slot. Do not rely on labels alone.
-- Provide finger-safe clearance and a safe procedure: power off before card removal; no hot-swap assumption.
-- Keep test points accessible from above while cards are installed if possible.
-- Mount the backplane securely and provide strain relief for external power, audio and switch wiring.
+The backplane does **not** sit directly on the chassis floor: it is mounted on standoffs, so that stand-off height is part of the vertical stack. The edge-socket body and mating geometry also consume space. Therefore the usable card height may be less than the earlier provisional 60 mm. Do not freeze 60 mm until this stack-up is dimensioned.
 
-Alternatives retained for comparison:
-A. Stacked boards on standoffs: simplest and cheapest, but extracting a lower board requires removing boards above it; retain only as fallback.
-B. Side-guide top-loading cards with backplane edge sockets: preferred concept because it combines short interconnects with individual card removal.
-C. Individual cards with keyed wire harnesses: electrically straightforward, but increases cable count, routing volume and assembly work; use only if a suitable card-edge connector/finish proves impractical.
+### 6.2 Card insertion and retention
 
-Four-card orientation:
-- Compare the actual enclosure layout and dimensions before freezing slot pitch. Include the complete expanded card inventory, card width/height, connector body and insertion depth, finger area, guide thickness, top-cover opening, extraction clearance, wire bend radius, selector/backplane location, ventilation, PSU and transformer separation, and mounting access.
-- Do not assume horizontal vs vertical arrangement by intuition alone; produce a dimensioned mechanical envelope and compare total volume and service access.
-- No board outline or slot pitch is frozen until the enclosure's usable internal dimensions and exact connector family are known.
+- The card is inserted from above and pushed fully into the edge socket. The selected socket's fully-mated position defines the seated position unless its datasheet or a mechanical test requires a separate stop.
+- The edge socket/backplane provides electrical connection and defines the seated position. Do not design tall side rails to carry insertion force.
+- Small alignment tabs or short guide pads may prevent lateral wobble, but they must not obstruct top extraction or become a significant vertical-height allowance.
+- One shared top retention strip is the preferred retention method. It can span the cards and screw to chassis brackets/side rails. It must not press directly on components; provide a safe contact land or card-edge area.
+- For prototype bench tests, the strip may be omitted while the enclosure remains stationary and cards are not exposed to handling or inversion.
+- Provide a positive key/orientation feature through the connector notch, asymmetrical layout or other mechanical feature; labels alone are insufficient.
+- Keep test points accessible from above where practical.
+- Service procedure: power off, remove top cover, unscrew/remove common retention strip, lift the required card vertically, replace it, refit retention and cover. No front-panel removal and no hot-swap.
 
-## 7. Next release work
+### 6.3 Card outline and density
 
-1. Refresh exact TME stock/price for all passive values and identify the maximum number of distinct suppliers needed.
-2. Build the consolidated BOM including DIP14 sockets, 100 nF rail bypasses, local bulk capacitors, keyed power/audio/switch connectors, test points, mounting hardware, standoffs/guides and fasteners.
-3. Run a controlled TL074ACN alternative-device validation only if it can materially reduce total landed cost; keep TLE2074AIN as the baseline meanwhile.
-4. Draw the central selector/interface schematic, including both buffers and the dual-pole switch harness.
-5. Freeze connector pinouts and service access before routing the individual simulator cards.
-6. Produce a single-sided toner-transfer PCB layout, count deliberate jumpers, and complete DRC/fabrication checks.
-7. Keep mechanical orientation and edge-card/backplane choice open until the rack envelope and extraction/service method are compared.
+- Preserve a common card-edge mating datum, insertion orientation and electrical interface across cabinet and microphone cards wherever practical.
+- Prefer one common card height if it fits the 2U stack and all module families benefit from it. If microphone cards are shorter electronically, they may use a shorter active PCB region, but the common retention strip and seating datum still need a consistent mechanical contact/retention land.
+- Do not create a shorter card that cannot be held safely by the shared retention strip. A short functional PCB may use a non-electrical extension/retention tab or a common-height mechanical carrier region; this is a design option, not a requirement to fill the whole board with unused copper.
+- Keep common outline if practical, but do not sacrifice electrical layout or serviceability merely to force identical board dimensions. The common edge interface is more important than identical overall PCB outline.
+- Slot pitch is determined by the widest components, sockets, board thickness/tolerance, airflow, access to test points and individual extraction clearance. Direct backplane mating removes individual cable harnesses, but does not justify crowding components together.
+- Moderate chassis depth is acceptable. Choose it from the actual PCB depth, rear wiring bend radius, front selector clearance, PSU placement and transformer separation; do not make the enclosure deeper without a functional reason.
 
-This addendum records user requirements and engineering proposals; it does not supersede the R0.7 electrical baseline or the binding R1.2 cabinet-only scope/interface contract.
+### 6.4 Edge connector and finish
 
+- Select the exact edge socket from a real datasheet before designing card fingers. The socket determines board thickness, contact pitch/count, finger width/length, insertion depth, chamfer, keying/notch and pin numbering.
+- Gold plating is not mandatory for the intended low insertion-cycle use. A compatible tin-based contact/PCB finish may be considered if the selected socket permits it.
+- Toner transfer alone does not provide a durable edge-contact finish. Bare copper oxidizes and wears; ordinary HASL may be too uneven for some edge sockets. Confirm finish, coplanarity, thickness and contact wear with the connector datasheet.
+- If the DIY PCB process cannot provide a reliable edge finish, test a coupon with the actual socket before committing the card design, or choose a connector arrangement that does not require exposed DIY edge fingers.
+- Keep solder, soldermask, silkscreen and component leads clear of the contact region.
+
+### 6.5 Backplane support and safety
+
+- Mount the backplane on standoffs above the chassis floor; size the standoffs and fasteners for insertion force and board support.
+- Provide strain relief for power, audio, selector and panel wiring.
+- Keep PSU/high-current routing away from low-level microphone signal routes. Transformer location and magnetic-field coupling must be considered separately from the signal backplane.
+- No hot-swap. Power must be disconnected before opening the enclosure or removing/inserting a card.
 
 ## 8. Expanded system inventory and backplane capacity — user requirements captured 2026-12-07
 
@@ -177,46 +176,42 @@ Until these artefacts exist, connector family, contact count, pitch, pin numberi
 
 ### 9.1 Corrected total capacity
 
-- The target is **eight speaker/cabinet simulations**, not six.
-- They are planned as **four dual-simulation cards**, with two independently selectable speaker simulations on each card.
-- Two simulations are already present in the current Fender work: Twin and Bassman.
-- Six further speaker simulations are future expansion, not part of the immediate release.
-- The initial hardware effort remains focused on completing and implementing the current Fender Twin/Bassman pair. The next development family after that is the microphone module.
-- The platform should support adding further dual-simulation cards later, or replacing a card with another compatible card. The user does not require all eight simulations to be populated from day one.
-- The selector architecture must ultimately allow selection among all eight speaker simulations. The existing 2P8T selector concept may be suitable for an eight-choice bank, but its exact role and pole/contact requirements must be checked against the full signal-routing architecture, including the two simulations per physical card. Do not assume one 2P8T switch alone automatically selects the correct input and output of all eight circuits without a complete switching truth table.
+- The target is **eight speaker/cabinet simulations**, arranged as four dual-simulation cards.
+- Two simulations are in the current Fender pair: Twin and Bassman. Six further simulations are future expansion.
+- The first hardware release focuses on the current Fender pair. The next development family is the microphone module; all eight speaker simulations do not need to be populated initially.
+- The platform should allow later compatible dual-simulation cards to be added or swapped without redesigning the common backplane, within the defined electrical interface.
+- The central cabinet selector addresses eight logical simulations across four physical cards. The current schematic definition assigns one selector position per logical circuit: positions 1–2 on card 1, 3–4 on card 2, 5–6 on card 3, 7–8 on card 4. Pole 1 routes the buffered input to the selected circuit; pole 2 returns that circuit's isolated output. This provides a complete 2P8T switching truth table; unused future positions remain open until their cards are installed.
 
-### 9.2 2U rack height is the controlling mechanical constraint
+### 9.2 2U height budget — corrected physical assumptions
 
-- The enclosure target is 2U rack format. Nominal external 2U height is 88.9 mm; usable internal height is smaller and must be measured from the selected enclosure/chassis drawing or actual sample.
-- The previous 60 mm vertical card height is **not frozen**. It is only a provisional target and may need to be reduced.
-- Produce a dimensioned vertical cross-section including: chassis bottom, backplane PCB, edge-socket body and mating depth, card bottom/finger region, usable active PCB height, guide rails, top retention bar, top cover and the clearance needed to lift a card out.
-- The card's vertical insertion/removal path must fit through the top opening. Check whether a full-height card can be lifted far enough to disengage the edge socket before it hits the top cover or other hardware.
-- The edge connector may sit on a narrow lower backplane strip, but the connector body and PCB seating geometry must be included in the height budget; do not count only the PCB outline.
-- A moderate enclosure depth is acceptable. Do not make the chassis deeper than needed, but choose depth only after accounting for the 90 mm provisional card depth, connector/backplane, rear-panel wiring bend radius, front-panel selector clearance, PSU area and transformer separation.
+- Nominal external 2U height is 88.9 mm. The internal clear height is smaller and must be taken from the chosen chassis drawing or measured sample.
+- The card is removed **from above**, after removing the top cover. Front panel and its controls remain fixed.
+- Do not deduct the height of full vertical card guides: tall side guides are not part of this design. Only small local alignment features may be used to prevent lateral wobble.
+- Do include the chassis bottom sheet and reinforcement, backplane standoffs, backplane PCB thickness, edge-socket body and mating depth, card finger region, top retention strip, screw heads, top cover clearance and the lift distance needed to disengage the card.
+- The backplane is mounted on standoffs above the chassis floor, not directly on the sheet metal. This raises the connector/card seating datum and reduces the available PCB height.
+- The previous 60 mm card height is provisional and may need to be reduced. Freeze it only after a dimensioned vertical stack-up and extraction check.
+- Chassis depth should be moderate and derived from the PCB depth, connector/backplane, cable bend radii, front selector, PSU and transformer separation—not enlarged without reason.
 
-### 9.3 Common interface versus identical card outline
+### 9.3 Common retention with different module sizes
 
-Compare two compatible approaches before fixing the mechanics:
+- A single continuous top retention strip is preferred. It requires a consistent top retention/contact land on every installed card.
+- Therefore, do not design microphone cards with a completely unrelated top edge that cannot engage the shared strip.
+- If a microphone circuit needs less active PCB area, use a shorter active layout with a common-height mechanical tab/carrier region or a documented common top edge. This preserves one retention strip without forcing the microphone circuitry itself to occupy unused area.
+- Prefer a common card outline if it fits the 2U envelope and does not waste useful layout area. A different PCB outline is acceptable only if it preserves the common edge connector datum, insertion orientation and retention interface.
+- Common electrical/edge interface is mandatory; identical full PCB outlines are a preference, not an absolute requirement.
 
-A. **Common card format:** all cabinet and microphone cards share the same PCB outline and edge connector location. This simplifies spare cards, guides, backplane and future replacement, but the outline must fit the 2U height.
+### 9.4 Top-loading service method
 
-B. **Common electrical/mechanical interface with more than one PCB outline:** all cards share the same edge-contact datum, pin assignment conventions and insertion direction, while some cards may be shorter or use a different depth if the 2U packaging or component layout benefits. This offers flexibility but must not create incompatible mechanical insertion or ambiguous slot assignment.
+- Remove top cover, remove the common retention strip, then lift only the required card vertically from its socket.
+- No front-panel removal, no front insertion path and no hot-swap.
+- The socket defines the fully seated electrical position. Small alignment features prevent wobble only; they do not set insertion depth or carry the connector insertion load.
+- Refit the retention strip and top cover after service. Disconnect power before any card handling.
 
-Preferred direction: preserve one common card-edge interface and insertion datum; keep the PCB outline common if it fits without compromising the 2U envelope. Do not insist on a 60 mm card height if the dimensioned stack-up proves it too tall.
+### 9.5 Immediate sequence
 
-### 9.4 Modular population and future replacement
-
-- The chassis/backplane should be designed for the intended future module count, but initial assembly may populate only the Fender pair and the modules needed for the first working system.
-- Future dual-simulation cards should be replaceable without redesigning the backplane, provided their power, signal, grounding and control requirements stay within the defined interface.
-- Do not reserve one physical slot per speaker simulation if two simulations can reliably share one card and one selector-controlled module interface.
-- Establish whether each dual-simulation card has its own local selector or whether a central selector addresses all eight logical simulations. Compare switch complexity, signal loading, control wiring and user operation before choosing.
-- The two microphone paths are independent functional channels. Their selection and level controls must remain independent even if microphone simulation circuits share physical cards.
-
-### 9.5 Immediate design sequence
-
-1. Close the current Fender Twin/Bassman electrical and physical implementation scope without designing all future speaker cards now.
-2. Draw a system-level block diagram for eight logical speaker simulations, four dual-simulation card positions, two independent microphone paths with eight options each, output stage, PSU and separately mounted transformer.
-3. Draw a 2U vertical cross-section and derive the maximum card height from the actual chassis and connector stack-up.
-4. Decide whether the common card outline can fit; if not, retain the common edge interface and reduce card height or use a documented shorter outline.
-5. Define how the selector addresses eight logical speaker simulations across four physical cards; produce a switching truth table before selecting the switch.
-6. Continue with the microphone module after the current Fender pair is closed. Keep future speaker-card circuits as planned expansion, not as a blocker to the current release.
+1. Close the first Fender pair's electrical schematic and value BOM.
+2. Dimension the 2U vertical cross-section including standoffs and socket stack-up; derive the maximum card height and vertical extraction clearance.
+3. Select the exact card-edge socket, then freeze the mating PCB details and pinout.
+4. Confirm the central 2P8T selector model and harness pinout against the eight-position truth table.
+5. Complete procurement pricing/availability and the system-level input-buffer/selector validation.
+6. Proceed to the microphone module after the Fender pair is closed; preserve the eight-speaker capacity as future expansion.
