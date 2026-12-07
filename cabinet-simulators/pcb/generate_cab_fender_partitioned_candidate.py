@@ -143,8 +143,8 @@ fixed("U5",43.0,94.0,0,"BASSMAN")
 fixed("U3",29.0,55.0,90,None)  # one physical DIP14 at the Twin/Bassman boundary
 
 # U3's separate bypass capacitors sit immediately on their respective sides.
-fixed("C31",17.0,55.0,0,None)
-fixed("C32",41.0,55.0,0,None)
+fixed("C31",29.0,47.5,0,"TWIN")
+fixed("C32",29.0,62.5,0,"BASSMAN")
 
 # Shared bulk supply and single-point AGND/PWR_0V link sit in a dedicated
 # power strip below the unverified J1 interface, outside both signal bands.
@@ -204,8 +204,7 @@ for i,a in enumerate(all_boxes):
         if a[1]<b[1]+b[3]-0.05 and a[1]+a[3]>b[1]+0.05 and a[2]<b[2]+b[4]-0.05 and a[2]+a[4]>b[2]+0.05:
             # KiCad DRC remains authoritative for exact courtyard/pad clearance;
             # this guard catches gross body-box overlaps only.
-            if a[0]=="J1" or b[0]=="J1":
-                raise RuntimeError("Component body overlaps J1 placeholder: %s / %s"%(a[0],b[0]))
+            raise RuntimeError("Component body overlap: %s / %s"%(a[0],b[0]))
 
 setup=board.GetDesignSettings()
 setup.SetCopperLayerCount(2)
