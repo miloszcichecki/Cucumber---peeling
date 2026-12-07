@@ -117,6 +117,17 @@ buffer_spur=[
 ]
 add_route(sel_buffer,tp_buffer,buffer_spur)
 
+# Join the existing U6.2/U6.6 BUFFER_OUT feedback loop to selector pole-1 common.
+# The branch runs below J_SLOT2's provisional body, then joins the feedback track
+# at its existing x=6.20, y=62.50 endpoint. No slot throw is fanned out.
+buffer_feedback_branch=[
+    pcbnew.VECTOR2I(pcbnew.FromMM(80.00),pcbnew.FromMM(48.41)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(80.00),pcbnew.FromMM(58.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(6.20),pcbnew.FromMM(58.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(6.20),pcbnew.FromMM(62.50)),
+]
+add_route(sel_buffer,tp_buffer,buffer_feedback_branch)
+
 sel_output=find_pad("J_SEL","10")
 panel_output=find_pad("J_OUTPUT","1")
 tp_output=find_pad("TP6","1")
@@ -145,7 +156,7 @@ report_text=report_text.replace(
 )
 report_text=report_text.replace(
     "Footprints placed: 20. Tracks: 0. Vias: 0.",
-    "Footprints placed: 20. Tracks: 34. Vias: 0."
+    "Footprints placed: 20. Tracks: 37. Vias: 0."
 )
 with open(report,"w",encoding="utf-8") as f:
     f.write(report_text)
@@ -164,4 +175,4 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("J_SEL.10-TP6.1: OUTPUT selector-common test-point spur, two F.Cu segments.\n")
     f.write("All 805 slot contacts, selector harness throws, supply distribution and external I/O remain unrouted.\n")
     f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\n")
-print("ROUTED 34 F.Cu segments across BUFFER_OUT, OUTPUT, PWR_0V, AGND and local +/-12V power entry; 0 vias")
+print("ROUTED 37 F.Cu segments including U6 BUFFER_OUT to selector common; 0 vias")
