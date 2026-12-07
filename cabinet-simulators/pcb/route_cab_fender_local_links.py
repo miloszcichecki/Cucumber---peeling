@@ -21,9 +21,35 @@ def find_pad(ref, number):
         raise RuntimeError(f"Expected one {ref}.{number}, got {len(found)}")
     return found[0]
 
-pairs=[("U1","1","U1","2","TW_BUF"),
-       ("U3","8","U3","9","BASS_LF_BUF"),
-       ("U4","1","U4","2","BASS_OUT")]
+pairs=[
+    # Existing verified local DIP14 links.
+    ("U1","1","U1","2","TW_BUF"),
+    ("U3","8","U3","9","BASS_LF_BUF"),
+    ("U4","1","U4","2","BASS_OUT"),
+    # Short local links in the Twin column.
+    ("R28","1","R29","1","TW_SUM_OUT"),
+    ("R28","2","R25","2","TW_SUM_N"),
+    ("R33","1","R32","1","TW_FINAL"),
+    ("R7","1","R8","1","TW_OUT"),
+    ("R7","2","R8","2","AGND"),
+    ("C8","1","C9","1","T3_X"),
+    ("R25","2","R24","2","TW_SUM_N"),
+    ("R23","2","R24","2","TW_SUM_N"),
+    ("R28","2","R26","2","TW_SUM_N"),
+    ("U2","3","R3","2","AGND"),
+    # Short local links in the Bassman column.
+    ("R43","1","R42","1","BASS_OUT"),
+    ("R59","2","R58","2","B_SUM_N"),
+    ("R40","1","R41","1","BASS_LF_OUT"),
+    ("R40","2","R41","2","AGND"),
+    ("R61","2","R60","2","B_SUM_N"),
+    ("R58","2","R57","2","B_SUM_N"),
+    ("R49","1","C19","1","B2_X"),
+    ("R62","2","R59","2","B_SUM_N"),
+    ("C23","1","R55","1","B4_X"),
+    ("R62","1","R63","1","B_SUM_OUT"),
+    ("U4","5","R42","2","AGND"),
+]
 
 for ra,na,rb,nb,label in pairs:
     a=find_pad(ra,na); b=find_pad(rb,nb)
@@ -43,9 +69,9 @@ pcbnew.SaveBoard(BOARD_PATH,board)
 report=os.path.join(ROOT,"CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt")
 with open(report,"r",encoding="utf-8") as f:
     text=f.read()
-text=text.replace("F.Cu tracks: 0; vias: 0.", "F.Cu tracks: 3; vias: 0.")
+text=text.replace("F.Cu tracks: 0; vias: 0.", f"F.Cu tracks: {len(list(board.GetTracks()))}; vias: 0.")
 text=text.replace("Tracks: 0. This is placement + assigned pad-net data only, not a routed PCB.",
-                  "Tracks: 3. Three verified local F.Cu links; all other nets remain unrouted.")
+                  f"Tracks: {len(list(board.GetTracks()))}. Verified local same-net links only; all remaining nets stay open.")
 with open(report,"w",encoding="utf-8") as f:
     f.write(text)
 with open(report,"a",encoding="utf-8") as f:
@@ -54,4 +80,4 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("U3.8-U3.9 BASS_LF_BUF: 2.54 mm F.Cu link.\n")
     f.write("U4.1-U4.2 BASS_OUT: 2.54 mm F.Cu link.\n")
     f.write("F.Cu only, 0.50 mm width, no vias. All remaining signal, power and AGND nets remain open.\n")
-print("ROUTED 3 verified local CAB-FENDER F.Cu links; 0 vias")
+print(f"ROUTED {len(list(board.GetTracks()))} verified local CAB-FENDER F.Cu links; 0 vias")
