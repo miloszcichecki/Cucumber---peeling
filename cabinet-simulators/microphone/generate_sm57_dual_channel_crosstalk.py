@@ -32,9 +32,9 @@ REFS = ["VSRC","RSRC","C_IN","R_IN","XU1A","R1_P1","R3_P1","C1_P1",
 def make_channel(tag: str, active: bool) -> str:
     s = body
     for name in sorted(NODES, key=len, reverse=True):
-        s = re.sub(r"\\b" + re.escape(name) + r"\\b", tag + "_" + name, s)
+        s = re.sub(r"\b" + re.escape(name) + r"\b", tag + "_" + name, s)
     for name in sorted(REFS, key=len, reverse=True):
-        s = re.sub(r"\\b" + re.escape(name) + r"\\b", tag + "_" + name, s)
+        s = re.sub(r"\b" + re.escape(name) + r"\b", tag + "_" + name, s)
     out = []
     for line in s.splitlines():
         if line.startswith(tag + "_XU"):
