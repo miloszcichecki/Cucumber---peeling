@@ -43,6 +43,7 @@ pcbnew.SaveBoard(BOARD_PATH,board)
 report=os.path.join(ROOT,"CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt")
 with open(report,"r",encoding="utf-8") as f:
     text=f.read()
+text=text.replace("F.Cu tracks: 0; vias: 0.", "F.Cu tracks: 3; vias: 0.")
 text=text.replace("Tracks: 0. This is placement + assigned pad-net data only, not a routed PCB.",
                   "Tracks: 3. Three verified local F.Cu links; all other nets remain unrouted.")
 with open(report,"w",encoding="utf-8") as f:
