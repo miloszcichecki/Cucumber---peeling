@@ -1,4 +1,4 @@
-name: CAB-FENDER E96 nominal-value substitution screen
+name: CAB-FENDER optimized E96 nominal-value substitution screen
 # Re-run with corrected candidate report output formatting.
 
 on:
@@ -7,7 +7,7 @@ on:
       - cab-fender-twin-bassman
     paths:
       - ".github/workflows/cab-fender-e96-substitution.yml"
-      - "cabinet-simulators/device-validation/validate_e96_nominal_practical_r06.py"
+      - "cabinet-simulators/device-validation/validate_optimized_e96_practical_r06.py"
   workflow_dispatch:
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p artifacts/cab-fender-e96
-          python cabinet-simulators/device-validation/validate_e96_nominal_practical_r06.py | tee artifacts/cab-fender-e96/e96-practical-tolerance.log
+          python cabinet-simulators/device-validation/validate_optimized_e96_practical_r06.py | tee artifacts/cab-fender-e96/e96-practical-tolerance.log
       - name: Upload E96 substitution evidence
         if: always()
         uses: actions/upload-artifact@v4
