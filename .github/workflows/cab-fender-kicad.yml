@@ -30,6 +30,9 @@ jobs:
       - name: Generate native KiCad MAINBOARD placement
         run: |
           /usr/bin/python3 cabinet-simulators/pcb/generate_mainboard_placement.py
+      - name: Enforce single-sided F.Cu-only copper contract
+        run: |
+          /usr/bin/python3 cabinet-simulators/pcb/validate_single_sided_boards.py cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb
       - name: Run KiCad DRC as diagnostic (unrouted placement is not a release)
         continue-on-error: true
         run: |
