@@ -35,12 +35,12 @@ def upper_target(f,branches,lp):
 
 def sk_hp(f,r1,r2,c1,c2,k):
     s=1j*2*np.pi*np.asarray(f)
-    den=1.0+s*(r2*c2+r1*c2+(1.0-k)*r1*c1)+s*s*r1*r2*c1*c2
+    den=1.0+s*(r1*c1+r1*c2+(1.0-k)*r2*c2)+s*s*r1*r2*c1*c2
     return k*s*s*r1*r2*c1*c2/den
 
 def sk_lp(f,r1,r2,c1,c2,rg,rf):
     s=1j*2*np.pi*np.asarray(f); k=1.0+rf/rg
-    den=1.0+s*(r1*c1+r1*c2+(1.0-k)*r2*c2)+s*s*r1*r2*c1*c2
+    den=1.0+s*(r2*c2+r1*c2+(1.0-k)*r1*c1)+s*s*r1*r2*c1*c2
     return k/den
 
 def hp1(f,r,c):
