@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare ngspice R0.6 full-cascade measurements with independent equations."""
 import math,re,sys
-import validate_full_cascade_r05 as v
+import validate_full_cascade_r06 as v
 log=open(sys.argv[1],encoding="utf-8",errors="replace").read()
 bad=re.search(r"(?im)(Error:|Fatal error|unknown device|no such vector|singular matrix|Timestep too small)",log)
 if bad: raise SystemExit("FAIL: ngspice reported "+bad.group(0))
