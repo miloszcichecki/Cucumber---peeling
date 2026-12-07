@@ -42,7 +42,7 @@ Reference: Texas Instruments, *Op Amps for Everyone Design Guide*, Rev. B, §16.
 
 ## 3. First E96 component candidates
 
-Both sections use nominal 1.000 nF equal capacitors. Resistors are 1% E96 THT candidates.
+Both sections use nominal 1.000 nF equal capacitors. The listed values are E96 nominal values; use 0.1% THT metal-film resistors for the three critical MFB resistors in each section and pair-match the two 1% THT capacitors to the same nominal value.
 
 | Section | R1 | R2 | R3 | Recalculated f0 | Recalculated Q | Recalculated |K| |
 |---|---:|---:|---:|---:|---:|---:|
@@ -57,6 +57,8 @@ These are first-pass ideal-op-amp calculations. Capacitor tolerance, actual op-a
 
 The complete E96 cascade was also evaluated with ideal op-amps, including the 310 Ω / 102 kΩ source-load pair, the 12 nF / 102 kΩ input HP buffer, the loaded LP network and the normalization divider. Relative to 1 kHz, the 22-point 40 Hz–15 kHz RMS residual is 0.4549 dB; maximum absolute residual is 0.9767 dB at 9 kHz. This is a reproducible mathematical candidate result, not a physical OPA1656 simulation or microphone-accuracy claim.
 
+A separate 32-corner MFB parameter sweep was added for each peak, using 0.1% resistor tolerances and a matched 1% C1=C2 capacitor pair. It checks center frequency, Q and center-gain magnitude independently; it does not yet replace the full-cascade worst-case response sweep.
+
 ## 4. Candidate dry-plus-band-pass difference summer
 
 Use a matched unity-difference amplifier for each peak:
@@ -65,7 +67,7 @@ Use a matched unity-difference amplifier for each peak:
 - R_MFB = 10.0 kΩ from the inverting MFB output to the inverting input.
 - R_FB = 10.0 kΩ from output to the inverting input.
 
-With matched ratios, `V_OUT = V_DRY - V_MFB`. Because the MFB band-pass output is inverted, this yields the required `V_DRY + K·H_BP,norm(s)` section. The four resistors should be a matched 1% minimum set; 0.1% matching is preferred to reduce differential gain error.
+With matched ratios, `V_OUT = V_DRY - V_MFB`. Because the MFB band-pass output is inverted, this yields the required `V_DRY + K·H_BP,norm(s)` section. Use a matched 0.1% THT resistor set for the four difference-amplifier resistors. This preserves the unity difference ratio and limits common-mode conversion.
 
 The input follower combines the microphone's approximately 100 kΩ receiving load with the first-order HP: 102 kΩ to ground and 12 nF series coupling, including the 310 Ω source resistance. A unity buffer follows each MFB stage so the difference-summer's 10 kΩ input resistor does not load the MFB feedback node. The actual TI model deck must verify finite source impedance, resistor-ratio mismatch and common-mode behavior. These values are not a released BOM.
 
