@@ -1,5 +1,5 @@
 ** Drc report for CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb **
-** Created on 2026-12-07T21:59:32+0000 **
+** Created on 2026-12-07T22:00:08+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 8 DRC violations **
@@ -416,7 +416,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(35.8650 mm, 34.5600 mm): PTH pad 1 [BASS_LF_BUF] of C15
-    @(32.8150 mm, 103.6200 mm): Track [BASS_LF_BUF] on F.Cu, length 2.5400 mm
+    @(32.8150 mm, 101.0800 mm): PTH pad 9 [BASS_LF_BUF] of U3
 [unconnected_items]: Missing connection between items
     Local override; error
     @(32.8150 mm, 90.9200 mm): PTH pad 13 [BASS_LF_FB] of U3
@@ -759,7 +759,7 @@
     @(20.5100 mm, 111.3500 mm): PTH pad 1 [T4_X] of C10
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(11.1950 mm, 9.3800 mm): Track [TW_BUF] on F.Cu, length 2.5400 mm
+    @(11.1950 mm, 11.9200 mm): PTH pad 2 [TW_BUF] of U1
     @(21.8650 mm, 34.5600 mm): PTH pad 1 [TW_BUF] of C2
 [unconnected_items]: Missing connection between items
     Local override; error
