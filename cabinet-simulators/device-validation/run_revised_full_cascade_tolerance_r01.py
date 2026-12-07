@@ -120,11 +120,11 @@ MEDIUM_C={f"C_{n}_{side}" for n in ("T1","T2","T3","T4","B1","B2","B3","B4") for
 
 def main():
     rng=np.random.default_rng(SEED)
-    sample={}; counts={"R_0.1%":0,"R_0.5%":0,"R_1%":0,"C_1%":0,"C_2.5%":0,"C_5%":0}
+    sample={}; counts={"R_0.1%":0,"R_0.25%":0,"R_1%":0,"C_1%":0,"C_2.5%":0,"C_5%":0}
     for name,value in P.items():
         if name.startswith("R_"):
-            tol=.001 if name in PRECISION_R else (.005 if name in MFB_R else .01)
-            counts["R_0.1%" if tol==.001 else ("R_0.5%" if tol==.005 else "R_1%")]+=1
+            tol=.001 if name in PRECISION_R else (.0025 if name in MFB_R else .01)
+            counts["R_0.1%" if tol==.001 else ("R_0.25%" if tol==.0025 else "R_1%")]+=1
         else:
             tol=.01 if name in TIGHT_C else (.025 if name in MEDIUM_C else .05)
             counts["C_1%" if tol==.01 else ("C_2.5%" if tol==.025 else "C_5%")]+=1
