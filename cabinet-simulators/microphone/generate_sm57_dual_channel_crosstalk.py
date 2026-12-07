@@ -35,7 +35,7 @@ def make_channel(tag: str, active: bool) -> str:
     # so XU1A must become X_A_U1A (not A_XU1A), and VSRC -> V_A_SRC.
     s = body
     for name in sorted(NODES, key=len, reverse=True):
-        s = re.sub(r"\\b" + re.escape(name) + r"\\b", tag + "_" + name, s)
+        s = re.sub(r"\b + re.escape(name) + r"\b, tag + "_" + name, s)
     refmap = {}
     for name in REFS:
         refmap[name] = name[0] + "_" + tag + "_" + name[1:]
@@ -61,7 +61,7 @@ def make_channel(tag: str, active: bool) -> str:
             t[4] = f"{tag}_PKG{package}N"
             line = " ".join(t)
         out.append(line)
-    return "\\n".join(out)
+    return "\n".join(out)
 
 def package_rails(tag: str) -> str:
     lines = []
