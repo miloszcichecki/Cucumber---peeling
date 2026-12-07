@@ -1,10 +1,10 @@
 # ACTIVE PROJECT STATE — CAB-FENDER PCB PAIR + SM57
 
-**Current restore point:** `pcb/RESTORE_CHECKPOINT_R3.59_2026-12-07.md`  
+**Current restore point:** `RESTORE_CHECKPOINT_R3.60_2026-12-07.md`  
 **Scope authority:** `ACTIVE_PROJECT_SCOPE_AND_RELEASE_ORDER_R3.36.md`  
 **Repository:** `miloszcichecki/Cucumber---peeling`  
 **Branch:** `cab-fender-twin-bassman`  
-**R3.59 follows:** MAINBOARD buffer route validation and CAB-FENDER mechanical-envelope correction.
+**R3.60 follows:** MAINBOARD buffer route validation and CAB-FENDER mechanical-envelope correction.
 
 ## Current objective
 
