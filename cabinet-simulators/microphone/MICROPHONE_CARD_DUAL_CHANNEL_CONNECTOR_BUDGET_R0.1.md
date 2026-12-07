@@ -3,6 +3,10 @@
 Date: 2026-12-07
 Status: architecture estimate only; not a frozen pinout or fabrication interface.
 
+## Global 805 contact-counting rule (confirmed)
+
+All boards use single-sided copper and engage only one contact face of the 805 edge connector. Therefore the required number of usable contacts on the PCB face is half the connector's nominal total contact count: 8 usable = 805 16P (2×8); 10 usable = 805 20P (2×10); 12 usable = 805 24P (2×12); 15 usable = 805 30P (2×15). The opposite contact face remains unused/NC. Never count the nominal two-face total as available contacts on one PCB face.
+
 ## Fixed architecture carried forward
 
 - One microphone-simulation card contains two independent analogue microphone-model paths: MIC 1 and MIC 2.
