@@ -2,7 +2,7 @@
 
 Date: 2026-12-07
 Branch: `cab-fender-twin-bassman`
-Checkpoint commit before this file: `cfeafd96d503df782e4ef39019c2ebecb305ba04`
+Checkpoint update after routing/candidate-source corrections: `02b18eb7333fcc5f021b301a1be2d412767215b4`
 Purpose: preserve current working state and prevent losing the next PCB/validation steps.
 
 ## User-approved priorities
@@ -37,7 +37,7 @@ Purpose: preserve current working state and prevent losing the next PCB/validati
 - Original placement artifact in run 47896846302: 58 × 120 mm legacy placement, 112-component physical netlist, 3 short local F.Cu links, zero vias.
 - Its DRC showed zero geometric violations but 223 unconnected pads; this is not a routed card and not a fabrication release.
 - The old placement has global packing and is not the selected physical signal-flow placement.
-- A separate 58 × 175 mm zoned Twin/Bassman candidate generator exists at `generate_cab_fender_partitioned_candidate.py`. The current CI artifact did not contain its candidate board/report, so its successful generation and DRC are not established.
+- A separate 58 × 175 mm zoned Twin/Bassman candidate generator exists at `generate_cab_fender_partitioned_candidate.py`. A source defect was found and corrected: it previously set two copper layers despite the single-sided contract. Commit `02b18eb7333fcc5f021b301a1be2d412767215b4` changes it to one copper layer and adds an explicit report statement for F.Cu-only. The current CI artifact did not contain its candidate board/report, so successful generation, fit and DRC are still not established.
 - Preserve independent complete Twin and Bassman signal paths; only supply rails and grounds are shared. U3 is a single physical DIP14 quad package assigned separate amp sections, not a shared signal stage.
 - Keep THT parts and practical hand-soldering spacing. F.SilkS blank. Single-sided F.Cu only, no vias/B.Cu.
 - 5 mm top retention keepout remains.
@@ -46,6 +46,8 @@ Purpose: preserve current working state and prevent losing the next PCB/validati
 - Preferred prototype op-amp: TLE2074AIN PDIP-14 in socket; OPA1656 remains comparison candidate.
 - Previously validated: on-axis transfer fit ~0.4615 dB RMS; physical MFB candidate and behavioral transfer regression PASS; TLE2074AIN vs OPA1656 A/B max AC delta 0.0137 dB at 15 kHz and transient deltas ~2.1% within limits; 140 dB SPL-equivalent headroom screen PASS; pulse late-tail PASS through 1 nF; shared-rail crosstalk at 0.10Ω and 0.50Ω PASS.
 - 1.00Ω feed stress timed out and is DEFERRED, not PASS.
+- Latest full SM57 CI regression run 47896846302 completed successfully, including XSPICE/ngspice 47 build, source-level calculations, on-axis transfer fit, physical TLE2074 MFB and OPA1656 A/B, headroom/ringing, macro-model noise, and dual-channel shared-rail crosstalk at 0.10Ω and 0.50Ω.
+- The 1.00Ω feed stress case remains explicitly deferred and was not run; the passing crosstalk result is rail-mediated only, not internal package or PCB-parasitic coupling.
 - Still open: full loop-gain/phase-margin proof, true quad-package internal crosstalk, physical shared-rail/PCB parasitics, full passive tolerance corners, hardware noise/listening, source/load boundary.
 - Do not repeat already passing tests unless needed; next meaningful work is loop stability and tolerance-corner validation.
 
