@@ -8,9 +8,9 @@ Use the R0.7 values in CAB_FENDER_CURRENT_BASELINE.md and the R0.7 SPICE deck on
 
 | Refdes | Part | Qty | Package | Procurement candidate |
 |---|---|---:|---|---|
-| U1–U5 | Texas Instruments TLE2074AIN | 5 | 14-PDIP, THT, quad JFET op-amp | DigiKey France: https://www.digikey.fr/en/products/detail/texas-instruments/TLE2074AIN/1676874 |
+| U1–U5 | Texas Instruments TLE2074AIN | 5 | 14-PDIP, THT, quad JFET op-amp | DigiKey Poland: https://www.digikey.pl/en/products/detail/texas-instruments/TLE2074AIN/1676874 |
 
-DigiKey France listing checked: 299 in stock; €4.08 net / €4.896 gross per unit. Five units are approximately €24.48 gross at that listed price. TI identifies TLE2074AIN as an active 14-PDIP production part. Stock and pricing can change. The TI Level-2 SPICE model used in simulation is the generic TLE2074 model; final purchasing sign-off should confirm the AIN grade/package and datasheet limits against the exact model assumptions.
+DigiKey Poland listing checked 2026-12-07: 334 in stock; 17.57 PLN net / 21.61 PLN gross per unit at quantity 1 (five units: approximately 108.06 PLN gross before shipping). TI identifies TLE2074AIN as an active 14-PDIP production part. Stock and pricing can change. The TI Level-2 SPICE model used in simulation is the generic TLE2074 model; final purchasing sign-off should confirm the AIN grade/package and datasheet limits against the exact model assumptions. TME TL074ACN is a cheaper THT quad-op-amp alternative, but is not approved as a drop-in substitution; it requires full revalidation because its bandwidth, slew rate, offset and supply current differ materially.
 
 ## 2. Fitted resistors — 67 total
 
