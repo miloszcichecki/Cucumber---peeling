@@ -48,7 +48,6 @@ pairs=[
     ("R62","2","R59","2","B_SUM_N"),
     ("C23","1","R55","1","B4_X"),
     ("R62","1","R63","1","B_SUM_OUT"),
-    ("U4","5","R42","2","AGND"),
     # Further short pairs identified in the latest unconnected-item report.
     ("U1","8","U1","9","TW_SPLIT"),
     ("C28","1","C29","2","PWR_0V"),
@@ -85,9 +84,9 @@ text=text.replace("Tracks: 0. This is placement + assigned pad-net data only, no
 with open(report,"w",encoding="utf-8") as f:
     f.write(text)
 with open(report,"a",encoding="utf-8") as f:
-    f.write("\\nLOCAL ROUTING R0.1C — 33 direct same-net F.Cu links\\n")
+    f.write("\\nLOCAL ROUTING R0.1D — 32 direct same-net F.Cu links\\n")
     for ra,na,rb,nb,label in pairs:
         f.write(f"{ra}.{na}-{rb}.{nb} {label}: direct 0.50 mm F.Cu link.\\n")
-    f.write("All 24 links are local adjacent-pad connections. Longer signal runs, power distribution and AGND trunks remain open.\\n")
+    f.write("All 32 links are local adjacent-pad connections. Longer signal runs, power distribution and AGND trunks remain open.\\n")
     f.write("F.Cu only, 0.50 mm width, no vias. Eight J1 edge-finger clearances remain intentional placeholder DRC findings.\\n")
 print(f"ROUTED {len(list(board.GetTracks()))} verified local CAB-FENDER F.Cu links; 0 vias")
