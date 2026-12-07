@@ -215,7 +215,9 @@ add_route(tp_agnd,output_gnd,[
 r1_agnd=find_pad("R1","2")
 add_route(r1_agnd,output_gnd,[
     r1_agnd.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(20.50),pcbnew.FromMM(70.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(34.00),pcbnew.FromMM(70.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(34.00),pcbnew.FromMM(76.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(20.50),pcbnew.FromMM(76.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(20.50),pcbnew.FromMM(43.27)),
     pcbnew.VECTOR2I(pcbnew.FromMM(9.50),pcbnew.FromMM(43.27)),
 ])
@@ -228,9 +230,10 @@ report_text=report_text.replace(
     "No copper routing, ERC, or fabrication release is included. Do not fabricate.",
     "Partial F.Cu routing only; no fabrication release. Do not fabricate."
 )
+track_count=len(list(board.GetTracks()))
 report_text=report_text.replace(
     "Footprints placed: 20. Tracks: 0. Vias: 0.",
-    "Footprints placed: 21. Tracks: 58. Vias: 0."
+    f"Footprints placed: 21. Tracks: {track_count}. Vias: 0."
 )
 with open(report,"w",encoding="utf-8") as f:
     f.write(report_text)
@@ -255,7 +258,7 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("J_PWR.3-TP3.1: -12V test-point trunk via y=7.20 mm top corridor and x=92 mm drop.\n")
     f.write("J_PWR.2-TP2.1: PWR_0V test-point trunk via y=28.00 mm lower corridor.\n")
     f.write("TP4.1 joins the existing AGND trunk at (9.50,43.27) mm via x=96 mm right corridor.\n")
-    f.write("R1.2 joins AGND at (9.50,43.27) mm via x=20.50 mm left corridor, clear of J_SLOT2.\n")
+    f.write("R1.2 exits rightward past its own pad/body, then uses y=76.00 mm and x=20.50 mm left corridor to reach AGND; clear of J_SLOT2 and the INPUT pad.\n")
     f.write("All 805 slot contacts and selector harness throws remain intentionally isolated; TP1-TP4 are connected.\n")
     f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\n")
-print("ROUTED 58 F.Cu segments including input trunk, four test points and one documented THT jumper; 0 vias")
+print(f"ROUTED {track_count} F.Cu segments including input trunk, four test points and one documented THT jumper; 0 vias")
