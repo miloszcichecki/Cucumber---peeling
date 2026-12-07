@@ -1,4 +1,4 @@
-name: CAB-FENDER TLE2074 loop-gain stability screen\n# Execute the isolated feedback-loop injection matrix on every validation update.
+name: CAB-FENDER TLE2074 loop-gain stability screen
 on:
   push:
     branches:
