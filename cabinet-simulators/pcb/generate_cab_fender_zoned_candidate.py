@@ -113,7 +113,7 @@ for z,rect in zones.items():
     for item in items:
         best=None
         orientations=[(item["w"],item["h"],0)]
-        if not item["row"]["Ref"].startswith("U") and abs(item["w"]-item["h"])>0.1:
+        if abs(item["w"]-item["h"])>0.1:
             orientations.append((item["h"],item["w"],90))
         for fx,fy,fw,fh in free:
             for pw0,ph0,angle in orientations:
