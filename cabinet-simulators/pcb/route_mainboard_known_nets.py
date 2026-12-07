@@ -240,6 +240,36 @@ add_route(r1_agnd,output_gnd,[
     pcbnew.VECTOR2I(pcbnew.FromMM(9.50),pcbnew.FromMM(43.27)),
 ])
 
+
+# Slot-to-selector signal fanout: direct monotonic F.Cu escapes.
+# Endpoint map is taken from MAINBOARD_SLOT_ESCAPE_PLAN_R0.1.md.
+# Each route preserves slot order and selector pin order, so the 16 paths
+# are non-crossing in the open x=48..88 mm corridor. KiCad DRC remains the
+# acceptance test; do not silently keep any route that creates a short.
+slot_selector=[
+    ("J_SLOT1","4","J_SEL","2","S1_TWIN_IN"),
+    ("J_SLOT1","6","J_SEL","3","S1_BASSMAN_IN"),
+    ("J_SLOT2","4","J_SEL","4","S2_TWIN_IN"),
+    ("J_SLOT2","6","J_SEL","5","S2_BASSMAN_IN"),
+    ("J_SLOT3","4","J_SEL","6","S3_TWIN_IN"),
+    ("J_SLOT3","6","J_SEL","7","S3_BASSMAN_IN"),
+    ("J_SLOT4","4","J_SEL","8","S4_TWIN_IN"),
+    ("J_SLOT4","6","J_SEL","9","S4_BASSMAN_IN"),
+    ("J_SLOT1","5","J_SEL","11","S1_TWIN_OUT"),
+    ("J_SLOT1","7","J_SEL","12","S1_BASSMAN_OUT"),
+    ("J_SLOT2","5","J_SEL","13","S2_TWIN_OUT"),
+    ("J_SLOT2","7","J_SEL","14","S2_BASSMAN_OUT"),
+    ("J_SLOT3","5","J_SEL","15","S3_TWIN_OUT"),
+    ("J_SLOT3","7","J_SEL","16","S3_BASSMAN_OUT"),
+    ("J_SLOT4","5","J_SEL","17","S4_TWIN_OUT"),
+    ("J_SLOT4","7","J_SEL","18","S4_BASSMAN_OUT"),
+]
+for ra,na,rb,nb,expected in slot_selector:
+    pa=find_pad(ra,na); pb=find_pad(rb,nb)
+    if pa.GetNetname()!=expected or pb.GetNetname()!=expected:
+        raise RuntimeError(f"{ra}.{na} to {rb}.{nb}: expected {expected}, got {pa.GetNetname()} / {pb.GetNetname()}")
+    add_route(pa,pb)
+
 pcbnew.SaveBoard(BOARD_PATH,board)
 report=os.path.join(ROOT,"MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt")
 with open(report,"r",encoding="utf-8") as f:
