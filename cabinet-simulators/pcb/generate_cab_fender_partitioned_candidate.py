@@ -213,7 +213,7 @@ for i,a in enumerate(all_boxes):
             raise RuntimeError("Component body overlap: %s / %s"%(a[0],b[0]))
 
 setup=board.GetDesignSettings()
-setup.SetCopperLayerCount(2)
+setup.SetCopperLayerCount(1)
 setup.SetBoardThickness(mm(1.6))
 pcbnew.SaveBoard(OUT,board)
 
@@ -225,7 +225,7 @@ with open(REPORT,"w",encoding="utf-8") as f:
     f.write("J1 remains an unverified 2x8 placeholder; its full body envelope is reserved.\n")
     f.write("Shared nets only: +12V, -12V, PWR_0V, AGND. Signal paths remain disjoint.\n")
     f.write("Placed references: %d / %d; F.Cu tracks: 0; vias: 0.\n"%(len(placed)+1,len(rows)))
-    f.write("This is a placement candidate only; DRC and routing are separate gates. Do not fabricate.\n\n")
+    f.write("Single-sided F.Cu only: one copper layer, no B.Cu tracks/zones, no vias. This is a placement candidate only; DRC and routing are separate gates. Do not fabricate.\n\n")
     for ref,mod,x,y,w,h,angle in placed:
         f.write("%s [%s] center=(%.2f,%.2f) bbox=(%.2f,%.2f) rot=%d\n"%(ref,mod,x,y,w,h,angle))
 print("WROTE",OUT,"components",len(placed)+1,"Twin",len(items["TWIN"])+2,"Bassman",len(items["BASSMAN"])+2)
