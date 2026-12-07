@@ -169,7 +169,7 @@ def main():
     bpass=np.mean((ba[0]<=.75)&(ba[1]<=1.55))
     mismatch=20.0*np.log10(ba[4]/tw[4])
     mismatch_max=max(abs(np.min(mismatch)),abs(np.max(mismatch)))
-    print("Optimized E96 candidate: Twin HP2 63.4k/63.4k, Rg 97.6k; T4 FB 16.9k; Bassman HP2 gain 13.7k; B2 IN/FB 10.7k/19.6k; B3 FB 20.5k; summer FB 5.49k; LP1 2.67k.")
+    print("R0.7 nominal set: Twin E96 procurement substitutions 63.4k/63.4k, Rg 97.6k and T4 FB 16.9k; Bassman network retained at validated R0.6 nominal values.")
     print("Practical gates: Twin RMS<=0.80 dB / max<=1.70 dB; Bassman RMS<=0.75 dB / max<=1.55 dB")
     print(f"Samples meeting practical gates: Twin={twpass*100:.2f}%; Bassman={bpass*100:.2f}%")
     print(f"Maximum absolute inter-channel 1 kHz mismatch in sample set: {mismatch_max:.4f} dB")
