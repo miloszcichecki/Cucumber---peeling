@@ -169,8 +169,8 @@ for mod in ("TWIN","BASSMAN"):
         _,_,w0,h0=bbox(fp)
         is_ic=row["Ref"].startswith("U")
         orientations=[(w0,h0,0)]
-        # Axial resistors remain horizontal; non-resistor passives may rotate.
-        if not is_ic and not row["Ref"].startswith("R") and abs(w0-h0)>0.1:
+        # Any passive may rotate 90 degrees when it improves packing; electrical pad numbering is preserved by KiCad.
+        if not is_ic and abs(w0-h0)>0.1:
             orientations.append((h0,w0,90))
         best=None
         for fx,fy,fw,fh in free:
