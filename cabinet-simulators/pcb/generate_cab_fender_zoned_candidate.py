@@ -67,12 +67,12 @@ def zone(row):
     raise RuntimeError("No functional zone for "+ref+" / "+src)
 
 zones={
- "TWIN_LF_HP":(2.5,6.5,24.0,41.5),
- "TWIN_MFB":(27.5,6.5,22.5,41.5),
- "TWIN_SUM_BASS_LF":(50.5,6.5,26.0,41.5),
- "BASS_MFB":(77.5,6.5,22.5,41.5),
- "BASS_SUM_LP":(100.5,6.5,17.0,41.5),
- "POWER":(3.0,48.5,22.0,8.5)
+ "TWIN_LF_HP":(2.5,6.5,18.0,41.5),
+ "TWIN_MFB":(21.0,6.5,25.5,41.5),
+ "TWIN_SUM_BASS_LF":(47.0,6.5,29.5,41.5),
+ "BASS_MFB":(77.0,6.5,24.0,41.5),
+ "BASS_SUM_LP":(101.5,6.5,16.0,41.5),
+ "POWER":(3.0,48.5,19.0,8.5)
 }
 groups={k:[] for k in zones}
 for row in rows:
