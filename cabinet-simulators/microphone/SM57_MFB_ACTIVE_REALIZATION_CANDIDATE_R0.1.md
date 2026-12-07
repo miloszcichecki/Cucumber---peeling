@@ -19,12 +19,11 @@ Targets:
 
 Candidate topology for each peak:
 1. One inverting multiple-feedback (MFB) band-pass stage.
-2. One unity inverter to restore the positive band-pass phase.
-3. One non-inverting weighted summer combining the dry signal and the restored band-pass signal.
+2. One matched unity-difference amplifier that subtracts the inverting MFB output from the dry signal.
 
-The explicit phase-restoration stage matters: the target transfer is a positive dry-plus-band-pass sum. A lone inverting MFB stage cannot simply be connected to a positive dry summing node and called an equivalent realization.
+The difference stage gives `V_OUT = V_DRY - V_MFB`. Since the MFB output is negative at its band-pass contribution, this realizes the required positive `V_DRY + K·H_BP,norm(s)` response without a separate phase-restoration inverter.
 
-This is a three-amplifier-section implementation per peak. One input buffer gives seven amplifier sections per microphone channel. MIC1 and MIC2 remain independent paths on the same future card; do not share signal-stage feedback or level-setting components between them.
+The one-channel chain uses seven amplifier sections: microphone input buffer, post-HP buffer, Peak 1 MFB, Peak 1 difference summer, Peak 2 MFB, Peak 2 difference summer and output buffer. MIC1 and MIC2 remain independent paths on the same future card; do not share signal-stage feedback or level-setting components between them.
 
 ## 2. MFB design convention and equations
 
@@ -37,7 +36,7 @@ Use the TI *Op Amps for Everyone* MFB band-pass convention with equal capacitors
 - Recalculated Q: `Q = pi f0 R2 C`
 - Recalculated center-gain magnitude: `K = R2/(2 R1)`
 
-The MFB output is inverted at its center frequency. The following inverter restores the phase before the dry-plus-band-pass summer.
+The MFB output is inverted at its center frequency. The following unity-difference stage subtracts that inverted output from the dry signal, restoring the required positive band-pass contribution.
 
 Reference: Texas Instruments, *Op Amps for Everyone Design Guide*, Rev. B, §16.5.1.2, MFB Band-Pass. The equations above are tied to that topology and must not be transplanted to a different MFB pin arrangement.
 
@@ -56,7 +55,7 @@ Nominal component-only errors relative to the target:
 
 These are first-pass ideal-op-amp calculations. Capacitor tolerance, actual op-amp open-loop response, noise gain, output loading and parasitics are not included.
 
-The complete E96 cascade was also evaluated with ideal op-amps, including the 310 Ω / 100 kΩ source-load pair, the HP network loaded by the Peak 1 input resistance, the loaded LP network and the normalization divider. Relative to 1 kHz, the 22-point 40 Hz–15 kHz RMS residual is 0.4550 dB; maximum absolute residual is 0.9771 dB at 9 kHz. This is a reproducible mathematical candidate result, not a physical OPA1656 simulation or microphone-accuracy claim.
+The complete E96 cascade was also evaluated with ideal op-amps, including the 310 Ω / 100 kΩ source-load pair, the buffered 12.4 kΩ / 100 nF HP, the loaded LP network and the normalization divider. Relative to 1 kHz, the 22-point 40 Hz–15 kHz RMS residual is 0.4560 dB; maximum absolute residual is 0.9781 dB at 9 kHz. This is a reproducible mathematical candidate result, not a physical OPA1656 simulation or microphone-accuracy claim.
 
 ## 4. Candidate dry-plus-band-pass summer
 
@@ -92,7 +91,7 @@ OPA1656 remains a candidate, not a released selection:
 - 3.9 mA typical quiescent current per channel.
 - TI product page lists a Rev. C PSpice model. A TI Rev. A macro-model from the ngspice upstream examples is now archived under `models/OPA1656_TI_MODEL_REV_A_2019.lib`, with a dual-package pin-order wrapper in `models/OPA1656_DUAL_NGSPICE_WRAPPER_R0.1.lib`.
 
-The one-channel physical candidate uses eight amplifier sections: input buffer, two MFB stages, two phase-restoration inverters, two dry-plus-band-pass summers and output buffer. This is four dual packages per channel, with no spare amplifier section. Full MIC1 + MIC2 population reserves eight dual packages. The current candidate deck uses the archived Rev. A model; the latest TI Rev. C PSpice model still needs a compatibility/import audit before final device selection.
+The one-channel physical candidate uses seven amplifier sections: input buffer, post-HP buffer, two MFB stages, two matched difference summers and output buffer. This is four dual packages per channel, with one spare amplifier section. Full MIC1 + MIC2 population reserves eight dual packages. The current candidate deck uses the archived Rev. A model; the latest TI Rev. C PSpice model still needs a compatibility/import audit before final device selection.
 
 Do not substitute a generic ideal op-amp or an invented macro-model for final AC, transient, noise, headroom and stability validation.
 
