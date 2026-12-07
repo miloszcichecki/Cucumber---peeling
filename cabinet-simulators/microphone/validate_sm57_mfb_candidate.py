@@ -2,6 +2,7 @@
 """Recalculate the first SM57 MFB E96 candidate and unity dry-plus-BPF summer."""
 import math
 import csv
+import itertools
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -27,18 +28,40 @@ for s in SECTIONS:
     assert abs(eg) < 2.0, (s["name"],"gain error",eg)
     print(f'{s["name"]}: f0={f0:.2f} Hz ({ef:+.3f}%), Q={q:.5f} ({eq:+.3f}%), |Am|={gain:.6f} ({eg:+.3f}%)')
 
-# Two equal input resistors feed a non-inverting summer with gain 2.
-# V+ = (Vdry + Vbpf)/2; Acl = 1 + Rf/Rg = 2 => Vout = Vdry + Vbpf.
-rdry = rbpf = rg = rf = 10e3
-gdry, gbpf = 1/rdry, 1/rbpf
-acl = 1 + rf/rg
-dry_coeff = acl*gdry/(gdry+gbpf)
-bpf_coeff = acl*gbpf/(gdry+gbpf)
+# Matched unity-difference summer:
+# V+ = Vdry/2; with Rfb/Rmfb=1, Vout = 2*V+ - Vmfb = Vdry - Vmfb.
+# Since the MFB stage is inverting, this is the required positive dry + BPF sum.
+rdry = rgnd = rmfb = rfb = 10e3
+vplus_coeff = rgnd/(rdry+rgnd)
+dry_coeff = 2*vplus_coeff
+mfb_coeff = -rfb/rmfb
 assert abs(dry_coeff-1.0) < 1e-12
-assert abs(bpf_coeff-1.0) < 1e-12
-print(f"SUMMER: dry coefficient={dry_coeff:.6f}, restored-BPF coefficient={bpf_coeff:.6f} — PASS")
+assert abs(mfb_coeff+1.0) < 1e-12
+print(f"DIFFERENCE SUMMER: dry coefficient={dry_coeff:.6f}, MFB-output coefficient={mfb_coeff:.6f} — PASS")
+
+# Critical MFB networks use 0.1% THT resistors and matched 1% capacitor pairs.
+# Enumerate all resistor/capacitor tolerance corners with C1=C2 tracking.
+for s in SECTIONS:
+    corners=[]
+    for a,b,d,cap in itertools.product((-1,1), repeat=4):
+        r1=s["r1"]*(1+0.001*a)
+        r2=s["r2"]*(1+0.001*b)
+        r3=s["r3"]*(1+0.001*d)
+        c=1e-9*(1+0.01*cap)
+        f0=math.sqrt((r1+r3)/(r1*r2*r3*c*c))/(2*math.pi)
+        q=math.pi*f0*r2*c
+        gain=r2/(2*r1)
+        corners.append((f0,q,gain))
+    fvals=[x[0] for x in corners]; qvals=[x[1] for x in corners]; gvals=[x[2] for x in corners]
+    ef=max(abs(100*(min(fvals)/s["target_f"]-1)),abs(100*(max(fvals)/s["target_f"]-1)))
+    eq=max(abs(100*(min(qvals)/s["target_q"]-1)),abs(100*(max(qvals)/s["target_q"]-1)))
+    eg=max(abs(100*(min(gvals)/s["target_gain"]-1)),abs(100*(max(gvals)/s["target_gain"]-1)))
+    assert ef < 1.7, (s["name"],"corner f0 error",ef)
+    assert eq < 0.25, (s["name"],"corner Q error",eq)
+    assert eg < 1.0, (s["name"],"corner gain error",eg)
+    print(f'{s["name"]} corners: f0={min(fvals):.1f}..{max(fvals):.1f} Hz; Q={min(qvals):.5f}..{max(qvals):.5f}; |Am|={min(gvals):.5f}..{max(gvals):.5f} — PASS')
 
 fc_hp = 1/(2*math.pi*(102e3+310)*12e-9)
 fc_lp = 1/(2*math.pi*15.8e3*1e-9)
 print(f"HP candidate: {fc_hp:.2f} Hz; LP candidate: {fc_lp:.2f} Hz")
-print("PASS: E96 component synthesis arithmetic and ideal summer weighting")
+print("PASS: E96 component synthesis, matched-difference summer and 0.1%/1% MFB corner arithmetic")
