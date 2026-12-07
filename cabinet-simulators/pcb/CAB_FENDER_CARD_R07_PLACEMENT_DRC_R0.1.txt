@@ -1,32 +1,8 @@
 ** Drc report for CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb **
-** Created on 2026-12-07T15:39:01+0000 **
+** Created on 2026-12-07T15:40:26+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 6 DRC violations **
-[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(26.7200 mm, 105.5900 mm): PTH pad 2 [TW_INV_N] of R9
-    @(27.7500 mm, 105.0550 mm): PTH pad 6 [IN_BASS] of J1
-[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
-    Rule: board setup solder mask min width; error
-    @(26.7200 mm, 105.5900 mm): PTH pad 2 [TW_INV_N] of R9
-    @(27.7500 mm, 105.0550 mm): PTH pad 6 [IN_BASS] of J1
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; error
-    @(16.5600 mm, 105.5900 mm): Footprint R9
-    @(30.2900 mm, 99.9750 mm): Footprint J1
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; error
-    @(23.5600 mm, 101.0500 mm): Footprint R64
-    @(30.2900 mm, 99.9750 mm): Footprint J1
-[courtyards_overlap]: Courtyards overlap
-    Rule: board setup constraints courtyard; error
-    @(30.2900 mm, 99.9750 mm): Footprint J1
-    @(23.5600 mm, 97.5500 mm): Footprint R63
-[shorting_items]: Items shorting two nets (nets TW_INV_N and IN_BASS)
-    Local override; error
-    @(26.7200 mm, 105.5900 mm): PTH pad 2 [TW_INV_N] of R9
-    @(27.7500 mm, 105.0550 mm): PTH pad 6 [IN_BASS] of J1
+** Found 0 DRC violations **
 
 ** Found 226 unconnected pads **
 [unconnected_items]: Missing connection between items
@@ -51,16 +27,20 @@
     @(19.5398 mm, 46.3000 mm): PTH pad 1 [+12V] of C37
 [unconnected_items]: Missing connection between items
     Local override; error
+    @(19.5398 mm, 46.3000 mm): PTH pad 1 [+12V] of C37
+    @(20.1250 mm, 115.1850 mm): PTH pad 1 [+12V] of J1
+[unconnected_items]: Missing connection between items
+    Local override; error
     @(24.2700 mm, 16.4000 mm): PTH pad 4 [+12V] of U3
     @(14.0400 mm, 16.4000 mm): PTH pad 4 [+12V] of U2
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(30.2900 mm, 99.9750 mm): PTH pad 1 [+12V] of J1
-    @(19.5398 mm, 46.3000 mm): PTH pad 1 [+12V] of C37
+    @(34.2000 mm, 41.5500 mm): PTH pad 1 [+12V] of C31
+    @(19.0000 mm, 41.5500 mm): PTH pad 1 [+12V] of C29
 [unconnected_items]: Missing connection between items
     Local override; error
     @(34.2000 mm, 41.5500 mm): PTH pad 1 [+12V] of C31
-    @(19.0000 mm, 41.5500 mm): PTH pad 1 [+12V] of C29
+    @(49.8500 mm, 46.1000 mm): PTH pad 1 [+12V] of C33
 [unconnected_items]: Missing connection between items
     Local override; error
     @(34.5000 mm, 16.4000 mm): PTH pad 4 [+12V] of U4
@@ -71,12 +51,8 @@
     @(34.5000 mm, 16.4000 mm): PTH pad 4 [+12V] of U4
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(49.8500 mm, 46.1000 mm): PTH pad 1 [+12V] of C33
-    @(34.2000 mm, 41.5500 mm): PTH pad 1 [+12V] of C31
-[unconnected_items]: Missing connection between items
-    Local override; error
     @(6.8398 mm, 49.8000 mm): PTH pad 2 [-12V] of C38
-    @(27.7500 mm, 99.9750 mm): PTH pad 2 [-12V] of J1
+    @(20.1250 mm, 117.7250 mm): PTH pad 2 [-12V] of J1
 [unconnected_items]: Missing connection between items
     Local override; error
     @(16.4000 mm, 41.5500 mm): PTH pad 2 [-12V] of C28
@@ -119,10 +95,6 @@
     @(42.1200 mm, 16.4000 mm): PTH pad 11 [-12V] of U4
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(10.3398 mm, 48.1000 mm): PTH pad 2 [AGND] of R1
-    @(20.8398 mm, 50.6000 mm): PTH pad 2 [AGND] of R18
-[unconnected_items]: Missing connection between items
-    Local override; error
     @(13.9600 mm, 81.3100 mm): PTH pad 2 [AGND] of R40
     @(13.9600 mm, 84.8100 mm): PTH pad 2 [AGND] of R41
 [unconnected_items]: Missing connection between items
@@ -131,20 +103,20 @@
     @(13.9600 mm, 74.3100 mm): PTH pad 2 [AGND] of R3
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(13.9600 mm, 88.3100 mm): PTH pad 2 [AGND] of R42
     @(13.9600 mm, 84.8100 mm): PTH pad 2 [AGND] of R41
-[unconnected_items]: Missing connection between items
-    Local override; error
     @(13.9600 mm, 88.3100 mm): PTH pad 2 [AGND] of R42
-    @(13.9600 mm, 98.8100 mm): PTH pad 2 [AGND] of R55
 [unconnected_items]: Missing connection between items
     Local override; error
     @(13.9600 mm, 98.8100 mm): PTH pad 2 [AGND] of R55
-    @(13.9600 mm, 105.8100 mm): PTH pad 2 [AGND] of R8
+    @(13.9600 mm, 88.3100 mm): PTH pad 2 [AGND] of R42
 [unconnected_items]: Missing connection between items
     Local override; error
     @(13.9600 mm, 105.8100 mm): PTH pad 2 [AGND] of R8
-    @(27.7500 mm, 107.5950 mm): PTH pad 8 [AGND] of J1
+    @(13.9600 mm, 98.8100 mm): PTH pad 2 [AGND] of R55
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(13.9600 mm, 105.8100 mm): PTH pad 2 [AGND] of R8
+    @(27.7450 mm, 117.7250 mm): PTH pad 8 [AGND] of J1
 [unconnected_items]: Missing connection between items
     Local override; error
     @(14.0400 mm, 13.8600 mm): PTH pad 3 [AGND] of U2
@@ -155,24 +127,24 @@
     @(14.0400 mm, 13.8600 mm): PTH pad 3 [AGND] of U2
 [unconnected_items]: Missing connection between items
     Local override; error
+    @(14.0400 mm, 18.9400 mm): PTH pad 5 [AGND] of U2
+    @(21.6600 mm, 18.9400 mm): PTH pad 10 [AGND] of U2
+[unconnected_items]: Missing connection between items
+    Local override; error
     @(20.5100 mm, 88.8800 mm): PTH pad 2 [AGND] of R52
     @(13.9600 mm, 88.3100 mm): PTH pad 2 [AGND] of R42
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(21.6600 mm, 18.9400 mm): PTH pad 10 [AGND] of U2
-    @(21.6600 mm, 13.8600 mm): PTH pad 12 [AGND] of U2
+    @(20.8398 mm, 50.6000 mm): PTH pad 2 [AGND] of R18
+    @(10.3398 mm, 48.1000 mm): PTH pad 2 [AGND] of R1
 [unconnected_items]: Missing connection between items
     Local override; error
     @(21.6600 mm, 18.9400 mm): PTH pad 10 [AGND] of U2
-    @(14.0400 mm, 18.9400 mm): PTH pad 5 [AGND] of U2
+    @(21.6600 mm, 13.8600 mm): PTH pad 12 [AGND] of U2
 [unconnected_items]: Missing connection between items
     Local override; error
     @(24.2700 mm, 13.8600 mm): PTH pad 3 [AGND] of U3
     @(21.6600 mm, 13.8600 mm): PTH pad 12 [AGND] of U2
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(33.7200 mm, 76.5500 mm): PTH pad 2 [AGND] of R38
-    @(36.7700 mm, 70.1200 mm): PTH pad 2 [AGND] of R36
 [unconnected_items]: Missing connection between items
     Local override; error
     @(34.0498 mm, 59.0500 mm): PTH pad 2 [AGND] of R21
@@ -191,24 +163,28 @@
     @(20.8398 mm, 50.6000 mm): PTH pad 2 [AGND] of R18
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(36.7700 mm, 82.8800 mm): PTH pad 2 [AGND] of R5
+    @(36.7700 mm, 70.1200 mm): PTH pad 2 [AGND] of R36
     @(33.7200 mm, 76.5500 mm): PTH pad 2 [AGND] of R38
 [unconnected_items]: Missing connection between items
     Local override; error
     @(36.7700 mm, 82.8800 mm): PTH pad 2 [AGND] of R5
-    @(49.9800 mm, 83.0500 mm): PTH pad 2 [AGND] of R49
+    @(33.7200 mm, 76.5500 mm): PTH pad 2 [AGND] of R38
 [unconnected_items]: Missing connection between items
     Local override; error
     @(36.7700 mm, 82.8800 mm): PTH pad 2 [AGND] of R5
     @(20.5100 mm, 88.8800 mm): PTH pad 2 [AGND] of R52
 [unconnected_items]: Missing connection between items
     Local override; error
+    @(41.9000 mm, 27.5500 mm): PTH pad 2 [AGND] of C13
     @(42.1200 mm, 18.9400 mm): PTH pad 10 [AGND] of U4
-    @(34.5000 mm, 18.9400 mm): PTH pad 5 [AGND] of U4
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(41.9000 mm, 27.5500 mm): PTH pad 2 [AGND] of C13
+    @(50.1000 mm, 34.5500 mm): PTH pad 2 [AGND] of C26
 [unconnected_items]: Missing connection between items
     Local override; error
     @(42.1200 mm, 18.9400 mm): PTH pad 10 [AGND] of U4
-    @(41.9000 mm, 27.5500 mm): PTH pad 2 [AGND] of C13
+    @(34.5000 mm, 18.9400 mm): PTH pad 5 [AGND] of U4
 [unconnected_items]: Missing connection between items
     Local override; error
     @(44.7300 mm, 13.8600 mm): PTH pad 3 [AGND] of U5
@@ -223,16 +199,12 @@
     @(42.1200 mm, 18.9400 mm): PTH pad 10 [AGND] of U4
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(44.7300 mm, 18.9400 mm): PTH pad 5 [AGND] of U5
-    @(52.3500 mm, 18.9400 mm): PTH pad 10 [AGND] of U5
-[unconnected_items]: Missing connection between items
-    Local override; error
+    @(49.9800 mm, 83.0500 mm): PTH pad 2 [AGND] of R49
     @(49.9800 mm, 72.5500 mm): PTH pad 2 [AGND] of R46
-    @(50.3098 mm, 65.5500 mm): PTH pad 2 [AGND] of R34
 [unconnected_items]: Missing connection between items
     Local override; error
     @(49.9800 mm, 83.0500 mm): PTH pad 2 [AGND] of R49
-    @(49.9800 mm, 72.5500 mm): PTH pad 2 [AGND] of R46
+    @(36.7700 mm, 82.8800 mm): PTH pad 2 [AGND] of R5
 [unconnected_items]: Missing connection between items
     Local override; error
     @(49.9800 mm, 83.0500 mm): PTH pad 2 [AGND] of R49
@@ -243,20 +215,24 @@
     @(49.9800 mm, 104.0500 mm): PTH pad 2 [AGND] of R68
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(50.1000 mm, 34.5500 mm): PTH pad 2 [AGND] of C26
-    @(41.9000 mm, 27.5500 mm): PTH pad 2 [AGND] of C13
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(50.1000 mm, 34.5500 mm): PTH pad 2 [AGND] of C26
-    @(51.5098 mm, 51.5500 mm): PTH pad 2 [AGND] of R15
-[unconnected_items]: Missing connection between items
-    Local override; error
+    @(50.3098 mm, 65.5500 mm): PTH pad 2 [AGND] of R34
     @(50.3098 mm, 58.5500 mm): PTH pad 2 [AGND] of R31
-    @(51.5098 mm, 51.5500 mm): PTH pad 2 [AGND] of R15
 [unconnected_items]: Missing connection between items
     Local override; error
     @(50.3098 mm, 65.5500 mm): PTH pad 2 [AGND] of R34
+    @(49.9800 mm, 72.5500 mm): PTH pad 2 [AGND] of R46
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(51.5098 mm, 51.5500 mm): PTH pad 2 [AGND] of R15
     @(50.3098 mm, 58.5500 mm): PTH pad 2 [AGND] of R31
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(51.5098 mm, 51.5500 mm): PTH pad 2 [AGND] of R15
+    @(50.1000 mm, 34.5500 mm): PTH pad 2 [AGND] of C26
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(52.3500 mm, 18.9400 mm): PTH pad 10 [AGND] of U5
+    @(44.7300 mm, 18.9400 mm): PTH pad 5 [AGND] of U5
 [unconnected_items]: Missing connection between items
     Local override; error
     @(53.0300 mm, 96.3800 mm): PTH pad 2 [AGND] of R65
@@ -403,7 +379,7 @@
     @(41.9000 mm, 34.5500 mm): PTH pad 2 [BASS_FINAL] of C25
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(30.2900 mm, 107.5950 mm): PTH pad 7 [BASS_JACK] of J1
+    @(27.7450 mm, 115.1850 mm): PTH pad 7 [BASS_JACK] of J1
     @(49.9800 mm, 100.5500 mm): PTH pad 2 [BASS_JACK] of R67
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -571,60 +547,60 @@
     @(23.5600 mm, 97.5500 mm): PTH pad 1 [B_SUM_OUT] of R63
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(27.7500 mm, 105.0550 mm): PTH pad 6 [IN_BASS] of J1
+    @(25.2050 mm, 117.7250 mm): PTH pad 6 [IN_BASS] of J1
     @(45.1000 mm, 27.5500 mm): PTH pad 1 [IN_BASS] of C14
 [unconnected_items]: Missing connection between items
     Local override; error
     @(4.1000 mm, 27.5500 mm): PTH pad 1 [IN_TWIN] of C1
-    @(27.7500 mm, 102.5150 mm): PTH pad 4 [IN_TWIN] of J1
+    @(22.6650 mm, 117.7250 mm): PTH pad 4 [IN_TWIN] of J1
 [unconnected_items]: Missing connection between items
     Local override; error
     @(4.3398 mm, 49.8000 mm): PTH pad 1 [PWR_0V] of C38
     @(8.8000 mm, 45.0500 mm): PTH pad 2 [PWR_0V] of C35
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(8.8000 mm, 45.0500 mm): PTH pad 2 [PWR_0V] of C35
-    @(11.4000 mm, 45.0500 mm): PTH pad 1 [PWR_0V] of C36
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(8.8000 mm, 45.0500 mm): PTH pad 2 [PWR_0V] of C35
     @(8.8000 mm, 41.5500 mm): PTH pad 2 [PWR_0V] of C27
+    @(11.4000 mm, 41.5500 mm): PTH pad 1 [PWR_0V] of C28
 [unconnected_items]: Missing connection between items
     Local override; error
     @(11.4000 mm, 41.5500 mm): PTH pad 1 [PWR_0V] of C28
-    @(8.8000 mm, 41.5500 mm): PTH pad 2 [PWR_0V] of C27
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(22.0398 mm, 46.3000 mm): PTH pad 2 [PWR_0V] of C37
     @(11.4000 mm, 45.0500 mm): PTH pad 1 [PWR_0V] of C36
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(24.0000 mm, 41.5500 mm): PTH pad 2 [PWR_0V] of C29
+    @(11.4000 mm, 45.0500 mm): PTH pad 1 [PWR_0V] of C36
+    @(8.8000 mm, 45.0500 mm): PTH pad 2 [PWR_0V] of C35
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(11.4000 mm, 45.0500 mm): PTH pad 1 [PWR_0V] of C36
     @(22.0398 mm, 46.3000 mm): PTH pad 2 [PWR_0V] of C37
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(26.6000 mm, 41.5500 mm): PTH pad 1 [PWR_0V] of C30
+    @(22.0398 mm, 46.3000 mm): PTH pad 2 [PWR_0V] of C37
     @(24.0000 mm, 41.5500 mm): PTH pad 2 [PWR_0V] of C29
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(26.6000 mm, 41.5500 mm): PTH pad 1 [PWR_0V] of C30
-    @(39.2000 mm, 41.5500 mm): PTH pad 2 [PWR_0V] of C31
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(30.2900 mm, 102.5150 mm): PTH pad 3 [PWR_0V] of J1
+    @(22.6650 mm, 115.1850 mm): PTH pad 3 [PWR_0V] of J1
     @(39.8200 mm, 104.0500 mm): PTH pad 1 [PWR_0V] of R68
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(30.2900 mm, 102.5150 mm): PTH pad 3 [PWR_0V] of J1
-    @(22.0398 mm, 46.3000 mm): PTH pad 2 [PWR_0V] of C37
+    @(24.0000 mm, 41.5500 mm): PTH pad 2 [PWR_0V] of C29
+    @(26.6000 mm, 41.5500 mm): PTH pad 1 [PWR_0V] of C30
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(41.8000 mm, 41.5500 mm): PTH pad 1 [PWR_0V] of C32
     @(39.2000 mm, 41.5500 mm): PTH pad 2 [PWR_0V] of C31
+    @(41.8000 mm, 41.5500 mm): PTH pad 1 [PWR_0V] of C32
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(41.8000 mm, 41.5500 mm): PTH pad 1 [PWR_0V] of C32
+    @(39.2000 mm, 41.5500 mm): PTH pad 2 [PWR_0V] of C31
+    @(26.6000 mm, 41.5500 mm): PTH pad 1 [PWR_0V] of C30
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(39.8200 mm, 104.0500 mm): PTH pad 1 [PWR_0V] of R68
+    @(53.3500 mm, 48.5000 mm): PTH pad 1 [PWR_0V] of C34
+[unconnected_items]: Missing connection between items
+    Local override; error
     @(49.8500 mm, 41.1000 mm): PTH pad 2 [PWR_0V] of C33
+    @(41.8000 mm, 41.5500 mm): PTH pad 1 [PWR_0V] of C32
 [unconnected_items]: Missing connection between items
     Local override; error
     @(53.3500 mm, 48.5000 mm): PTH pad 1 [PWR_0V] of C34
@@ -827,7 +803,7 @@
     @(11.4300 mm, 8.7800 mm): PTH pad 14 [TW_INV_OUT] of U1
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(30.2900 mm, 105.0550 mm): PTH pad 5 [TW_JACK] of J1
+    @(25.2050 mm, 115.1850 mm): PTH pad 5 [TW_JACK] of J1
     @(50.3098 mm, 62.0500 mm): PTH pad 2 [TW_JACK] of R33
 [unconnected_items]: Missing connection between items
     Local override; error
