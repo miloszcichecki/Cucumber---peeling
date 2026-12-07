@@ -38,7 +38,7 @@ assert abs(dry_coeff-1.0) < 1e-12
 assert abs(bpf_coeff-1.0) < 1e-12
 print(f"SUMMER: dry coefficient={dry_coeff:.6f}, restored-BPF coefficient={bpf_coeff:.6f} — PASS")
 
-fc_hp = 1/(2*math.pi*12.4e3*100e-9)
+fc_hp = 1/(2*math.pi*(102e3+310)*12e-9)
 fc_lp = 1/(2*math.pi*15.8e3*1e-9)
 print(f"HP candidate: {fc_hp:.2f} Hz; LP candidate: {fc_lp:.2f} Hz")
 print("PASS: E96 component synthesis arithmetic and ideal summer weighting")
