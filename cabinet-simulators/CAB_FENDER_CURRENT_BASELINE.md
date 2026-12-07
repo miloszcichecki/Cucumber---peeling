@@ -1,0 +1,142 @@
+# CAB-FENDER — CURRENT AUTHORITATIVE BASELINE
+
+**Canonical project state:** R0.7  
+**Branch:** cab-fender-twin-bassman  
+**Last validated design:** 2026-12-07  
+**Scope:** Fender Twin 2×12 (Jensen C12N reference) and Fender Tweed Bassman 5F6-A 4×10 (Jensen P10R reference).  
+**Do not mix with:** the separate Fender Twin AB763 amplifier reconstruction.
+
+This file is the only current design index. Older R0.5/R0.6 netlists and experimental E96 candidate files are historical evidence, not the active circuit.
+
+## 1. Active implementation
+
+Use only these files for the current R0.7 design:
+
+- cabinet-simulators/device-validation/CAB_FENDER_FULL_CASCADE_AC_R0.7.cir — complete ideal-op-amp reference cascade.
+- cabinet-simulators/device-validation/CAB_FENDER_FULL_CASCADE_TLE2074_TI_R0.4.cir — complete TI TLE2074 Level-2 device cascade at ±12 V.
+- cabinet-simulators/TLE2074_TI_SLOJ114_LEVEL2_R0.1.lib — TI model used for device validation.
+- cabinet-simulators/device-validation/validate_full_cascade_r07.py — independent 2,001-point equation reference.
+- cabinet-simulators/device-validation/validate_full_cascade_ngspice_r07.py — ideal ngspice comparison.
+- cabinet-simulators/device-validation/validate_tle2074_full_cascade_r04.py — finite-device AC comparison.
+- cabinet-simulators/device-validation/validate_tle2074_transient_r03.py — transient swing and amplitude-linearity validator.
+- cabinet-simulators/device-validation/validate_practical_tolerance_r07.py — practical 1% resistor / 5% film-capacitor Monte Carlo.
+
+The cap-load and loop-gain generators in device-validation use the R0.4 TI deck. The active workflow is .github/workflows/cab-fender-device-validation.yml.
+
+## 2. Current R0.7 design decisions
+
+- Twin LF: the Twin HP2 pair is now 63.4 kΩ / 63.4 kΩ; feedback-ground resistor 97.6 kΩ. Twin T4 feedback resistor is 16.9 kΩ. These are standard E96 1% values and replace the earlier non-series nominal values.
+- Bassman: retain the previously validated nominal LF and upper-band values. In particular, keep the 13.8 kΩ HP2 gain resistor, B2 10.9 kΩ / 19.8 kΩ, B3 feedback 20.9 kΩ, summer feedback 5.56 kΩ and LP1 2.64 kΩ. Do not copy the rejected nearest-E96 Bassman substitutions.
+- Output interface: 680 Ω THT series isolator after each final feedback node. The 100 kΩ jack load in the SPICE deck represents the external receiving input and is not a mandatory onboard shunt resistor.
+- Supply: shared +12 V / 0 V / −12 V bus with local filtering on each simulator card.
+- Mechanical envelope target: 60 × 90 mm shared project board; final routing and DRC are not yet released.
+- Bassman geometry: TAD K-CBM reproduction, using L_eff = 0.5334 m as a documented partial-open dipole modelling convention. It is not a measured rear-opening path. Do not restore the withdrawn 75.4 L vented-box alignment.
+
+## 3. R0.7 nominal response and SPICE validation
+
+GitHub Actions run 47750725474 completed successfully:
+https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47750725474
+
+| Metric | Twin 2×12 | Bassman 4×10 |
+|---|---:|---:|
+| 1 kHz gain | 1.002174 V/V | 0.989408 V/V |
+| Full-band RMS error | 0.08772 dB | 0.05798 dB |
+| Maximum absolute error | 0.17109 dB | 0.12587 dB |
+| Frequency of maximum error | 41.6 Hz | 126.5 Hz |
+
+Ideal ngspice versus independent equations:
+- Twin maximum deviation: 0.1920% at 3 kHz.
+- Bassman maximum deviation: 0.0831% at 4 kHz.
+- All 18 comparison frequencies passed.
+
+TI finite-device AC cascade:
+- 20 TI Level-2 TLE2074 channels at ±12 V.
+- Maximum deviation from ideal reference: Twin 0.0182 dB; Bassman 0.0077 dB.
+- Device AC gate PASS.
+
+## 4. Practical component tolerance gate
+
+The active procurement gate is ordinary THT 1% resistors and 5% film capacitors. No hand selection or mandatory 0.1% / 0.25% resistor grades.
+
+Run 47750725474 executed 512 deterministic independent samples, seed 20261207, across 2,001 points from 20 Hz to 20 kHz. It varied 67 fitted resistors by ±1% and 26 capacitors by ±5%; the two 100 kΩ external jack loads were held fixed.
+
+| Metric | Twin | Bassman |
+|---|---:|---:|
+| RMS error p50 | 0.280 dB | 0.306 dB |
+| RMS error p95 | 0.503 dB | 0.510 dB |
+| RMS error p99 | 0.624 dB | 0.611 dB |
+| Worst RMS in 512 samples | 0.790 dB | 0.739 dB |
+| Maximum absolute error p50 | 0.633 dB | 0.737 dB |
+| Maximum absolute error p95 | 0.994 dB | 1.184 dB |
+| Maximum absolute error p99 | 1.257 dB | 1.394 dB |
+| Worst absolute error in 512 samples | 1.605 dB | 1.529 dB |
+
+- All 512/512 Twin samples passed: RMS ≤ 0.80 dB and max absolute error ≤ 1.70 dB.
+- All 512/512 Bassman samples passed: RMS ≤ 0.75 dB and max absolute error ≤ 1.55 dB.
+- Maximum sampled 1 kHz inter-channel mismatch: 0.544 dB (gate ≤ 0.75 dB).
+- 95th-percentile worst-point error is approximately 1 dB for Twin and 1.18 dB for Bassman.
+
+This is an independent-uniform tolerance screen, not an exhaustive simultaneous-corner, correlated-lot, temperature, aging or hardware-yield guarantee. The precision-grade Monte Carlo is optional diagnostic evidence and is not a procurement requirement.
+
+## 5. Stability, loading and transient evidence
+
+### Full 20-channel loop-gain screen
+
+Run 47750669202 passed all 20 TI op-amp feedback loops. Minimum phase margin was 66.40° (Bassman LF buffer); maximum was 82.47° (Twin summer). No −180° crossing occurred in the 1 Hz–100 MHz sweep, so a finite gain-margin number was not available in that sweep.
+
+### Loaded final-stage loop gain
+
+Run 47750669141 passed all six cases:
+- Twin and Bassman final LP stages with 100 pF, 470 pF and 1 nF loads.
+- Minimum phase margin: 82.92°.
+- Maximum phase margin: 84.21°.
+- No −180° crossing in the sweep.
+
+### Capacitive output-load screen
+
+Run 47750669139 passed both outputs with 680 Ω series isolation and 100 pF, 470 pF, 1 nF, 2.2 nF and 4.7 nF external capacitive loads. No case showed more than 1 dB high-frequency output peaking. This is a full-cascade output-response screen; it complements but does not replace the direct loop-gain tests.
+
+### Transient/headroom
+
+Run 47750725474 passed:
+- 2 Vpk at 1 kHz: maximum internal/output peak 4.8261 V; limit 8.0 V.
+- 2 Vpk at 4 kHz: maximum peak 4.7755 V; limit 8.0 V.
+- 4 Vpk at 4 kHz: maximum peak 9.5489 V; limit 10.5 V.
+- Worst-case remaining swing margin in these tests: 0.9511 V.
+- Output amplitude deviation from linear AC prediction stayed below 0.64%.
+
+## 6. Procurement candidate BOM
+
+See CAB_FENDER_BOM_CANDIDATE_R0.7.md. It contains the 67 fitted resistor values, 26 signal capacitors, five quad op-amps and current Polish/EU distributor candidates.
+
+Confirmed candidate examples:
+- TI TLE2074AIN, 14-PDIP, through-hole, active part: DigiKey Poland listed 334 in stock at the time checked.
+- KEMET R82EC2100AA50J, 10 nF / 100 V / ±5% / THT: TME listed 15,129 in stock.
+- TDK B32529C0223J000, 22 nF / 63 V / ±5% / THT: TME listed 7,783 in stock.
+- TDK B32529C0473J000, 47 nF / 63 V / ±5% / THT: TME listed 3,416 in stock.
+- Resistors: use 1% / 0.25 W axial metal-film THT family such as Yageo MFR-25 or equivalent. Individual stock confirmation for every nominal value remains a BOM task.
+
+The two 100 kΩ external output loads are test assumptions, not fitted board components. Supply decoupling, DIP14 sockets, connectors, local bulk filtering and mechanical hardware must be added to the physical BOM/schematic.
+
+## 7. Superseded material — do not use as active design
+
+- R0.6 complete cascade is historical; R0.7 is the current design.
+- R0.5 and earlier PEQ candidates are historical.
+- Nearest-E96 Bassman substitution attempts in validate_e96_nominal_practical_r06.py and validate_optimized_e96_practical_r06.py are rejected candidates. They are not the current Bassman values.
+- The E96 optimization script is exploratory; only the Twin E96 substitutions explicitly listed in Section 2 are adopted.
+- The old precision-grade Monte Carlo map is not the procurement specification. Use the R0.7 practical 1% / 5% gate.
+- Do not use any older candidate deck or report unless a later checkpoint explicitly restores it.
+
+## 8. Remaining release gates
+
+R0.7 has passed nominal analytical, ideal ngspice, TI finite-device AC, practical passive-tolerance, transient/headroom, loop-gain and capacitive-load simulation gates. It is **not yet fabrication-released**.
+
+Still open:
+1. Complete priced Polish-stock BOM, including exact stock confirmation for all resistor values and final selection of DIP sockets, connectors and decoupling parts.
+2. Final production schematic, PCB layout, routing and DRC for the 60 × 90 mm board.
+3. Noise and distortion measurements/validation with realistic source and load conditions.
+4. Thermal and real supply-current verification for the physical 20-channel implementation and shared ±12 V bus.
+5. Physical acoustic validation against the actual Twin and Bassman cabinets/drivers; Bassman rear-opening geometry remains a modelling convention.
+6. Hardware prototype measurements.
+
+Do not reopen passed R0.7 AC, transient, loop-gain or load tests unless a circuit or component change invalidates them.
