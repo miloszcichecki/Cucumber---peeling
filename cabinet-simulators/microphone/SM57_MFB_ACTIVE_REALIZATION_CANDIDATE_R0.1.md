@@ -55,7 +55,7 @@ Nominal component-only errors relative to the target:
 
 These are first-pass ideal-op-amp calculations. Capacitor tolerance, actual op-amp open-loop response, noise gain, output loading and parasitics are not included.
 
-The complete E96 cascade was also evaluated with ideal op-amps, including the 310 Ω / 100 kΩ source-load pair, the buffered 12.4 kΩ / 100 nF HP, the loaded LP network and the normalization divider. Relative to 1 kHz, the 22-point 40 Hz–15 kHz RMS residual is 0.4560 dB; maximum absolute residual is 0.9781 dB at 9 kHz. This is a reproducible mathematical candidate result, not a physical OPA1656 simulation or microphone-accuracy claim.
+The complete E96 cascade was also evaluated with ideal op-amps, including the 310 Ω / 102 kΩ source-load pair, the 12 nF / 102 kΩ input HP buffer, the loaded LP network and the normalization divider. Relative to 1 kHz, the 22-point 40 Hz–15 kHz RMS residual is 0.4549 dB; maximum absolute residual is 0.9767 dB at 9 kHz. This is a reproducible mathematical candidate result, not a physical OPA1656 simulation or microphone-accuracy claim.
 
 ## 4. Candidate dry-plus-band-pass difference summer
 
@@ -72,7 +72,7 @@ The input follower combines the microphone's approximately 100 kΩ receiving loa
 ## 5. First-order ends and source/load treatment
 
 The physical candidate deck now includes the source and receiving load:
-- Microphone source: 310 Ω Thevenin resistance and 100 kΩ receiving load.
+- Microphone source: 310 Ω Thevenin resistance and approximately 102 kΩ receiving load.
 - U1A is an input high-pass follower: 12 nF series capacitor into 102 kΩ to AGND. With the 310 Ω source resistance, nominal fc ≈129.6 Hz and the microphone sees approximately 102 kΩ.
 - U1B is the Peak 1 MFB stage. U2A buffers its output before the 10 kΩ differential-summer input network; U3B does the same for Peak 2.
 - Final LP: 16.2 kΩ series resistor and 1.0 nF shunt capacitor. The following 31.6 kΩ / 1 MΩ normalization divider loads this node; the resulting effective time-constant resistance is about 15.95 kΩ and fc ≈9.98 kHz.
@@ -96,15 +96,16 @@ Do not substitute a generic ideal op-amp or an invented macro-model for final AC
 ## 7. Required next validation
 
 1. Run the new physical candidate deck with the archived TI Rev. A OPA1656 model; resolve any parser, operating-point or convergence problems.
-2. Check each MFB stage, inverter, summer, input buffer and output buffer independently: DC operating point, AC center frequency/Q/gain/phase and transient response.
-3. Compare the complete HP → Peak 1 → Peak 2 → LP cascade against the 22 in-band digitized Shure points; retune only from measured/simulated errors.
+2. Check the input HP buffer, each MFB stage, each MFB output buffer, each difference summer and output buffer independently: DC operating point, AC center frequency/Q/gain/phase and transient response.
+3. Compare the complete input HP buffer → Peak 1 → Peak 2 → LP cascade against the 22 in-band digitized Shure points; retune only from measured/simulated errors.
 4. Obtain and audit the latest TI Rev. C PSpice model and compare it against the archived Rev. A model before finalizing OPA1656.
 5. Sweep 1% resistor corners and the actual capacitor tolerance/matching; inspect frequency, Q, peak height, normalization and worst-case response.
 6. Verify ±12 V headroom, noise, stability, output load and MIC1/MIC2 independence with the real macro-model.
 
 ## 8. Explicit release boundary
 
-- Mathematical transfer fit: PASS (approximate graph digitization; RMS residual 0.4615 dB over 40 Hz–15 kHz).
+- Original analytic graph fit: PASS (approximate digitization; RMS residual 0.4615 dB over 40 Hz–15 kHz).
+- Ideal-op-amp E96 component cascade: PASS in the mathematical regression (RMS residual 0.4549 dB; maximum absolute residual 0.9767 dB).
 - E96 MFB component synthesis: calculated candidate only.
 - Physical active filter: OPEN.
 - TI Rev. A OPA1656 model archived; physical cascade simulation: RUNNING / not yet PASS.
