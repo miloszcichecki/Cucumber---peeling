@@ -21,6 +21,20 @@ def find_pad(ref, number):
         raise RuntimeError(f"Expected one {ref}.{number}, got {len(found)}")
     return found[0]
 
+def add_route(pad_a, pad_b):
+    """Add a straight F.Cu link between two verified same-net THT pads."""
+    net_a=pad_a.GetNetname()
+    net_b=pad_b.GetNetname()
+    if not net_a or net_a != net_b:
+        raise RuntimeError(f"Refusing route with net mismatch: {net_a} vs {net_b}")
+    tr=pcbnew.PCB_TRACK(board)
+    tr.SetStart(pad_a.GetPosition())
+    tr.SetEnd(pad_b.GetPosition())
+    tr.SetLayer(pcbnew.F_Cu)
+    tr.SetWidth(pcbnew.FromMM(0.50))
+    tr.SetNet(pad_a.GetNet())
+    board.Add(tr)
+
 pairs=[
     # Existing verified local DIP14 links.
     ("U1","1","U1","2","TW_BUF"),
