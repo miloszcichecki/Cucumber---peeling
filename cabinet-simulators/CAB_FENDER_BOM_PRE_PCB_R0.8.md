@@ -158,3 +158,11 @@ Do not choose generic edge fingers before choosing the mating socket. Freeze soc
 ### Connector research note
 
 KYOCERA AVX 9159-7X0 is a possible 12-contact tin/tin edge interface because its datasheet specifies tin-plated BeCu contacts and tin-plated mating pads, 1.5 ± 0.15 mm PCB thickness, 1.5 A/contact for 10–12 contacts, and 20 tin-plated mating cycles. It is not approved yet: its linear/coplanar geometry may not fit the perpendicular vertical-card backplane architecture. Do not assign a part number to the purchase BOM until orientation, footprint, mounting and retention are checked.
+
+
+### Mechanical hardware allowance — top retention (2026-12-07)
+
+- Include one aluminium flat bar/strip as the preferred first-build common card retainer, with slots/notches for the four cabinet cards. Allow an alternative split into three or four shorter pieces using the same retention datum.
+- Reserve at least 5.0 mm clearance above the complete bar/fastener envelope to the top-cover underside.
+- Each card requires a copper-free bare-FR4 retention land on both faces at the bar contact; no traces, pours, pads, vias, components, test points or solder joints in the land/keepout.
+- Exact flat-bar dimensions, notches, screws and surface treatment are open pending connector and card-layout freeze.
