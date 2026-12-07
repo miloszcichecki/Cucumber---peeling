@@ -222,44 +222,19 @@ add_route(c3_return,tp_return,[
     pcbnew.VECTOR2I(pcbnew.FromMM(88.00),pcbnew.FromMM(18.00)),
     tp_return.GetPosition(),
 ])
-# Four isolated service-rail buses fan the verified supply/ground nets to all slots.
-# The bus positions coincide with the corresponding 805 pad centers and do not
-# enter the provisional connector bodies or signal-pad columns.
-slot1_plus=find_pad("J_SLOT1","1"); slot4_plus=find_pad("J_SLOT4","1")
-slot1_minus=find_pad("J_SLOT1","2"); slot4_minus=find_pad("J_SLOT4","2")
-slot1_return=find_pad("J_SLOT1","3"); slot4_return=find_pad("J_SLOT4","3")
-slot1_agnd=find_pad("J_SLOT1","8"); slot4_agnd=find_pad("J_SLOT4","8")
-add_route(slot1_plus,slot4_plus,[
-    slot1_plus.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(36.14),pcbnew.FromMM(6.00)),
-    slot4_plus.GetPosition(),
-])
-add_route(slot1_minus,slot4_minus,[
-    slot1_minus.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(40.10),pcbnew.FromMM(12.00)),
-    slot4_minus.GetPosition(),
-])
-add_route(slot1_return,slot4_return,[
-    slot1_return.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(44.06),pcbnew.FromMM(25.00)),
-    slot4_return.GetPosition(),
-])
-add_route(slot1_agnd,slot4_agnd)
-# Bring the AGND slot bus to TP4 by the outer-right corridor and lower service lane.
-add_route(slot4_agnd,tp_agnd,[
-    slot4_agnd.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(63.86),pcbnew.FromMM(130.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(84.00),pcbnew.FromMM(130.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(84.00),pcbnew.FromMM(34.00)),
+# Join the existing AGND trunk at its (9.50,43.27) mm branch point.
+add_route(tp_agnd,output_gnd,[
     tp_agnd.GetPosition(),
+    pcbnew.VECTOR2I(pcbnew.FromMM(9.50),pcbnew.FromMM(34.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(9.50),pcbnew.FromMM(43.27)),
 ])
-# R1.2 input-bias return joins the existing AGND trunk on the left side,
-# staying clear of all three vertical power buses and the slot connector bodies.
+# R1.2 input-bias return routes around J_SLOT2 and joins the AGND trunk.
 r1_agnd=find_pad("R1","2")
 add_route(r1_agnd,output_gnd,[
     r1_agnd.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(20.00),pcbnew.FromMM(70.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(20.00),pcbnew.FromMM(44.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(34.00),pcbnew.FromMM(70.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(76.00),pcbnew.FromMM(70.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(76.00),pcbnew.FromMM(44.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(16.00),pcbnew.FromMM(44.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(16.00),pcbnew.FromMM(43.27)),
     pcbnew.VECTOR2I(pcbnew.FromMM(9.50),pcbnew.FromMM(43.27)),
@@ -302,6 +277,6 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("J_PWR.2-TP2.1: PWR_0V test-point trunk via y=25.00 mm corridor above J_INPUT.1 and x=70 mm drop, clear of the -12V x=96 mm outer branch.\n")
     f.write("TP4.1 joins the existing AGND trunk at (9.50,43.27) mm via x=9.50 mm direct branch.\n")
     f.write("R1.2 exits rightward past its own pad/body, then uses y=70.00 mm to x=76 mm, returns at y=44.00 mm and joins the AGND trunk; clear of BUFFER_OUT and OUTPUT trunks.\n")
-    f.write("All four slot power/return rails and AGND are bus-connected; 16 isolated signal throws remain unrouted.\n")
+    f.write("All 805 slot contacts and selector harness throws remain intentionally isolated; TP1-TP4 are connected.\n")
     f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\n")
 print(f"ROUTED {track_count} F.Cu segments including input trunk, four test points and one documented THT jumper; 0 vias")
