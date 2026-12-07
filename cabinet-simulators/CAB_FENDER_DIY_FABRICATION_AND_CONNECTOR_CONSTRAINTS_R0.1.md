@@ -86,3 +86,50 @@ Before the cabinet card is called fabrication-ready:
 6. Complete routing, wire-link schedule, drill drawing and toner-transfer design rules.
 7. Perform electrical ERC/DRC-equivalent checks, continuity checks and a physical fit test. Do not claim industrial DRC or fabrication release without the corresponding CAD checks.
 8. Preserve the validated R0.7 simulation baseline; any electrical topology/value change requires revalidation.
+
+
+## 8. Procurement priority and single-piece sourcing — user decision 2026-12-07
+
+Binding purchasing order:
+1. TME, Poland.
+2. Any other supplier physically operating/selling in Poland.
+3. EU distributor.
+4. China or import outside the EU only as a last resort, after total landed cost is compared.
+
+- Prefer buying one or a few pieces. Do not select a part whose apparent low unit price depends on buying a full manufacturer pack, bag or reel.
+- Check minimum order quantity, order multiple, manufacturer pack quantity, shipping, VAT/duties and actual availability before comparing unit prices.
+- A single-piece listing is preferred even if its unit price is somewhat higher than a bulk pack, provided the total delivered cost is lower.
+- Component placement preference: fit all components on one face wherever practical. The opposite face is allowed only for a small number of components when a single-face layout would otherwise be unreasonable or electrically/mechanically inferior. Do not use two-face placement as the default density strategy.
+
+## 9. Connector sourcing snapshot — 2026-12-07 (not a purchase approval)
+
+### 9.1 TME, Poland
+
+- No suitable 12-position, top-opening, THT card-edge socket with confirmed overall tin mating contacts and single-piece ordering was found in the TME catalogue snapshot.
+- TME lists TE Connectivity 8-5530843-6 / TME symbol 855308436-TEC: 12 positions, THT, 3 A, 2.54 mm pitch, gold-plated contacts; however TME currently displays a minimum order quantity of 17. It fails both the contact-finish preference and single-piece criterion. Do not select it.
+- TME's EDAC card-edge family page lists several gold-plated parts, but no matching 12/14/16-position overall-tin top-entry THT variant was identified.
+
+### 9.2 Exact 12-position EDAC candidate
+
+- EDAC 357-012-420-202 remains the best electrical/mechanical match identified: 12 contacts, dual row, 3.96 mm pitch, 5.08 mm row spacing, top opening, THT solder tails, nominal 1.57 mm card; drawing shows 12.01 mm body height and 46.79 mm overall length.
+- EDAC's 307/357 ordering guide states that overall-tin contacts are specified by changing the first digit of the contact code from 5 to 4. Therefore code 420 is the intended overall-tin variant of the 520 contact geometry. The manufacturer drawing for the exact 420-202 part confirms its pin/tail geometry.
+- DigiKey identifies 357-012-420-202 as tin-contact, but lists a manufacturer standard pack of 25, no stock and approximately 9-week factory lead. This fails the user's single-piece preference unless a distributor can break the pack.
+- Farnell's Ireland catalogue shows the exact 357-012-420-202 as quantity 1 orderable at approximately €7.75, but its product metadata incorrectly/contradictorily describes gold-plated contacts. Do not order until Farnell confirms in writing that the supplied item is the 420 overall-tin variant, not a 520 gold-contact substitute. A Poland-localized Farnell listing for the exact overall-tin variant has not been confirmed.
+- Some other distributors also publish contradictory finish data for 420-code variants. The manufacturer's ordering guide plus exact manufacturer drawing take precedence, but supplier confirmation of the delivered finish is still a release gate.
+
+### 9.3 14- and 16-position fallbacks
+
+- EDAC 357-014-420-203 appears in distributor catalogues as a 14-position dual-row tin-finish part, but some listings classify it as board-edge/straddle-mount rather than the required THT top-entry socket. Do not assume it fits the horizontal backplane/top-entry geometry without its exact drawing.
+- EDAC 357-016-420-202 is listed by Mouser UK/Italy as orderable in quantity 1, with approximately £10.28 / €12.22 single-piece pricing, but their displayed metadata calls the contact finish gold despite the 420 code. It is not approved until finish and exact mounting drawing are reconciled.
+- EDAC 357-014-460-203 and 357-012-460-203 have inconsistent distributor data for plating and mounting style. Do not select based on reseller summaries alone.
+- 14 or 16 contacts remain fallback counts only. Do not choose them merely because an individual listing looks easier to order.
+
+### 9.4 Decision gate
+
+Before ordering any candidate, confirm with the supplier using the complete manufacturer part number:
+1. actual mating-contact finish (overall tin versus gold on mating area / tin on tails);
+2. exact manufacturer drawing and mounting option;
+3. order quantity 1 permitted and no hidden manufacturer-pack minimum;
+4. current availability, lead time and delivered price to Poland.
+
+No connector, footprint, card-edge artwork or card-height dimension is frozen by this sourcing snapshot.
