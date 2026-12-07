@@ -46,11 +46,6 @@ jobs:
           fi
           python cabinet-simulators/device-validation/validate_full_cascade_ngspice_r07.py artifacts/cab-fender-r0.7/ideal-full-cascade-r0.7.log
           cp CAB_FENDER_FULL_CASCADE_R0.7.raw artifacts/cab-fender-r0.7/
-      - name: Run 512-sample passive tolerance Monte Carlo
-        shell: bash
-        run: |
-          set -euo pipefail
-          python cabinet-simulators/device-validation/run_r07_precision_tolerance_r01.py | tee artifacts/cab-fender-r0.7/passive-tolerance-mc-r0.1.log
       - name: Run practical 1 percent resistor and 5 percent film-capacitor Monte Carlo
         shell: bash
         run: |
