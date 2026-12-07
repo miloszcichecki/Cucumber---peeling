@@ -66,3 +66,30 @@ Until this coupon passes, connector and PCB edge/interface geometry remain OPEN.
 ## 7. Superseding interface requirement — 2×8 (2026-12-07)
 
 The earlier 12-contact / 14-contact / 16-contact shortlist is no longer the active electrical contact budget. The required physical arrangement is 2×8, with one 8-contact row used and the second 8-contact row left NC. The active row has seven power/audio lines plus one separate AGND conductor: +12 V, −12 V, PWR_0V, Twin IN, Twin OUT, Bassman IN, Bassman OUT, AGND. A candidate connector must physically provide this arrangement or a documented mechanically equivalent 2×8 arrangement. The previously listed single-row 1×16 and 12-contact dual-edge candidates are not approved equivalents. Connector geometry, contact finish, THT mounting, board thickness and pin numbering remain OPEN.
+
+
+## 8. Search in Polish distribution — non-gold 2×8 option (2026-12-07)
+
+### Result: no verified 16-contact *card-edge slot* with non-gold mating contacts found
+
+Search covered Polish TME, Farnell Poland, Micros, Kabeltechnika and specialist listings. The exact requested combination (female card-edge socket, at least 16 contacts arranged 2×8, non-gold mating surface, THT/robust pitch suitable for a toner-transfer board) was not verified as an orderable stock item. Do not silently substitute a gold-plated card-edge part.
+
+Relevant exclusions:
+
+- TE Connectivity 284865-5 at TME is a genuine edge connector but only 5 contacts, RAST 2.5; not enough contacts.
+- TE Connectivity 2-1393531-9 at TME is a 16-position MTA-156 female wire connector, not a card-edge slot; the page does not establish a non-gold finish.
+- EDAC 333 series is a genuine 3.96 mm card-edge family, but the mating area is gold plated; tails are tin plated. It fails the no-gold requirement.
+- Amphenol 10046972-001LF is listed as 16-position, 2-row card-edge but is described as Gold/Tin plated; it does not meet the no-gold requirement.
+- Common 2×8 IDC ribbon-cable sockets at Polish shops are explicitly selectively gold plated; not acceptable as a non-gold candidate.
+
+### Practical fallback if the user accepts a conventional 2×8 plug/socket instead of card-edge
+
+**TELEGÄRTNER DIN 41622 B16 female, part 100023251 (J00041A0915)**
+
+- Polish source: Kabeltechnika lists it as a 16-contact female B16 socket, DIN 41622, at 45.59 PLN net / 56.08 PLN gross in the search snapshot.
+- Farnell Poland lists the same part number as 16 contacts, 2 rows, silver-plated contacts (listing labels it “Header”; verify mating gender/variant with supplier before ordering).
+- Telegärtner compatibility table identifies 100023251 as the 16-contact female counterpart to male A16 100023262.
+- Contact finish is silver, not gold. This is a conventional DIN 41622 multipole connector, **not** a card-edge slot; its envelope, mounting, mating half and cable termination differ from the current vertical card-in-slot concept.
+- Links: https://www.kabeltechnika.pl/grupa/40/zlacza-wielostykowe.html ; https://pl.farnell.com/en-PL/telegartner/100023251/din-41622-conn-header-16pos-2/dp/5132512 ; compatibility table: https://www.telegaertner.com/fileadmin/pdms_files/DINSteckverbinder_100132407_DE_Web.pdf
+
+**Recommendation:** keep the existing temporary 2×8 footprint placeholder while the PCB is developed. Do not change the footprint to DIN 41622 without an explicit mechanical redesign. If a non-gold card-edge socket is mandatory, the realistic route is a custom/industrial source request for a tin- or silver-plated mating contact version, not assuming that tin-plated solder tails mean tin-plated mating contacts.
