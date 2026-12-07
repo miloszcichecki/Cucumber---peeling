@@ -23,7 +23,7 @@ Candidate topology for each peak:
 
 The difference stage gives `V_OUT = V_DRY - V_MFB`. Since the MFB output is negative at its band-pass contribution, this realizes the required positive `V_DRY + K·H_BP,norm(s)` response without a separate phase-restoration inverter.
 
-The one-channel chain uses seven amplifier sections: microphone input buffer, post-HP buffer, Peak 1 MFB, Peak 1 difference summer, Peak 2 MFB, Peak 2 difference summer and output buffer. MIC1 and MIC2 remain independent paths on the same future card; do not share signal-stage feedback or level-setting components between them.
+The one-channel chain uses eight amplifier sections: input HP buffer, Peak 1 MFB, Peak 1 output buffer, Peak 1 difference summer, Peak 2 MFB, Peak 2 output buffer, Peak 2 difference summer and output buffer. MIC1 and MIC2 remain independent paths on the same future card; do not share signal-stage feedback or level-setting components between them.
 
 ## 2. MFB design convention and equations
 
@@ -67,14 +67,14 @@ Use a matched unity-difference amplifier for each peak:
 
 With matched ratios, `V_OUT = V_DRY - V_MFB`. Because the MFB band-pass output is inverted, this yields the required `V_DRY + K·H_BP,norm(s)` section. The four resistors should be a matched 1% minimum set; 0.1% matching is preferred to reduce differential gain error.
 
-A post-HP buffer isolates the 12.4 kΩ / 100 nF high-pass corner from the MFB input and differential-summer loading. The actual TI model deck must verify finite source impedance, resistor-ratio mismatch and common-mode behavior. These values are not a released BOM.
+The input follower combines the microphone's approximately 100 kΩ receiving load with the first-order HP: 102 kΩ to ground and 12 nF series coupling, including the 310 Ω source resistance. A unity buffer follows each MFB stage so the difference-summer's 10 kΩ input resistor does not load the MFB feedback node. The actual TI model deck must verify finite source impedance, resistor-ratio mismatch and common-mode behavior. These values are not a released BOM.
 
 ## 5. First-order ends and source/load treatment
 
 The physical candidate deck now includes the source and receiving load:
 - Microphone source: 310 Ω Thevenin resistance and 100 kΩ receiving load.
-- U1A is an input follower, so the 100 kΩ load is presented to the microphone independently of the filter networks.
-- Input HP: 100 nF series capacitor and 12.4 kΩ shunt resistor, nominal fc ≈128.3 Hz. U1B buffers the HP node before the MFB and differential-summer stages.
+- U1A is an input high-pass follower: 12 nF series capacitor into 102 kΩ to AGND. With the 310 Ω source resistance, nominal fc ≈129.6 Hz and the microphone sees approximately 102 kΩ.
+- U1B is the Peak 1 MFB stage. U2A buffers its output before the 10 kΩ differential-summer input network; U3B does the same for Peak 2.
 - Final LP: 16.2 kΩ series resistor and 1.0 nF shunt capacitor. The following 31.6 kΩ / 1 MΩ normalization divider loads this node; the resulting effective time-constant resistance is about 15.95 kΩ and fc ≈9.98 kHz.
 - The normalization divider ratio is 1 MΩ / (1 MΩ + 31.6 kΩ) = 0.96937, then U4B buffers the 100 kΩ output load.
 
@@ -89,7 +89,7 @@ OPA1656 remains a candidate, not a released selection:
 - 3.9 mA typical quiescent current per channel.
 - TI product page lists a Rev. C PSpice model. A TI Rev. A macro-model from the ngspice upstream examples is now archived under `models/OPA1656_TI_MODEL_REV_A_2019.lib`, with a dual-package pin-order wrapper in `models/OPA1656_DUAL_NGSPICE_WRAPPER_R0.1.lib`.
 
-The one-channel physical candidate uses seven amplifier sections: input buffer, post-HP buffer, two MFB stages, two matched difference summers and output buffer. This is four dual packages per channel, with one spare amplifier section. Full MIC1 + MIC2 population reserves eight dual packages. The current candidate deck uses the archived Rev. A model; the latest TI Rev. C PSpice model still needs a compatibility/import audit before final device selection.
+The one-channel physical candidate uses eight amplifier sections: input HP buffer, two MFB stages, two MFB output buffers, two matched difference summers and output buffer. This is four dual packages per channel with no spare amplifier section. Full MIC1 + MIC2 population reserves eight dual packages. The current candidate deck uses the archived Rev. A model; the latest TI Rev. C PSpice model still needs a compatibility/import audit before final device selection.
 
 Do not substitute a generic ideal op-amp or an invented macro-model for final AC, transient, noise, headroom and stability validation.
 
