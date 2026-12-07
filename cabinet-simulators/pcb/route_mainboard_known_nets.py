@@ -228,6 +228,15 @@ add_route(tp_agnd,output_gnd,[
     pcbnew.VECTOR2I(pcbnew.FromMM(9.50),pcbnew.FromMM(34.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(9.50),pcbnew.FromMM(43.27)),
 ])
+# Trial: +12V slot contacts are collinear at x=36.14 mm. Join the four
+# same-net pad centres directly; this is a connector-pad bus, not an offset
+# lane through the opposite row. KiCad DRC decides whether existing copper
+# elsewhere blocks the full vertical run.
+slot_p12=[find_pad(f"J_SLOT{i}","1") for i in range(1,5)]
+if {p.GetNetname() for p in slot_p12}!={"+12V"}:
+    raise RuntimeError("Unexpected +12V slot pad mapping")
+add_route(slot_p12[0],slot_p12[3],[slot_p12[0].GetPosition(),slot_p12[3].GetPosition()])
+
 # R1.2 input-bias return routes around J_SLOT2 and joins the AGND trunk.
 r1_agnd=find_pad("R1","2")
 add_route(r1_agnd,output_gnd,[
@@ -279,4 +288,4 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("R1.2 exits rightward past its own pad/body, then uses y=70.00 mm to x=76 mm, returns at y=44.00 mm and joins the AGND trunk; clear of BUFFER_OUT and OUTPUT trunks.\n")
     f.write("All 805 slot contacts and selector harness throws remain intentionally isolated; TP1-TP4 are connected.\n")
     f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\n")
-print(f"ROUTED {track_count} F.Cu segments including input trunk, four test points and one documented THT jumper; 0 vias")
+print(f"ROUTED {track_count} F.Cu segments including +12V slot-rail trial, input trunk, four test points and one documented THT jumper; 0 vias")
