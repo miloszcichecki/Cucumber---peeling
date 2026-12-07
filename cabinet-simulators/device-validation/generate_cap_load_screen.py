@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate capacitive-output-load AC screening decks from the canonical TI R0.2 cascade.
 
-The test-only 100-ohm output isolators are placed after the Sallen-Key feedback
+The test-only 470-ohm output isolators are placed after the Sallen-Key feedback
 nodes. The 100k load and external capacitance are on the jack side, so the
 designed filter feedback network is not altered by the test fixture.
 """
@@ -15,13 +15,13 @@ loads=(100e-12,470e-12,1e-9,2.2e-9,4.7e-9)
 tags=("100p","470p","1n","2n2","4n7")
 text=SOURCE.read_text(encoding="utf-8")
 text=re.sub(r"(?is)\.control.*?\.endc\s*\.end\s*$", "", text)
-if ".control" in text.lower() or not text.rstrip().endswith("R_B_OUT BASS_FINAL BASS_JACK 100"):
+if ".control" in text.lower() or not text.rstrip().endswith("R_B_OUT BASS_FINAL BASS_JACK 470"):
     # The source has not yet been modified; output isolation is added below.
     pass
 text=text.replace("R_TW_FINAL_LOAD TW_FINAL 0 100k",
-                  "R_TW_OUT TW_FINAL TW_JACK 100\nR_TW_FINAL_LOAD TW_JACK 0 100k",1)
+                  "R_TW_OUT TW_FINAL TW_JACK 470\nR_TW_FINAL_LOAD TW_JACK 0 100k",1)
 text=text.replace("R_B_FINAL_LOAD BASS_FINAL 0 100k",
-                  "R_B_OUT BASS_FINAL BASS_JACK 100\nR_B_FINAL_LOAD BASS_JACK 0 100k",1)
+                  "R_B_OUT BASS_FINAL BASS_JACK 470\nR_B_FINAL_LOAD BASS_JACK 0 100k",1)
 if "TW_JACK" not in text or "BASS_JACK" not in text:
     raise SystemExit("FAIL: output isolation insertion failed")
 OUT.mkdir(parents=True,exist_ok=True)
@@ -43,4 +43,4 @@ meas ac BASS_HF_MAX MAX vm(BASS_JACK) FROM=100k TO=100Meg
 .end
 """
     (OUT/f"capload_{tag}.cir").write_text(deck,encoding="utf-8")
-print("Generated 100-ohm-isolated output-load cases: "+", ".join(tags))
+print("Generated 470-ohm-isolated output-load cases: "+", ".join(tags))
