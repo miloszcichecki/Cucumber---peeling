@@ -63,14 +63,39 @@ Use keyed, pluggable screw-terminal or equivalent polarized connectors where pra
 - Include test-point pads that can be probed without removing adjacent boards.
 - Do not declare the PCB fabrication-ready until copper clearance, annular rings, drill sizes, connector access, mounting geometry and DRC are checked for the actual toner-transfer process.
 
-## 6. Mechanical architecture comparison — not yet frozen
+## 6. Mechanical architecture — top-loading card cage is preferred, pending dimensional verification
 
-Compare at least:
-A. Flat/stacked cards separated by standoffs: simple single-sided boards and wiring, but inner cards may require removing upper cards to gain access.
-B. Individually removable cards in guides with a rear pluggable/backplane connection: better service access; use keyed board-to-wire or board-to-board connectors and mechanical guides so connectors do not carry card loads.
-C. True PCB edge-card connector: do not assume this is suitable for toner-transfer single-sided boards. Conventional edge fingers generally require controlled plating, geometry and often a two-sided board/process. Consider only if a suitable connector and manufacturable contact process are demonstrated.
+User's preferred direction (2026-12-07):
+- Four separate vertical cards inserted and removed from above after removing the enclosure's top cover.
+- Cards sit in simple side guides/slots fixed to the enclosure or a small card cage; the guides provide alignment and take mechanical loads.
+- At the bottom (or lower rear edge) each card mates with a fixed backplane using a suitable card-edge socket. The connector is electrical, not the primary structural support.
+- To service one card, disconnect power, remove the top cover, release any simple retention bar, and lift only the required card vertically. No need to remove neighbouring cards.
+- Keep signal and power paths short by placing the backplane/selector interface close to the card connectors. This also avoids a bundle of long individual flying leads.
 
-Compare four-card horizontal/flat and vertical arrangements using the real rack/enclosure dimensions, board envelopes, connector bodies, wire bend radius, standoff height, access for fasteners and cooling. No orientation is frozen by this note.
+Edge contacts and finish:
+- Gold plating is NOT a mandatory requirement. The intended use is low insertion-cycle count: cards are installed during assembly/service and are not expected to be frequently hot-swapped.
+- Evaluate a card-edge socket with tin-plated contacts and PCB fingers with a compatible, suitably smooth tin-based finish. Do not assume bare exposed copper from toner transfer is a durable contact finish: copper oxidizes and repeated insertion can abrade it.
+- HASL/tin-lead or lead-free hot-air leveling may be too uneven for some fine-pitch edge sockets; verify contact coplanarity, board thickness, pad dimensions, insertion force and finish compatibility with the actual connector datasheet.
+- If an inexpensive chemical tin finish or other practical finish is used, verify its compatibility and storage/oxidation limitations. Gold may remain an optional premium solution, not a design requirement.
+- A toner-transfer single-sided PCB can define the contact geometry, but toner transfer alone does not provide a reliable plated contact surface. Keep soldermask, silkscreen, solder and component leads clear of the contact zone. Confirm whether the selected board shop/process can finish the edge fingers; if DIY-only, test a coupon and mating connector before committing all cards.
+- Select the exact connector first, then freeze pitch, number of contacts, board thickness, finger width/length, edge setback/chamfer if required, insertion depth, keying/notch and pin numbering. Never design generic fingers and search for a socket afterwards.
+
+Mechanical support and service:
+- Use two side guides per card where possible, plus a simple top retention bar or captive fastener to prevent vibration/lift-out. Guides should be removable or accessible without dismantling the entire stack.
+- Provide a positive orientation/keying feature so a card cannot be inserted backwards or into the wrong slot. Do not rely on labels alone.
+- Provide finger-safe clearance and a safe procedure: power off before card removal; no hot-swap assumption.
+- Keep test points accessible from above while cards are installed if possible.
+- Mount the backplane securely and provide strain relief for external power, audio and switch wiring.
+
+Alternatives retained for comparison:
+A. Stacked boards on standoffs: simplest and cheapest, but extracting a lower board requires removing boards above it; retain only as fallback.
+B. Side-guide top-loading cards with backplane edge sockets: preferred concept because it combines short interconnects with individual card removal.
+C. Individual cards with keyed wire harnesses: electrically straightforward, but increases cable count, routing volume and assembly work; use only if a suitable card-edge connector/finish proves impractical.
+
+Four-card orientation:
+- Compare the actual enclosure layout and dimensions before freezing slot pitch. Include card width/height, connector body and insertion depth, finger area, guide thickness, top-cover opening, extraction clearance, wire bend radius, selector/backplane location, ventilation and mounting access.
+- Do not assume horizontal vs vertical arrangement by intuition alone; produce a dimensioned mechanical envelope and compare total volume and service access.
+- No board outline or slot pitch is frozen until the enclosure's usable internal dimensions and exact connector family are known.
 
 ## 7. Next release work
 
