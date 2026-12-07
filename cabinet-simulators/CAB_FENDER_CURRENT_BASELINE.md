@@ -121,7 +121,7 @@ Confirmed candidate examples:
 - TDK B32529C0473J000, 47 nF / 63 V / ±5% / THT: TME listed 2,238 in stock.
 - Resistors: use 1% / 0.25 W axial metal-film THT family such as Yageo MFR-25 or equivalent. Individual stock confirmation for every nominal value remains a BOM task.
 
-The two 100 kΩ external output loads are test assumptions, not fitted board components. Eight 1 MΩ bleed resistors are added at the selector's eight output throws so empty-card selections do not leave the system output floating; this light parallel load must be included in system-level output validation. Supply decoupling and DIP14 sockets are now included in the pre-PCB BOM; connectors, PSU, local mechanical hardware and the final chassis parts remain open.
+The two 100 kΩ external output loads are test assumptions, not fitted board components. Eight 1 MΩ bleed resistors are added at the selector's eight output throws so empty-card selections do not leave the system output floating; this light parallel load must be included in system-level output validation. Supply decoupling, five DIP14 sockets and one DIP8 socket are now included in the pre-PCB BOM; connectors, PSU, local mechanical hardware and the final chassis parts remain open.
 
 ## 7. Superseded material — do not use as active design
 
@@ -137,7 +137,7 @@ The two 100 kΩ external output loads are test assumptions, not fitted board com
 The R0.7 cabinet circuits have passed nominal analytical, ideal ngspice, TI finite-device AC, practical passive-tolerance, transient/headroom, loop-gain and capacitive-load simulation gates. The first-release electrical value/quantity BOM and pre-PCB schematic definition are now documented. The design is **not yet fabrication-released**.
 
 Still open:
-1. Complete exact priced Polish procurement basket; verify all resistor values, DIP14 sockets, capacitors and mechanical/electromechanical parts in stock.
+1. Complete exact priced Polish procurement basket; verify all resistor values, DIP14/DIP8 sockets, capacitors and mechanical/electromechanical parts in stock.
 2. Select the exact 2P8T break-before-make switch and the card-edge socket. Connector choice must precede edge-finger/pin geometry.
 3. Dimension the 2U top-loading chassis stack-up, including bottom sheet/reinforcement, backplane standoffs, backplane PCB, edge-socket body/mating depth, top retention strip, cover clearance and vertical card extraction. The former 60 mm card height remains provisional; no tall vertical guide rails are planned.
 4. Capture the schematic in the chosen CAD tool, verify symbol/footprint/pin mapping and run ERC. The current Markdown schematic definition is a circuit-level design specification, not yet a native CAD schematic file.
