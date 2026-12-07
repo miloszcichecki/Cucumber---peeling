@@ -25,6 +25,7 @@ jobs:
         run: python -m pip install numpy
       - name: Evaluate nearest E96 nominal values with practical tolerances
         run: |
+          set -euo pipefail
           mkdir -p artifacts/cab-fender-e96
           python cabinet-simulators/device-validation/validate_e96_nominal_practical_r06.py | tee artifacts/cab-fender-e96/e96-practical-tolerance.log
       - name: Upload E96 substitution evidence
