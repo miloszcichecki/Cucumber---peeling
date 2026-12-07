@@ -54,17 +54,9 @@ add_route(p2,p6,feedback)
 pwr_return=find_pad("J_PWR","2")
 c3_return=find_pad("C3","2")
 c4_return=find_pad("C4","1")
-# Route the local PWR_0V return around the +12V feed instead of taking
-# the diagonal shortcut between reversed connector/capacitor pad order.
-add_route(pwr_return,c3_return,[
-    pwr_return.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(12.00),pcbnew.FromMM(14.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(8.50),pcbnew.FromMM(14.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(8.50),pcbnew.FromMM(30.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(15.50),pcbnew.FromMM(30.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(15.50),pcbnew.FromMM(23.00)),
-    c3_return.GetPosition(),
-])
+# PWR_0V takes the short centre path from the middle terminal to C3.2.
+# The long test-point trunk branches from C3.2 below the three entry rails.
+add_route(pwr_return,c3_return,[pwr_return.GetPosition(),c3_return.GetPosition()])
 add_route(c3_return,c4_return)
 
 # Local positive/negative power entry to bulk reservoir capacitors.
@@ -226,9 +218,9 @@ add_route(pwr_negative,tp_minus,[
     tp_minus.GetPosition(),
 ])
 # PWR_0V takes a lower y=30 mm corridor, clear of the -12V test-point branch.
-add_route(pwr_return,tp_return,[
-    pcbnew.VECTOR2I(pcbnew.FromMM(8.50),pcbnew.FromMM(23.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(8.50),pcbnew.FromMM(30.00)),
+add_route(c3_return,tp_return,[
+    c3_return.GetPosition(),
+    pcbnew.VECTOR2I(pcbnew.FromMM(13.04),pcbnew.FromMM(30.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(30.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(18.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(88.00),pcbnew.FromMM(18.00)),
