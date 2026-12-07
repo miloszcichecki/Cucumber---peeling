@@ -169,7 +169,8 @@ def main():
     bpass=np.mean((ba[0]<=.75)&(ba[1]<=1.55))
     mismatch=20.0*np.log10(ba[4]/tw[4])
     mismatch_max=max(abs(np.min(mismatch)),abs(np.max(mismatch)))
-    print("E96 nominal substitutions: Twin HP2 63.4k/63.4k, feedback ground 97.6k; Bassman HP2 gain resistor 13.7k; T4 FB 16.9k; B2 IN/FB 11.0k/19.6k; B3 FB 21.0k; Bassman summer FB 5.62k; Bassman LP1 2.61k.")\n    print("Practical gates: Twin RMS<=0.75 dB / max<=1.50 dB; Bassman RMS<=0.75 dB / max<=1.55 dB")
+    print("E96 nominal substitutions: Twin HP2 63.4k/63.4k, feedback ground 97.6k; Bassman HP2 gain resistor 13.7k; T4 FB 16.9k; B2 IN/FB 11.0k/19.6k; B3 FB 21.0k; Bassman summer FB 5.62k; Bassman LP1 2.61k.")
+    print("Practical gates: Twin RMS<=0.75 dB / max<=1.50 dB; Bassman RMS<=0.75 dB / max<=1.55 dB")
     print(f"Samples meeting practical gates: Twin={twpass*100:.2f}%; Bassman={bpass*100:.2f}%")
     print(f"Maximum absolute inter-channel 1 kHz mismatch in sample set: {mismatch_max:.4f} dB")
     if twpass<1.0 or bpass<1.0 or mismatch_max>.60:
