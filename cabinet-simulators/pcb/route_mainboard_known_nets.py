@@ -146,6 +146,34 @@ add_route(sel_output,tp_output,[
     tp_output.GetPosition(),
 ])
 
+# Verified input-buffer signal path. Pad coordinates are from the current
+# generated MAINBOARD KiCad DRC report, not estimated from nominal body centres.
+# Route on the far-left corridor (x=5.50 mm), clear of the AGND jack-sleeve
+# link at x=9.50 mm and outside the provisional 805 connector fields.
+input_jack=find_pad("J_INPUT","1")
+r1_input=find_pad("R1","1")
+u6_input=find_pad("U6","3")
+input_trunk=[
+    input_jack.GetPosition(),
+    pcbnew.VECTOR2I(pcbnew.FromMM(5.50),pcbnew.FromMM(30.73)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(5.50),pcbnew.FromMM(63.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(5.50),pcbnew.FromMM(71.27)),
+    u6_input.GetPosition(),
+]
+add_route(input_jack,u6_input,input_trunk)
+# R1.1 branches into the same trunk at (5.50,63.00); only the two branch
+# segments are added here, avoiding duplicate copper on the shared trunk.
+branch_points=[
+    r1_input.GetPosition(),
+    pcbnew.VECTOR2I(pcbnew.FromMM(21.92),pcbnew.FromMM(63.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(5.50),pcbnew.FromMM(63.00)),
+]
+for a,b in zip(branch_points,branch_points[1:]):
+    tr=pcbnew.PCB_TRACK(board)
+    tr.SetStart(a); tr.SetEnd(b); tr.SetLayer(pcbnew.F_Cu)
+    tr.SetWidth(pcbnew.FromMM(0.50)); tr.SetNet(r1_input.GetNet())
+    board.Add(tr)
+
 pcbnew.SaveBoard(BOARD_PATH,board)
 report=os.path.join(ROOT,"MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt")
 with open(report,"r",encoding="utf-8") as f:
@@ -156,7 +184,7 @@ report_text=report_text.replace(
 )
 report_text=report_text.replace(
     "Footprints placed: 20. Tracks: 0. Vias: 0.",
-    "Footprints placed: 20. Tracks: 37. Vias: 0."
+    "Footprints placed: 20. Tracks: 43. Vias: 0."
 )
 with open(report,"w",encoding="utf-8") as f:
     f.write(report_text)
@@ -175,4 +203,4 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("J_SEL.10-TP6.1: OUTPUT selector-common test-point spur, two F.Cu segments.\n")
     f.write("All 805 slot contacts, selector harness throws, supply distribution and external I/O remain unrouted.\n")
     f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\n")
-print("ROUTED 37 F.Cu segments including U6 BUFFER_OUT to selector common; 0 vias")
+print("ROUTED 43 F.Cu segments including BUFFER_OUT selector link and J_INPUT-R1-U6 input path; 0 vias")
