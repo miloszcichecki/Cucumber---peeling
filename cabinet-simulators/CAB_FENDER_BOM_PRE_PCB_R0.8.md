@@ -9,11 +9,11 @@ Circuit authority: R0.7 validated Twin/Bassman cascade and `CAB_FENDER_PRE_PCB_S
 | Refdes | Part | Qty | Package | Board / function |
 |---|---|---:|---|---|
 | U1–U5 | Texas Instruments TLE2074AIN | 5 | 14-PDIP, THT, quad JFET op-amp | Dual-simulation card; 20 active sections for Twin + Bassman |
-| U6 | Texas Instruments TLE2074AIN | 1 | 14-PDIP, THT, quad JFET op-amp | Selector/interface board; U6A is the common input buffer, U6B–U6D reserved/terminated |
+| U6 | Texas Instruments TLE2071AIN | 1 | 8-PDIP, THT, single JFET op-amp | Selector/interface board; common unity-gain input buffer |
 
-**Total: 6 × TLE2074AIN, 14-PDIP.** Six DIP14 sockets are recommended. The validated cabinet cascade itself uses 20 sections (five packages); U6 is the additional system input buffer and is not included in the cabinet-only R0.7 device validation.
+**Total: 5 × TLE2074AIN (14-PDIP) + 1 × TLE2071AIN (8-PDIP).** Use five DIP14 sockets and one DIP8 socket. The validated cabinet cascade uses 20 TLE2074AIN sections; U6 is a separate single-amplifier system input buffer and is not included in the cabinet-only R0.7 device validation.
 
-Preferred procurement candidate: [DigiKey Poland — TI TLE2074AIN](https://www.digikey.pl/en/products/detail/texas-instruments/TLE2074AIN/1676874). Listing snapshot checked 2026-12-07: 334 in stock; 17.57 PLN net / 21.61 PLN gross each at quantity 1. Six units would be approximately 129.66 PLN gross before shipping at that snapshot. Refresh stock and price before order. TI's Level-2 macro-model is the simulation reference; confirm exact AIN grade/package limits against the current datasheet before purchasing.
+Preferred procurement candidate: [DigiKey Poland — TI TLE2074AIN](https://www.digikey.pl/en/products/detail/texas-instruments/TLE2074AIN/1676874). Listing snapshot checked 2026-12-07: 334 in stock; 17.57 PLN net / 21.61 PLN gross each at quantity 1. Five TLE2074AIN units would be approximately 108.05 PLN gross before shipping at that snapshot. The TLE2071AIN needs a separate current Polish/EU stock and price check. Refresh stock and price before order. TI's Level-2 macro-model is the simulation reference; confirm exact AIN grade/package limits against the current datasheet before purchasing.
 
 TME alternative: [TI TL074ACN, 14-DIP THT](https://www.tme.eu/pl/details/tl074acn/wzmacniacze-operacyjne-tht/texas-instruments/). It is **not** an approved drop-in substitute. It requires separate device-level AC, transient/headroom, stability, noise and supply-current validation.
 
@@ -105,7 +105,8 @@ Refresh all stock and prices before order. These are the validated R0.7 signal-c
 |---|---:|---|---|
 | 100 nF bypass capacitors | 12 | THT ceramic or film, ≥25 V, ordinary tolerance | One from +12 V to 0 V and one from 0 V to −12 V at each of six quad-op-amp packages |
 | 10 µF bulk capacitors | 4 | THT electrolytic, 25 V minimum | One per rail on each of the two PCBs (cabinet card and selector/interface board) |
-| DIP14 sockets | 6 | THT, 14-pin, turned-pin or good dual-wipe type | One per TLE2074AIN |
+| DIP14 sockets | 5 | THT, 14-pin, turned-pin or good dual-wipe type | One per TLE2074AIN |
+| DIP8 socket | 1 | THT, 8-pin, turned-pin or good dual-wipe type | One per TLE2071AIN buffer |
 
 For the negative-rail bulk capacitor, connect its positive terminal to analogue 0 V and its negative terminal to −12 V. Verify polarity in the schematic and PCB. Place each 100 nF capacitor close to the corresponding IC supply pins. The 10 µF parts provide local board-level bulk decoupling; final value may be adjusted after supply impedance/current testing, without changing the audio filter network.
 
@@ -131,7 +132,7 @@ Do not choose generic edge fingers before choosing the mating socket. Freeze soc
 - Filter-card resistor values and quantities are closed against the R0.7 active netlist: 67 parts.
 - Interface input resistor is added: 1 × 1.00 MΩ.
 - Signal capacitor values and quantities are closed: 26 parts.
-- System IC count is corrected to six quad packages: five on the cabinet card plus one on the selector/interface board.
+- System IC count is corrected to five quad packages plus one single amplifier: five on the cabinet card plus one on the selector/interface board.
 - Decoupling and socket quantities are now included: 12 × 100 nF, 4 × 10 µF and 6 × DIP14 sockets.
 - The 1% resistor / 5% film-capacitor purchasing philosophy is retained. The R0.7 Monte Carlo passed at these ordinary tolerances; do not impose precision grades.
 - The listed TME film capacitors are concrete candidates. The TLE2074AIN remains the preferred validated device, with a Poland-localized DigiKey listing.
