@@ -106,3 +106,9 @@ J_SEL,8,S4_TWIN_IN,Pole 1 throw 7 -> Slot 4 TWIN input,PROVISIONAL
 J_SEL,17,S4_TWIN_OUT,Pole 2 throw 7 <- Slot 4 TWIN output,PROVISIONAL
 J_SEL,9,S4_BASSMAN_IN,Pole 1 throw 8 -> Slot 4 BASSMAN input,PROVISIONAL
 J_SEL,18,S4_BASSMAN_OUT,Pole 2 throw 8 <- Slot 4 BASSMAN output,PROVISIONAL
+TP1,1,+12V,Positive rail test point,PROVISIONAL
+TP2,1,PWR_0V,Power return test point,PROVISIONAL
+TP3,1,-12V,Negative rail test point,PROVISIONAL
+TP4,1,AGND,Analogue ground test point,PROVISIONAL
+TP5,1,BUFFER_OUT,Input buffer output test point,PROVISIONAL
+TP6,1,OUTPUT,Selected output test point,PROVISIONAL
