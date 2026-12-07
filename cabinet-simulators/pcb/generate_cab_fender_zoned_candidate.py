@@ -125,7 +125,7 @@ main_free=[
 for z,ref,x,y,w,h,a in placed:
     main_free=split_free(main_free,(x-GAP/2,y-GAP/2,w+GAP,h+GAP))
 centres={"TWIN_LF_HP":13.0,"TWIN_MFB":34.0,"TWIN_SUM_BASS_LF":59.0,"BASS_MFB":85.0,"BASS_SUM_LP":108.0}
-order=list(centres)
+order=sorted(centres,key=lambda z:len(groups[z]),reverse=True)
 for z in order:
     items=sorted(groups[z],key=lambda q:(-q["w"]*q["h"],-max(q["w"],q["h"]),q["row"]["Ref"]))
     for item in items:
@@ -137,7 +137,7 @@ for z in order:
                 pw,ph=pw0+GAP,ph0+GAP
                 if pw<=fw and ph<=fh:
                     cx=fx+pw0/2
-                    score=(abs(cx-centres[z]),fw*fh-pw*ph,min(fw-pw,fh-ph),fy,fx)
+                    score=(fw*fh-pw*ph,abs(cx-centres[z]),min(fw-pw,fh-ph),fy,fx)
                     if best is None or score<best[0]: best=(score,fx,fy,pw0,ph0,angle,pw,ph)
         if best is None:
             raise RuntimeError("Main-field overflow: "+z+" at "+item["row"]["Ref"]+"; items="+str(len(items)))
