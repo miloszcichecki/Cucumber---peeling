@@ -197,7 +197,7 @@ for fp in board.GetFootprints():
     all_boxes.append((ref,bx,by,w,h))
 for i,a in enumerate(all_boxes):
     for b in all_boxes[i+1:]:
-        if a[1]<b[1]+b[3]-0.05 and a[1]+a[3]>b[1]+0.05 and a[2]<b[2]+b[2]-0.05 and a[2]+a[2]>b[2]+0.05:
+        if a[1]<b[1]+b[3]-0.05 and a[1]+a[3]>b[1]+0.05 and a[2]<b[2]+b[4]-0.05 and a[2]+a[4]>b[2]+0.05:
             # KiCad DRC remains authoritative for exact courtyard/pad clearance;
             # this guard catches gross body-box overlaps only.
             if a[0]=="J1" or b[0]=="J1":
