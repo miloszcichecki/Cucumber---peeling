@@ -58,7 +58,24 @@ pairs=[
     ("R46","1","C18","1","B1_X"),
     ("R52","1","C21","1","B3_X"),
     ("R21","1","C10","1","T4_X"),
+    # Shared Bassman decoupling return links.
+    ("C34","1","C33","2","PWR_0V"),
+    ("C34","1","C35","2","PWR_0V"),
 ]
+
+# +12V links C33.1 to C35.1 around the intervening PWR_0V pad C34.1.
+# The detour stays left of the three capacitor pad columns.
+a=find_pad("C33","1"); b=find_pad("C35","1")
+if a.GetNetname()!="+12V" or b.GetNetname()!="+12V":
+    raise RuntimeError("Bassman decoupling +12V pad map changed")
+pts=[a.GetPosition(),
+     pcbnew.VECTOR2I(pcbnew.FromMM(36.80),pcbnew.FromMM(47.91)),
+     pcbnew.VECTOR2I(pcbnew.FromMM(36.80),pcbnew.FromMM(54.91)),
+     b.GetPosition()]
+for p1,p2 in zip(pts,pts[1:]):
+    tr=pcbnew.PCB_TRACK(board)
+    tr.SetStart(p1); tr.SetEnd(p2); tr.SetLayer(pcbnew.F_Cu)
+    tr.SetWidth(pcbnew.FromMM(0.50)); tr.SetNet(a.GetNet()); board.Add(tr)
 
 for ra,na,rb,nb,label in pairs:
     a=find_pad(ra,na); b=find_pad(rb,nb)
@@ -84,9 +101,9 @@ text=text.replace("Tracks: 0. This is placement + assigned pad-net data only, no
 with open(report,"w",encoding="utf-8") as f:
     f.write(text)
 with open(report,"a",encoding="utf-8") as f:
-    f.write("\\nLOCAL ROUTING R0.1D — 32 direct same-net F.Cu links\\n")
+    f.write("\\nLOCAL ROUTING R0.1E — 34 local pad links plus a 3-segment +12V detour\\n")
     for ra,na,rb,nb,label in pairs:
         f.write(f"{ra}.{na}-{rb}.{nb} {label}: direct 0.50 mm F.Cu link.\\n")
-    f.write("All 32 links are local adjacent-pad connections. Longer signal runs, power distribution and AGND trunks remain open.\\n")
+    f.write("The 34 direct links are local same-net pad connections; the C33.1-C35.1 +12V branch uses a three-segment detour around C34.1 PWR_0V. Longer signal runs, power distribution and AGND trunks remain open.\\n")
     f.write("F.Cu only, 0.50 mm width, no vias. Eight J1 edge-finger clearances remain intentional placeholder DRC findings.\\n")
 print(f"ROUTED {len(list(board.GetTracks()))} verified local CAB-FENDER F.Cu links; 0 vias")
