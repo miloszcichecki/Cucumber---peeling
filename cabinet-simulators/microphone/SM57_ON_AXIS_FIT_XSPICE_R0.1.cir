@@ -4,7 +4,7 @@
 * Requires ngspice with XSPICE s_xfer code model enabled.
 * Input: 1 V AC, output normalized to 0 dB at 1 kHz.
 
-VTEST IN 0 AC 1
+VTEST IN 0 DC 0 AC 1
 RIN IN 0 1G
 
 AHP IN HP_RAW SM57_HP
