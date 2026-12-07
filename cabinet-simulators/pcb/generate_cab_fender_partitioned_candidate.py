@@ -117,38 +117,40 @@ lane_y1=min(98.0,j_top-1.0)
 if lane_y1-lane_y0<80:
     raise RuntimeError("J1 placeholder leaves insufficient usable placement height: %.2f mm"%(lane_y1-lane_y0))
 
-lanes={
- "TWIN":{"x":2.5,"w":22.5,"free":[(2.5,lane_y0,22.5,lane_y1-lane_y0)]},
- "BASSMAN":{"x":33.0,"w":22.5,"free":[(33.0,lane_y0,22.5,lane_y1-lane_y0)]}
+# Two complete modules occupy separate full-width bands. This avoids
+# fragmenting the narrow side-by-side lanes and keeps all Twin/Bassman parts
+# physically segregated. U3 is the single package on their shared boundary.
+zones={
+ "TWIN":{"free":[(2.5,7.0,53.0,42.0)]},
+ "BASSMAN":{"free":[(2.5,62.0,53.0,42.0)]}
 }
 placed=[]
 
-def fixed(ref,x,y,angle=0,lane=None):
+def fixed(ref,x,y,angle=0,zone=None):
     fp=load_fp(byref[ref]); box=put_center(fp,x,y,angle)
     placed.append((ref,assigned[ref],x,y,box[2],box[3],angle))
-    if lane:
+    if zone:
         bx,by,w,h=box
-        lanes[lane]["free"]=split(lanes[lane]["free"],(bx-GAP/2,by-GAP/2,w+GAP,h+GAP))
+        zones[zone]["free"]=split(zones[zone]["free"],(bx-GAP/2,by-GAP/2,w+GAP,h+GAP))
     return box
 
-# Sequential IC backbone: Twin runs from the card input toward U1 -> U2 -> U3;
-# Bassman runs from its independent input through U3 -> U4 -> U5.
-fixed("U1",14.0,82.0,90,"TWIN")
-fixed("U2",14.0,60.0,90,"TWIN")
-fixed("U4",44.0,37.0,90,"BASSMAN")
-fixed("U5",44.0,15.5,90,"BASSMAN")
-fixed("U3",29.0,52.0,90,None)  # one physical DIP14; Twin/Bassman amplifier sections stay separate
+# Sequential IC backbone in each independent band. DIP packages are kept
+# vertical; Twin signal order is U1 -> U2 -> U3, Bassman is U3 -> U4 -> U5.
+fixed("U1",15.0,17.0,0,"TWIN")
+fixed("U2",43.0,39.0,0,"TWIN")
+fixed("U4",15.0,72.0,0,"BASSMAN")
+fixed("U5",43.0,94.0,0,"BASSMAN")
+fixed("U3",29.0,55.0,90,None)  # one physical DIP14 at the Twin/Bassman boundary
 
-# U3's two local bypass capacitors sit on their respective sides of the boundary.
-fixed("C31",21.0,52.0,0,"TWIN")
-fixed("C32",37.0,52.0,0,"BASSMAN")
-# Shared bulk rails and the single-point PWR_0V/AGND star link sit beside the card interface.
-fixed("C37",6.0,lane_y1-3.0,0,"TWIN")
-fixed("C38",52.0,lane_y1-3.0,0,"BASSMAN")
-r68_box=fixed("R68",29.0,lane_y1-3.0,0,None)
-for _lane in ("TWIN","BASSMAN"):
-    bx,by,bw,bh=r68_box
-    lanes[_lane]["free"]=split(lanes[_lane]["free"],(bx-GAP/2,by-GAP/2,bw+GAP,bh+GAP))
+# U3's separate bypass capacitors sit immediately on their respective sides.
+fixed("C31",17.0,55.0,0,None)
+fixed("C32",41.0,55.0,0,None)
+
+# Shared bulk supply and single-point AGND/PWR_0V link sit in a dedicated
+# power strip below the unverified J1 interface, outside both signal bands.
+fixed("C37",10.0,109.0,0,None)
+fixed("C38",48.0,109.0,0,None)
+fixed("R68",29.0,109.0,0,None)
 
 items={"TWIN":[],"BASSMAN":[]}
 for row in rows:
@@ -156,11 +158,10 @@ for row in rows:
     if mod in items and row["Ref"] not in ("U1","U2","U4","U5"):
         items[mod].append((row,load_fp(row)))
 
-zone_labels=[]
 for mod in ("TWIN","BASSMAN"):
-    free=lanes[mod]["free"]
-    # Deterministic, orientation-aware MaxRects BSSF. Each module has its own
-    # free-rectangle set; neither can borrow space from or interleave with the other.
+    free=zones[mod]["free"]
+    # Deterministic orientation-aware MaxRects BSSF. The large full-width
+    # band gives each complete module its own packing space; no cross-borrow.
     group=sorted(items[mod],key=lambda q:(
         0 if q[0]["Ref"].startswith("C") else 1,
         -max(bbox(q[1])[2:]),-(bbox(q[1])[2]*bbox(q[1])[3]),q[0]["Ref"]))
@@ -179,7 +180,7 @@ for mod in ("TWIN","BASSMAN"):
                     if best is None or score<best[0]:
                         best=(score,fx,fy,w,h,angle,pw,ph)
         if best is None:
-            raise RuntimeError("%s independent lane overflow at %s (%.2f x %.2f mm); fixed 58 x 120 mm outline retained"%(mod,row["Ref"],w0,h0))
+            raise RuntimeError("%s independent band overflow at %s (%.2f x %.2f mm); fixed 58 x 120 mm outline retained"%(mod,row["Ref"],w0,h0))
         _,fx,fy,w,h,angle,pw,ph=best
         if angle: fp.SetOrientationDegrees(angle)
         bx,by,_,_=bbox(fp)
@@ -188,7 +189,7 @@ for mod in ("TWIN","BASSMAN"):
         board.Add(fp)
         placed.append((row["Ref"],mod,target_x,target_y,w,h,angle))
         free=split(free,(fx,fy,pw,ph))
-    lanes[mod]["free"]=free
+    zones[mod]["free"]=free
 
 # Check every footprint bounding box against the fixed board envelope and J1.
 all_boxes=[]
@@ -214,8 +215,8 @@ pcbnew.SaveBoard(OUT,board)
 with open(REPORT,"w",encoding="utf-8") as f:
     f.write("CAB-FENDER R0.7 INDEPENDENT MODULE-LANE CANDIDATE\n")
     f.write("Outline fixed at 58 x 120 mm; top 5 mm retention band reserved.\n")
-    f.write("Twin lane: x=2.5..25.0 mm; Bassman lane: x=33.0..55.5 mm.\n")
-    f.write("U3: one physical DIP14 at the boundary, rotated so Twin and Bassman pin banks face their own module lanes.\n")
+    f.write("Twin band: x=2.5..55.5 mm, y=7..49 mm; Bassman band: x=2.5..55.5 mm, y=62..104 mm.\n")
+    f.write("U3: one physical DIP14 at y=55 mm boundary, rotated so Twin and Bassman pin banks face their own module bands.\n")
     f.write("J1 remains an unverified 2x8 placeholder; its full body envelope is reserved.\n")
     f.write("Shared nets only: +12V, -12V, PWR_0V, AGND. Signal paths remain disjoint.\n")
     f.write("Placed references: %d / %d; F.Cu tracks: 0; vias: 0.\n"%(len(placed)+1,len(rows)))
