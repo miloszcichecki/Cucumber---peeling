@@ -54,7 +54,15 @@ add_route(p2,p6,feedback)
 pwr_return=find_pad("J_PWR","2")
 c3_return=find_pad("C3","2")
 c4_return=find_pad("C4","1")
-add_route(pwr_return,c3_return)
+# Route the local PWR_0V return around the +12V feed instead of taking
+# the diagonal shortcut between reversed connector/capacitor pad order.
+add_route(pwr_return,c3_return,[
+    pwr_return.GetPosition(),
+    pcbnew.VECTOR2I(pcbnew.FromMM(12.00),pcbnew.FromMM(14.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(8.50),pcbnew.FromMM(14.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(8.50),pcbnew.FromMM(23.00)),
+    c3_return.GetPosition(),
+])
 add_route(c3_return,c4_return)
 
 # Local positive/negative power entry to bulk reservoir capacitors.
@@ -63,7 +71,14 @@ pwr_positive=find_pad("J_PWR","1")
 c3_positive=find_pad("C3","1")
 pwr_negative=find_pad("J_PWR","3")
 c4_negative=find_pad("C4","2")
-add_route(pwr_positive,c3_positive)
+# +12V uses a separate upper corridor; this avoids crossing the
+# PWR_0V return route at the power-entry connector and local capacitor.
+add_route(pwr_positive,c3_positive,[
+    pwr_positive.GetPosition(),
+    pcbnew.VECTOR2I(pcbnew.FromMM(6.92),pcbnew.FromMM(8.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(13.25),pcbnew.FromMM(8.00)),
+    c3_positive.GetPosition(),
+])
 add_route(pwr_negative,c4_negative)
 
 # Local +/-12V bypass at the input buffer and common return between bypass capacitors.
@@ -197,11 +212,12 @@ add_route(pwr_negative,tp_minus,[
     tp_minus.GetPosition(),
 ])
 # PWR_0V takes a lower corridor so it cannot cross either top-rail trunk.
+# PWR_0V test-point branch leaves the local return trunk to the right of
+# the INPUT corridor. The y=26 mm lane clears J_INPUT.1 and its horizontal pad escape.
 add_route(pwr_return,tp_return,[
-    pwr_return.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(5.00),pcbnew.FromMM(16.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(5.00),pcbnew.FromMM(32.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(32.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(8.50),pcbnew.FromMM(23.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(8.50),pcbnew.FromMM(26.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(26.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(18.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(88.00),pcbnew.FromMM(18.00)),
     tp_return.GetPosition(),
