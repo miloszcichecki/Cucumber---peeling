@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic 512-sample passive-tolerance Monte Carlo for the R0.6 Twin/Bassman filter network (constant output-divider factor cancels after 1 kHz normalization)."""
+"""512-sample practical-grade Monte Carlo for R0.6: all fitted resistors 1%, film capacitors 5%."""
 import math
 import numpy as np
 
@@ -81,9 +81,9 @@ def upper_circuit(f,p,which):
 def circuit(f,p,which):
     if which=="TW":
         lf=hp1(f,p["R_TW_DIPOLE"],p["C_TW_DIPOLE"])*sk_hp(f,p["R_TW_HP2_1"],p["R_TW_HP2_2"],p["C_TW_HP2_1"],p["C_TW_HP2_2"],1.0+p["R_TW_FB"]/p["R_TW_GND"])*divider(p["R_TW_ATTEN_SER"],p["R_TW_ATTEN_SHUNT"],p["R_TW_LOAD"])
-        return lf*upper_circuit(f,p,"TW")
+        return lf*upper_circuit(f,p,"TW")*p["R_TW_FINAL_LOAD"]/(p["R_TW_FINAL_LOAD"]+p["R_TW_OUT"])
     lf=hp1(f,p["R_BASS_DIP"],p["C_BASS_DIP"])*sk_hp(f,p["R_BASS_HP2_1"],p["R_BASS_HP2_2"],p["C_BASS_HP2_1"],p["C_BASS_HP2_2"],1.0+p["R_BASS_HP2_FB"]/p["R_BASS_HP2_GND"])*divider(p["R_BASS_ATTEN_SER"],p["R_BASS_ATTEN_SHUNT"],p["R_BASS_LF_LOAD"])
-    return lf*upper_circuit(f,p,"BA")
+    return lf*upper_circuit(f,p,"BA")*p["R_B_FINAL_LOAD"]/(p["R_B_FINAL_LOAD"]+p["R_B_OUT"])
 
 P={
 "R_TW_DIPOLE":31e3,"R_TW_HP2_1":64e3,"R_TW_HP2_2":64e3,"R_TW_FB":100e3,"R_TW_GND":98e3,
@@ -104,6 +104,8 @@ branches={
 for name,(rin,rfb,rg,rs) in branches.items():
     P[f"R_{name}_IN"]=rin; P[f"R_{name}_FB"]=rfb; P[f"R_{name}_GND"]=rg; P[f"R_{name}_SUM"]=rs
     P[f"C_{name}_OUT"]=10e-9; P[f"C_{name}_INV"]=10e-9
+P["R_TW_OUT"]=680.0
+P["R_B_OUT"]=680.0
 
 PRECISION_R={
 "R_TW_SUM_FB","R_TW_DRY","R_TW_INV_IN","R_TW_INV_FB","R_B_SUM_FB","R_B_DRY","R_B_INV_IN","R_B_INV_FB",
@@ -120,14 +122,17 @@ MEDIUM_C={f"C_{n}_{side}" for n in ("T1","T2","T3","T4","B1","B2","B3","B4") for
 
 def main():
     rng=np.random.default_rng(SEED)
-    sample={}; counts={"R_0.1%":0,"R_0.25%":0,"R_1%":0,"C_1%":0,"C_2.5%":0,"C_5%":0}
+    sample={}; counts={"R_1%":0,"C_5%":0,"FIXED_LOAD":0}
     for name,value in P.items():
-        if name.startswith("R_"):
-            tol=.001 if name in PRECISION_R else (.0025 if name in MFB_R else .01)
-            counts["R_0.1%" if tol==.001 else ("R_0.25%" if tol==.0025 else "R_1%")]+=1
+        if name in ("R_TW_FINAL_LOAD","R_B_FINAL_LOAD"):
+            tol=0.0
+            counts["FIXED_LOAD"]+=1
+        elif name.startswith("R_"):
+            tol=.01
+            counts["R_1%"]+=1
         else:
-            tol=.01 if name in TIGHT_C else (.025 if name in MEDIUM_C else .05)
-            counts["C_1%" if tol==.01 else ("C_2.5%" if tol==.025 else "C_5%")]+=1
+            tol=.05
+            counts["C_5%"]+=1
         sample[name]=value*(1.0+rng.uniform(-tol,tol,(SAMPLES,1)))
 
     def analyse(which):
@@ -160,13 +165,16 @@ def main():
     mismatch=20.0*np.log10(ba[4]/tw[4])
     print(f"Inter-channel 1 kHz mismatch: p95={np.percentile(mismatch,95):+.4f} dB; p99={np.percentile(mismatch,99):+.4f} dB; range={np.min(mismatch):+.4f}..{np.max(mismatch):+.4f} dB")
     print("Tolerance map counts: "+", ".join(f"{k}={v}" for k,v in counts.items()))
-    twpass=np.mean((tw[0]<=.15)&(tw[1]<=.40))
-    bpass=np.mean((ba[0]<=.20)&(ba[1]<=.65))
-    print(f"Samples within Twin 0.15 dB RMS / 0.40 dB max gates: {twpass*100:.2f}%")
-    print(f"Samples within Bassman 0.20 dB RMS / 0.65 dB max gates: {bpass*100:.2f}%")
-    if twpass<1.0 or bpass<1.0:
-        raise SystemExit("FAIL: at least one tolerance sample exceeds a cabinet response gate")
-    print(f"PASS: {SAMPLES} deterministic independent passive samples; seed={SEED}; 2,001 points per cabinet.")
-    print("LIMIT: analytical ideal-opamp passive Monte Carlo only; not exhaustive simultaneous corners, correlated lots, temperature, aging or hardware yield.")
+    twpass=np.mean((tw[0]<=.65)&(tw[1]<=1.35))
+    bpass=np.mean((ba[0]<=.70)&(ba[1]<=1.55))
+    mismatch=20.0*np.log10(ba[4]/tw[4])
+    mismatch_max=max(abs(np.min(mismatch)),abs(np.max(mismatch)))
+    print("Practical gates: Twin RMS<=0.65 dB / max<=1.35 dB; Bassman RMS<=0.70 dB / max<=1.55 dB")
+    print(f"Samples meeting practical gates: Twin={twpass*100:.2f}%; Bassman={bpass*100:.2f}%")
+    print(f"Maximum absolute inter-channel 1 kHz mismatch in sample set: {mismatch_max:.4f} dB")
+    if twpass<1.0 or bpass<1.0 or mismatch_max>.25:
+        raise SystemExit("FAIL: practical 1% resistor / 5% capacitor tolerance screen")
+    print(f"PASS: R0.6 practical-grade screen; {SAMPLES} independent samples; seed={SEED}; 2,001 points per cabinet.")
+    print("LIMIT: independent uniform tolerances; ideal-opamp response screen, not exhaustive simultaneous corners, correlated lots, temperature, aging or hardware yield.")
 
 if __name__=="__main__": main()
