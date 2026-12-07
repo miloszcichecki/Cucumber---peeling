@@ -49,3 +49,9 @@ jobs:
       - name: Validate MFB E96 component synthesis and summer
         run: |
           python3 cabinet-simulators/microphone/validate_sm57_mfb_candidate.py
+      - name: Execute physical MFB cascade with TI OPA1656 macro-model
+        working-directory: cabinet-simulators/microphone
+        run: |
+          /usr/local/bin/ngspice -b SM57_ACTIVE_MFB_OPA1656_CANDIDATE_R0.1.cir 2>&1 | tee /tmp/sm57-active-mfb.log
+          grep -q 'GAIN_1K' /tmp/sm57-active-mfb.log
+          test -s /tmp/sm57_active_mfb_ac.dat
