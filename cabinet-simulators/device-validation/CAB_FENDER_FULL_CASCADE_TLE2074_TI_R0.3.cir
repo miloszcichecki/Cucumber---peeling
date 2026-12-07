@@ -1,4 +1,4 @@
-* CAB-FENDER full-band TI TLE2074 Level-2 device validation R0.2
+* CAB-FENDER full-band TI TLE2074 Level-2 device validation R0.3
 * Twin C12N and Bassman P10R remain electrically independent.
 * Uses revised R0.6 LF targets: Twin C12N open-back; Bassman P10R partial-open TAD K-CBM reference.
 * One-channel TI SLOJ114 Level-2 TLE2074 macro-model replicated for 20 amplifier sections.
