@@ -1,6 +1,6 @@
 MAINBOARD four-slot provisional KiCad placement R0.1
 Outline: 100 x 140 mm (legacy preliminary envelope; not mechanically frozen).
-Footprints placed: 20. Tracks: 34. Vias: 0.
+Footprints placed: 20. Tracks: 37. Vias: 0.
 Four HONGQIWEI 805 16P footprints are placeholders: 53 x 8.7 mm body, 3.96 mm pad pitch, provisional 3.96 mm row spacing, no mounting holes.
 The actual socket tail map, pad row spacing, mounting holes, PCB thickness and card-edge geometry remain OPEN.
 J_PWR, J_INPUT, J_OUTPUT and J_SEL are generic THT harness/terminal placeholders, not selected order codes.
