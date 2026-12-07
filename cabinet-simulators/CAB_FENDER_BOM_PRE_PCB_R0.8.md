@@ -175,3 +175,12 @@ KYOCERA AVX 9159-7X0 is a possible 12-contact tin/tin edge interface because its
 - Do not substitute an electrically/mechanically unsuitable part merely to preserve a one-supplier order. In particular, keep the validated TLE2074AIN baseline unless an alternative passes the required validation.
 - The common cabinet-card retainer is one aluminium flat bar/strip spanning all four cards, preferably with shallow anti-wobble notches. Its width is not yet fixed; leave a generous card-top keepout and do not design around an assumed 20 mm bar. Reserve at least a 5 mm copper/component-free strip from the relevant card edge on both faces, expanding it when the actual stock bar/contact geometry is selected. Exact bar dimensions and hardware remain open.
 - Before release, consolidate all exact order codes, quantities, current Polish stock, prices, minimum order quantities and supplier exceptions into one purchasing table. Refresh availability/prices at order time.
+
+
+### Corrected retainer and connector requirements — user clarification (2026-12-07)
+
+- The cabinet cards are retained by one horizontal aluminium flat bar spanning the four cards. Shallow grooves are cut into its broad face; each vertical card's upper edge enters one groove. Example only: 5 mm bar thickness and approximately 2 mm groove depth. Actual groove width is set from measured PCB thickness plus assembly clearance; no bar dimensions are frozen yet.
+- Default PCB keepout is a 5 mm-wide band measured down from the card's top edge and extending along the full card depth. Keep both faces free of copper, tracks, pours, pads, vias, components, test points, solder joints and projecting leads in that band. If placement requires it, evaluate a centered approximately 50 mm-long engagement segment instead, but only after checking anti-wobble performance.
+- Keep the separate 5 mm vertical clearance above the installed bar/fasteners to the enclosure cover; this is not the PCB edge-band dimension.
+- The card-edge socket is not required to be vertical/top-entry. Horizontal, vertical, angled and API-500-style card-edge arrangements are all candidates if the card inserts/removes cleanly and the connector meets electrical, mechanical, finish and service constraints.
+- TME remains first-source for connector and hardware selection; use another Polish/EU distributor only where TME has no technically suitable available part.
