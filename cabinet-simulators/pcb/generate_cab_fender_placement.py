@@ -107,7 +107,9 @@ row=next(r for r in rows if r["Ref"]=="J1")
 j=load_footprint(row["Footprint"])
 j.SetReference("J1"); j.SetValue(row["Value"])
 assign_nets(j,parse_pinmap(row))
-j.SetPosition(v2(BOARD_W/2,BOARD_H-4.5))
+# Temporary 2x8 header is rotated parallel to the lower board edge; it is NOT the 805 socket footprint.
+j.SetOrientationDegrees(90)
+j.SetPosition(v2(BOARD_W/2,BOARD_H-3.0))
 board.Add(j)
 
 # Single-layer design intent; no copper tracks are fabricated by this placement generator.
