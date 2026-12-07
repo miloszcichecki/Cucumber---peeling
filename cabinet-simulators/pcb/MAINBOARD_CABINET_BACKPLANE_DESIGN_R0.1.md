@@ -105,3 +105,14 @@ The input buffer is a new system-level stage and still requires real-device inpu
 ## 9. Release boundary
 
 This document fixes the MAINBOARD functional partition and the PSU screw-terminal interface. It does not claim a routed PCB, completed native KiCad schematic, ERC/DRC pass or fabrication-ready artwork. The validated Twin/Bassman R0.7 networks and component values remain unchanged.
+
+
+## 7.1 Front-panel clearance for every installed daughtercard — binding system constraint (2026-12-08)
+
+- The front-panel plane is a hard mechanical keep-out boundary. With a daughtercard fully seated in its MAINBOARD edge socket, **no part of the daughtercard may project forward beyond the inner face of the front panel**. This applies to the CAB-FENDER Twin/Bassman card and every microphone/other daughtercard using the same card-bank architecture.
+- Check the complete installed envelope, not only the bare PCB outline: component bodies, sockets, trim controls, solder joints, connector bodies, card-edge overhang, retention features and manufacturing tolerances all count.
+- The 58 × 175 mm CAB-FENDER card envelope is retained as the current two-module card geometry. Do not shorten or resize it merely to solve a front-panel collision. First establish the actual seated card position from the edge-socket mating datum and compare the card's forwardmost point with the front-panel inner plane.
+- If the seated card would enter the front-panel volume, move/reposition the MAINBOARD and its socket bank rearward (or revise the chassis/backplane placement) by the measured interference plus a practical assembly tolerance. Preserve the required socket alignment, card insertion path, rear wiring bend radius, selector clearance and mounting support when doing so.
+- Apply the same datum and clearance check to the future microphone card before freezing its outline. A shorter microphone PCB is acceptable only if its seated envelope and retention land remain compatible; it must not protrude forward either.
+- Do not freeze MAINBOARD's final outline or its front-to-back chassis position until the front-panel inner plane, panel thickness/returns, socket seating datum, fully mated card position and maximum component envelope are represented in one dimensioned horizontal plan/section. The current 100 × 140 mm MAINBOARD outline is still provisional and may be shifted/reworked to satisfy this rule.
+- Required release check: a 1:1 mechanical stack-up or CAD assembly must show positive clearance between the entire installed card envelope and the front-panel inner plane, including tolerance. A flush/touching fit is not accepted.
