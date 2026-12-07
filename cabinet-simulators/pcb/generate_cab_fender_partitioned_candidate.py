@@ -144,11 +144,18 @@ fixed("U1",15.0,17.0,0,"TWIN")
 fixed("U2",15.0,76.0,0,"TWIN")
 fixed("U4",43.0,17.0,0,"BASSMAN")
 fixed("U5",43.0,76.0,0,"BASSMAN")
-fixed("U3",29.0,96.0,90,None)
+u3_box=fixed("U3",29.0,96.0,0,None)
 
-# U3's Twin/Bassman bypass capacitors are placed on their respective sides.
-fixed("C31",22.0,96.0,0,"TWIN")
-fixed("C32",36.0,96.0,0,"BASSMAN")
+# Reserve the shared U3 package envelope inside both adjacent module columns.
+# The DIP14 body is 9.78 mm wide, slightly wider than the nominal 8 mm seam;
+# keep a real clearance moat rather than allowing neighbouring passives below it.
+bx,by,uw,uh=u3_box
+for mod in ("TWIN","BASSMAN"):
+    zones[mod]["free"]=split(zones[mod]["free"],(bx-GAP/2,by-GAP/2,uw+GAP,uh+GAP))
+
+# U3's Twin/Bassman bypass capacitors are placed just outside the package body.
+fixed("C31",21.2,96.0,0,"TWIN")
+fixed("C32",36.8,96.0,0,"BASSMAN")
 
 # Shared supply bulk and the single-point ground link occupy the tail of the card.
 fixed("C37",10.0,151.0,0,None)
