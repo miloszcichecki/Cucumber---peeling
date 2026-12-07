@@ -250,3 +250,16 @@ Until these artefacts exist, connector family, contact count, pitch, pin numberi
 - The selector interface requires one unity-gain input buffer channel only. Use one TI TLE2071AIP single op-amp in 8-pin DIP, from the same TLE207x family as the TLE2074AIN devices on the cabinet card.
 - Do not use a fourth/fifth/sixth quad package on the selector board just to obtain one buffer; the three unused channels and their termination components would be needless complexity.
 - TLE2071AIP pinout, decoupling, model and stability are verified separately before the selector board is released. The cabinet-card R0.7 validation remains unchanged.
+
+
+## 11. User clarification — separate module-family interfaces (2026-12-07)
+
+This section supersedes earlier generic wording in Sections 6.3, 8.2 and 9.3 wherever those sections imply a common electrical card-edge interface or an arbitrary spare-contact reserve across all module families.
+
+- Cabinet family: one cabinet backplane PCB serves all four cabinet-card slots. Each dual-simulation card has a 12-contact logical interface, based on the present budget: +12 V ×2, −12 V ×2, power 0 V ×2, Twin IN/OUT, Bassman IN/OUT, Twin analogue return and Bassman analogue return. No additional 16-contact reserve is included.
+- Microphone family: use a separate microphone backplane. Determine its connector count and pinout from the eight microphone options, two independent signal paths, selectors, levels/position controls and grounding needs.
+- OUTPUT/utility family: use a separate backplane section or board and size its connector from the final circuit and control inventory.
+- The three families are not required to be electrically interchangeable. Connector type, contact count, pitch and pinout may differ between families. Keep a common mechanical retention datum or mounting convention only where it reduces mechanical complexity without compromising the layout.
+- Do not use four individual cabinet backplane strips. Use one manageable four-slot cabinet backplane PCB, provisionally 100 × 140 mm, with four sockets at 25 mm pitch on the 110 × 145 mm base plate. Verify the actual socket footprints and mounting holes before freezing this outline.
+- The 28-contact Yamaichi PS44 proposal is withdrawn for the cabinet card. Exact 12-contact socket remains OPEN.
+- Tin-plated DIY edge pads are a valid candidate to investigate, but only if the selected socket's manufacturer confirms compatibility and a physical coupon passes contact-resistance, insertion and wear checks. Do not infer tin/tin compatibility from a generic card-edge connector listing.
