@@ -1,0 +1,217 @@
+# CAB-FENDER — pre-PCB electrical schematic definition R0.1
+
+Date: 2026-12-07  
+Branch: `cab-fender-twin-bassman`  
+Status: electrical architecture and component values defined for the first two cabinet simulations; PCB geometry and connector part numbers intentionally remain open.  
+Authority: R0.7 validated cascade netlists and `CAB_FENDER_CURRENT_BASELINE.md`.
+
+## 1. Scope and release boundary
+
+This document defines the electrical schematic to be drawn before PCB layout:
+- one dual-simulation cabinet card containing Fender Twin 2×12 C12N and Fender Tweed Bassman 5F6-A 4×10 P10R;
+- one central selector/interface board;
+- the inter-board electrical interface and power distribution assumptions.
+
+The Twin and Bassman filter networks remain exactly at the validated R0.7 values. The R0.7 simulation evidence is not reopened by documentation work. Any change to a filter value, filter topology, amplifier device, output isolator or load condition requires the relevant validation to be rerun.
+
+This is not yet a fabrication release. The exact edge socket, edge-finger geometry, switch manufacturer/part number, board outlines, mains/PSU implementation, PCB routing and DRC remain open.
+
+## 2. System signal architecture
+
+### 2.1 Cabinet selector
+
+Use one mechanically ganged **2-pole, 8-throw, break-before-make (non-shorting)** rotary selector for the eight logical cabinet simulations. The eight positions map to four dual-simulation cards:
+
+| Selector position | Physical card | Logical circuit |
+|---:|---|---|
+| 1 | CAB-CARD-1 | Twin 2×12 |
+| 2 | CAB-CARD-1 | Bassman 4×10 |
+| 3 | CAB-CARD-2 | Future cabinet simulation 3 |
+| 4 | CAB-CARD-2 | Future cabinet simulation 4 |
+| 5 | CAB-CARD-3 | Future cabinet simulation 5 |
+| 6 | CAB-CARD-3 | Future cabinet simulation 6 |
+| 7 | CAB-CARD-4 | Future cabinet simulation 7 |
+| 8 | CAB-CARD-4 | Future cabinet simulation 8 |
+
+Only the first two positions are populated in the initial cabinet release. Unpopulated throws remain electrically open; do not install dummy loads or short unused inputs/outputs.
+
+**Pole 1 — selected input**
+- Pole-1 common receives the output of the central high-impedance input buffer.
+- Throw 1 connects to Twin input.
+- Throw 2 connects to Bassman input.
+- Throws 3–8 connect to the inputs of future cabinet simulations.
+- Exactly one module input is connected at a time.
+
+**Pole 2 — selected output**
+- Each module output, after its own validated 680 Ω series output isolator, connects to the corresponding pole-2 throw.
+- Pole-2 common connects directly to the system OUTPUT jack.
+- Exactly one module output is connected at a time.
+- The switch must be break-before-make so two filter outputs are never momentarily paralleled.
+
+This mapping means a single 2P8T switch really does select all eight logical simulations; it is not one switch per card. The eight throws are assigned to logical circuits, not to the four physical card slots.
+
+### 2.2 Do not add a shared output buffer in this release
+
+The R0.7 cabinet circuits already contain their final active stage and a 680 Ω output isolator per simulation. The validated capacitive-load screen is based on that arrangement. A common output buffer placed after the selector would change the validated output-stage loading and move the 680 Ω isolator to a different electrical location.
+
+Therefore:
+- retain the 680 Ω isolator on each cabinet circuit exactly where it is in R0.7;
+- route the selected isolated output through pole 2 directly to OUTPUT;
+- do not populate a shared output buffer in the first release.
+
+If later measurements show that the selector/contact/cable load needs buffering, treat that as a circuit revision and revalidate it before adoption. This avoids adding an unnecessary active stage and preserves the existing R0.7 output evidence.
+
+### 2.3 Central input buffer
+
+The selector/interface board contains one unity-gain non-inverting input buffer:
+- input connector -> high-impedance input node;
+- 1.00 MΩ input resistor from input node to 0 V;
+- TLE2074AIN channel wired as a voltage follower;
+- follower output -> pole-1 common;
+- input and output grounds return to the analogue 0 V reference.
+
+Use a 1 MΩ input impedance as the nominal guitar-input load. The input buffer is a new system-level stage not included in the cabinet-only R0.7 transfer-function deck; verify its real-device stability, input headroom, noise and loading in the interface-board validation before final hardware release. Do not change the R0.7 cabinet networks to compensate for it.
+
+A dedicated input coupling capacitor is not included in the baseline because the design uses ±12 V rails and a 0 V signal reference. Add protection or RF filtering only if a documented input-transient/RF test justifies it.
+
+## 3. Dual-simulation cabinet card — channel allocation
+
+The first card carries both complete cabinet circuits. Each circuit has ten active amplifier sections; total: 20 sections, five TLE2074AIN quad packages.
+
+Use five socketed 14-pin DIP packages. The following channel allocation is a proposed schematic reference designator map; it does not alter any electrical stage connections:
+
+| IC/channel | Function |
+|---|---|
+| U1A | Twin LF buffer |
+| U1B | Twin LF HP2 active stage |
+| U1C | Twin splitter buffer |
+| U1D | Twin input inverter |
+| U2A | Twin T1 MFB section |
+| U2B | Twin T2 MFB section |
+| U2C | Twin T3 MFB section |
+| U2D | Twin T4 MFB section |
+| U3A | Twin signed summer |
+| U3B | Twin final LP2 stage |
+| U3C | Bassman LF buffer |
+| U3D | Bassman LF HP2 active stage |
+| U4A | Bassman LF output buffer |
+| U4B | Bassman input inverter |
+| U4C | Bassman B1 MFB section |
+| U4D | Bassman B2 MFB section |
+| U5A | Bassman B3 MFB section |
+| U5B | Bassman B4 MFB section |
+| U5C | Bassman signed summer |
+| U5D | Bassman final LP2 stage |
+
+Unused quad sections are not expected on the cabinet card: all 20 amplifier sections are allocated. Keep the actual TLE2074AIN pinout from the TI datasheet when drawing the symbol/footprint; do not infer package pin numbers from the abstract channel names.
+
+### 3.1 Twin R0.7 network
+
+Use the exact R0.7 component values and topology in:
+`device-validation/CAB_FENDER_FULL_CASCADE_AC_R0.7.cir`
+
+Block order:
+1. 31.0 kΩ / 47 nF dipole LF section and U1A buffer.
+2. Two 22 nF capacitors, 63.4 kΩ / 63.4 kΩ, 100 kΩ / 97.6 kΩ active HP2 and U1B.
+3. 9.09 kΩ series / 10.0 kΩ shunt attenuation.
+4. U1C unity splitter.
+5. U1D unity inverter for dry/reference and negative T2 branch.
+6. T1–T4 parallel MFB sections U2A–U2D, all using 10 nF capacitors.
+7. Signed summing stage U3A.
+8. Final two-pole Sallen-Key low-pass U3B, using 2.21 kΩ / 2.21 kΩ, 10 nF / 10 nF and 10.5 kΩ / 5.11 kΩ gain network.
+9. 680 Ω series output isolator to the Twin output pin.
+
+### 3.2 Bassman R0.7 network
+
+Use the exact R0.7 component values and topology in the same R0.7 AC deck:
+1. 33.2 kΩ / 47 nF dipole LF section and U3C buffer.
+2. Two 22 nF capacitors, 75.0 kΩ / 75.0 kΩ, 13.8 kΩ / 10.0 kΩ active HP2 and U3D.
+3. 12.4 kΩ series / 10.0 kΩ shunt attenuation and U4A output buffer.
+4. U4B unity inverter for dry/reference and negative B3 branch.
+5. B1–B4 parallel MFB sections U4C, U4D, U5A, U5B, all using 10 nF capacitors.
+6. Signed summing stage U5C.
+7. Final two-pole Sallen-Key low-pass U5D, using 2.64 kΩ / 2.61 kΩ, 10 nF / 10 nF and 10.0 kΩ / 5.11 kΩ gain network.
+8. 680 Ω series output isolator to the Bassman output pin.
+
+**Important:** use the component values in the active R0.7 deck and BOM, not rounded values in prose or historical R0.5/R0.6 documents.
+
+## 4. Supply and decoupling
+
+- Cabinet card supply: +12 V, analogue 0 V, −12 V.
+- Selector/interface board supply: same rails.
+- All five cabinet-card TLE2074AIN packages receive local decoupling: one 100 nF ceramic/film capacitor from +12 V to 0 V and one 100 nF from −12 V to 0 V, placed close to each IC supply pins.
+- Selector-board U6 receives the same two 100 nF local bypass capacitors.
+- Provide local bulk filtering on each PCB: one 10 µF capacitor from +12 V to 0 V and one 10 µF from 0 V to −12 V. Use a voltage rating with suitable margin for a 12 V rail (25 V minimum for the proposed electrolytics).
+- Observe electrolytic polarity: positive terminal to +12 V for the positive-rail capacitor; positive terminal to 0 V for the negative-rail capacitor.
+- Power-return and audio-reference routing must be designed as a deliberate star/plane/trace topology; do not assume the connector's single 0 V contact can carry all return currents without a voltage-drop check.
+- The PSU must be verified for the simultaneous worst-case load of all populated modules plus selector/interface electronics. Do not declare the supply current closed from the AC transfer-function simulation alone.
+
+## 5. Selector/interface board — preliminary schematic
+
+Reference designators:
+- J1: INPUT jack/connector.
+- R1: 1.00 MΩ input impedance resistor from J1 signal to analogue 0 V.
+- U6A: TLE2074AIN unity-gain input buffer.
+- J2: keyed harness to the front-panel 2P8T switch (pole commons and eight throws per pole; reserve keyed/polarized mating).
+- J3: cabinet-card/backplane interface for the selected input and eight returned outputs, as appropriate to the final backplane topology.
+- J4: OUTPUT jack/connector.
+- U6B–U6D: unused, with each unused amplifier section terminated in a stable datasheet-recommended configuration; do not leave inputs floating.
+- C_U6P and C_U6N: 100 nF local rail bypass.
+- C_BULK_P and C_BULK_N: 10 µF local rail bulk capacitors.
+
+The rotary switch is front-panel mounted and remains mechanically independent of the PCB. The switch-to-interface harness is keyed and strain-relieved. The PCB must not hang from the switch terminals or solder joints; use a chassis standoff/bracket if the board mass or harness load requires it.
+
+## 6. Logical backplane interface
+
+The exact physical pin numbers are deliberately not assigned until an edge socket is selected from its datasheet. The electrical functions to be carried are:
+
+**Cabinet dual-simulation card**
+- +12 V
+- 0 V power return
+- −12 V
+- Twin input
+- Twin output (after its 680 Ω isolator)
+- Bassman input
+- Bassman output (after its 680 Ω isolator)
+- analogue signal reference/return as required by the final grounding scheme
+- spare contacts for future revision and diagnostic/control needs
+
+**Central selector/interface**
+- buffered input to the selected circuit input path;
+- eight individually returned module outputs routed to the selector's eight position inputs;
+- selector common output to OUTPUT;
+- +12 V / 0 V / −12 V;
+- switch harness contacts and chassis connector/jack wiring.
+
+Keep power contacts and low-level audio contacts grouped with appropriate return/guard contacts. Calculate contact current, voltage drop, creepage/clearance and simultaneous return currents before pinout freeze. Add spare contacts rather than sizing the edge connector to the absolute minimum.
+
+## 7. Future microphone and cabinet expansion compatibility
+
+- Cabinet platform capacity: eight logical speaker simulations on four dual-simulation cards. The first card initially contains Twin and Bassman; six future simulations are not part of this release.
+- The microphone family has eight selectable microphone models/positions and two independent signal paths. Each path must be able to select any of the eight models independently, including selecting the same model on both paths at once. This is a separate selector domain; it must not be forced into the cabinet 2P8T switch.
+- Each microphone path requires its own selection poles and level/control path. Exact pole count depends on whether each microphone module is mono or has additional position/control signals; define that from the microphone circuit before choosing its switch.
+- Keep a common power/signal/backplane convention where practical, but do not assume microphone cards need the same active height or circuit area as cabinet cards.
+- Reserve a dedicated OUTPUT module, PSU module and at least one utility/expansion position in the chassis/backplane capacity plan.
+
+## 8. Open pre-PCB items
+
+These items are intentionally deferred because they depend on mechanical or procurement choices, not because the Twin/Bassman filter schematic is incomplete:
+1. Select exact 2P8T break-before-make switch and document terminal numbering/datasheet.
+2. Select exact card-edge socket and mating PCB thickness/finish; then freeze contact count, pitch, finger dimensions, chamfer, keying and pin numbering.
+3. Dimension the 2U chassis stack-up, including bottom metal, standoffs, backplane PCB thickness, edge-socket body, fully mated card insertion height, top retention strip, cover clearance and removal path.
+4. Confirm TLE2074AIN input-buffer operation at ±12 V, input headroom/noise, and stability with the actual switch/backplane/cable capacitance.
+5. Confirm PSU current, decoupling, return-current paths and thermal rise with all populated modules.
+6. Complete exact Polish-stock and priced procurement basket for every resistor value and every mechanical/electromechanical part.
+7. Complete schematic ERC, PCB routing, DRC and fabrication-process checks after dimensions/connectors are frozen.
+
+## 9. Validation rule
+
+The cabinet-only R0.7 simulation evidence remains valid for the unchanged Twin/Bassman circuits. The following are new system-level checks and must be run before hardware sign-off:
+- central input buffer AC response and noise;
+- input impedance and input headroom with realistic guitar-source resistance;
+- switch/backplane insertion loss and crosstalk;
+- output load and capacitive-cable response through the actual selected output path;
+- power-up/pop/transient behaviour during break-before-make switching;
+- complete ±12 V current and thermal test.
+
+No fabrication-ready claim is permitted until those checks and the mechanical/PCB DRC gates are complete.
