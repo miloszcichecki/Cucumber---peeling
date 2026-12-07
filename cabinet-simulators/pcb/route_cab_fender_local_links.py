@@ -62,6 +62,8 @@ pairs=[
     ("C34","1","C33","2","PWR_0V"),
     ("C34","1","C35","2","PWR_0V"),
     ("C25","2","R66","1","BASS_FINAL"),
+    ("R37","1","U3","14","BASS_LF_HP2_OUT"),
+    ("C27","2","C30","1","PWR_0V"),
 ]
 
 # +12V links C33.1 to C35.1 around the intervening PWR_0V pad C34.1.
@@ -115,6 +117,15 @@ add_detour("U5","5","U5","3","AGND",37.20,78.54,73.46)
 add_detour("U4","10","U4","12","AGND",44.50,19.54,14.46)
 # Bassman B1_BP_N branch detours around C18.1 (B1_X).
 add_detour("R47","2","C18","2","B1_BP_N",55.40,42.02,34.12)
+# -12V C32.2 to U3.11 detours below C32.1 (PWR_0V) instead of crossing it.
+a=find_pad("C32","2"); b=find_pad("U3","11")
+if a.GetNetname()!="-12V" or b.GetNetname()!="-12V":
+    raise RuntimeError("Shared U3 -12V decoupling map changed")
+pts=[a.GetPosition(),pcbnew.VECTOR2I(pcbnew.FromMM(40.50),pcbnew.FromMM(98.00)),
+     pcbnew.VECTOR2I(pcbnew.FromMM(32.815),pcbnew.FromMM(98.00)),b.GetPosition()]
+for p1,p2 in zip(pts,pts[1:]):
+    tr=pcbnew.PCB_TRACK(board); tr.SetStart(p1); tr.SetEnd(p2); tr.SetLayer(pcbnew.F_Cu)
+    tr.SetWidth(pcbnew.FromMM(0.50)); tr.SetNet(a.GetNet()); board.Add(tr)
 
 for ra,na,rb,nb,label in pairs:
     a=find_pad(ra,na); b=find_pad(rb,nb)
@@ -140,9 +151,9 @@ text=text.replace("Tracks: 0. This is placement + assigned pad-net data only, no
 with open(report,"w",encoding="utf-8") as f:
     f.write(text)
 with open(report,"a",encoding="utf-8") as f:
-    f.write("\\nLOCAL ROUTING R0.1G — 35 direct links plus seven 3-segment detours\\n")
+    f.write("\\nLOCAL ROUTING R0.1H — 37 direct links plus eight detours\\n")
     for ra,na,rb,nb,label in pairs:
         f.write(f"{ra}.{na}-{rb}.{nb} {label}: direct 0.50 mm F.Cu link.\\n")
-    f.write("The 35 direct links are local same-net pad connections; seven detours route C33.1-C35.1 (+12V) around C34.1; R5.2-R7.2 (AGND) around R6.2; R38.2-R40.2 (AGND) around R39.2; U2.12-U2.10, U5.5-U5.3 and U4.10-U4.12 (AGND) around their intervening -12V pins; and R47.2-C18.2 (B1_BP_N) around C18.1. Longer signal runs, power distribution and AGND trunks remain open.\\n")
+    f.write("The 37 direct links are local same-net pad connections; eight detours route C33.1-C35.1 (+12V) around C34.1; R5.2-R7.2 (AGND) around R6.2; R38.2-R40.2 (AGND) around R39.2; U2.12-U2.10, U5.5-U5.3 and U4.10-U4.12 (AGND) around their intervening -12V pins; R47.2-C18.2 (B1_BP_N) around C18.1; and C32.2-U3.11 (-12V) below C32.1 PWR_0V. Longer signal runs, power distribution and AGND trunks remain open.\\n")
     f.write("F.Cu only, 0.50 mm width, no vias. Eight J1 edge-finger clearances remain intentional placeholder DRC findings.\\n")
 print(f"ROUTED {len(list(board.GetTracks()))} verified local CAB-FENDER F.Cu links; 0 vias")
