@@ -1,4 +1,5 @@
 name: CAB-FENDER capacitive output-load screening
+# Rerun after correcting the test fixture's SPICE resistor node order.
 on:
   push:
     branches:
