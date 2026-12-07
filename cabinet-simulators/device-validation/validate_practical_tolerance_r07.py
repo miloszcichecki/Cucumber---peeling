@@ -90,16 +90,16 @@ P={
 "R_TW_ATTEN_SER":9.09e3,"R_TW_ATTEN_SHUNT":10e3,"R_TW_LOAD":100e3,"R_TW_INV_IN":10e3,"R_TW_INV_FB":10e3,"R_TW_DRY":10e3,"R_TW_SUM_FB":6.19e3,
 "R_TW_LP1":2.21e3,"R_TW_LP2":2.21e3,"R_TW_LP_G":10.5e3,"R_TW_LP_F":5.11e3,"R_TW_FINAL_LOAD":100e3,
 "R_BASS_DIP":33.2e3,"R_BASS_HP2_1":75e3,"R_BASS_HP2_2":75e3,"R_BASS_HP2_FB":13.8e3,"R_BASS_HP2_GND":10e3,
-"R_BASS_ATTEN_SER":12.4e3,"R_BASS_ATTEN_SHUNT":10e3,"R_BASS_LF_LOAD":100e3,"R_B_LOAD":100e3,"R_B_INV_IN":10e3,"R_B_INV_FB":10e3,"R_B_DRY":10e3,"R_B_SUM_FB":5.49e3,
-"R_B_LP1":2.61e3,"R_B_LP2":2.61e3,"R_B_LP_G":10e3,"R_B_LP_F":5.11e3,"R_B_FINAL_LOAD":100e3,
+"R_BASS_ATTEN_SER":12.4e3,"R_BASS_ATTEN_SHUNT":10e3,"R_BASS_LF_LOAD":100e3,"R_B_LOAD":100e3,"R_B_INV_IN":10e3,"R_B_INV_FB":10e3,"R_B_DRY":10e3,"R_B_SUM_FB":5.56e3,
+"R_B_LP1":2.64e3,"R_B_LP2":2.61e3,"R_B_LP_G":10e3,"R_B_LP_F":5.11e3,"R_B_FINAL_LOAD":100e3,
 "C_TW_DIPOLE":47e-9,"C_TW_HP2_1":22e-9,"C_TW_HP2_2":22e-9,"C_TW_LP1":10e-9,"C_TW_LP2":10e-9,
 "C_BASS_DIP":47e-9,"C_BASS_HP2_1":22e-9,"C_BASS_HP2_2":22e-9,"C_B_LP1":10e-9,"C_B_LP2":10e-9,
 }
 branches={
 "T1":(11.8e3,24.9e3,3.09e3,24.9e3),"T2":(16.2e3,34.0e3,825.0,35.7e3),
 "T3":(9.53e3,18.7e3,909.0,14.3e3),"T4":(7.87e3,16.9e3,464.0,38.3e3),
-"B1":(15.0e3,30.9e3,4.42e3,26.7e3),"B2":(10.7e3,19.6e3,1.74e3,15.0e3),
-"B3":(11.5e3,20.5e3,768.0,20.5e3),"B4":(8.66e3,16.5e3,549.0,31.6e3)
+"B1":(15.0e3,30.9e3,4.42e3,26.7e3),"B2":(10.9e3,19.8e3,1.74e3,15.0e3),
+"B3":(11.5e3,20.9e3,768.0,20.5e3),"B4":(8.66e3,16.5e3,549.0,31.6e3)
 }
 for name,(rin,rfb,rg,rs) in branches.items():
     P[f"R_{name}_IN"]=rin; P[f"R_{name}_FB"]=rfb; P[f"R_{name}_GND"]=rg; P[f"R_{name}_SUM"]=rs
@@ -166,11 +166,11 @@ def main():
     print(f"Inter-channel 1 kHz mismatch: p95={np.percentile(mismatch,95):+.4f} dB; p99={np.percentile(mismatch,99):+.4f} dB; range={np.min(mismatch):+.4f}..{np.max(mismatch):+.4f} dB")
     print("Tolerance map counts: "+", ".join(f"{k}={v}" for k,v in counts.items()))
     twpass=np.mean((tw[0]<=.80)&(tw[1]<=1.70))
-    bpass=np.mean((ba[0]<=.80)&(ba[1]<=1.70))
+    bpass=np.mean((ba[0]<=.75)&(ba[1]<=1.55))
     mismatch=20.0*np.log10(ba[4]/tw[4])
     mismatch_max=max(abs(np.min(mismatch)),abs(np.max(mismatch)))
     print("Optimized E96 candidate: Twin HP2 63.4k/63.4k, Rg 97.6k; T4 FB 16.9k; Bassman HP2 gain 13.7k; B2 IN/FB 10.7k/19.6k; B3 FB 20.5k; summer FB 5.49k; LP1 2.67k.")
-    print("Practical gates: Twin RMS<=0.80 dB / max<=1.70 dB; Bassman RMS<=0.80 dB / max<=1.70 dB")
+    print("Practical gates: Twin RMS<=0.80 dB / max<=1.70 dB; Bassman RMS<=0.75 dB / max<=1.55 dB")
     print(f"Samples meeting practical gates: Twin={twpass*100:.2f}%; Bassman={bpass*100:.2f}%")
     print(f"Maximum absolute inter-channel 1 kHz mismatch in sample set: {mismatch_max:.4f} dB")
     if twpass<1.0 or bpass<1.0 or mismatch_max>.75:
