@@ -27,15 +27,15 @@ def run_deck(deck_text, label):
                                 text=True, stdout=subprocess.PIPE,
                                 stderr=subprocess.STDOUT, timeout=120)
         if result.returncode:
-            raise RuntimeError(f"{label}: ngspice exited {result.returncode}\\n{result.stdout[-5000:]}")
+            raise RuntimeError(f"{label}: ngspice exited {result.returncode}\n{result.stdout[-5000:]}")
         return result.stdout
     finally:
         path.unlink(missing_ok=True)
 
 def measurement(log, name):
-    match = re.search(rf"(?im)^\\s*{re.escape(name)}\\s*=\\s*([-+]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[-+]?\\d+)?)", log)
+    match = re.search(rf"(?im)^\s*{re.escape(name)}\s*=\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?)", log)
     if not match:
-        raise RuntimeError(f"missing measurement {name}; ngspice tail:\\n{log[-3000:]}")
+        raise RuntimeError(f"missing measurement {name}; ngspice tail:\n{log[-3000:]}")
     return float(match.group(1))
 
 base = BASE.read_text()
@@ -53,13 +53,13 @@ for spl, vrms in LEVELS:
                             f"VSRC SRC 0 DC 0 AC 1 SIN(0 {vpeak:.9g} {freq})")
         deck = deck.replace("tran 2u 20m 0 2u", "tran 1u 8m 0 1u")
         deck = deck.replace("FROM=5m TO=20m", "FROM=4m TO=8m")
-        insert = "\\n".join(
-            f"meas tran {node}_MAX MAX v({node}) FROM=4m TO=8m\\n"
+        insert = "\n".join(
+            f"meas tran {node}_MAX MAX v({node}) FROM=4m TO=8m\n"
             f"meas tran {node}_MIN MIN v({node}) FROM=4m TO=8m"
             for node in STAGES
         )
         deck = deck.replace("meas tran VOUT_MIN MIN v(OUT) FROM=4m TO=8m",
-                            "meas tran VOUT_MIN MIN v(OUT) FROM=4m TO=8m\\n" + insert)
+                            "meas tran VOUT_MIN MIN v(OUT) FROM=4m TO=8m\n" + insert)
         log = run_deck(deck, f"level_{spl}_{freq}")
         peaks = {}
         for node in STAGES:
@@ -77,7 +77,7 @@ for cap in ("0", "100p", "470p", "1n"):
     deck = base.replace(source_pattern,
                         "VSRC SRC 0 DC 0 AC 0 PULSE(0 100m 1m 1u 1u 20u 10m)")
     deck = deck.replace("RLOAD_OUT OUT 0 100k",
-                        f"RLOAD_OUT OUT 0 100k\\nCLOAD OUT 0 {cap}")
+                        f"RLOAD_OUT OUT 0 100k\nCLOAD OUT 0 {cap}")
     # Keep only OP and transient commands: the pulse deck is not an AC response run.
     start = deck.index(".control")
     end = deck.index(".endc", start)
