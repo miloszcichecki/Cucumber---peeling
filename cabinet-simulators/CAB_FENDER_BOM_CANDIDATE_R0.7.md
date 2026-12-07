@@ -1,20 +1,25 @@
-# CAB-FENDER — BOM CANDIDATE R0.7
+# CAB-FENDER — pre-PCB BOM R0.8
 
-Status: draft procurement list, not a fabrication release.  
-Active branch: cab-fender-twin-bassman.  
-Use the R0.7 values in CAB_FENDER_CURRENT_BASELINE.md and the R0.7 SPICE deck only.
+Status: electrical value/quantity list closed for the first Twin + Bassman dual-simulation card and its central input-buffer/selector board. This is **not yet a fully priced purchasing basket or fabrication BOM**: exact connector, selector, edge-socket, chassis and PSU part numbers depend on mechanical/interface closure.  
+Active branch: `cab-fender-twin-bassman`.  
+Circuit authority: R0.7 validated Twin/Bassman cascade and `CAB_FENDER_PRE_PCB_SCHEMATIC_DEFINITION_R0.1.md`.
 
 ## 1. Active ICs
 
-| Refdes | Part | Qty | Package | Procurement candidate |
+| Refdes | Part | Qty | Package | Board / function |
 |---|---|---:|---|---|
-| U1–U5 | Texas Instruments TLE2074AIN | 5 | 14-PDIP, THT, quad JFET op-amp | DigiKey Poland: https://www.digikey.pl/en/products/detail/texas-instruments/TLE2074AIN/1676874 |
+| U1–U5 | Texas Instruments TLE2074AIN | 5 | 14-PDIP, THT, quad JFET op-amp | Dual-simulation card; 20 active sections for Twin + Bassman |
+| U6 | Texas Instruments TLE2074AIN | 1 | 14-PDIP, THT, quad JFET op-amp | Selector/interface board; U6A is the common input buffer, U6B–U6D reserved/terminated |
 
-DigiKey Poland listing checked 2026-12-07: 334 in stock; 17.57 PLN net / 21.61 PLN gross per unit at quantity 1 (five units: approximately 108.06 PLN gross before shipping). TI identifies TLE2074AIN as an active 14-PDIP production part. Stock and pricing can change. The TI Level-2 SPICE model used in simulation is the generic TLE2074 model; final purchasing sign-off should confirm the AIN grade/package and datasheet limits against the exact model assumptions. TME TL074ACN is a cheaper THT quad-op-amp alternative, but is not approved as a drop-in substitution; it requires full revalidation because its bandwidth, slew rate, offset and supply current differ materially.
+**Total: 6 × TLE2074AIN, 14-PDIP.** Six DIP14 sockets are recommended. The validated cabinet cascade itself uses 20 sections (five packages); U6 is the additional system input buffer and is not included in the cabinet-only R0.7 device validation.
 
-## 2. Fitted resistors — 67 total
+Preferred procurement candidate: [DigiKey Poland — TI TLE2074AIN](https://www.digikey.pl/en/products/detail/texas-instruments/TLE2074AIN/1676874). Listing snapshot checked 2026-12-07: 334 in stock; 17.57 PLN net / 21.61 PLN gross each at quantity 1. Six units would be approximately 129.66 PLN gross before shipping at that snapshot. Refresh stock and price before order. TI's Level-2 macro-model is the simulation reference; confirm exact AIN grade/package limits against the current datasheet before purchasing.
 
-All fitted resistors: axial THT metal-film, 1%, nominal 0.25 W minimum. Use a standard 1% family such as Yageo MFR-25FBF52 or equivalent; no hand selection. Confirm stock for every value before ordering.
+TME alternative: [TI TL074ACN, 14-DIP THT](https://www.tme.eu/pl/details/tl074acn/wzmacniacze-operacyjne-tht/texas-instruments/). It is **not** an approved drop-in substitute. It requires separate device-level AC, transient/headroom, stability, noise and supply-current validation.
+
+## 2. Fitted filter-card resistors — 67 total
+
+All fitted filter-card resistors: axial THT metal-film, 1%, nominal 0.25 W minimum. Use an ordinary 1% family such as Yageo MFR-25FBF52 or an electrically/mechanically equivalent series. No hand selection and no 0.1% precision requirement.
 
 | Nominal value | Qty |
 |---:|---:|
@@ -67,36 +72,75 @@ All fitted resistors: axial THT metal-film, 1%, nominal 0.25 W minimum. Use a st
 | 97.6 kΩ | 1 |
 | 100 kΩ | 4 |
 
-The two 680 Ω output isolators are fitted parts, one per output. The 100 kΩ loads at the final jacks are external receiving-input assumptions and are excluded from this fitted-resistor count.
+The two 680 Ω resistors are the individual Twin and Bassman output isolators and remain on the cabinet card. The 100 kΩ loads at the outputs in the SPICE deck represent external receiving-input assumptions; they are not fitted shunt resistors.
 
-## 3. Signal capacitors — 26 total
+## 3. Additional selector/interface resistor — 1 total
 
-All are film THT, ±5%. The listed candidates meet the value, voltage and footprint requirements.
+| Refdes | Value | Qty | Type / purpose |
+|---|---:|---:|---|
+| R1 | 1.00 MΩ | 1 | THT metal-film, 1%, 0.25 W; input impedance from buffered input node to analogue 0 V |
 
-| Value | Qty | Candidate | Listing checked |
+**Total fitted resistors across the first cabinet card and selector/interface board: 68.** This 1 MΩ input resistor belongs to the new system interface, not the R0.7 filter cascade.
+
+## 4. Signal capacitors — 26 total
+
+All filter-card signal capacitors: film THT, ±5%.
+
+| Value | Qty | Candidate | Listing snapshot |
 |---:|---:|---|---|
-| 10 nF | 20 | KEMET R82EC2100AA50J, 100 VDC, 5 mm pitch | https://www.tme.eu/pl/details/r82ec2100aa50j/kondensatory-foliowe-tht/kemet/ |
-| 22 nF | 4 | TDK B32529C0223J000, 63 VDC, 5 mm pitch | https://www.tme.eu/en/details/b32529c0223j000/tht-film-capacitors/tdk/ |
-| 47 nF | 2 | TDK B32529C0473J000, 63 VDC, 5 mm pitch | https://www.tme.eu/pl/details/b32529c0473j000/kondensatory-foliowe-tht/tdk/ |
+| 10 nF | 20 | KEMET R82EC2100AA50J, 100 VDC, 5 mm pitch | [TME](https://www.tme.eu/pl/details/r82ec2100aa50j/kondensatory-foliowe-tht/kemet/) |
+| 22 nF | 4 | TDK B32529C0223J000, 63 VDC, 5 mm pitch | [TME](https://www.tme.eu/en/details/b32529c0223j000/tht-film-capacitors/tdk/) |
+| 47 nF | 2 | TDK B32529C0473J000, 63 VDC, 5 mm pitch | [TME](https://www.tme.eu/pl/details/b32529c0473j000/kondensatory-foliowe-tht/tdk/) |
 
-Stock when checked:
-- KEMET 10 nF: 12,676 in TME; 1.32 PLN gross each at quantity 1, 0.74 PLN gross each from quantity 10.
+Stock snapshots checked 2026-12-07:
+- KEMET 10 nF: 12,676 in TME; 1.32 PLN gross each at quantity 1, approximately 0.74 PLN gross from quantity 10.
 - TDK 22 nF: 7,130 in TME.
-- TDK 47 nF: 2,238 in TME; 1.26 PLN gross each at quantity 1, 0.70 PLN gross each from quantity 10.
+- TDK 47 nF: 2,238 in TME; 1.26 PLN gross each at quantity 1, approximately 0.70 PLN gross from quantity 10.
 
-## 4. Physical support parts — not yet frozen
+Refresh all stock and prices before order. These are the validated R0.7 signal-capacitor values and quantities.
 
-Add these during schematic/PCB closure:
-- 5 × DIP14 sockets (optional but recommended for serviceability).
-- 10 × 100 nF local supply bypass capacitors (one from each rail to 0 V per quad op-amp).
-- Local bulk filtering on each simulator card, following the approved shared +12 V / 0 V / −12 V bus architecture.
-- Power and audio connectors, test points, mounting hardware and any required board-edge clearances.
+## 5. Supply decoupling and local bulk capacitors
 
-These support parts are not part of the 26 signal-capacitor count and are not represented in the audio transfer-function netlist.
+| Item | Qty | Minimum specification | Allocation |
+|---|---:|---|---|
+| 100 nF bypass capacitors | 12 | THT ceramic or film, ≥25 V, ordinary tolerance | One from +12 V to 0 V and one from 0 V to −12 V at each of six quad-op-amp packages |
+| 10 µF bulk capacitors | 4 | THT electrolytic, 25 V minimum | One per rail on each of the two PCBs (cabinet card and selector/interface board) |
+| DIP14 sockets | 6 | THT, 14-pin, turned-pin or good dual-wipe type | One per TLE2074AIN |
 
-## 5. Procurement caveats
+For the negative-rail bulk capacitor, connect its positive terminal to analogue 0 V and its negative terminal to −12 V. Verify polarity in the schematic and PCB. Place each 100 nF capacitor close to the corresponding IC supply pins. The 10 µF parts provide local board-level bulk decoupling; final value may be adjusted after supply impedance/current testing, without changing the audio filter network.
 
-- The resistor values are the exact active R0.7 values. Do not substitute nearest-E96 Bassman candidates from the rejected experiments.
-- Yageo MFR-25FBF52 (or equivalent) is a 1%, 0.25 W, axial THT metal-film family candidate. Individual value stock and current price must be checked before purchase; do not assume every E192 nominal is in stock at one distributor.
-- The active design has passed its 1% resistor / 5% capacitor Monte Carlo gate. Do not upgrade to 0.1% resistors or 1% film capacitors as a purchasing requirement.
-- Final BOM cost is not yet closed because resistor stock, sockets, connectors, supply filtering and PCB support parts still need a consolidated distributor basket.
+## 6. Switching, connectors and mechanical/electromechanical parts — function fixed, exact part numbers open
+
+| Item | Qty | Required function / acceptance criteria | Status |
+|---|---:|---|---|
+| Rotary selector | 1 | Mechanically ganged 2P8T, break-before-make/non-shorting, suitable for low-level audio; front-panel mount | Exact model and terminal numbering open |
+| Selector harness connector pair | 1 pair | Keyed/polarized; carries both poles' commons and 16 throws (18 signal contacts minimum, plus any required shield/return contacts) | Pinout/connector open |
+| Cabinet-card edge socket | 1 per cabinet slot | Socket selected from datasheet before defining PCB fingers; compatible board thickness and finish | Exact model open |
+| Backplane PCB | 1 | Carries +12 V, 0 V, −12 V and cabinet input/output nets; spare contacts included | Pin count/geometry open |
+| Panel INPUT connector | 1 | Rack-panel mounted, compatible with chosen system-level input format | Exact type open |
+| Panel OUTPUT connector | 1 | Rack-panel mounted, compatible with chosen system-level output format | Exact type open |
+| Power connector(s) | As required | Keyed/polarized and rated for total rail current and return current | Exact family/pinout open |
+| Test points | As required | THT accessible pads/posts for rails, 0 V, module inputs/outputs and diagnostic nodes | Exact part/quantity open |
+| Standoffs, screws, retention strip | As required | Backplane support, PCB mounting and common top retention | Mechanical dimensions open |
+| PSU board and transformer | 1 set | Regulated/verified ±12 V system supply; transformer mechanically separate and bolted to chassis | Separate PSU design/BOM open |
+
+Do not choose generic edge fingers before choosing the mating socket. Freeze socket, board thickness, contact count/pitch, finger dimensions, chamfer, keying, insertion depth and pin numbering as one coordinated interface.
+
+## 7. Current procurement position
+
+- Filter-card resistor values and quantities are closed against the R0.7 active netlist: 67 parts.
+- Interface input resistor is added: 1 × 1.00 MΩ.
+- Signal capacitor values and quantities are closed: 26 parts.
+- System IC count is corrected to six quad packages: five on the cabinet card plus one on the selector/interface board.
+- Decoupling and socket quantities are now included: 12 × 100 nF, 4 × 10 µF and 6 × DIP14 sockets.
+- The 1% resistor / 5% film-capacitor purchasing philosophy is retained. The R0.7 Monte Carlo passed at these ordinary tolerances; do not impose precision grades.
+- The listed TME film capacitors are concrete candidates. The TLE2074AIN remains the preferred validated device, with a Poland-localized DigiKey listing.
+- Exact stock/price for every resistor value has **not** yet been confirmed as one consolidated Polish basket. Do not describe the BOM as fully priced or order-ready until that check is complete.
+- Exact selector, edge connector, jacks, power connector, PSU, transformer, hardware and test-point part numbers remain open pending interface/mechanical decisions.
+
+## 8. Exclusions and change control
+
+- Two external 100 kΩ output loads in the SPICE deck are measurement assumptions, not fitted parts.
+- The future six cabinet simulations, eight microphone models, two independent microphone selectors, dedicated OUTPUT module, PSU module and utility/expansion module are system-capacity requirements, not parts to buy for the first Twin/Bassman build.
+- Do not substitute TL074ACN or another op-amp without a separate validation.
+- Do not alter R0.7 filter values or topologies based on procurement convenience.
