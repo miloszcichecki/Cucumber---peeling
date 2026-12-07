@@ -1,0 +1,162 @@
+# CAB-FENDER — current authoritative baseline R0.1
+
+Date: 2026-12-07  
+Project branch: `cab-fender-twin-bassman`  
+Current branch HEAD at writing: `e0e7038f03070b9fb4fc72e74406afe2ef5c2948`  
+Checkpoint recovered: `RESTORE_POINT_R3.35_2026-12-07.md`  
+Implementation baseline: **R0.5 optimized full cascade**  
+This file is the current index. If an older report disagrees with this file or the R0.5 device-validation files, use the newer R0.5 evidence identified below.
+
+## 1. Scope — do not mix projects
+
+This branch covers two cabinet-response simulators only:
+
+- Fender Twin Reverb 2x12 — Jensen C12N reference.
+- Fender Tweed Bassman 5F6-A 4x10 — Jensen P10R reference.
+
+Shared hardware concept: one +12 V / 0 V / -12 V supply bus, with local filtering on each card. Planned common board envelope: 60 x 90 mm. This is separate from the Fender Twin AB763 amplifier reconstruction and its own circuit revisions.
+
+## 2. Authoritative current circuit files
+
+**Use these as the active R0.5 implementation:**
+
+- `cabinet-simulators/device-validation/CAB_FENDER_FULL_CASCADE_AC_R0.5.cir` — complete ideal-op-amp reference cascade.
+- `cabinet-simulators/device-validation/CAB_FENDER_FULL_CASCADE_TLE2074_TI_R0.2.cir` — complete finite-device cascade using the TI model.
+- `cabinet-simulators/TLE2074_TI_SLOJ114_LEVEL2_R0.1.lib` — TI SLOJ114 Level-2 model used by the device run.
+- `cabinet-simulators/device-validation/validate_full_cascade_r05.py` — independent 2,001-point equation reference.
+- `cabinet-simulators/device-validation/validate_full_cascade_ngspice_r05.py` — ngspice-vs-equation comparison.
+- `cabinet-simulators/device-validation/validate_tle2074_full_cascade_r02.py` — finite-device AC comparison.
+- `cabinet-simulators/device-validation/run_revised_full_cascade_tolerance_r01.py` — 512-sample passive Monte Carlo used by CI.
+- `cabinet-simulators/device-validation/validate_tle2074_transient_r01.py` — transient swing and amplitude-linearity checks.
+
+R0.5 keeps the revised R3.34 low-frequency networks and the declared Bassman K-CBM reference geometry, while replacing/re-optimizing the upper-band PEQ values. R0.4 remains a historical baseline, not the current upper-band component set.
+
+## 3. Current nominal design values
+
+### Twin 2x12
+
+LF section:
+- HP1 dipole RC: 31.0 kOhm / 47 nF.
+- Buffer between HP1 and HP2 is required.
+- HP2 Sallen-Key high-pass: 64.0 kOhm / 64.0 kOhm, 22 nF / 22 nF; K = 1 + 100 kOhm / 98.0 kOhm.
+- Loaded output divider: 9.09 kOhm series, 10.0 kOhm shunt, 100 kOhm load.
+
+R0.5 upper-band MFB branches (R_IN / R_FB / R_GND / R_SUM):
+- T1: 11.8 kOhm / 24.9 kOhm / 3.09 kOhm / 24.9 kOhm.
+- T2: 16.2 kOhm / 34.0 kOhm / 825 Ohm / 35.7 kOhm.
+- T3: 9.53 kOhm / 18.7 kOhm / 909 Ohm / 14.3 kOhm.
+- T4: 7.87 kOhm / 17.0 kOhm / 464 Ohm / 38.3 kOhm.
+- Summer feedback: 6.19 kOhm.
+- Final LP2: R1 = R2 = 2.21 kOhm; Rg = 10.5 kOhm; Rf = 5.11 kOhm; capacitors 10 nF / 10 nF.
+
+### Bassman 4x10
+
+LF section:
+- HP1 dipole RC: 33.2 kOhm / 47 nF.
+- Buffer between HP1 and HP2 is required.
+- HP2 Sallen-Key high-pass: 75.0 kOhm / 75.0 kOhm, 22 nF / 22 nF; K = 1 + 13.8 kOhm / 10.0 kOhm.
+- Loaded output divider: 12.4 kOhm series, 10.0 kOhm shunt, 100 kOhm load; followed by the buffered output stage.
+
+R0.5 upper-band MFB branches (R_IN / R_FB / R_GND / R_SUM):
+- B1: 15.0 kOhm / 30.9 kOhm / 4.42 kOhm / 26.7 kOhm.
+- B2: 10.9 kOhm / 19.8 kOhm / 1.74 kOhm / 15.0 kOhm.
+- B3: 11.5 kOhm / 20.9 kOhm / 768 Ohm / 20.5 kOhm.
+- B4: 8.66 kOhm / 16.5 kOhm / 549 Ohm / 31.6 kOhm.
+- Summer feedback: 5.56 kOhm.
+- Final LP2: R1 = 2.64 kOhm; R2 = 2.61 kOhm; Rg = 10.0 kOhm; Rf = 5.11 kOhm; capacitors 10 nF / 10 nF.
+
+### Bassman geometry convention
+
+Use the TAD K-CBM 4x10 reproduction as the documented partial-open reference. The effective dipole scale L_eff = 0.5334 m is based on the published 533.4 mm baffle width. It is a reproducible modelling convention, **not** a measured rear-aperture path. The exact rear-panel/opening dimensions remain unpublished/unmeasured. Do not reinstate the withdrawn 75.4 L vented-box alignment as the Bassman reference.
+
+## 4. Validation evidence — current status
+
+### R0.5 nominal full-band response
+
+The R0.5 2,001-point analytical design gate reports:
+
+| Metric | Twin 2x12 | Bassman 4x10 |
+|---|---:|---:|
+| 1 kHz gain | 1.00675 V/V | 1.00884 V/V |
+| Full-band RMS error | 0.03718 dB | 0.05798 dB |
+| Maximum absolute error | 0.16781 dB | 0.12587 dB |
+| Frequency of maximum error | 2.851 kHz | 126.5 Hz |
+
+Nominal channel mismatch at 1 kHz: +0.0180 dB.
+
+### Executed ngspice and TI device validation
+
+GitHub Actions run **47723903208** completed successfully on 2026-12-07. It executed:
+1. the 2,001-point independent R0.5 equation gate;
+2. both complete ideal R0.5 cascades in ngspice;
+3. the 512-sample passive tolerance Monte Carlo;
+4. both complete cascades using 20 TI SLOJ114 Level-2 TLE2074 channels at +/-12 V;
+5. three TI transient/headroom and amplitude-linearity tests.
+
+The captured logs report:
+- Ideal R0.5 ngspice comparison: maximum deviation from the independent equations 0.1920% (Twin) and 0.0831% (Bassman).
+- TI finite-device AC comparison: maximum response deviation 0.0182 dB (Twin) and 0.0077 dB (Bassman).
+- The TI transient validator passed at 2 V peak / 1 kHz, 2 V peak / 4 kHz, and 4 V peak / 4 kHz. The largest measured internal peak was 9.5489 V at the Bassman HP2 output in the 4 V peak / 4 kHz test, below the validator's 10.5 V limit (0.9511 V margin). The 2 V tests used an 8.0 V limit.
+
+The latest branch also has a separate successful R0.4 full-cascade workflow run **47724365278**. It is useful as a regression check for R0.4 only; it does not replace the R0.5 device-validation run above.
+
+### R0.5 precision-map Monte Carlo
+
+The executed R0.5 CI map is not an all-standard-parts map. It uses 28 resistors at 0.1%, 24 MFB resistors at 0.25%, 15 resistors at 1%, 23 capacitors at 1%, and 3 capacitors at 2.5%. The latest artifact log for run 47723903208 reports 512/512 samples inside the deliberately tighter R0.5 response gates:
+- Twin: RMS max 0.1451 dB; maximum absolute response error max 0.3485 dB.
+- Bassman: RMS max 0.1756 dB; maximum absolute response error max 0.3824 dB.
+
+This proves the R0.5 design with that precision map. It does **not** mean those precision grades are mandatory for procurement.
+
+### Additional practical-grade screen (exploratory, not yet a committed CI job)
+
+A separate 512-sample / 2,001-point calculation was run with every resistor varied independently by +/-1% and every capacitor by +/-5%, seed 20261207, across the complete 20 Hz–20 kHz ideal R0.5 cascades. Each realization was normalized at 1 kHz and compared with the declared target.
+
+| Metric | Twin | Bassman |
+|---|---:|---:|
+| RMS error p50 | 0.263 dB | 0.310 dB |
+| RMS error p95 | 0.473 dB | 0.518 dB |
+| RMS error p99 | 0.537 dB | 0.611 dB |
+| Maximum absolute error p50 | 0.620 dB | 0.751 dB |
+| Maximum absolute error p95 | 0.936 dB | 1.222 dB |
+| Maximum absolute error p99 | 1.108 dB | 1.380 dB |
+| Worst maximum absolute error in 512 draws | 1.287 dB | 1.484 dB |
+| Samples with max error <= 1.0 dB | 97.1% | 79.7% |
+| Samples with max error <= 1.2 dB | 99.2% | 93.9% |
+| Samples with max error <= 1.5 dB | 100% | 100% |
+
+Interpretation: ordinary 1% resistors and 5% capacitors are viable without hand selection. The full-band Bassman transition has the wider spread. This screen is exploratory and has not yet been added as a reproducible repository CI script. It is not an exhaustive simultaneous-corner or hardware-yield guarantee.
+
+## 5. Procurement rule — do not over-specify parts
+
+The binding practical preference from R3.35 is:
+- ordinary Poland-available THT resistors, normally 1%;
+- ordinary film capacitors, normally 5%;
+- no mandatory 0.1% resistors, 1% film capacitors or matched capacitor pairs;
+- accept approximately 1 dB as a practical acoustic-response deviation where it does not compromise electrical safety, stability, driver protection or thermal limits.
+
+The R0.5 precision Monte Carlo is retained as engineering evidence, not as the purchase specification. Before BOM release, map the active nominal values to practical purchasable E-series parts and rerun the standard-grade tolerance screen in repository CI. Do not silently substitute precision parts as a condition of passing.
+
+## 6. Superseded / historical material — do not mix into the active design
+
+- R3.35 is the recovered restore point and procurement/tolerance decision snapshot. It is not the latest branch HEAD.
+- R3.34 is the previous LF design checkpoint. Its LF values remain the basis of R0.5, but its full-band PEQ values are superseded by R0.5.
+- R0.4 full-cascade deck and reports are historical regression references. Do not copy their upper-band values into the active R0.5 implementation.
+- Earlier conflicting acoustic response tables are superseded by the reconciled target equations and generated target vectors.
+- The withdrawn Bassman 75.4 L vented alignment is not the active Bassman geometry reference.
+- Earlier TI full-cascade diagnostic R0.1 that showed gross gain error is superseded by the corrected TI R0.2 deck and the successful run 47723903208. Do not cite the first failed TI device run as the current result.
+- Do not use any older candidate PEQ or tolerance map unless a new checkpoint explicitly restores it.
+
+## 7. Remaining release gates
+
+R0.5 has passed nominal analytical, ideal ngspice, TI finite-device AC, sampled precision-map tolerance, and the specified transient tests. The following are still open and must not be reported as passed:
+
+1. Full loop/stability assessment: phase margin/gain margin and capacitive-load stability across relevant output loads and component corners.
+2. Noise and distortion assessment, including realistic source/load conditions.
+3. Package/channel crosstalk and supply-current/thermal checks for the 20-channel implementation.
+4. Full practical-grade tolerance CI using the agreed 1% resistor / 5% capacitor procurement policy.
+5. Physical acoustic validation against actual cabinets/drivers; Bassman rear-opening geometry remains an explicit modelling convention.
+6. Final production schematic, Poland-available priced BOM, 60 x 90 mm PCB layout and DRC.
+7. Hardware prototype measurements.
+
+**Release status: NOT YET FABRICATION-RELEASED.** Do not reopen already-passed R0.5 AC and transient checks unless a later circuit change invalidates them. Continue with the remaining gates above.
