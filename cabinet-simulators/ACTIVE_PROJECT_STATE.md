@@ -1,10 +1,10 @@
 # ACTIVE PROJECT STATE — CAB-FENDER PCB PAIR + SM57
 
-**Current restore point:** `pcb/RESTORE_CHECKPOINT_R3.58_2026-12-07.md`  
+**Current restore point:** `pcb/RESTORE_CHECKPOINT_R3.59_2026-12-07.md`  
 **Scope authority:** `ACTIVE_PROJECT_SCOPE_AND_RELEASE_ORDER_R3.36.md`  
 **Repository:** `miloszcichecki/Cucumber---peeling`  
 **Branch:** `cab-fender-twin-bassman`  
-**Parent HEAD for R3.58:** `ea7671f55ce315199ce77ad7355b2f805c4f0c7f`
+**R3.59 follows:** MAINBOARD buffer route validation and CAB-FENDER mechanical-envelope correction.
 
 ## Current objective
 
@@ -16,10 +16,11 @@ Native board: `pcb/MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb`
 
 - 20 footprints; approved placement preserved.
 - Provisional outline 100 × 140 mm; not mechanically frozen.
-- 34 F.Cu track segments, 0 vias, no B.Cu tracks/zones.
-- Latest KiCad DRC: 0 geometric violations, 43 unconnected items.
+- 37 F.Cu track segments, 0 vias, no B.Cu tracks/zones.
+- Latest KiCad DRC: 0 geometric violations, 42 unconnected items.
 - Latest single-sided validator: PASS.
-- Latest placement/build workflow: run 47847483335, SUCCESS.
+- Latest placement/build workflow: run 47853229969, SUCCESS; step `Route verified MAINBOARD local feedback link` completed.
+- The BUFFER_OUT feedback branch now joins the J_SEL.1/TP5 spur to the U6 feedback node; this closes one previously missing same-net connection.
 - The four HONGQIWEI 805 16P footprints and J_PWR/J_INPUT/J_OUTPUT/J_SEL remain mechanical placeholders. Do not fabricate or route connector-facing copper until the physical 805 sample/drawing and exact tail map are verified.
 - Preserve the existing footprint placement. Do not fan BUFFER_OUT to all slot inputs. Selector throws remain isolated.
 
@@ -30,10 +31,10 @@ The current route script/report text is synchronized at R3.58. Continue only on 
 Native board: `pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb`
 
 - 112 controlled references; current report shows 111/112 placed plus temporary J1 placeholder handling.
-- Provisional functional-zone candidate envelope 160 × 78 mm; not mechanically frozen.
-- 0 tracks, 0 vias; DRC 0 geometric violations, 226 unconnected items.
-- Placement/build workflow run 47847483335: SUCCESS.
-- This remains placement-only, not a routed PCB. Preserve the R0.7 validated circuit source and TLE2074AIN PDIP-14 package allocation. Do not treat the DRC result as fabrication readiness.
+- Controlling mechanical envelope: 120 mm depth × 58 mm height, with a 5 mm copper/component-free top retention band.
+- The 160 × 78 mm generated candidate is rejected as outside this envelope; retain it only as a temporary component/net assignment source while the THT placement is re-packed.
+- Current placement has 0 tracks, 0 vias and diagnostic DRC 0 geometric violations / 226 unconnected items, but is NOT mechanically compliant and must not be routed or fabricated.
+- Preserve the R0.7 validated circuit source and TLE2074AIN PDIP-14 package allocation. Next daughtercard step is a new 120 × 58 mm placement with serviceable THT clearances, followed by a fresh KiCad DRC.
 
 ## SM57 — latest CI evidence
 
@@ -65,6 +66,6 @@ The SM57 device is not production-frozen. Macro-model noise is comparative, the 
 
 1. Continue MAINBOARD known-net routing without moving footprints; do not touch provisional 805-facing copper.
 2. Resolve and verify the remaining MAINBOARD open nets, then rerun KiCad DRC and single-sided validator.
-3. Review CAB-FENDER placement geometry against THT service clearances, then route only after the connector mechanical gate.
+3. Re-pack CAB-FENDER THT components inside the controlling 120 × 58 mm envelope; the 160 × 78 mm candidate is rejected. Route only after this placement and connector mechanical gate.
 4. Continue SM57 with full stability/phase-margin, tolerance and dual-channel crosstalk/shared-supply validation.
 5. Save the next restore point within 15–20 minutes of substantive work and after each meaningful validation stage.
