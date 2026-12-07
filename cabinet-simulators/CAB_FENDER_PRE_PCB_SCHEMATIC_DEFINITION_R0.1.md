@@ -45,7 +45,7 @@ Only the first two positions are populated in the initial cabinet release. Unpop
 **Pole 2 — selected output**
 - Each module output, after its own validated 680 Ω series output isolator, connects to the corresponding pole-2 throw.
 - Pole-2 common connects directly to the system OUTPUT jack.
-- Fit one 1.00 MΩ bleed resistor from each of the eight pole-2 throws to analogue 0 V, on the selector/interface wiring. When a card is absent, its selected throw is therefore defined to 0 V rather than floating. When a card is present, the 1 MΩ resistor is a light output load; verify the combined real receiving load in the system-level output test.
+- Do not fit per-throw bleeder resistors. In the initial build, only positions 1 (Twin) and 2 (Bassman) are populated and are the intended operating positions. Positions 3–8 are intentionally unused; selecting one may leave the output open/floating and can produce silence, hum or switching noise, but this is not an electrical-damage condition. No dummy circuits or shorting links are required.
 - Exactly one module output is connected at a time.
 - The switch must be break-before-make so two filter outputs are never momentarily paralleled.
 
@@ -162,7 +162,6 @@ Reference designators:
 - R1: 1.00 MΩ input impedance resistor from J1 signal to analogue 0 V.
 - U6: TLE2071AIP single op-amp, DIP-8, unity-gain input buffer.
 - J2: keyed harness to the front-panel 2P8T switch (pole commons and eight throws per pole; reserve keyed/polarized mating).
-- R2–R9: 1.00 MΩ each from pole-2 throw 1–8 to analogue 0 V; defines empty-card selections and prevents a floating output.
 - J3: cabinet-card/backplane interface for the selected input and eight returned outputs, as appropriate to the final backplane topology.
 - J4: OUTPUT jack/connector.
 - No spare amplifier channels are present on the selector/interface board.
