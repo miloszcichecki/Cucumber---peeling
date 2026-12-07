@@ -11,7 +11,7 @@ import pcbnew
 ROOT=os.path.dirname(os.path.abspath(__file__))
 MANIFEST=os.path.join(ROOT,"CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.csv")
 OUT=os.path.join(ROOT,"CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb")
-BOARD_W, BOARD_H = 120.0, 58.0
+BOARD_W, BOARD_H = 160.0, 78.0
 TOP_KEEP=5.0
 GAP=0.8
 
@@ -23,7 +23,7 @@ with open(MANIFEST, newline="", encoding="utf-8") as f:
 
 board=pcbnew.BOARD()
 board.SetFileName(OUT)
-# Board outline: 120 x 58 mm, top retention band reserved by placement exclusion.
+# Board outline: 160 x 78 mm zoned candidate; envelope expanded provisionally to preserve THT spacing.
 pts=[(0,0),(BOARD_W,0),(BOARD_W,BOARD_H),(0,BOARD_H)]
 for a,b in zip(pts,pts[1:]+pts[:1]):
     s=pcbnew.PCB_SHAPE()
@@ -73,21 +73,18 @@ def parse_pinmap(row):
         if net!="NC": d[pin]=net
     return d
 
-# Pack the fitted circuit into the usable 120 x 58 mm outline.
-# Reserve the top 5 mm retention band and a bottom-centre connector zone.
-# MaxRects placement is used because a simple shelf pack overflowed the available height.
+# Functional-zone placement: group by actual SourceRef/netlist block, never by Ref sort alone.
+# Five sequential regions follow Twin LF -> Twin MFB -> Twin summer/Bassman LF
+# -> Bassman LF output + B1/B2 -> Bassman B3/B4 + output.
+# Each zone is packed independently, so components cannot drift into another signal block.
 items=[]
 for row in rows:
     if row["Ref"]=="J1":
         continue
     fp=load_footprint(row["Footprint"])
     fp.SetReference(row["Ref"]); fp.SetValue(row["Value"])
-    # Keep dense passive references on F.Fab for the assembly drawing; do not
-    # create silkscreen collisions in this compact THT placement.
     fp.Reference().SetLayer(pcbnew.F_Fab)
     fp.Value().SetVisible(False)
-    # Move footprint outlines/courtyard-like silk artwork to F.Fab.
-    # F.SilkS is deliberately blank for copper-transfer fabrication.
     for graphic in fp.GraphicalItems():
         if graphic.GetLayer()==pcbnew.F_SilkS:
             graphic.SetLayer(pcbnew.F_Fab)
@@ -95,13 +92,32 @@ for row in rows:
     bb=fp.GetBoundingBox(False,False)
     w=pcbnew.ToMM(bb.GetWidth()); h=pcbnew.ToMM(bb.GetHeight())
     is_ic=row["Ref"].startswith("U")
-    items.append({"row":row,"fp":fp,"w":w,"h":h,"is_ic":is_ic})
+    src=row.get("SourceRef","")
 
-# Place largest footprints first; THT resistor/capacitor orientation may rotate 90 degrees.
-items.sort(key=lambda q:(0 if q["is_ic"] else 1 if q["row"]["Ref"].startswith("C") else 2, -max(q["w"],q["h"]), -(q["w"]*q["h"]), q["row"]["Ref"]))
-gap=0.35
-free=[(3.0,6.0,114.0,41.0), (3.0,47.5,45.0,9.5), (72.0,47.5,45.0,9.5)]  # reserve the lower-centre 24 mm for J1 placeholder
-placed=[]
+    if row["Ref"]=="U1" or src in ("C_TW_DIPOLE","R_TW_DIPOLE","C_TW_HP2_1","C_TW_HP2_2",
+        "R_TW_HP2_1","R_TW_HP2_2","R_TW_FB","R_TW_GND","R_TW_ATTEN_SER","R_TW_ATTEN_SHUNT",
+        "R_TW_LOAD","R_TW_INV_IN","R_TW_INV_FB","DECOUPLE_U1_POS","DECOUPLE_U1_NEG","BULK_POS","BULK_NEG","GROUND_STAR"):
+        zone=0
+    elif row["Ref"]=="U2" or src.startswith(("R_T1_","R_T2_","R_T3_","R_T4_","C_T1_","C_T2_","C_T3_","C_T4_")) or src in ("DECOUPLE_U2_POS","DECOUPLE_U2_NEG"):
+        zone=1
+    elif row["Ref"]=="U3" or src.startswith(("R_TW_DRY","R_T1_SUM","R_T2_SUM","R_T3_SUM","R_T4_SUM","R_TW_SUM","R_TW_LP","C_TW_LP","C_BASS_DIP","R_BASS_DIP","C_BASS_HP2","R_BASS_HP2","R_BASS_ATTEN","DECOUPLE_U3_")):
+        zone=2
+    elif row["Ref"]=="U4" or src.startswith(("R_B_LOAD","R_B_INV","R_B1_","R_B2_","C_B1_","C_B2_","DECOUPLE_U4_")):
+        zone=3
+    elif row["Ref"]=="U5" or src.startswith(("R_B3_","R_B4_","C_B3_","C_B4_","R_B_DRY","R_B_SUM","R_B_LP","C_B_LP","R_B_OUT","DECOUPLE_U5_")):
+        zone=4
+    else:
+        raise RuntimeError("No functional zone assigned for "+row["Ref"]+" SourceRef="+src)
+    items.append({"row":row,"fp":fp,"w":w,"h":h,"is_ic":is_ic,"zone":zone})
+
+# The 160 x 78 mm envelope is provisional and intentionally larger than the old
+# 120 x 58 mm pack to allow grouped THT passives and practical single-sided routing.
+ZONE_X0=2.5
+ZONE_PITCH=31.0
+ZONE_W=29.5
+ZONE_Y=7.0
+ZONE_H=60.0
+GAP=0.55
 
 def split_free_rects(free_rects, used):
     ux,uy,uw,uh=used
@@ -110,18 +126,15 @@ def split_free_rects(free_rects, used):
     for fx,fy,fw,fh in free_rects:
         fr,fb=fx+fw,fy+fh
         if ux>=fr or ur<=fx or uy>=fb or ub<=fy:
-            out.append((fx,fy,fw,fh))
-            continue
+            out.append((fx,fy,fw,fh)); continue
         if ux>fx: out.append((fx,fy,ux-fx,fh))
         if ur<fr: out.append((ur,fy,fr-ur,fh))
         if uy>fy: out.append((fx,fy,fw,uy-fy))
         if ub<fb: out.append((fx,ub,fw,fb-ub))
-    # Remove zero-sized and contained free rectangles.
     out=[r for r in out if r[2]>0.05 and r[3]>0.05]
     keep=[]
     for i,a in enumerate(out):
-        ax,ay,aw,ah=a
-        contained=False
+        ax,ay,aw,ah=a; contained=False
         for j,b in enumerate(out):
             if i==j: continue
             bx,by,bw,bh=b
@@ -130,36 +143,42 @@ def split_free_rects(free_rects, used):
         if not contained: keep.append(a)
     return keep
 
-for item in items:
-    best=None
-    orientations=[(item["w"],item["h"],0)]
-    if not item["is_ic"] and abs(item["w"]-item["h"])>0.1:
-        orientations.append((item["h"],item["w"],90))
-    for fx,fy,fw,fh in free:
-        for w,h,angle in orientations:
-            pw,ph=w+gap,h+gap
-            if pw<=fw and ph<=fh:
-                short=min(fw-pw,fh-ph)
-                long=max(fw-pw,fh-ph)
-                area_fit=fw*fh-pw*ph
-                score=(area_fit,short,long,fy,fx)
-                if best is None or score<best[0]:
-                    best=(score,fx,fy,w,h,angle,pw,ph)
-    if best is None:
-        raise RuntimeError("MaxRects placement overflow at "+item["row"]["Ref"]+
-                           "; remaining free rectangles="+str(free[:8]))
-    _,fx,fy,w,h,angle,pw,ph=best
-    fp=item["fp"]
-    if angle:
-        fp.SetOrientationDegrees(angle)
-    bb=fp.GetBoundingBox(False,False)
-    # Position is the footprint anchor, not its bounding-box centre; offset explicitly.
-    target_x=fx+gap/2
-    target_y=fy+gap/2
-    fp.SetPosition(v2(target_x-pcbnew.ToMM(bb.GetX()),target_y-pcbnew.ToMM(bb.GetY())))
-    board.Add(fp)
-    placed.append((item["row"]["Ref"],target_x,target_y,w,h,angle))
-    free=split_free_rects(free,(fx,fy,pw,ph))
+zone_names=["TWIN_LF","TWIN_MFB_T1_T4","TWIN_SUMMER_AND_BASSMAN_LF",
+            "BASSMAN_LF_OUTPUT_AND_B1_B2","BASSMAN_B3_B4_AND_OUTPUT"]
+placed=[]
+for zone in range(5):
+    zx=ZONE_X0+zone*ZONE_PITCH
+    free=[(zx,ZONE_Y,ZONE_W,ZONE_H)]
+    group=[q for q in items if q["zone"]==zone]
+    # IC first to anchor the active device near the centre of its own functional block;
+    # then local capacitors, then resistors ordered by SourceRef (circuit function).
+    group.sort(key=lambda q:(0 if q["is_ic"] else 1 if q["row"]["Ref"].startswith("C") else 2,
+                             q["row"].get("SourceRef",""),q["row"]["Ref"]))
+    for item in group:
+        best=None
+        orientations=[(item["w"],item["h"],0)]
+        if not item["is_ic"] and abs(item["w"]-item["h"])>0.1:
+            orientations.append((item["h"],item["w"],90))
+        for fx,fy,fw,fh in free:
+            for w,h,angle in orientations:
+                pw,ph=w+GAP,h+GAP
+                if pw<=fw and ph<=fh:
+                    short=min(fw-pw,fh-ph); long=max(fw-pw,fh-ph)
+                    score=(min(fw*fh-pw*ph, 1e9),short,long,fy,fx)
+                    if best is None or score<best[0]:
+                        best=(score,fx,fy,w,h,angle,pw,ph)
+        if best is None:
+            raise RuntimeError("Functional-zone overflow in "+zone_names[zone]+" at "+
+                item["row"]["Ref"]+"; increase provisional board envelope, do not mix zones.")
+        _,fx,fy,w,h,angle,pw,ph=best
+        fp=item["fp"]
+        if angle: fp.SetOrientationDegrees(angle)
+        bb=fp.GetBoundingBox(False,False)
+        target_x=fx+GAP/2; target_y=fy+GAP/2
+        fp.SetPosition(v2(target_x-pcbnew.ToMM(bb.GetX()),target_y-pcbnew.ToMM(bb.GetY())))
+        board.Add(fp)
+        placed.append((item["row"]["Ref"],zone_names[zone],target_x,target_y,w,h,angle))
+        free=split_free_rects(free,(fx,fy,pw,ph))
 
 # Keep the current 2x8 header only as a visual/electrical placeholder for the future
 # HONGQIWEI 805 16P two-face card-edge interface. It is not a mating socket footprint.
