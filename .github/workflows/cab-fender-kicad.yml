@@ -30,6 +30,9 @@ jobs:
       - name: Generate native KiCad daughtercard placement
         run: |
           /usr/bin/python3 cabinet-simulators/pcb/generate_cab_fender_placement.py
+      - name: Route verified local CAB-FENDER THT links
+        run: |
+          /usr/bin/python3 cabinet-simulators/pcb/route_cab_fender_local_links.py
       - name: Generate native KiCad MAINBOARD placement
         run: |
           /usr/bin/python3 cabinet-simulators/pcb/generate_mainboard_placement.py
