@@ -39,13 +39,7 @@ ALP PK2 LP_RAW SM57_LP
 
 ELP LP 0 LP_RAW 0 1
 
-AGAIN LP OUT_RAW SM57_GAIN
-.model SM57_GAIN s_xfer(gain=0.969386966
-+ num_coeff=[1]
-+ den_coeff=[1]
-+ int_ic=[0])
-
-EOUT OUT 0 OUT_RAW 0 1
+EOUT OUT 0 LP 0 0.969386966
 
 .control
 set noaskquit
