@@ -146,32 +146,35 @@ add_route(sel_output,tp_output,[
     tp_output.GetPosition(),
 ])
 
-# Verified input-buffer signal path. Pad coordinates are from the current
-# generated MAINBOARD KiCad DRC report. Keep left of the BUFFER_OUT feedback
-# loop (x=6.20 mm), route above its y=62.50 mm crossbar, then approach U6.3
-# from below the loop endpoint. This avoids all feedback copper crossings.
+# Verified input-buffer signal path. Route J_INPUT.1 to U6.3 in the x=3.50 mm
+# left corridor, clear of the BUFFER_OUT feedback loop and both local rail
+# bypasses. R1.1 joins this trunk through one explicit insulated THT wire link:
+# the wire crosses the feedback/bypass copper without creating a PCB short.
 input_jack=find_pad("J_INPUT","1")
 r1_input=find_pad("R1","1")
 u6_input=find_pad("U6","3")
+tp_lib=os.path.join(ROOT,"footprints","Cabinet_Simulator_Placeholders.pretty")
+jp1=pcbnew.FootprintLoad(tp_lib,"TESTPOINT_1P_THT_PLACEHOLDER")
+if jp1 is None:
+    raise RuntimeError("Cannot load THT wire-link anchor footprint")
+jp1.SetReference("JP1"); jp1.SetValue("INPUT WIRE LINK")
+jp1.Reference().SetLayer(pcbnew.F_Fab)
+jp1.Value().SetVisible(False)
+for graphic in jp1.GraphicalItems():
+    if graphic.GetLayer()==pcbnew.F_SilkS:
+        graphic.SetLayer(pcbnew.F_Fab)
+jp1.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(3.50),pcbnew.FromMM(70.00)))
+jp1.Pads()[0].SetNet(r1_input.GetNet())
+board.Add(jp1)
+jp1_pad=find_pad("JP1","1")
 input_trunk=[
     input_jack.GetPosition(),
     pcbnew.VECTOR2I(pcbnew.FromMM(3.50),pcbnew.FromMM(30.73)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(3.50),pcbnew.FromMM(77.00)),
+    jp1_pad.GetPosition(),
+    pcbnew.VECTOR2I(pcbnew.FromMM(3.50),pcbnew.FromMM(73.00)),
     u6_input.GetPosition(),
 ]
 add_route(input_jack,u6_input,input_trunk)
-# R1.1 branches into the same trunk at (4.80,60.50), above the BUFFER_OUT
-# feedback crossbar. Only branch copper is added; no duplicated trunk segment.
-branch_points=[
-    r1_input.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(21.92),pcbnew.FromMM(77.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(3.50),pcbnew.FromMM(77.00)),
-]
-for a,b in zip(branch_points,branch_points[1:]):
-    tr=pcbnew.PCB_TRACK(board)
-    tr.SetStart(a); tr.SetEnd(b); tr.SetLayer(pcbnew.F_Cu)
-    tr.SetWidth(pcbnew.FromMM(0.50)); tr.SetNet(r1_input.GetNet())
-    board.Add(tr)
 
 pcbnew.SaveBoard(BOARD_PATH,board)
 report=os.path.join(ROOT,"MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt")
@@ -183,7 +186,7 @@ report_text=report_text.replace(
 )
 report_text=report_text.replace(
     "Footprints placed: 20. Tracks: 0. Vias: 0.",
-    "Footprints placed: 20. Tracks: 42. Vias: 0."
+    "Footprints placed: 21. Tracks: 41. Vias: 0."
 )
 with open(report,"w",encoding="utf-8") as f:
     f.write(report_text)
@@ -204,4 +207,4 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("J_PWR.1/2/3 to TP1/TP2/TP3: +12V, PWR_0V and -12V service links, eleven F.Cu segments.\n")
     f.write("All 805 slot contacts, selector harness throws, slot rail distribution, TP1-TP4 and external I/O remain unrouted.\n")
     f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\n")
-print("ROUTED 42 F.Cu segments including revised input jack-to-buffer path; 0 vias")
+print("ROUTED 41 F.Cu segments including input trunk and one documented THT jumper; 0 vias")
