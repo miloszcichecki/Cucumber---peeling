@@ -125,8 +125,8 @@ a=find_pad("C9","2"); b=find_pad("R19","2")
 if a.GetNetname()!="T3_N" or b.GetNetname()!="T3_N":
     raise RuntimeError("T3_N feedback path map changed")
 pts=[a.GetPosition(),
-     pcbnew.VECTOR2I(pcbnew.FromMM(10.00),pcbnew.FromMM(59.64)),
-     pcbnew.VECTOR2I(pcbnew.FromMM(10.00),pcbnew.FromMM(69.50)),
+     pcbnew.VECTOR2I(pcbnew.FromMM(9.50),pcbnew.FromMM(59.64)),
+     pcbnew.VECTOR2I(pcbnew.FromMM(9.50),pcbnew.FromMM(69.50)),
      pcbnew.VECTOR2I(pcbnew.FromMM(4.25),pcbnew.FromMM(69.50)),
      b.GetPosition()]
 for p1,p2 in zip(pts,pts[1:]):
