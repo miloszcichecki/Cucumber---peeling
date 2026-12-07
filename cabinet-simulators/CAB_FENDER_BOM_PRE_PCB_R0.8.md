@@ -9,11 +9,11 @@ Circuit authority: R0.7 validated Twin/Bassman cascade and `CAB_FENDER_PRE_PCB_S
 | Refdes | Part | Qty | Package | Board / function |
 |---|---|---:|---|---|
 | U1–U5 | Texas Instruments TLE2074AIN | 5 | 14-PDIP, THT, quad JFET op-amp | Dual-simulation card; 20 active sections for Twin + Bassman |
-| U6 | Texas Instruments TLE2071AIN | 1 | 8-PDIP, THT, single JFET op-amp | Selector/interface board; common unity-gain input buffer |
+| U6 | Texas Instruments TLE2071AIP | 1 | 8-PDIP, THT, single JFET op-amp | Selector/interface board; common unity-gain input buffer |
 
-**Total: 5 × TLE2074AIN (14-PDIP) + 1 × TLE2071AIN (8-PDIP).** Use five DIP14 sockets and one DIP8 socket. The validated cabinet cascade uses 20 TLE2074AIN sections; U6 is a separate single-amplifier system input buffer and is not included in the cabinet-only R0.7 device validation.
+**Total: 5 × TLE2074AIN (14-PDIP) + 1 × TLE2071AIP (8-PDIP).** Use five DIP14 sockets and one DIP8 socket. The validated cabinet cascade uses 20 TLE2074AIN sections; U6 is a separate single-amplifier system input buffer and is not included in the cabinet-only R0.7 device validation.
 
-Preferred procurement candidate: [DigiKey Poland — TI TLE2074AIN](https://www.digikey.pl/en/products/detail/texas-instruments/TLE2074AIN/1676874). Listing snapshot checked 2026-12-07: 334 in stock; 17.57 PLN net / 21.61 PLN gross each at quantity 1. Five TLE2074AIN units would be approximately 108.05 PLN gross before shipping at that snapshot. The TLE2071AIN needs a separate current Polish/EU stock and price check. Refresh stock and price before order. TI's Level-2 macro-model is the simulation reference; confirm exact AIN grade/package limits against the current datasheet before purchasing.
+Preferred procurement candidate: [DigiKey Poland — TI TLE2074AIN](https://www.digikey.pl/en/products/detail/texas-instruments/TLE2074AIN/1676874). Listing snapshot checked 2026-12-07: 334 in stock; 17.57 PLN net / 21.61 PLN gross each at quantity 1. Five TLE2074AIN units would be approximately 108.05 PLN gross before shipping at that snapshot. The correct orderable plastic-DIP A-grade part is TLE2071AIP (not TLE2071AIN); it needs a separate current Polish/EU stock and price check. TI lists a dedicated PSpice macro-model, SLOJ112, which must be imported/converted and tested in ngspice before the selector buffer is marked simulated. Refresh stock and price before order. TI's Level-2 macro-model is the simulation reference; confirm exact AIN grade/package limits against the current datasheet before purchasing.
 
 TME alternative: [TI TL074ACN, 14-DIP THT](https://www.tme.eu/pl/details/tl074acn/wzmacniacze-operacyjne-tht/texas-instruments/). It is **not** an approved drop-in substitute. It requires separate device-level AC, transient/headroom, stability, noise and supply-current validation.
 
@@ -104,10 +104,10 @@ Refresh all stock and prices before order. These are the validated R0.7 signal-c
 
 | Item | Qty | Minimum specification | Allocation |
 |---|---:|---|---|
-| 100 nF bypass capacitors | 12 | THT ceramic or film, ≥25 V, ordinary tolerance | One from +12 V to 0 V and one from 0 V to −12 V at each of six quad-op-amp packages |
+| 100 nF bypass capacitors | 12 | THT ceramic or film, ≥25 V, ordinary tolerance | One from +12 V to 0 V and one from 0 V to −12 V at each of six IC packages (five quad TLE2074AIN + one single TLE2071AIP) |
 | 10 µF bulk capacitors | 4 | THT electrolytic, 25 V minimum | One per rail on each of the two PCBs (cabinet card and selector/interface board) |
 | DIP14 sockets | 5 | THT, 14-pin, turned-pin or good dual-wipe type | One per TLE2074AIN |
-| DIP8 socket | 1 | THT, 8-pin, turned-pin or good dual-wipe type | One per TLE2071AIN buffer |
+| DIP8 socket | 1 | THT, 8-pin, turned-pin or good dual-wipe type | One per TLE2071AIP buffer |
 
 For the negative-rail bulk capacitor, connect its positive terminal to analogue 0 V and its negative terminal to −12 V. Verify polarity in the schematic and PCB. Place each 100 nF capacitor close to the corresponding IC supply pins. The 10 µF parts provide local board-level bulk decoupling; final value may be adjusted after supply impedance/current testing, without changing the audio filter network.
 
