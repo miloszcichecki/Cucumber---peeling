@@ -105,9 +105,13 @@ Run 47751003144 passed:
 - Worst-case remaining swing margin in these tests: 0.9511 V.
 - Output amplitude deviation from linear AC prediction stayed below 0.64%.
 
-## 6. Procurement candidate BOM
+## 6. Pre-PCB schematic and BOM
 
-See CAB_FENDER_BOM_CANDIDATE_R0.7.md. It contains the 67 fitted resistor values, 26 signal capacitors, five quad op-amps and current Polish/EU distributor candidates.
+- Electrical schematic definition: [CAB_FENDER_PRE_PCB_SCHEMATIC_DEFINITION_R0.1.md](CAB_FENDER_PRE_PCB_SCHEMATIC_DEFINITION_R0.1.md). This defines the dual-simulation card, exact R0.7 block order, 20-channel IC allocation, TI TLE2074AIN DIP14 pin mapping, ±12 V decoupling, common input buffer, 2P8T selector truth table and logical backplane signals.
+- Electrical BOM: [CAB_FENDER_BOM_CANDIDATE_R0.7.md](CAB_FENDER_BOM_CANDIDATE_R0.7.md), now revised to R0.8 content. It closes the first-release value/quantity list: 67 filter-card resistors + 1 MΩ input resistor, 26 signal capacitors, six TLE2074AIN quad packages (five on the cabinet card, one on the selector/interface board), 12 × 100 nF local bypass capacitors, 4 × 10 µF board bulk capacitors and six DIP14 sockets.
+- The 2P8T selector is now mapped by logical simulation: positions 1–2 are Twin/Bassman on card 1; positions 3–8 map to future simulations on cards 2–4. Pole 1 routes the buffered input; pole 2 returns the selected per-card output.
+- A common output buffer is deliberately omitted from the first release. Each filter already has its own validated final stage and 680 Ω output isolator; adding a shared output buffer after the selector would change the validated output loading. Any later addition requires a fresh system-level validation.
+- BOM value/quantity closure is not the same as a fully priced purchasing basket. Exact Polish stock for all resistor values, connector/selector/socket part numbers, PSU parts and chassis hardware remain open.
 
 Confirmed candidate examples:
 - TI TLE2074AIN, 14-PDIP, through-hole, active part: DigiKey Poland listing showed 334 in stock on 2026-12-07; 17.57 PLN net / 21.61 PLN gross each at qty 1. This is a Polish-localized listing, not TME; refresh before purchase. https://www.digikey.pl/en/products/detail/texas-instruments/TLE2074AIN/1676874
@@ -117,7 +121,7 @@ Confirmed candidate examples:
 - TDK B32529C0473J000, 47 nF / 63 V / ±5% / THT: TME listed 2,238 in stock.
 - Resistors: use 1% / 0.25 W axial metal-film THT family such as Yageo MFR-25 or equivalent. Individual stock confirmation for every nominal value remains a BOM task.
 
-The two 100 kΩ external output loads are test assumptions, not fitted board components. Supply decoupling, DIP14 sockets, connectors, local bulk filtering and mechanical hardware must be added to the physical BOM/schematic.
+The two 100 kΩ external output loads are test assumptions, not fitted board components. Supply decoupling and DIP14 sockets are now included in the pre-PCB BOM; connectors, PSU, local mechanical hardware and the final chassis parts remain open.
 
 ## 7. Superseded material — do not use as active design
 
@@ -130,14 +134,17 @@ The two 100 kΩ external output loads are test assumptions, not fitted board com
 
 ## 8. Remaining release gates
 
-R0.7 has passed nominal analytical, ideal ngspice, TI finite-device AC, practical passive-tolerance, transient/headroom, loop-gain and capacitive-load simulation gates. It is **not yet fabrication-released**.
+The R0.7 cabinet circuits have passed nominal analytical, ideal ngspice, TI finite-device AC, practical passive-tolerance, transient/headroom, loop-gain and capacitive-load simulation gates. The first-release electrical value/quantity BOM and pre-PCB schematic definition are now documented. The design is **not yet fabrication-released**.
 
 Still open:
-1. Complete priced Polish-stock BOM, including exact stock confirmation for all resistor values and final selection of DIP sockets, connectors and decoupling parts.
-2. Final production schematic, PCB layout, routing and DRC for the 60 × 90 mm board.
-3. Noise and distortion measurements/validation with realistic source and load conditions.
-4. Thermal and real supply-current verification for the physical 20-channel implementation and shared ±12 V bus.
-5. Physical acoustic validation against the actual Twin and Bassman cabinets/drivers; Bassman rear-opening geometry remains a modelling convention.
-6. Hardware prototype measurements.
+1. Complete exact priced Polish procurement basket; verify all resistor values, DIP14 sockets, capacitors and mechanical/electromechanical parts in stock.
+2. Select the exact 2P8T break-before-make switch and the card-edge socket. Connector choice must precede edge-finger/pin geometry.
+3. Dimension the 2U top-loading chassis stack-up, including bottom sheet/reinforcement, backplane standoffs, backplane PCB, edge-socket body/mating depth, top retention strip, cover clearance and vertical card extraction. The former 60 mm card height remains provisional; no tall vertical guide rails are planned.
+4. Capture the schematic in the chosen CAD tool, verify symbol/footprint/pin mapping and run ERC. The current Markdown schematic definition is a circuit-level design specification, not yet a native CAD schematic file.
+5. Validate the new central input buffer, realistic input impedance/source, selector contact/harness effects, crosstalk, switching transients and complete output load/cable response.
+6. Verify maximum supply current, return-current paths and thermal rise for six quad packages and future populated modules. Six TLE2074AIN packages imply approximately 39 mA typical quiescent current per rail for 24 channels before signal load; maximum supply design must use datasheet limits and measurement.
+7. Route the PCB(s), complete ERC/DRC and verify the actual single-sided THT fabrication process, edge-contact finish and test access.
+8. Physical acoustic validation against the actual Twin and Bassman cabinets/drivers; Bassman rear-opening geometry remains a modelling convention.
+9. Hardware prototype measurements including noise and distortion.
 
 Do not reopen passed R0.7 AC, transient, loop-gain or load tests unless a circuit or component change invalidates them.
