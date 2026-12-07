@@ -170,3 +170,10 @@ KYOCERA AVX 9159-7X0 is a promising finish/contact-count candidate: the datashee
 
 
 The 58 mm card-height figure is not a frozen maximum: it was derived using the now-withdrawn Yamaichi PS44 socket dimensions. Recalculate the complete 2U stack-up after selecting a connector that actually supports the vertical daughtercard-to-horizontal-backplane orientation.
+
+### Mechanical update — top retention (2026-12-07)
+
+- Minimum clearance above the installed retention bar and fasteners to the inside of the top cover is 5.0 mm; the earlier 2.0 mm allowance is rejected.
+- Preferred first implementation: a single slotted/notched aluminium flat bar, simple to fabricate at home. It may later be split into three or four sections without changing the card retention datum.
+- Each card must have a dedicated bare-FR4 retention land with a copper-free keepout on both faces, including no tracks, pours, pads, vias, components, test points or solder joints. Prefer no soldermask in the contact patch.
+- Bar geometry and land dimensions are not frozen until connector geometry and final card spacing are known.
