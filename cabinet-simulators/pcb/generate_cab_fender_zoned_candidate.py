@@ -54,15 +54,15 @@ def zone(row):
     ref=row["Ref"]; src=row["SourceRef"]
     if ref=="J1": return "J1"
     if ref in ("C37","C38","R68"): return "POWER"
-    if ref=="U1" or src in ("C_TW_DIPOLE","R_TW_DIPOLE") or any(t in src for t in ("TW_HP2","TW_FB","TW_GND","TW_ATTEN","TW_LOAD","TW_INV")):
+    if ref=="U1" or src.startswith("DECOUPLE_U1_") or src in ("C_TW_DIPOLE","R_TW_DIPOLE") or any(t in src for t in ("TW_HP2","TW_FB","TW_GND","TW_ATTEN","TW_LOAD","TW_INV")):
         return "TWIN_LF_HP"
-    if ref=="U2" or re.search(r"_[T][1-4]_(IN|GND|FB|OUT|INV)$",src) or re.search(r"_T[1-4]_(OUT|INV)$",src):
+    if ref=="U2" or src.startswith("DECOUPLE_U2_") or re.search(r"_[T][1-4]_(IN|GND|FB|OUT|INV)$",src) or re.search(r"_T[1-4]_(OUT|INV)$",src):
         return "TWIN_MFB"
-    if ref=="U3" or any(t in src for t in ("TW_DRY","T1_SUM","T2_SUM","T3_SUM","T4_SUM","TW_SUM","TW_LP","TW_OUT","BASS_DIP","BASS_HP2","BASS_ATTEN","BASS_LF_LOAD","B_LOAD","B_INV")):
+    if ref=="U3" or src.startswith("DECOUPLE_U3_") or any(t in src for t in ("TW_DRY","T1_SUM","T2_SUM","T3_SUM","T4_SUM","TW_SUM","TW_LP","TW_OUT","BASS_DIP","BASS_HP2","BASS_ATTEN","BASS_LF_LOAD","B_LOAD","B_INV")):
         return "TWIN_SUM_BASS_LF"
-    if ref=="U4" or re.search(r"_B[1-4]_(IN|GND|FB|OUT|INV)$",src):
+    if ref=="U4" or src.startswith("DECOUPLE_U4_") or re.search(r"_B[1-4]_(IN|GND|FB|OUT|INV)$",src):
         return "BASS_MFB"
-    if ref=="U5" or any(t in src for t in ("B_DRY","B1_SUM","B2_SUM","B3_SUM","B4_SUM","B_SUM","B_LP","B_OUT")):
+    if ref=="U5" or src.startswith("DECOUPLE_U5_") or any(t in src for t in ("B_DRY","B1_SUM","B2_SUM","B3_SUM","B4_SUM","B_SUM","B_LP","B_OUT")):
         return "BASS_SUM_LP"
     raise RuntimeError("No functional zone for "+ref+" / "+src)
 
