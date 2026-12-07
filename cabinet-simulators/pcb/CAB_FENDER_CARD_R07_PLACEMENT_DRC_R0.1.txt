@@ -1,5 +1,5 @@
 ** Drc report for CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb **
-** Created on 2026-12-07T23:31:49+0000 **
+** Created on 2026-12-07T23:34:47+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 8 DRC violations **
@@ -143,7 +143,7 @@
     @(18.8150 mm, 78.5400 mm): Track [AGND] on F.Cu, length 7.6200 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(13.9600 mm, 94.1500 mm): Track [AGND] on F.Cu, length 3.5000 mm
+    @(12.0000 mm, 94.1500 mm): Track [AGND] on F.Cu, length 1.9600 mm
     @(25.1950 mm, 93.4600 mm): PTH pad 3 [AGND] of U3
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -164,7 +164,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(18.8150 mm, 14.4600 mm): Track [AGND] on F.Cu, length 3.6693 mm
-    @(35.8650 mm, 16.5000 mm): PTH pad 2 [AGND] of R34
+    @(39.1950 mm, 19.5400 mm): Track [AGND] on F.Cu, length 4.5089 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(25.1950 mm, 93.4600 mm): PTH pad 3 [AGND] of U3
@@ -191,8 +191,8 @@
     @(35.8650 mm, 58.4200 mm): PTH pad 2 [AGND] of R36
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(39.1950 mm, 19.5400 mm): Track [AGND] on F.Cu, length 4.5089 mm
-    @(44.5000 mm, 19.5400 mm): Track [AGND] on F.Cu, length 5.0800 mm
+    @(39.1950 mm, 19.5400 mm): PTH pad 5 [AGND] of U4
+    @(46.8150 mm, 19.5400 mm): Track [AGND] on F.Cu, length 2.3150 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(39.3650 mm, 107.2500 mm): PTH pad 2 [AGND] of R55
@@ -556,7 +556,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(18.8150 mm, 81.0800 mm): PTH pad 9 [T3_N] of U2
-    @(9.5000 mm, 69.5000 mm): Track [T3_N] on F.Cu, length 5.2500 mm
+    @(9.5000 mm, 59.6400 mm): Track [T3_N] on F.Cu, length 9.8600 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(4.2500 mm, 59.6400 mm): PTH pad 2 [T3_OUT] of C8
