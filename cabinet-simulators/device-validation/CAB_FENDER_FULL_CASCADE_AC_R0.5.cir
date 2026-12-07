@@ -1,0 +1,229 @@
+* CAB-FENDER full-band optimized cascade R0.5 — revised LF + preserved parallel MFB upper-band
+* Twin C12N and Bassman P10R remain electrically independent.
+* Uses revised R0.5 LF targets: Twin C12N open-back; Bassman P10R partial-open TAD K-CBM reference.
+* Ideal E-source op amps only; no real-device or hardware sign-off.
+* Corrected Twin splitter is an ideal unity-gain VCVS (gain=1).
+* This deck is NOT a real-op-amp, supply-rail, tolerance or hardware test.
+* All MFB branches use C1=C2=10nF; topology per TI Fig. 16-34.
+* Positive PEQ corrections are fed from the direct LF buffer.
+* Negative PEQ corrections and the dry/reference path use the unity inverter.
+* The inverting summer restores main-path polarity and adds signed corrections.
+
+* ================================================================
+* CAB-F1 — Fender Twin Reverb 2x12 C12N
+* ================================================================
+V_TWIN IN_TWIN 0 AC 1
+
+* Revised Twin LF R0.5: 31k/47n dipole; 64k/22n Sallen-Key, K=1+100k/98k.
+C_TW_DIPOLE IN_TWIN TW_HP1 47n
+R_TW_DIPOLE TW_HP1 0 31k
+E_TW_BUF TW_BUF 0 TW_HP1 TW_BUF 1e6
+C_TW_HP2_1 TW_BUF TW_N1 22n
+C_TW_HP2_2 TW_N1 TW_N2 22n
+R_TW_HP2_1 TW_N1 TW_HP2_OUT 64k
+R_TW_HP2_2 TW_N2 0 64k
+R_TW_FB TW_HP2_OUT TW_FB 100k
+R_TW_GND TW_FB 0 98k
+E_TW_OPAMP TW_HP2_OUT 0 TW_N2 TW_FB 1e6
+R_TW_ATTEN_SER TW_HP2_OUT TW_OUT 9.09k
+R_TW_ATTEN_SHUNT TW_OUT 0 10k
+R_TW_LOAD TW_OUT 0 100k
+
+* Added splitter buffer: isolates the R0.5 output from parallel MFB inputs
+E_TW_SPLIT TW_SPLIT 0 TW_OUT 0 1
+
+* Unity input inverter for dry/reference path and negative PEQ branch T2
+R_TW_INV_IN TW_SPLIT TW_INV_N 10k
+R_TW_INV_FB TW_INV_OUT TW_INV_N 10k
+E_TW_INV TW_INV_OUT 0 0 TW_INV_N 1e6
+
+* T1: + correction, 2.0kHz / Q1.5
+R_T1_IN TW_SPLIT T1_X 11.8k
+R_T1_GND T1_X 0 3.09k
+C_T1_OUT T1_X T1_OUT 10n
+C_T1_INV T1_X T1_N 10n
+R_T1_FB T1_OUT T1_N 24.9k
+E_T1 T1_OUT 0 0 T1_N 1e6
+
+* T2: - correction, 3.0kHz / Q3.0
+R_T2_IN TW_INV_OUT T2_X 16.2k
+R_T2_GND T2_X 0 825
+C_T2_OUT T2_X T2_OUT 10n
+C_T2_INV T2_X T2_N 10n
+R_T2_FB T2_OUT T2_N 34.0k
+E_T2 T2_OUT 0 0 T2_N 1e6
+
+* T3: + correction, 4.0kHz / Q2.5
+R_T3_IN TW_SPLIT T3_X 9.53k
+R_T3_GND T3_X 0 909
+C_T3_OUT T3_X T3_OUT 10n
+C_T3_INV T3_X T3_N 10n
+R_T3_FB T3_OUT T3_N 18.7k
+E_T3 T3_OUT 0 0 T3_N 1e6
+
+* T4: + correction, 6.0kHz / Q3.0
+R_T4_IN TW_SPLIT T4_X 7.87k
+R_T4_GND T4_X 0 464
+C_T4_OUT T4_X T4_OUT 10n
+C_T4_INV T4_X T4_N 10n
+R_T4_FB T4_OUT T4_N 17.0k
+E_T4 T4_OUT 0 0 T4_N 1e6
+
+* Signed parallel summer; dry path is inverted, MFB stages are inverting
+R_TW_DRY TW_INV_OUT TW_SUM_N 10k
+R_T1_SUM T1_OUT TW_SUM_N 24.9k
+R_T2_SUM T2_OUT TW_SUM_N 35.7k
+R_T3_SUM T3_OUT TW_SUM_N 14.3k
+R_T4_SUM T4_OUT TW_SUM_N 38.3k
+R_TW_SUM_FB TW_SUM_OUT TW_SUM_N 6.04k
+E_TW_SUM TW_SUM_OUT 0 0 TW_SUM_N 1e6
+
+* Final LP2 Sallen-Key, equal R/C
+R_TW_LP1 TW_SUM_OUT TW_LP_A 2.26k
+R_TW_LP2 TW_LP_A TW_LP_B 2.21k
+C_TW_LP1 TW_LP_A TW_FINAL 10n
+C_TW_LP2 TW_LP_B 0 10n
+R_TW_LP_G TW_LP_N 0 10.2k
+R_TW_LP_F TW_FINAL TW_LP_N 5.23k
+E_TW_LP TW_FINAL 0 TW_LP_B TW_LP_N 1e6
+R_TW_FINAL_LOAD TW_FINAL 0 100k
+
+* ================================================================
+* CAB-F2 — Tweed Bassman 5F6-A 4x10 P10R
+* ================================================================
+V_BASS IN_BASS 0 AC 1
+
+* Revised Bassman LF R0.5: TAD K-CBM two-part-open reference.
+* Dipole path scale uses the published 533.4 mm baffle width; P10R Fs/Qts=97 Hz/1.62.
+C_BASS_DIP IN_BASS BASS_LF_HP1 47n
+R_BASS_DIP BASS_LF_HP1 0 33.2k
+E_BASS_LF_BUF BASS_LF_BUF 0 BASS_LF_HP1 BASS_LF_BUF 1e6
+C_BASS_HP2_1 BASS_LF_BUF BASS_LF_N1 22n
+C_BASS_HP2_2 BASS_LF_N1 BASS_LF_N2 22n
+R_BASS_HP2_1 BASS_LF_N1 BASS_LF_HP2_OUT 75k
+R_BASS_HP2_2 BASS_LF_N2 0 75k
+R_BASS_HP2_FB BASS_LF_HP2_OUT BASS_LF_FB 13.8k
+R_BASS_HP2_GND BASS_LF_FB 0 10k
+E_BASS_HP2 BASS_LF_HP2_OUT 0 BASS_LF_N2 BASS_LF_FB 1e6
+R_BASS_ATTEN_SER BASS_LF_HP2_OUT BASS_LF_OUT 12.4k
+R_BASS_ATTEN_SHUNT BASS_LF_OUT 0 10k
+R_BASS_LF_LOAD BASS_LF_OUT 0 100k
+E_B_OUT BASS_OUT 0 BASS_LF_OUT 0 1
+R_B_LOAD BASS_OUT 0 100k
+
+* BASS_OUT is already buffered by the preserved R0.4 output stage.
+* Unity input inverter for dry/reference path and negative PEQ branch B3
+R_B_INV_IN BASS_OUT B_INV_N 10k
+R_B_INV_FB B_INV_OUT B_INV_N 10k
+E_B_INV B_INV_OUT 0 0 B_INV_N 1e6
+
+* B1: + correction, 1.5kHz / Q1.5
+R_B1_IN BASS_OUT B1_X 15.0k
+R_B1_GND B1_X 0 4.42k
+C_B1_OUT B1_X B1_BP_OUT 10n
+C_B1_INV B1_X B1_BP_N 10n
+R_B1_FB B1_BP_OUT B1_BP_N 30.9k
+E_B1_BP B1_BP_OUT 0 0 B1_BP_N 1e6
+
+* B2: + correction, 3.0kHz / Q2.0
+R_B2_IN BASS_OUT B2_X 10.9k
+R_B2_GND B2_X 0 1.74k
+C_B2_OUT B2_X B2_BP_OUT 10n
+C_B2_INV B2_X B2_BP_N 10n
+R_B2_FB B2_BP_OUT B2_BP_N 19.8k
+E_B2_BP B2_BP_OUT 0 0 B2_BP_N 1e6
+
+* B3: - correction, 4.2kHz / Q3.0
+R_B3_IN B_INV_OUT B3_X 11.5k
+R_B3_GND B3_X 0 768
+C_B3_OUT B3_X B3_BP_OUT 10n
+C_B3_INV B3_X B3_BP_N 10n
+R_B3_FB B3_BP_OUT B3_BP_N 20.9k
+E_B3_BP B3_BP_OUT 0 0 B3_BP_N 1e6
+
+* B4: + correction, 5.5kHz / Q3.0
+R_B4_IN BASS_OUT B4_X 8.66k
+R_B4_GND B4_X 0 549
+C_B4_OUT B4_X B4_BP_OUT 10n
+C_B4_INV B4_X B4_BP_N 10n
+R_B4_FB B4_BP_OUT B4_BP_N 16.5k
+E_B4_BP B4_BP_OUT 0 0 B4_BP_N 1e6
+
+* Signed parallel summer
+R_B_DRY B_INV_OUT B_SUM_N 10k
+R_B1_SUM B1_BP_OUT B_SUM_N 26.7k
+R_B2_SUM B2_BP_OUT B_SUM_N 15.0k
+R_B3_SUM B3_BP_OUT B_SUM_N 20.5k
+R_B4_SUM B4_BP_OUT B_SUM_N 31.6k
+R_B_SUM_FB B_SUM_OUT B_SUM_N 5.49k
+E_B_SUM B_SUM_OUT 0 0 B_SUM_N 1e6
+
+* Final LP2 Sallen-Key, equal R/C
+R_B_LP1 B_SUM_OUT B_LP_A 2.64k
+R_B_LP2 B_LP_A B_LP_B 2.61k
+C_B_LP1 B_LP_A BASS_FINAL 10n
+C_B_LP2 B_LP_B 0 10n
+R_B_LP_G B_LP_N 0 10k
+R_B_LP_F BASS_FINAL B_LP_N 5.11k
+E_B_LP BASS_FINAL 0 B_LP_B B_LP_N 1e6
+R_B_FINAL_LOAD BASS_FINAL 0 100k
+
+.control
+set noaskquit
+ac dec 100 20 20k
+meas ac TWIN_1K FIND vm(TW_FINAL) AT=1k
+meas ac TWIN_1500 FIND vm(TW_FINAL) AT=1.5k
+meas ac TWIN_2K FIND vm(TW_FINAL) AT=2k
+meas ac TWIN_3K FIND vm(TW_FINAL) AT=3k
+meas ac TWIN_4K FIND vm(TW_FINAL) AT=4k
+meas ac TWIN_6K FIND vm(TW_FINAL) AT=6k
+meas ac TWIN_8K FIND vm(TW_FINAL) AT=8k
+meas ac TWIN_10K FIND vm(TW_FINAL) AT=10k
+meas ac BASS_1K FIND vm(BASS_FINAL) AT=1k
+meas ac BASS_1500 FIND vm(BASS_FINAL) AT=1.5k
+meas ac BASS_2K FIND vm(BASS_FINAL) AT=2k
+meas ac BASS_3K FIND vm(BASS_FINAL) AT=3k
+meas ac BASS_4K FIND vm(BASS_FINAL) AT=4k
+meas ac BASS_6K FIND vm(BASS_FINAL) AT=6k
+meas ac BASS_8K FIND vm(BASS_FINAL) AT=8k
+meas ac BASS_10K FIND vm(BASS_FINAL) AT=10k
+meas ac TWIN_20HZ FIND vm(TW_FINAL) AT=20
+meas ac TWIN_40HZ FIND vm(TW_FINAL) AT=40
+meas ac TWIN_50HZ FIND vm(TW_FINAL) AT=50
+meas ac TWIN_70HZ FIND vm(TW_FINAL) AT=70
+meas ac TWIN_80HZ FIND vm(TW_FINAL) AT=80
+meas ac TWIN_97HZ FIND vm(TW_FINAL) AT=97
+meas ac TWIN_100HZ FIND vm(TW_FINAL) AT=100
+meas ac TWIN_150HZ FIND vm(TW_FINAL) AT=150
+meas ac TWIN_200HZ FIND vm(TW_FINAL) AT=200
+meas ac TWIN_500HZ FIND vm(TW_FINAL) AT=500
+meas ac TWIN_1000HZ FIND vm(TW_FINAL) AT=1k
+meas ac TWIN_1500HZ FIND vm(TW_FINAL) AT=1.5k
+meas ac TWIN_2000HZ FIND vm(TW_FINAL) AT=2k
+meas ac TWIN_3000HZ FIND vm(TW_FINAL) AT=3k
+meas ac TWIN_4000HZ FIND vm(TW_FINAL) AT=4k
+meas ac TWIN_6000HZ FIND vm(TW_FINAL) AT=6k
+meas ac TWIN_8000HZ FIND vm(TW_FINAL) AT=8k
+meas ac TWIN_10000HZ FIND vm(TW_FINAL) AT=10k
+meas ac BASS_20HZ FIND vm(BASS_FINAL) AT=20
+meas ac BASS_40HZ FIND vm(BASS_FINAL) AT=40
+meas ac BASS_50HZ FIND vm(BASS_FINAL) AT=50
+meas ac BASS_70HZ FIND vm(BASS_FINAL) AT=70
+meas ac BASS_80HZ FIND vm(BASS_FINAL) AT=80
+meas ac BASS_97HZ FIND vm(BASS_FINAL) AT=97
+meas ac BASS_100HZ FIND vm(BASS_FINAL) AT=100
+meas ac BASS_150HZ FIND vm(BASS_FINAL) AT=150
+meas ac BASS_200HZ FIND vm(BASS_FINAL) AT=200
+meas ac BASS_500HZ FIND vm(BASS_FINAL) AT=500
+meas ac BASS_1000HZ FIND vm(BASS_FINAL) AT=1k
+meas ac BASS_1500HZ FIND vm(BASS_FINAL) AT=1.5k
+meas ac BASS_2000HZ FIND vm(BASS_FINAL) AT=2k
+meas ac BASS_3000HZ FIND vm(BASS_FINAL) AT=3k
+meas ac BASS_4000HZ FIND vm(BASS_FINAL) AT=4k
+meas ac BASS_6000HZ FIND vm(BASS_FINAL) AT=6k
+meas ac BASS_8000HZ FIND vm(BASS_FINAL) AT=8k
+meas ac BASS_10000HZ FIND vm(BASS_FINAL) AT=10k
+write CAB_FENDER_FULL_CASCADE_R0.5.raw v(TW_FINAL) v(BASS_FINAL)
+.endc
+
+.end
