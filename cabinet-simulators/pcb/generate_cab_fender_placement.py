@@ -71,45 +71,96 @@ def parse_pinmap(row):
         if net!="NC": d[pin]=net
     return d
 
-# Connector is a replaceable mechanical placeholder and is kept at the lower edge.
-ordered=[]
+# Pack the fitted circuit into the usable 120 x 58 mm outline.
+# Reserve the top 5 mm retention band and a bottom-centre connector zone.
+# MaxRects placement is used because a simple shelf pack overflowed the available height.
+items=[]
 for row in rows:
-    if row["Ref"]!="J1":
-        ordered.append(row)
-# place ICs and decoupling near their supply group, then passives; pack by footprint bounding boxes.
-priority=lambda r: (0 if r["Ref"].startswith("U") else 1 if r["Ref"].startswith("C") and r["Ref"] in {"C27","C28","C29","C30","C31","C32","C33","C34","C35","C36","C37","C38"} else 2, r["Ref"])
-ordered.sort(key=priority)
-
-# Deterministic shelf pack. Footprints are rotated when this materially reduces width.
-x=3.0; y=TOP_KEEP+1.5; shelf_h=0.0
-placed=[]
-for row in ordered:
+    if row["Ref"]=="J1":
+        continue
     fp=load_footprint(row["Footprint"])
     fp.SetReference(row["Ref"]); fp.SetValue(row["Value"])
     assign_nets(fp,parse_pinmap(row))
-    w,h=get_bbox(fp)
-    # Choose compact orientation; keep DIP14 horizontal for readability and access.
-    if not row["Ref"].startswith("U") and h>w:
-        fp.SetOrientationDegrees(90)
-        w,h=h,w
-    if x+w+GAP > BOARD_W-2.0:
-        x=3.0; y += shelf_h+GAP; shelf_h=0.0
-    if y+h+GAP > BOARD_H-1.0:
-        raise RuntimeError("Placement overflow at "+row["Ref"]+" (x=%.1f y=%.1f w=%.1f h=%.1f)"%(x,y,w,h))
-    fp.SetPosition(v2(x+w/2,y+h/2))
-    board.Add(fp)
-    placed.append((row["Ref"],x,y,w,h))
-    x += w+GAP
-    shelf_h=max(shelf_h,h)
+    bb=fp.GetBoundingBox(False,False)
+    w=pcbnew.ToMM(bb.GetWidth()); h=pcbnew.ToMM(bb.GetHeight())
+    is_ic=row["Ref"].startswith("U")
+    items.append({"row":row,"fp":fp,"w":w,"h":h,"is_ic":is_ic})
 
-# Interface is kept as a mechanically isolated placeholder at the bottom centre.
+# Place largest footprints first; THT resistor/capacitor orientation may rotate 90 degrees.
+items.sort(key=lambda q:(-(q["w"]*q["h"]), q["row"]["Ref"]))
+gap=0.45
+free=[(3.0,6.0,114.0,42.0)]  # bottom edge at y=48; connector zone begins below it
+placed=[]
+
+def split_free_rects(free_rects, used):
+    ux,uy,uw,uh=used
+    ur,ub=ux+uw,uy+uh
+    out=[]
+    for fx,fy,fw,fh in free_rects:
+        fr,fb=fx+fw,fy+fh
+        if ux>=fr or ur<=fx or uy>=fb or ub<=fy:
+            out.append((fx,fy,fw,fh))
+            continue
+        if ux>fx: out.append((fx,fy,ux-fx,fh))
+        if ur<fr: out.append((ur,fy,fr-ur,fh))
+        if uy>fy: out.append((fx,fy,fw,uy-fy))
+        if ub<fb: out.append((fx,ub,fw,fb-ub))
+    # Remove zero-sized and contained free rectangles.
+    out=[r for r in out if r[2]>0.05 and r[3]>0.05]
+    keep=[]
+    for i,a in enumerate(out):
+        ax,ay,aw,ah=a
+        contained=False
+        for j,b in enumerate(out):
+            if i==j: continue
+            bx,by,bw,bh=b
+            if ax>=bx-1e-6 and ay>=by-1e-6 and ax+aw<=bx+bw+1e-6 and ay+ah<=by+bh+1e-6:
+                contained=True; break
+        if not contained: keep.append(a)
+    return keep
+
+for item in items:
+    best=None
+    orientations=[(item["w"],item["h"],0)]
+    if not item["is_ic"] and abs(item["w"]-item["h"])>0.1:
+        orientations.append((item["h"],item["w"],90))
+    for fx,fy,fw,fh in free:
+        for w,h,angle in orientations:
+            pw,ph=w+gap,h+gap
+            if pw<=fw and ph<=fh:
+                short=min(fw-pw,fh-ph)
+                long=max(fw-pw,fh-ph)
+                score=(short,long,fy,fx)
+                if best is None or score<best[0]:
+                    best=(score,fx,fy,w,h,angle,pw,ph)
+    if best is None:
+        raise RuntimeError("MaxRects placement overflow at "+item["row"]["Ref"]+
+                           "; remaining free rectangles="+str(free[:8]))
+    _,fx,fy,w,h,angle,pw,ph=best
+    fp=item["fp"]
+    if angle:
+        fp.SetOrientationDegrees(angle)
+    bb=fp.GetBoundingBox(False,False)
+    # Position is the footprint anchor, not its bounding-box centre; offset explicitly.
+    target_x=fx+gap/2
+    target_y=fy+gap/2
+    fp.SetPosition(v2(target_x-pcbnew.ToMM(bb.GetX()),target_y-pcbnew.ToMM(bb.GetY())))
+    board.Add(fp)
+    placed.append((item["row"]["Ref"],target_x,target_y,w,h,angle))
+    free=split_free_rects(free,(fx,fy,pw,ph))
+
+# Keep the current 2x8 header only as a visual/electrical placeholder for the future
+# HONGQIWEI 805 16P two-face card-edge interface. It is not a mating socket footprint.
 row=next(r for r in rows if r["Ref"]=="J1")
 j=load_footprint(row["Footprint"])
 j.SetReference("J1"); j.SetValue(row["Value"])
 assign_nets(j,parse_pinmap(row))
-# Temporary 2x8 header is rotated parallel to the lower board edge; it is NOT the 805 socket footprint.
 j.SetOrientationDegrees(90)
-j.SetPosition(v2(BOARD_W/2,BOARD_H-3.0))
+bb=j.GetBoundingBox(False,False)
+jw=pcbnew.ToMM(bb.GetWidth()); jh=pcbnew.ToMM(bb.GetHeight())
+target_x=(BOARD_W-jw)/2
+target_y=BOARD_H-jh-0.45
+j.SetPosition(v2(target_x-pcbnew.ToMM(bb.GetX()),target_y-pcbnew.ToMM(bb.GetY())))
 board.Add(j)
 
 # Single-layer design intent; no copper tracks are fabricated by this placement generator.
