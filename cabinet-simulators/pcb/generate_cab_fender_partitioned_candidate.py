@@ -7,7 +7,7 @@ ROOT=os.path.dirname(os.path.abspath(__file__))
 MANIFEST=os.path.join(ROOT,"CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.csv")
 OUT=os.path.join(ROOT,"CAB_FENDER_CARD_R07_ZONED_CANDIDATE_R0.1.kicad_pcb")
 REPORT=os.path.join(ROOT,"CAB_FENDER_CARD_R07_ZONED_CANDIDATE_REPORT_R0.1.txt")
-BOARD_W,BOARD_H=58.0,120.0
+BOARD_W,BOARD_H=58.0,175.0
 GAP=0.45
 EPS=1e-6
 
@@ -121,8 +121,8 @@ if lane_y1-lane_y0<80:
 # fragmenting the narrow side-by-side lanes and keeps all Twin/Bassman parts
 # physically segregated. U3 is the single package on their shared boundary.
 zones={
- "TWIN":{"free":[(2.5,5.0,53.0,45.0)]},
- "BASSMAN":{"free":[(2.5,62.0,53.0,45.0)]}
+ "TWIN":{"free":[(2.5,5.0,53.0,60.0)]},
+ "BASSMAN":{"free":[(2.5,78.0,53.0,60.0)]}
 }
 placed=[]
 
@@ -137,20 +137,20 @@ def fixed(ref,x,y,angle=0,zone=None):
 # Sequential IC backbone in each independent band. DIP packages are kept
 # vertical; Twin signal order is U1 -> U2 -> U3, Bassman is U3 -> U4 -> U5.
 fixed("U1",15.0,15.0,0,"TWIN")
-fixed("U2",43.0,39.0,0,"TWIN")
-fixed("U4",15.0,72.0,0,"BASSMAN")
-fixed("U5",43.0,94.0,0,"BASSMAN")
-fixed("U3",29.0,56.0,90,None)  # one physical DIP14 at the Twin/Bassman boundary
+fixed("U2",43.0,50.0,0,"TWIN")
+fixed("U4",15.0,93.0,0,"BASSMAN")
+fixed("U5",43.0,126.0,0,"BASSMAN")
+fixed("U3",29.0,71.0,90,None)  # one physical DIP14 at the Twin/Bassman boundary
 
 # U3's separate bypass capacitors sit immediately on their respective sides.
-fixed("C31",29.0,48.75,0,"TWIN")
-fixed("C32",29.0,63.25,0,"BASSMAN")
+fixed("C31",29.0,64.0,0,"TWIN")
+fixed("C32",29.0,78.0,0,"BASSMAN")
 
 # Shared bulk supply and single-point AGND/PWR_0V link sit in a dedicated
 # power strip below the unverified J1 interface, outside both signal bands.
-fixed("C37",10.0,111.0,0,None)
-fixed("C38",48.0,111.0,0,None)
-fixed("R68",29.0,111.0,0,None)
+fixed("C37",10.0,145.0,0,None)
+fixed("C38",48.0,145.0,0,None)
+fixed("R68",29.0,145.0,0,None)
 
 items={"TWIN":[],"BASSMAN":[]}
 for row in rows:
@@ -186,7 +186,7 @@ for mod in ("TWIN","BASSMAN"):
                     if best is None or score<best[0]:
                         best=(score,fx,fy,w,h,angle,pw,ph)
         if best is None:
-            raise RuntimeError("%s independent band overflow at %s (%.2f x %.2f mm); fixed 58 x 120 mm outline retained"%(mod,row["Ref"],w0,h0))
+            raise RuntimeError("%s independent band overflow at %s (%.2f x %.2f mm); fixed 58 x 175 mm outline retained"%(mod,row["Ref"],w0,h0))
         _,fx,fy,w,h,angle,pw,ph=best
         if angle: fp.SetOrientationDegrees(angle)
         bx,by,_,_=bbox(fp)
@@ -219,9 +219,9 @@ pcbnew.SaveBoard(OUT,board)
 
 with open(REPORT,"w",encoding="utf-8") as f:
     f.write("CAB-FENDER R0.7 INDEPENDENT MODULE-LANE CANDIDATE\n")
-    f.write("Outline fixed at 58 x 120 mm; top 5 mm retention band reserved.\n")
-    f.write("Twin band: x=2.5..55.5 mm, y=5..50 mm; Bassman band: x=2.5..55.5 mm, y=62..107 mm.\n")
-    f.write("U3: one physical DIP14 at y=56 mm boundary, rotated so Twin and Bassman pin banks face their own module bands.\n")
+    f.write("Outline fixed at 58 x 175 mm; width/height-axis 58 mm unchanged, added 55 mm depth; top 5 mm retention band reserved.\n")
+    f.write("Twin band: x=2.5..55.5 mm, y=5..65 mm; Bassman band: x=2.5..55.5 mm, y=78..138 mm.\n")
+    f.write("U3: one physical DIP14 at y=71 mm boundary, rotated so Twin and Bassman pin banks face their own module bands.\n")
     f.write("J1 remains an unverified 2x8 placeholder; its full body envelope is reserved.\n")
     f.write("Shared nets only: +12V, -12V, PWR_0V, AGND. Signal paths remain disjoint.\n")
     f.write("Placed references: %d / %d; F.Cu tracks: 0; vias: 0.\n"%(len(placed)+1,len(rows)))
