@@ -5,7 +5,7 @@ Central 8 mm nominal seam; U3 DIP14 is 9.78 mm wide with a 0.45 mm local clearan
 Shared supply parts C37/C38/R68 occupy the lower common power strip.
 J1 remains an unverified 2x8 edge-contact placeholder; final card-edge copper geometry is not released.
 Shared nets only: +12V, -12V, PWR_0V, AGND. Twin and Bassman signal paths remain disjoint.
-Placed references: 112 / 112; F.Cu tracks: 71; vias: 0.
+Placed references: 112 / 112; F.Cu tracks: 74; vias: 0.
 Single-sided F.Cu only, no B.Cu tracks/zones, no vias. Placement is not routed and is not a fabrication release.
 
 U1 [TWIN] center=(15.00,17.00) bbox=(9.78,18.35) rot=0
