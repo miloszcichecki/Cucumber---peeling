@@ -64,7 +64,7 @@ A compact 4-section analog target was fitted to the approximate curve:
 3. second-order peaking section centred approximately 10.513 kHz;
 4. first-order low-pass, corner approximately 10.000 kHz.
 
-The fit was normalized to 0 dB at 1 kHz. The current curve-fit RMS error against the approximate hand-digitized points is about 0.73 dB. This is a fit statistic against the approximate points, not a microphone measurement accuracy claim.
+The fit was normalized to 0 dB at 1 kHz. An independent complex-response recalculation gives RMS error **0.46 dB over 40 Hz–15 kHz** (22 in-band points), with maximum absolute error 0.96 dB at 9 kHz. Including the additional 18 kHz point outside the stated response band gives RMS **0.73 dB**. This is a fit statistic against approximate hand-digitized points, not a microphone measurement accuracy claim. Detailed residuals and the analog realization derivation are in `SM57_TRANSFER_FIT_AUDIT_AND_ANALOG_DERIVATION_R0.1.md`.
 
 For a normalized Laplace variable s (rad/s), the fitted stages are:
 
