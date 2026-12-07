@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Screen the complete R0.5 cascades using 20 TI SLOJ114 Level-2 TLE2074 channels."""
+"""Screen the complete R0.6 cascades using 20 TI SLOJ114 Level-2 TLE2074 channels."""
 from pathlib import Path
 import math,re,sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
