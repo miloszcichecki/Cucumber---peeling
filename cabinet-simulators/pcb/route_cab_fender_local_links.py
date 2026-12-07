@@ -21,7 +21,7 @@ def find_pad(ref, number):
         raise RuntimeError(f"Expected one {ref}.{number}, got {len(found)}")
     return found[0]
 
-pairs=[("U1","1","U1","2","TWIN_BUF"),
+pairs=[("U1","1","U1","2","TW_BUF"),
        ("U3","8","U3","9","BASS_LF_BUF"),
        ("U4","1","U4","2","BASS_OUT")]
 
@@ -49,7 +49,7 @@ with open(report,"w",encoding="utf-8") as f:
     f.write(text)
 with open(report,"a",encoding="utf-8") as f:
     f.write("\nLOCAL ROUTING R0.1A — three direct adjacent same-net DIP14 links\n")
-    f.write("U1.1-U1.2 TWIN_BUF: 2.54 mm F.Cu link.\n")
+    f.write("U1.1-U1.2 TW_BUF: 2.54 mm F.Cu link.\n")
     f.write("U3.8-U3.9 BASS_LF_BUF: 2.54 mm F.Cu link.\n")
     f.write("U4.1-U4.2 BASS_OUT: 2.54 mm F.Cu link.\n")
     f.write("F.Cu only, 0.50 mm width, no vias. All remaining signal, power and AGND nets remain open.\n")
