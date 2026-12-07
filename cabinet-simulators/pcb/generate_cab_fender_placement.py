@@ -11,7 +11,7 @@ import pcbnew
 ROOT=os.path.dirname(os.path.abspath(__file__))
 MANIFEST=os.path.join(ROOT,"CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.csv")
 OUT=os.path.join(ROOT,"CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb")
-BOARD_W, BOARD_H = 160.0, 78.0
+BOARD_W, BOARD_H = 58.0, 120.0
 TOP_KEEP=5.0
 GAP=0.8
 
@@ -23,7 +23,7 @@ with open(MANIFEST, newline="", encoding="utf-8") as f:
 
 board=pcbnew.BOARD()
 board.SetFileName(OUT)
-# Board outline: 160 x 78 mm zoned candidate; envelope expanded provisionally to preserve THT spacing.
+# Board outline: 58 x 120 mm CAD orientation for the controlling 120 x 58 mm card envelope.
 pts=[(0,0),(BOARD_W,0),(BOARD_W,BOARD_H),(0,BOARD_H)]
 for a,b in zip(pts,pts[1:]+pts[:1]):
     s=pcbnew.PCB_SHAPE()
@@ -110,14 +110,16 @@ for row in rows:
         raise RuntimeError("No functional zone assigned for "+row["Ref"]+" SourceRef="+src)
     items.append({"row":row,"fp":fp,"w":w,"h":h,"is_ic":is_ic,"zone":zone})
 
-# The 160 x 78 mm envelope is provisional and intentionally larger than the old
-# 120 x 58 mm pack to allow grouped THT passives and practical single-sided routing.
+# The controlling mechanical envelope is 58 x 120 mm in CAD coordinates
+# (120 mm card depth x 58 mm card height). Keep the 5 mm top retention band
+# clear and pack all THT components inside the remaining 53 x 103 mm field.
+# Functional zones remain the placement priority/order, but packing is global
+# so dense zones can use available width without enlarging the card.
 ZONE_X0=2.5
-ZONE_PITCH=31.0
-ZONE_W=29.5
+ZONE_W=53.0
 ZONE_Y=7.0
-ZONE_H=60.0
-GAP=0.55
+ZONE_H=103.0
+GAP=0.45
 
 def split_free_rects(free_rects, used):
     ux,uy,uw,uh=used
@@ -146,39 +148,36 @@ def split_free_rects(free_rects, used):
 zone_names=["TWIN_LF","TWIN_MFB_T1_T4","TWIN_SUMMER_AND_BASSMAN_LF",
             "BASSMAN_LF_OUTPUT_AND_B1_B2","BASSMAN_B3_B4_AND_OUTPUT"]
 placed=[]
-for zone in range(5):
-    zx=ZONE_X0+zone*ZONE_PITCH
-    free=[(zx,ZONE_Y,ZONE_W,ZONE_H)]
-    group=[q for q in items if q["zone"]==zone]
-    # IC first to anchor the active device near the centre of its own functional block;
-    # then local capacitors, then resistors ordered by SourceRef (circuit function).
-    group.sort(key=lambda q:(0 if q["is_ic"] else 1 if q["row"]["Ref"].startswith("C") else 2,
-                             q["row"].get("SourceRef",""),q["row"]["Ref"]))
-    for item in group:
-        best=None
-        orientations=[(item["w"],item["h"],0)]
-        if not item["is_ic"] and abs(item["w"]-item["h"])>0.1:
-            orientations.append((item["h"],item["w"],90))
-        for fx,fy,fw,fh in free:
-            for w,h,angle in orientations:
-                pw,ph=w+GAP,h+GAP
-                if pw<=fw and ph<=fh:
-                    short=min(fw-pw,fh-ph); long=max(fw-pw,fh-ph)
-                    score=(min(fw*fh-pw*ph, 1e9),short,long,fy,fx)
-                    if best is None or score<best[0]:
-                        best=(score,fx,fy,w,h,angle,pw,ph)
-        if best is None:
-            raise RuntimeError("Functional-zone overflow in "+zone_names[zone]+" at "+
-                item["row"]["Ref"]+"; increase provisional board envelope, do not mix zones.")
-        _,fx,fy,w,h,angle,pw,ph=best
-        fp=item["fp"]
-        if angle: fp.SetOrientationDegrees(angle)
-        bb=fp.GetBoundingBox(False,False)
-        target_x=fx+GAP/2; target_y=fy+GAP/2
-        fp.SetPosition(v2(target_x-pcbnew.ToMM(bb.GetX()),target_y-pcbnew.ToMM(bb.GetY())))
-        board.Add(fp)
-        placed.append((item["row"]["Ref"],zone_names[zone],target_x,target_y,w,h,angle))
-        free=split_free_rects(free,(fx,fy,pw,ph))
+free=[(ZONE_X0,ZONE_Y,ZONE_W,ZONE_H)]
+group=sorted(items,key=lambda q:(q["zone"],
+    0 if q["is_ic"] else 1 if q["row"]["Ref"].startswith("C") else 2,
+    q["row"].get("SourceRef",""),q["row"]["Ref"]))
+for item in group:
+    best=None
+    orientations=[(item["w"],item["h"],0)]
+    if not item["is_ic"] and abs(item["w"]-item["h"])>0.1:
+        orientations.append((item["h"],item["w"],90))
+    for fx,fy,fw,fh in free:
+        for w,h,angle in orientations:
+            pw,ph=w+GAP,h+GAP
+            if pw<=fw and ph<=fh:
+                short=min(fw-pw,fh-ph); long=max(fw-pw,fh-ph)
+                score=(min(fw*fh-pw*ph,1e9),short,long,fy,fx)
+                if best is None or score<best[0]:
+                    best=(score,fx,fy,w,h,angle,pw,ph)
+    if best is None:
+        raise RuntimeError("120 x 58 mm CAB-FENDER envelope overflow at "+
+            item["row"]["Ref"]+" in "+zone_names[item["zone"]]+
+            "; do not enlarge the board or shrink footprints without user approval.")
+    _,fx,fy,w,h,angle,pw,ph=best
+    fp=item["fp"]
+    if angle: fp.SetOrientationDegrees(angle)
+    bb=fp.GetBoundingBox(False,False)
+    target_x=fx+GAP/2; target_y=fy+GAP/2
+    fp.SetPosition(v2(target_x-pcbnew.ToMM(bb.GetX()),target_y-pcbnew.ToMM(bb.GetY())))
+    board.Add(fp)
+    placed.append((item["row"]["Ref"],zone_names[item["zone"]],target_x,target_y,w,h,angle))
+    free=split_free_rects(free,(fx,fy,pw,ph))
 
 # Keep the current 2x8 header only as a visual/electrical placeholder for the future
 # HONGQIWEI 805 16P two-face card-edge interface. It is not a mating socket footprint.
@@ -191,7 +190,7 @@ for graphic in j.GraphicalItems():
     if graphic.GetLayer()==pcbnew.F_SilkS:
         graphic.SetLayer(pcbnew.F_Fab)
 assign_nets(j,parse_pinmap(row))
-j.SetOrientationDegrees(90)
+j.SetOrientationDegrees(0)
 bb=j.GetBoundingBox(False,False)
 jw=pcbnew.ToMM(bb.GetWidth()); jh=pcbnew.ToMM(bb.GetHeight())
 target_x=(BOARD_W-jw)/2
@@ -206,7 +205,7 @@ setup.SetBoardThickness(mm(1.6))
 pcbnew.SaveBoard(OUT,board)
 with open(os.path.join(ROOT,"CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt"),"w",encoding="utf-8") as f:
     f.write("CAB-FENDER R0.7 first native KiCad placement\n")
-    f.write("Board outline: 160 x 78 mm provisional functional-zone candidate; top 5 mm retention band reserved.\n")
+    f.write("Board outline: 58 x 120 mm (120 mm card depth x 58 mm card height); top 5 mm retention band reserved; connector placeholder along the 58 mm card edge.\n")
     f.write("Components placed: %d / %d (J1 temporary placeholder placed separately).\n"%(len(placed),len(rows)))
     f.write("Tracks: 0. This is placement + assigned pad-net data only, not a routed PCB.\n")
     f.write("DRC: not passed / not run as a release check. Do not fabricate.\n\n")
