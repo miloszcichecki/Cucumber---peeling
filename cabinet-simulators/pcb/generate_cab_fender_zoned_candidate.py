@@ -122,6 +122,8 @@ main_free=[
     (23.5,54.7,26.0,3.1),
     (70.5,54.7,47.0,3.1)
 ]
+for z,ref,x,y,w,h,a in placed:
+    main_free=split_free(main_free,(x-GAP/2,y-GAP/2,w+GAP,h+GAP))
 centres={"TWIN_LF_HP":13.0,"TWIN_MFB":34.0,"TWIN_SUM_BASS_LF":59.0,"BASS_MFB":85.0,"BASS_SUM_LP":108.0}
 order=list(centres)
 for z in order:
