@@ -5,7 +5,7 @@ Basis:
 - Source resistance: 310 Ω.
 - Receiver load: 100 kΩ.
 - Pressure ratio relative to 94 dB SPL: 10^((L-94)/20).
-- Load ratio: 100000/(100000+310) = 0.996906.
+- Load ratio: 100000/(100000+310) = 0.99690958.
 
 | SPL-equivalent | Open-circuit RMS | Loaded RMS (100 kΩ) | Loaded peak |
 |---:|---:|---:|---:|
@@ -21,7 +21,7 @@ These values are analytical expectations for the exact -56.0 dBV/Pa deck constan
 ## Acceptance checks for the ngspice run
 1. The six measured RMS values should agree with the loaded RMS column within 0.1% (numerical integration tolerance).
 2. The 140 dB case should have peak magnitude about 445.8 mV.
-3. Changing RLOAD from 100 kΩ to 10 kΩ should change the level by the divider ratio 10k/(10k+310) = 0.96993 (about -0.265 dB), without changing the open-circuit source setting.
+3. Changing RLOAD from 100 kΩ to 10 kΩ should change the level by the divider ratio 10k/(10k+310) = 0.969932 (about -0.265 dB), without changing the open-circuit source setting.
 4. This verifies only the nominal source impedance/level interface. It does not validate acoustic response, maximum SPL, capsule distortion, or the physical active-filter circuit.
 
 The deck has not yet been executed by ngspice in the current environment; these are calculated reference values, not reported simulation results.
