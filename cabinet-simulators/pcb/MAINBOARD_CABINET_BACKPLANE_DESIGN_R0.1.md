@@ -1,0 +1,106 @@
+# MAINBOARD PCB — cabinet-card backplane and selector interface R0.1
+
+Date: 2026-12-07
+Branch: `cab-fender-twin-bassman`
+Status: preliminary PCB design definition; not a released schematic, routed PCB or fabrication package.
+
+## 1. Scope
+
+MAINBOARD is the first central board for the cabinet-simulator subsystem. It combines:
+- four physical dual-simulation card positions, each with a 2×8 interface;
+- distribution of the common ±12 V rails;
+- the central high-impedance input buffer;
+- the interface to the front-panel 2P8T break-before-make cabinet selector;
+- the selected output connection to the system OUTPUT jack.
+
+The first installed cabinet card contains the validated Twin 2×12 and Bassman 4×10 R0.7 networks. Only selector positions 1 and 2 are populated initially. Positions 3–8 remain open for future cards; do not add dummy circuits, shorting links or bleeder loads.
+
+## 2. PSU connection — fixed screw-terminal interface
+
+MAINBOARD receives power from the separate PSU PCB through one 3-position THT screw terminal. Use nominal 5.08 mm pitch as a provisional CAD datum:
+
+| Position | Net | Function |
+|---:|---|---|
+| 1 | +12V | Positive analogue rail |
+| 2 | PWR_0V | Supply midpoint / power return |
+| 3 | -12V | Negative analogue rail |
+
+The PSU PCB output terminal must use exactly the same order. Silkscreen all three names beside the terminal on MAINBOARD. Provide test points adjacent to the power-entry region. The terminal must be mechanically supported by the PCB and must accept the selected wire gauge; final current rating and exact TME order code remain subject to load and procurement checks.
+
+Do not use the screw terminal to carry AGND as a fourth connection. AGND is a separate low-level audio-reference conductor in the card interface and system signal-ground architecture.
+
+## 3. Cabinet-card interfaces
+
+Provide four replaceable 2×8 card-interface footprints/connectors. The present CAD datum is 2.54 mm pitch and 2.54 mm row spacing; these are provisional geometry only and do not freeze the purchased mating connector.
+
+For each card, one 8-contact row carries:
+1. +12V
+2. -12V
+3. PWR_0V
+4. TWIN_IN
+5. TWIN_OUT
+6. BASSMAN_IN
+7. BASSMAN_OUT
+8. AGND
+
+The second 8-contact row is entirely NC. Do not duplicate rail contacts or silently convert the connector into a 12-contact/16-contact electrical interface. Keep each connector block mechanically replaceable so the mating socket can be changed without moving or modifying the R0.7 filter network.
+
+The cabinet card retains its own configurable R68 0 Ω link between PWR_0V and AGND as documented in the card placement/ground plan. MAINBOARD must not add another automatic AGND↔PWR_0V bond. The final system bond location must be resolved from the PSU, MAINBOARD, card, jack-sleeve, shield and chassis paths before harness assembly.
+
+## 4. Selector and audio path
+
+Preserve the agreed 2-pole, 8-throw, break-before-make selector:
+- Pole 1 selects one of eight cabinet inputs from the central TLE2071AIP unity-gain input buffer.
+- Pole 2 selects one of eight cabinet outputs and routes the selected output directly to OUTPUT.
+- The first cabinet card occupies positions 1 (Twin) and 2 (Bassman).
+- Positions 3–8 are reserved for future logical cabinet simulations.
+- Retain the 680 Ω output isolator on each cabinet circuit at its validated R0.7 location.
+- Do not add a shared output buffer after the selector.
+
+The rotary switch is front-panel mounted and connected by a keyed, strain-relieved harness. The PCB must not be mechanically supported by the switch terminals or harness.
+
+## 5. Input buffer
+
+Retain the defined central input buffer:
+- U6: TLE2071AIP, DIP-8, THT socket;
+- unity-gain non-inverting follower;
+- R1: 1.00 MΩ THT input impedance from input signal to AGND;
+- U6 pin 6 directly connected to pin 2; input signal to pin 3;
+- pin 7 = +12V, pin 4 = -12V; pins 1, 5 and 8 NC;
+- local 100 nF bypass from +12V to PWR_0V and from PWR_0V to -12V close to U6;
+- local 10 µF bulk capacitor per rail at the board power-entry area.
+
+The input buffer is a new system-level stage and still requires real-device input headroom, noise, stability, source-impedance and cable-capacitance validation. Do not alter the cabinet R0.7 networks to compensate for it.
+
+## 6. Power distribution and grounding
+
+- Distribute +12V, PWR_0V and -12V from the screw-terminal entry to the four card slots using copper sized for the total simultaneous load and connector ratings.
+- Keep power-return paths and local decoupling currents out of the AGND signal spine.
+- Route AGND as a distinct low-level signal-reference conductor to each card interface.
+- Do not pour or merge AGND and PWR_0V as one plane.
+- No second system-level AGND↔PWR_0V bond is to be introduced on MAINBOARD unless a complete grounding review explicitly assigns the star point here and the configurable card links are treated accordingly.
+- Place power test points at entry and, where practical, at the farthest card slot to measure distribution drop.
+- Local decoupling at the five TLE2074AIN packages remains on the cabinet card; MAINBOARD's U6 receives its own local decoupling.
+
+## 7. Mechanical and fabrication approach
+
+- THT terminals, DIP sockets and serviceable components wherever practical.
+- Preserve the existing four-slot mechanical concept and card insertion/retention datum.
+- Keep the 2×8 card-interface blocks replaceable and do not freeze card-edge finish or mating socket until the exact connector drawing is checked.
+- Board outline, mounting-hole positions, selector harness connector, jack connectors, terminal-block order codes and card-socket footprints remain open pending chassis measurements and connector selection.
+- Use conservative home-etch clearances only after the actual copper process and board fabrication method are established.
+- No unverified plated vias or hidden second copper layer may be assumed in a single-sided home-etched design.
+
+## 8. Required verification before fabrication
+
+- Schematic ERC and package pin-number audit against TI datasheets.
+- Selector contact map and break-before-make verification.
+- Input-buffer stability/noise/headroom and 1 MΩ input-impedance check.
+- Power distribution current, copper width, screw-terminal rating and far-slot voltage-drop check.
+- AGND/PWR_0V continuity and single-point bond audit across the complete system.
+- Card connector mechanical fit, pin numbering and insertion/removal check.
+- PCB DRC, jumper list (if single-sided), 1:1 print scale, drill drawing and toner-transfer artwork review.
+
+## 9. Release boundary
+
+This document fixes the MAINBOARD functional partition and the PSU screw-terminal interface. It does not claim a routed PCB, completed native KiCad schematic, ERC/DRC pass or fabrication-ready artwork. The validated Twin/Bassman R0.7 networks and component values remain unchanged.
