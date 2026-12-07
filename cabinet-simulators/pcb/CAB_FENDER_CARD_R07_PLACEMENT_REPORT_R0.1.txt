@@ -1,7 +1,7 @@
 CAB-FENDER R0.7 first native KiCad placement
 Board outline: 58 x 120 mm (120 mm card depth x 58 mm card height); top 5 mm retention band reserved; 2x8 interface placeholder rotated parallel to the 58 mm card edge.
 Components placed: 111 / 112 (J1 temporary placeholder placed separately).
-Tracks: 0. This is placement + assigned pad-net data only, not a routed PCB.
+Tracks: 3. Three verified local F.Cu links; all other nets remain unrouted.
 DRC: not passed / not run as a release check. Do not fabricate.
 
 U1 [TWIN_LF] 2.73 7.22 9.78 18.35 rot=0
@@ -115,3 +115,9 @@ R68 [TWIN_LF] 38.74 102.53 12.31 3.05 rot=0
 R7 [TWIN_LF] 38.74 106.03 12.31 3.05 rot=0
 R8 [TWIN_LF] 2.73 104.28 12.31 3.05 rot=0
 R9 [TWIN_LF] 15.48 104.07 12.31 3.05 rot=0
+
+LOCAL ROUTING R0.1A — three direct adjacent same-net DIP14 links
+U1.1-U1.2 TW_BUF: 2.54 mm F.Cu link.
+U3.8-U3.9 BASS_LF_BUF: 2.54 mm F.Cu link.
+U4.1-U4.2 BASS_OUT: 2.54 mm F.Cu link.
+F.Cu only, 0.50 mm width, no vias. All remaining signal, power and AGND nets remain open.

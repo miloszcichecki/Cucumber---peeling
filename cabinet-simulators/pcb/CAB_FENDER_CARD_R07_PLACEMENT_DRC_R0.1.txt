@@ -1,10 +1,10 @@
 ** Drc report for CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb **
-** Created on 2026-12-07T15:57:34+0000 **
+** Created on 2026-12-07T16:07:51+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 0 DRC violations **
 
-** Found 226 unconnected pads **
+** Found 223 unconnected pads **
 [unconnected_items]: Missing connection between items
     Local override; error
     @(3.8000 mm, 41.5500 mm): PTH pad 1 [+12V] of C27
@@ -383,11 +383,7 @@
     @(49.9800 mm, 100.5500 mm): PTH pad 2 [BASS_JACK] of R67
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(31.8900 mm, 21.4800 mm): PTH pad 9 [BASS_LF_BUF] of U3
-    @(31.8900 mm, 24.0200 mm): PTH pad 8 [BASS_LF_BUF] of U3
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(31.8900 mm, 24.0200 mm): PTH pad 8 [BASS_LF_BUF] of U3
+    @(31.8900 mm, 24.0200 mm): Track [BASS_LF_BUF] on F.Cu, length 2.5400 mm
     @(53.4500 mm, 32.4000 mm): PTH pad 1 [BASS_LF_BUF] of C15
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -451,16 +447,12 @@
     @(3.8000 mm, 91.8100 mm): PTH pad 1 [BASS_OUT] of R43
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(3.8000 mm, 88.3100 mm): PTH pad 1 [BASS_OUT] of R42
-    @(39.8200 mm, 79.5500 mm): PTH pad 1 [BASS_OUT] of R48
-[unconnected_items]: Missing connection between items
-    Local override; error
     @(3.8000 mm, 91.8100 mm): PTH pad 1 [BASS_OUT] of R43
     @(3.8000 mm, 95.3100 mm): PTH pad 1 [BASS_OUT] of R54
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(34.5000 mm, 11.3200 mm): PTH pad 2 [BASS_OUT] of U4
-    @(34.5000 mm, 8.7800 mm): PTH pad 1 [BASS_OUT] of U4
+    @(34.5000 mm, 8.7800 mm): Track [BASS_OUT] on F.Cu, length 2.5400 mm
+    @(39.8200 mm, 79.5500 mm): PTH pad 1 [BASS_OUT] of R48
 [unconnected_items]: Missing connection between items
     Local override; error
     @(39.8200 mm, 79.5500 mm): PTH pad 1 [BASS_OUT] of R48
@@ -468,7 +460,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(39.8200 mm, 79.5500 mm): PTH pad 1 [BASS_OUT] of R48
-    @(34.5000 mm, 11.3200 mm): PTH pad 2 [BASS_OUT] of U4
+    @(3.8000 mm, 88.3100 mm): PTH pad 1 [BASS_OUT] of R42
 [unconnected_items]: Missing connection between items
     Local override; error
     @(13.9600 mm, 91.8100 mm): PTH pad 2 [B_INV_N] of R43
@@ -735,11 +727,7 @@
     @(37.0998 mm, 57.3600 mm): PTH pad 2 [T4_X] of R20
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(3.8100 mm, 8.7800 mm): PTH pad 1 [TW_BUF] of U1
-    @(3.8100 mm, 11.3200 mm): PTH pad 2 [TW_BUF] of U1
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(3.8100 mm, 11.3200 mm): PTH pad 2 [TW_BUF] of U1
+    @(3.8100 mm, 8.7800 mm): Track [TW_BUF] on F.Cu, length 2.5400 mm
     @(36.9000 mm, 31.0500 mm): PTH pad 1 [TW_BUF] of C2
 [unconnected_items]: Missing connection between items
     Local override; error
