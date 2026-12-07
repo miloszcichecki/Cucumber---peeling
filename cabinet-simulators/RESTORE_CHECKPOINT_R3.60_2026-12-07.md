@@ -1,9 +1,9 @@
 # RESTORE CHECKPOINT R3.60 — 2026-12-07
 
 ## Repository / scope
-- Repository: \`miloszcichecki/Cucumber---peeling\`
-- Branch: \`cab-fender-twin-bassman\`
-- Work scope: Cabinet Simulator only, under \`cabinet-simulators/\`.
+- Repository: `miloszcichecki/Cucumber---peeling`
+- Branch: `cab-fender-twin-bassman`
+- Work scope: Cabinet Simulator only, under `cabinet-simulators/`.
 - Do not use the Fender Twin amplifier-simulator circuits as design input.
 - This checkpoint supersedes R3.59.
 
@@ -28,7 +28,7 @@ Latest verified workflow: CAB-FENDER KiCad build run 47860169916, SUCCESS.
 ## CAB-FENDER daughtercard
 - Validated electrical source remains R0.7; five TI TLE2074AIN PDIP-14 packages; all 112 controlled references audited (68 R, 38 C, 5 IC, 1 connector).
 - The DRC-clean placement candidate fits 58 × 120 mm with 111 components placed and J1 separately positioned; 0 geometric DRC violations before adding the new local links.
-- New local routing script: \`pcb/route_cab_fender_local_links.py\`.
+- New local routing script: `pcb/route_cab_fender_local_links.py`.
 - It adds three short F.Cu-only same-net links:
   - U1.1–U1.2, TWIN_BUF
   - U3.8–U3.9, BASS_LF_BUF
