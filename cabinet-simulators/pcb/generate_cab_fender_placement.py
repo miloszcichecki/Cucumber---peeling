@@ -121,15 +121,15 @@ ZONE_Y=7.0
 ZONE_H=103.0
 GAP=0.45
 
-# MaxRects Best-Short-Side-Fit packing, partitioned into five vertical
-# functional columns. Each op-amp and its passives stay in their signal block.
-# The 58 mm card width provides five 10.2 mm columns with 0.4 mm separators.
-ZONE_X0=2.7
+# MaxRects Best-Short-Side-Fit packing. Free rectangles may overlap; after
+# each placement, split every intersecting free rectangle and prune contained
+# rectangles. This avoids the severe fragmentation of the previous guillotine
+# splitter while retaining true footprint bounding boxes and a hard outline.
+ZONE_X0=2.5
 ZONE_Y=7.0
-ZONE_W=10.2
+ZONE_W=53.0
 ZONE_H=103.0
-ZONE_GAP=0.4
-GAP=0.35
+GAP=0.45
 EPS=1e-6
 
 def prune_free(rects):
@@ -164,41 +164,39 @@ def split_maxrects(rects, used):
 zone_names=["TWIN_LF","TWIN_MFB_T1_T4","TWIN_SUMMER_AND_BASSMAN_LF",
             "BASSMAN_LF_OUTPUT_AND_B1_B2","BASSMAN_B3_B4_AND_OUTPUT"]
 placed=[]
-for zone in range(5):
-    zx=ZONE_X0+zone*(ZONE_W+ZONE_GAP)
-    free=[(zx,ZONE_Y,ZONE_W,ZONE_H)]
-    group=sorted([q for q in items if q["zone"]==zone],
-        key=lambda q:(0 if q["is_ic"] else 1,
-                      -max(q["w"],q["h"]),-(q["w"]*q["h"]),q["row"]["Ref"]))
-    for item in group:
-        best=None
-        orientations=[(item["w"],item["h"],0)]
-        if not item["is_ic"] and abs(item["w"]-item["h"])>0.1:
-            orientations.append((item["h"],item["w"],90))
-        for fx,fy,fw,fh in free:
-            for w,h,angle in orientations:
-                pw,ph=w+GAP,h+GAP
-                if pw<=fw+EPS and ph<=fh+EPS:
-                    leftover_h=abs(fh-ph)
-                    leftover_w=abs(fw-pw)
-                    score=(min(leftover_w,leftover_h),max(leftover_w,leftover_h),fy,fx)
-                    if best is None or score<best[0]:
-                        best=(score,fx,fy,w,h,angle,pw,ph)
-        if best is None:
-            raise RuntimeError("120 x 58 mm CAB-FENDER functional column overflow at "+
-                item["row"]["Ref"]+" in "+zone_names[zone]+
-                " (footprint %.2f x %.2f mm)"%(item["w"],item["h"])+
-                "; keep THT packages and the fixed card outline.")
-        _,fx,fy,w,h,angle,pw,ph=best
-        fp=item["fp"]
-        if angle: fp.SetOrientationDegrees(angle)
-        bb=fp.GetBoundingBox(False,False)
-        target_x=fx+GAP/2
-        target_y=fy+GAP/2
-        fp.SetPosition(v2(target_x-pcbnew.ToMM(bb.GetX()),target_y-pcbnew.ToMM(bb.GetY())))
-        board.Add(fp)
-        placed.append((item["row"]["Ref"],zone_names[zone],target_x,target_y,w,h,angle))
-        free=split_maxrects(free,(fx,fy,pw,ph))
+free=[(ZONE_X0,ZONE_Y,ZONE_W,ZONE_H)]
+group=sorted(items,key=lambda q:(
+    0 if q["is_ic"] else 1 if q["row"]["Ref"].startswith("C") else 2,
+    -max(q["w"],q["h"]),-(q["w"]*q["h"]),q["row"]["Ref"]))
+for item in group:
+    best=None
+    orientations=[(item["w"],item["h"],0)]
+    if not item["is_ic"] and abs(item["w"]-item["h"])>0.1:
+        orientations.append((item["h"],item["w"],90))
+    for fx,fy,fw,fh in free:
+        for w,h,angle in orientations:
+            pw,ph=w+GAP,h+GAP
+            if pw<=fw+EPS and ph<=fh+EPS:
+                leftover_h=abs(fh-ph)
+                leftover_w=abs(fw-pw)
+                score=(min(leftover_w,leftover_h),max(leftover_w,leftover_h),
+                       fy,fx)
+                if best is None or score<best[0]:
+                    best=(score,fx,fy,w,h,angle,pw,ph)
+    if best is None:
+        raise RuntimeError("120 x 58 mm CAB-FENDER envelope overflow at "+
+            item["row"]["Ref"]+" (footprint %.2f x %.2f mm)"%(item["w"],item["h"])+
+            "; all components must remain THT and the outline must not be enlarged.")
+    _,fx,fy,w,h,angle,pw,ph=best
+    fp=item["fp"]
+    if angle: fp.SetOrientationDegrees(angle)
+    bb=fp.GetBoundingBox(False,False)
+    target_x=fx+GAP/2
+    target_y=fy+GAP/2
+    fp.SetPosition(v2(target_x-pcbnew.ToMM(bb.GetX()),target_y-pcbnew.ToMM(bb.GetY())))
+    board.Add(fp)
+    placed.append((item["row"]["Ref"],zone_names[item["zone"]],target_x,target_y,w,h,angle))
+    free=split_maxrects(free,(fx,fy,pw,ph))
 
 # Keep the current 2x8 header only as a visual/electrical placeholder for the future
 # HONGQIWEI 805 16P two-face card-edge interface. It is not a mating socket footprint.
