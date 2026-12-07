@@ -1,5 +1,5 @@
 CAB-FENDER R0.7 first native KiCad placement
-Board outline: 58 x 120 mm (120 mm card depth x 58 mm card height); top 5 mm retention band reserved; 2x8 interface placeholder rotated parallel to the 58 mm card edge.
+Board outline: 58 x 175 mm (175 mm card depth x 58 mm card height); top 5 mm retention band reserved; single-row 1x8 edge-finger placeholder, 3.96 mm pitch; final pad dimensions/finish remain OPEN.
 Components placed: 111 / 112 (J1 temporary placeholder placed separately).
 Tracks: 3. Three verified local F.Cu links; all other nets remain unrouted.
 DRC: not passed / not run as a release check. Do not fabricate.
