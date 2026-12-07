@@ -14,7 +14,7 @@ TOP_KEEP=5.0
 GAP=0.8
 
 def mm(v): return pcbnew.FromMM(float(v))
-def v2(x,y): return pcbnew.wxPoint(mm(x),mm(y))
+def v2(x,y): return pcbnew.VECTOR2I(mm(x),mm(y))
 
 with open(MANIFEST, newline="", encoding="utf-8") as f:
     rows=list(csv.DictReader(f))
