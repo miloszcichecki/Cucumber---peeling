@@ -154,7 +154,7 @@ The mechanical and interconnect design must be sized for the intended complete c
 
 The current pre-PCB electrical definition fixes the first-release selector architecture as follows:
 
-- One central TLE2074AIN channel is used as a unity-gain input buffer before the cabinet selector.
+- One TI TLE2071AIN single op-amp in DIP-8 is used as the unity-gain input buffer before the cabinet selector.
 - The front-panel rotary switch is a mechanically ganged 2P8T break-before-make selector. Pole 1 routes the buffered input to one of eight logical cabinet circuits; pole 2 returns the selected circuit's output.
 - A shared output buffer is deliberately omitted. Each cabinet circuit already has its own final active stage and 680 Ω output isolator. Adding a buffer after the selector would change the validated output-stage loading/isolation arrangement and would require renewed stability/load validation.
 - The switch is mounted through the front panel using its bushing/nut. A short keyed/polarized harness connects its two commons and 16 throws to the selector/interface wiring.
@@ -216,3 +216,37 @@ Until these artefacts exist, connector family, contact count, pitch, pin numberi
 4. Confirm the central 2P8T selector model and harness pinout against the eight-position truth table.
 5. Complete procurement pricing/availability and the system-level input-buffer/selector validation.
 6. Proceed to the microphone module after the Fender pair is closed; preserve the eight-speaker capacity as future expansion.
+
+
+## 10. User clarifications — empty card positions, home-etched backplane and single buffer (2026-12-07)
+
+### 10.1 Empty cabinet slots and selector operation
+
+- Initial hardware populates only cabinet selector positions 1 (Twin) and 2 (Bassman). Positions 3–8 address future cards and produce silence while those cards are absent.
+- Pole 1 routes the input buffer output to the selected circuit input. Selecting an absent card therefore routes the input to an open, unpopulated input.
+- Pole 2 routes the selected circuit output to OUTPUT. To prevent an absent-card selection leaving the output node floating, fit one 1.00 MΩ bleed resistor from each of the eight pole-2 throws to analogue 0 V on the selector/interface wiring. When the card is present this is only a light parallel load; verify it together with the external receiving input in the system-level output test.
+- The switch is break-before-make. Do not short unused throws together or install dummy cabinet circuits merely to make the selector work.
+
+### 10.2 No full-height side guides; common top retention
+
+- No continuous vertical side-guide rails are required. The card's bottom edge socket establishes its seated electrical/mechanical datum; one common top retention bar restrains the upper end when the enclosure is assembled.
+- With the cover open and the retention bar removed, cards may have some lateral play. This is acceptable during stationary, powered-off service. Do not handle or transport the chassis in this state.
+- The top bar is secured to chassis structure, not to the card-edge socket or PCB. Its contact land must not press on components or solder joints.
+- During normal assembled operation the card is restrained at its lower edge by the fully mated socket and at its upper edge by the retention bar. Small local alignment features are optional, not mandatory guide rails.
+- Service: disconnect power, remove top cover, remove the shared bar, lift the required card vertically, reseat, refit bar and cover. No front-panel removal and no hot-swap.
+
+### 10.3 Home-etched segmented backplane
+
+- Do not use one full-rack-width backplane PCB. It would be unnecessarily difficult to transfer, etch, drill and inspect using the user's home toner-transfer process and small etching vessel.
+- Divide the backplane into multiple smaller PCB sections. Initial partition proposal: (A) cabinet-card slots and their power/audio routing; (B) microphone slots and their low-level signal routing; (C) OUTPUT/system interface and utility connections; PSU distribution may be a separate section or a mechanically separate PSU board.
+- Make the sections share a common external mechanical envelope, mounting-hole datum and card-edge socket datum wherever practical. The electrical track architecture and connector population may differ by section.
+- The cabinet section can carry the four cabinet-card edge sockets. The microphone section can carry the microphone card connectors. OUTPUT/utility sections use the same mounting conventions where practical.
+- Connect the separate backplane sections using short, keyed/polarized harnesses or board-to-board connectors with explicit pinout and current rating. Do not assume separate boards are electrically connected merely because their outlines align.
+- Keep PSU/high-current distribution and returns away from low-level microphone signal routes. Define ground/reference links intentionally, with a star or controlled interconnect strategy.
+- Exact section count and outline are provisional until the microphone and OUTPUT module schematics and rack internal layout are complete. A common mechanical PCB blank/outline is preferred if it does not force wasteful or noisy routing.
+
+### 10.4 Selector buffer device count
+
+- The selector interface requires one unity-gain input buffer channel only. Use one TI TLE2071AIN single op-amp in 8-pin DIP, from the same TLE207x family as the TLE2074AIN devices on the cabinet card.
+- Do not use a fourth/fifth/sixth quad package on the selector board just to obtain one buffer; the three unused channels and their termination components would be needless complexity.
+- TLE2071AIN pinout, decoupling, model and stability are verified separately before the selector board is released. The cabinet-card R0.7 validation remains unchanged.
