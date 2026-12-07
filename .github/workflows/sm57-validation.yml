@@ -78,3 +78,6 @@ jobs:
       - name: Screen TLE2074 headroom and capacitive-load ringing
         run: |
           python3 cabinet-simulators/microphone/validate_sm57_operating_envelope.py
+      - name: Compare integrated noise of TLE2074 and OPA1656 cascades
+        run: |
+          python3 cabinet-simulators/microphone/validate_sm57_noise.py
