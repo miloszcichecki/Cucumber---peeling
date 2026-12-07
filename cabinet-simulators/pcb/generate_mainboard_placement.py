@@ -51,6 +51,9 @@ def load_fp(fp_id):
 def add_component(ref,value,fp_id,x,y,angle=0):
     fp=load_fp(fp_id)
     fp.SetReference(ref); fp.SetValue(value)
+    # Keep identifiers in the assembly/layout layer, not on copper-transfer silkscreen.
+    fp.Reference().SetLayer(pcbnew.F_Fab)
+    fp.Value().SetVisible(False)
     if angle: fp.SetOrientationDegrees(angle)
     mapping=padnets.get(ref,{})
     for pad in fp.Pads():
