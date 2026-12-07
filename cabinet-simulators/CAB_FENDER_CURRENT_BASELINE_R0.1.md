@@ -165,6 +165,18 @@ A simple loaded-divider calculation for the 680 ohm isolator and 100 kOhm input 
 
 The 680 ohm isolator remains test-fixture-only and has not yet been integrated into the production R0.5 schematic or BOM. The cap-load screen is not a direct loop-gain/phase-margin measurement; loop stability across individual stages and component corners remains open.
 
+### Per-channel loop-gain screen
+
+A 20-channel Middlebrook-style series-injection test was executed using the TI SLOJ114 Level-2 model at +/-12 V. GitHub Actions run [47747528092](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47747528092) completed successfully. The test broke each amplifier's output-to-feedback connection in turn, injected 1 V AC, and reconstructed the local loop gain from the measured op-amp output.
+
+- All 20 amplifier loops had a 0 dB crossover between 3.94 MHz and 9.69 MHz.
+- Minimum measured phase margin: 66.40 degrees (Twin and Bassman LF unity buffers).
+- Maximum measured phase margin: 82.47 degrees (Twin summer).
+- All 20 channels exceeded the screening threshold of 45 degrees.
+- No -180 degree phase crossing occurred in the 1 Hz–100 MHz sweep, so no finite gain-margin value was extracted. Do not describe this as an infinite gain margin.
+
+This is a strong small-signal local-loop result for the TI Level-2 model, but the model header specifies +/-15 V and the simulation was run at +/-12 V. It does not replace hardware measurements or the next required loop-gain rerun with the 680 ohm output isolator and external capacitive loads connected.
+
 ## 8. Remaining release gates
 
 R0.5 has passed nominal analytical, ideal ngspice, TI finite-device AC, sampled precision-map tolerance, and the specified transient tests. The following are still open and must not be reported as passed:
