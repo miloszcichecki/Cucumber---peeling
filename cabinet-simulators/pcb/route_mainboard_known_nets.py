@@ -122,8 +122,8 @@ add_route(sel_buffer,tp_buffer,buffer_spur)
 # at its existing x=6.20, y=62.50 endpoint. No slot throw is fanned out.
 buffer_feedback_branch=[
     pcbnew.VECTOR2I(pcbnew.FromMM(78.00),pcbnew.FromMM(48.41)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(78.00),pcbnew.FromMM(42.50)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(6.20),pcbnew.FromMM(42.50)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(78.00),pcbnew.FromMM(46.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(6.20),pcbnew.FromMM(46.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(6.20),pcbnew.FromMM(62.50)),
 ]
 add_route(sel_buffer,tp_buffer,buffer_feedback_branch)
