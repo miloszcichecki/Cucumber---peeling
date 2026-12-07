@@ -76,7 +76,7 @@ def package_rails(tag: str) -> str:
     return "\n".join(lines)
 
 for feed_r in (0.10, 0.50, 1.00):
-    for active in ("A", "B"):
+    for active in (("A", "B") if feed_r < 1.0 else ("A",)):
         a = make_channel("A", active == "A")
         b = make_channel("B", active == "B")
         tag = f"R{int(feed_r*100):03d}_{active}_AGGRESSOR"
@@ -98,7 +98,7 @@ CMINUS_BULK VN_RAIL 0 47u
 {b}
 .control
 set noaskquit
-ac dec 20 20 20k
+ac dec 10 20 20k
 meas ac AGGR_1K FIND vdb({'A_OUT' if active == 'A' else 'B_OUT'}) AT=1000
 meas ac VICTIM_1K FIND vdb({'B_OUT' if active == 'A' else 'A_OUT'}) AT=1000
 meas ac AGGR_5360 FIND vdb({'A_OUT' if active == 'A' else 'B_OUT'}) AT=5360
