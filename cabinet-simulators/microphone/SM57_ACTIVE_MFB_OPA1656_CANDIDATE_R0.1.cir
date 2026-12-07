@@ -66,7 +66,9 @@ let response_db = db(v(OUT))
 meas ac GAIN_1K FIND vdb(OUT) AT=1000
 meas ac GAIN_5360 FIND vdb(OUT) AT=5360
 meas ac GAIN_10513 FIND vdb(OUT) AT=10513
-wrdata /tmp/sm57_active_mfb_ac.dat v(OUT)
+set wr_singlescale
+set wr_vecnames
+wrdata /tmp/sm57_active_mfb_ac.dat vdb(OUT) vp(OUT)
 .endc
 
 .end
