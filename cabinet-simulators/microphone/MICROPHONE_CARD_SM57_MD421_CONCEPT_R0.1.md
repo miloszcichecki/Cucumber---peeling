@@ -26,14 +26,16 @@ This is the immediate target for circuit design, SPICE validation and first hard
 ### Stage 2 — second independent microphone channel
 
 The architecture and interfaces must already anticipate a second microphone channel:
-- add a second independent microphone signal path, MIC 2;
+- add/populate a second independent microphone signal path, MIC 2, **on the same microphone-simulation card as MIC 1** (not on a separate second microphone-simulation card);
+- the one microphone-simulation card provides distinct MIC 1 and MIC 2 channel outputs;
 - allow MIC 1 and MIC 2 to select SM57 or MD 421 independently;
-- provide a second independent set of position/axis controls;
+- provide a second independent set of position/axis controls on the separate position/axis card system;
+- feed the first manipulator from the MIC 1 output and the second manipulator from the MIC 2 output of that **same microphone-simulation card**. Each manipulator handles only its corresponding channel;
 - support all pairings: SM57+SM57, SM57+MD421, MD421+SM57, MD421+MD421;
 - distribute the selected cabinet signal to both paths through suitable high-impedance/buffered fan-out;
 - provide separate MIC 1 OUT and MIC 2 OUT.
 
-The second path and second manipulator may be added as a later card or populated expansion, depending on the best electrical and mechanical implementation. The first-stage design must not make this expansion require a complete redesign.
+The second microphone path is an expansion/population of the same microphone-simulation card, not a second microphone-simulation card. The second manipulator is a separate control/processing path on the position/axis card system. The first-stage design must reserve the required channel, connector, power and control interfaces so this expansion does not require a complete redesign.
 
 ### Stage 3 — blend, master and monitor module
 
@@ -45,8 +47,8 @@ Add a separate downstream BLEND/MASTER/MONITOR module. This module is not requir
 - Initially, one active signal path selects between SM57 and MD 421.
 - The initial path has one output, MIC 1 OUT.
 - Do not implement position, axis, blend, monitor or output master functions on this card; these belong to separate modules.
-- Design the architecture so a second identical/compatible microphone path can be added later without changing the first path's response or loading.
-- Reserve a clearly defined expansion/interface strategy for MIC 2, its independent model selector and its independent control connection. Exact connector pinout and physical implementation remain to be designed.
+- Design the microphone-simulation PCB as a dual-channel-capable card: MIC 1 and MIC 2 are two independent paths on this same card. Stage 1 may populate/use MIC 1 only; Stage 2 populates/enables MIC 2 on the same card without changing MIC 1's response or loading.
+- Reserve a clearly defined expansion/interface strategy for MIC 2, its independent model selector and its independent control connection. MIC 1 and MIC 2 must both originate from this one microphone-simulation card. Exact connector pinout and physical implementation remain to be designed.
 - When Stage 2 is implemented, each channel must have its own model selection and signal path; no passive summing or shared level control.
 
 ## 3. Separate position and axis system
@@ -55,7 +57,7 @@ Position and axis/angle are distinct physical-model parameters.
 
 - Position/axis processing and manipulators are separate card(s), not integrated into the microphone-model card.
 - Stage 1 uses one set of position/axis controls for the single active MIC 1 path.
-- Stage 2 adds a second independent manipulator/control path for MIC 2. The system interface and control architecture must reserve this expansion now.
+- Stage 2 adds a second independent manipulator/control path for MIC 2. Its signal input is the MIC 2 channel output from the same microphone-simulation card that provides MIC 1; it is not fed from a second microphone-simulation card. The system interface and control architecture must reserve this expansion now.
 - Do not force the two future channels to share a single control bus in a way that prevents independent operation.
 - Exact position scale, axis range/control law, continuous/stepped implementation, and distance/proximity inclusion remain open pending response modelling and source-data assessment.
 - Distance/proximity, if modelled, is a third parameter and must not be conflated with speaker-surface position or off-axis angle.
