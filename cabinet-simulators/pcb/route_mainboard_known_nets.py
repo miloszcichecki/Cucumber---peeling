@@ -57,6 +57,15 @@ c4_return=find_pad("C4","1")
 add_route(pwr_return,c3_return)
 add_route(c3_return,c4_return)
 
+# Local positive/negative power entry to bulk reservoir capacitors.
+# These links stay on the power-entry side and do not touch provisional 805 pads.
+pwr_positive=find_pad("J_PWR","1")
+c3_positive=find_pad("C3","1")
+pwr_negative=find_pad("J_PWR","3")
+c4_negative=find_pad("C4","2")
+add_route(pwr_positive,c3_positive)
+add_route(pwr_negative,c4_negative)
+
 # Local connector reference link; selector signal poles remain untouched.
 input_gnd=find_pad("J_INPUT","2")
 output_gnd=find_pad("J_OUTPUT","2")
@@ -89,4 +98,4 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("J_INPUT.2-J_OUTPUT.2: AGND local reference link, three F.Cu segments routed around J_OUTPUT signal pad.\n")
     f.write("All 805 slot contacts, selector harness throws, supply distribution and external I/O remain unrouted.\n")
     f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\n")
-print("ROUTED 10 F.Cu segments across BUFFER_OUT, PWR_0V and local AGND; 0 vias")
+print("ROUTED 12 F.Cu segments across BUFFER_OUT, PWR_0V, AGND and local +/-12V power entry; 0 vias")
