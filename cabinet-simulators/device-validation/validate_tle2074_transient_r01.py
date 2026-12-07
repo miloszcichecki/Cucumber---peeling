@@ -16,7 +16,7 @@ for node in nodes:
     pair=[]
     for suffix in ("MAX","MIN"):
         key=f"{node}_{suffix}"
-        m=re.search(rf"(?im)^\\s*{key}\\s*=\\s*([0-9.eE+-]+)",log)
+        m=re.search(rf"(?im)^\s*{key}\s*=\s*([0-9.eE+-]+)",log)
         if not m: raise SystemExit(f"FAIL: missing transient measurement {key}")
         value=float(m.group(1))
         if not math.isfinite(value): raise SystemExit(f"FAIL: non-finite transient measurement {key}")
