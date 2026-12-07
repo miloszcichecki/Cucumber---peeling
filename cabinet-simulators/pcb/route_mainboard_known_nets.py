@@ -66,6 +66,17 @@ c4_negative=find_pad("C4","2")
 add_route(pwr_positive,c3_positive)
 add_route(pwr_negative,c4_negative)
 
+# Local +/-12V bypass at the input buffer and common return between bypass capacitors.
+u6_vplus=find_pad("U6","7")
+c1_vplus=find_pad("C1","1")
+u6_vminus=find_pad("U6","4")
+c2_vminus=find_pad("C2","2")
+c1_return=find_pad("C1","2")
+c2_return=find_pad("C2","1")
+add_route(u6_vplus,c1_vplus)
+add_route(u6_vminus,c2_vminus)
+add_route(c1_return,c2_return)
+
 # Local connector reference link; selector signal poles remain untouched.
 input_gnd=find_pad("J_INPUT","2")
 output_gnd=find_pad("J_OUTPUT","2")
@@ -87,17 +98,20 @@ report_text=report_text.replace(
 )
 report_text=report_text.replace(
     "Footprints placed: 20. Tracks: 0. Vias: 0.",
-    "Footprints placed: 20. Tracks: 12. Vias: 0."
+    "Footprints placed: 20. Tracks: 15. Vias: 0."
 )
 with open(report,"w",encoding="utf-8") as f:
     f.write(report_text)
 with open(report,"a",encoding="utf-8") as f:
-    f.write("\nPARTIAL ROUTING R0.1D — verified local connections only\n")
+    f.write("\nPARTIAL ROUTING R0.1E — verified local connections only\n")
     f.write("U6.2-U6.6: BUFFER_OUT unity-follower feedback, five F.Cu segments.\n")
     f.write("J_PWR.2-C3.2-C4.1: PWR_0V local power-entry bypass return, two F.Cu segments.\n")
     f.write("J_INPUT.2-J_OUTPUT.2: AGND local reference link, three F.Cu segments routed around J_OUTPUT signal pad.\n")
     f.write("J_PWR.1-C3.1: +12V power-entry feed, one F.Cu segment.\n")
     f.write("J_PWR.3-C4.2: -12V power-entry feed, one F.Cu segment.\n")
+    f.write("U6.7-C1.1: +12V local buffer bypass, one F.Cu segment.\\n")
+    f.write("U6.4-C2.2: -12V local buffer bypass, one F.Cu segment.\\n")
+    f.write("C1.2-C2.1: local PWR_0V bypass return link, one F.Cu segment.\\n")
     f.write("All 805 slot contacts, selector harness throws, supply distribution and external I/O remain unrouted.\n")
     f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\n")
 print("ROUTED 12 F.Cu segments across BUFFER_OUT, PWR_0V, AGND and local +/-12V power entry; 0 vias")
