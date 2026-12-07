@@ -155,8 +155,8 @@ r1_input=find_pad("R1","1")
 u6_input=find_pad("U6","3")
 input_trunk=[
     input_jack.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(4.80),pcbnew.FromMM(30.73)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(4.80),pcbnew.FromMM(73.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(3.50),pcbnew.FromMM(30.73)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(3.50),pcbnew.FromMM(77.00)),
     u6_input.GetPosition(),
 ]
 add_route(input_jack,u6_input,input_trunk)
@@ -164,8 +164,8 @@ add_route(input_jack,u6_input,input_trunk)
 # feedback crossbar. Only branch copper is added; no duplicated trunk segment.
 branch_points=[
     r1_input.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(21.92),pcbnew.FromMM(60.50)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(4.80),pcbnew.FromMM(60.50)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(21.92),pcbnew.FromMM(77.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(3.50),pcbnew.FromMM(77.00)),
 ]
 for a,b in zip(branch_points,branch_points[1:]):
     tr=pcbnew.PCB_TRACK(board)
@@ -200,7 +200,7 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("J_SEL.1-TP5.1: BUFFER_OUT selector-common test-point spur, three F.Cu segments routed at x=80 mm, left of J_SEL and clear of OUTPUT trunk at x=94 mm.\n")
     f.write("J_SEL.10-J_OUTPUT.1: OUTPUT selector common to panel output jack, five F.Cu segments including shared trunk.\n")
     f.write("J_SEL.10-TP6.1: OUTPUT selector-common test-point spur, two F.Cu segments.\n")
-    f.write("J_INPUT.1-R1.1-U6.3: input signal path, five F.Cu segments using the x=4.80 mm left corridor and a diagonal below-loop approach to U6.3.\n")
+    f.write("J_INPUT.1-R1.1-U6.3: input signal path, five F.Cu segments using the x=3.50 mm left corridor and a below-loop branch at y=77 mm.\n")
     f.write("J_PWR.1/2/3 to TP1/TP2/TP3: +12V, PWR_0V and -12V service links, eleven F.Cu segments.\n")
     f.write("All 805 slot contacts, selector harness throws, slot rail distribution, TP1-TP4 and external I/O remain unrouted.\n")
     f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\n")
