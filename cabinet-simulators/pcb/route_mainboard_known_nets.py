@@ -171,7 +171,7 @@ input_trunk=[
     input_jack.GetPosition(),
     pcbnew.VECTOR2I(pcbnew.FromMM(3.50),pcbnew.FromMM(30.73)),
     jp1_pad.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(3.50),pcbnew.FromMM(73.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(3.50),pcbnew.FromMM(74.00)),
     u6_input.GetPosition(),
 ]
 add_route(input_jack,u6_input,input_trunk)
@@ -204,7 +204,7 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("J_SEL.10-J_OUTPUT.1: OUTPUT selector common to panel output jack, five F.Cu segments including shared trunk.\n")
     f.write("J_SEL.10-TP6.1: OUTPUT selector-common test-point spur, two F.Cu segments.\n")
     f.write("J_INPUT.1-JP1.1-U6.3: input trunk, four F.Cu segments in the x=3.50 mm left corridor.\n")
-    f.write("R1.1-JP1.1: intentional 20 mm insulated THT wire jumper (INPUT); crosses BUFFER_OUT feedback and local rail-bypass copper without a PCB short.\n")
+    f.write("R1.1-JP1.1: intentional 25 mm insulated THT wire jumper (18.42 mm straight pad spacing) (INPUT); crosses BUFFER_OUT feedback and local rail-bypass copper without a PCB short.\n")
     f.write("JP1 is a single-pad THT wire-link anchor at (3.50,70.00) mm; this one open jumper is documented and expected in copper DRC.\n")
 
     f.write("All 805 slot contacts, selector harness throws, slot rail distribution, TP1-TP4 and external I/O remain unrouted.\n")
