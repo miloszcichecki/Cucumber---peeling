@@ -65,8 +65,6 @@ pwr_positive=find_pad("J_PWR","1")
 c3_positive=find_pad("C3","1")
 pwr_negative=find_pad("J_PWR","3")
 c4_negative=find_pad("C4","2")
-# +12V uses a separate upper corridor; this avoids crossing the
-# PWR_0V return route at the power-entry connector and local capacitor.
 # +12V leaves the left-hand terminal pad through a dedicated left corridor.
 # This avoids crossing the centre PWR_0V terminal pad at J_PWR.
 add_route(pwr_positive,c3_positive,[
@@ -77,7 +75,7 @@ add_route(pwr_positive,c3_positive,[
     c3_positive.GetPosition(),
 ])
 # -12V leaves the right-hand terminal pad through a separate right corridor.
-# It stays clear of the PWR_0V return spine at x=8.50 mm.
+# It stays clear of the central PWR_0V return path and the left-hand +12V route.
 add_route(pwr_negative,c4_negative,[
     pwr_negative.GetPosition(),
     pcbnew.VECTOR2I(pcbnew.FromMM(20.50),pcbnew.FromMM(12.00)),
