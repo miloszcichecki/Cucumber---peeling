@@ -17,10 +17,10 @@ jobs:
       - name: Build XSPICE-enabled ngspice 47
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential bison flex libtool autoconf automake libx11-dev libxaw7-dev libreadline-dev libfftw3-dev libncurses-dev
-          curl -L --fail --retry 3 -o /tmp/ngspice-47.tar.gz https://sourceforge.net/projects/ngspice/files/ng-spice-rework/47/ngspice-47.tar.gz/download
-          tar -xzf /tmp/ngspice-47.tar.gz -C /tmp
+          sudo apt-get install -y build-essential bison flex libtool libtool-bin autoconf automake texinfo libx11-dev libxaw7-dev libreadline-dev libfftw3-dev libncurses-dev
+          git clone --depth 1 --branch ngspice-47 https://github.com/imr/ngspice.git /tmp/ngspice-47
           cd /tmp/ngspice-47
+          ./autogen.sh
           mkdir release
           cd release
           ../configure --with-x --enable-xspice --disable-debug --with-readline=yes
