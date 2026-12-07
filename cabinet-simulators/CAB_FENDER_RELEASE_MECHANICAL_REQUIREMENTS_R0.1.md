@@ -78,9 +78,12 @@ Standard card format confirmed by user (2026-12-07):
 - All cards use the same edge-connector position, orientation and mating geometry. Exact finger count/pitch and connector family remain open until a specific socket is selected from its datasheet.
 - The card is pushed fully home into its edge socket. The socket's fully-mated position defines insertion depth; no separate bottom stop or additional depth limiter is required unless the selected connector datasheet or mechanical test shows one is needed.
 - Side guides are deliberately minimal: their job is only to prevent lateral wobble and keep the card aligned with the socket. They are not intended to set insertion depth or carry connector insertion force.
-- One continuous removable retention strip/bar across the card tops is sufficient to prevent cards lifting out if the enclosure is inverted or moved. It should be easy to remove after opening the top cover and must not obstruct individual card extraction.
+- A single continuous top retention strip/bar may span all cards. It can be secured with ordinary screws; tool-free or frequent release is not required.
+- During prototype bring-up and the first validation period, the retention strip may be omitted while the enclosure remains stationary and the cards are not exposed to handling or inversion. The top cover can be placed over the assembly during stationary tests; it need not serve as the card retainer.
+- After the complete device has passed validation and the card configuration is considered final, fit and screw down the common retention strip, then close and fasten the enclosure. Thereafter card access is expected only for repair or modification.
 - Side guides/enclosure supports, rather than the edge contacts, should take lateral handling loads. The card-edge socket provides electrical contact and the final seated position.
-- This is a low-cycle, power-off serviceable card cage, not a hot-swap system.
+- Mandatory service rule: disconnect the power source before opening the enclosure or inserting/removing any card. No hot-swap operation is supported. Energized measurements with the enclosure open are an exceptional service/debug procedure for a competent operator, not a normal operating or card-handling mode.
+- The retention strip is intended as a final mechanical transport/inversion safeguard, not as a routine card extraction mechanism.
 
 Edge contacts and finish:
 - Gold plating is NOT a mandatory requirement. The intended use is low insertion-cycle count: cards are installed during assembly/service and are not expected to be frequently hot-swapped.
