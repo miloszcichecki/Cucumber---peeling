@@ -29,7 +29,7 @@ The cap-load and loop-gain generators in device-validation use the R0.4 TI deck.
 - Bassman: retain the previously validated nominal LF and upper-band values. In particular, keep the 13.8 kΩ HP2 gain resistor, B2 10.9 kΩ / 19.8 kΩ, B3 feedback 20.9 kΩ, summer feedback 5.56 kΩ and LP1 2.64 kΩ. Do not copy the rejected nearest-E96 Bassman substitutions.
 - Output interface: 680 Ω THT series isolator after each final feedback node. The 100 kΩ jack load in the SPICE deck represents the external receiving input and is not a mandatory onboard shunt resistor.
 - Supply: shared +12 V / 0 V / −12 V bus with local filtering on each simulator card.
-- Mechanical interface target: shared card-edge datum and insertion orientation across cabinet/microphone modules. Earlier 60 × 90 mm PCB envelope is provisional, not frozen; card height must be derived from the actual 2U rack cross-section, backplane socket stack-up and extraction clearance. Final routing and DRC are not yet released.
+- Mechanical interface: cabinet cards use one four-slot cabinet backplane and a 12-contact-per-card interface; microphone and OUTPUT/utility modules use separate backplane sections with independently sized connectors and pinouts. Cross-family electrical interchangeability is not required. A shared top-retention datum may be reused where practical. The cabinet-card envelope is 120 × 58 mm target; final component placement, socket selection, edge finish and DRC remain open.
 - Bassman geometry: TAD K-CBM reproduction, using L_eff = 0.5334 m as a documented partial-open dipole modelling convention. It is not a measured rear-opening path. Do not restore the withdrawn 75.4 L vented-box alignment.
 
 ## 3. R0.7 nominal response and SPICE validation
@@ -113,8 +113,8 @@ Run 47751003144 passed:
 - A common output buffer is deliberately omitted from the first release. Each filter already has its own validated final stage and 680 Ω output isolator; adding a shared output buffer after the selector would change the validated output loading. Any later addition requires a fresh system-level validation.
 - Selector buffer is one TI TLE2071AIP single-channel DIP-8 device, not a spare channel on another quad package. The TI PSpice macro-model SLOJ112 is available but still needs importing/conversion and ngspice validation.
 - Empty selector positions 3–8 are not intended operating positions in the first build. No per-throw bleeder resistors or dummy loads are fitted; if an empty position is selected, the output may be silent or pick up hum/switching noise, without creating an expected component-damage condition.
-- The backplane is planned as multiple small home-etched PCB sections, with common mechanical envelope/mounting/card-edge datums where practical, rather than one full-rack-width PCB. Cabinet slots, microphone slots and OUTPUT/system interface can occupy separate sections joined by keyed, rated interconnects.
-- Dimensioned pre-PCB mechanical proposal: [CAB_FENDER_PRE_PCB_MECHANICAL_ENVELOPE_R0.1.md](CAB_FENDER_PRE_PCB_MECHANICAL_ENVELOPE_R0.1.md). It uses a 79.7 mm internal 2U reference envelope, a 58 mm maximum card height, 120 mm card depth target, 25 mm slot pitch and four small single-slot backplane strips. Exact connector finish and final chassis confirmation remain acceptance checks.
+- The backplane is divided by module family: one manageable home-etched cabinet backplane PCB carries all four cabinet-card sockets; a separate microphone backplane and separate OUTPUT/utility section(s) are sized independently. These families do not need identical edge connectors or contact counts. Join sections with keyed, rated interconnects; retain shared mechanical mounting/retention datums only where useful.
+- Dimensioned pre-PCB mechanical proposal: [CAB_FENDER_PRE_PCB_MECHANICAL_ENVELOPE_R0.1.md](CAB_FENDER_PRE_PCB_MECHANICAL_ENVELOPE_R0.1.md). It uses a 79.7 mm internal 2U reference envelope, a 58 mm maximum cabinet-card height, 120 mm card depth target, 25 mm slot pitch and one four-slot cabinet backplane PCB (100 × 140 mm target). The former 28-contact connector is withdrawn; cabinet cards require 12 contacts. Microphone and OUTPUT/utility backplanes will have independently sized interfaces. Exact socket/finish and final chassis confirmation remain acceptance checks.
 - BOM value/quantity closure is not the same as a fully priced purchasing basket. Exact Polish stock for all resistor values, connector/selector/socket part numbers, PSU parts and chassis hardware remain open.
 
 Confirmed candidate examples:
@@ -152,3 +152,13 @@ Still open:
 9. Hardware prototype measurements including noise and distortion.
 
 Do not reopen passed R0.7 AC, transient, loop-gain or load tests unless a circuit or component change invalidates them.
+
+
+## 9. User clarification — family-specific backplanes and 12-contact cabinet cards (2026-12-07)
+
+- The four cabinet-card slots share one manageable cabinet backplane PCB; do not build four separate single-slot backplane strips.
+- The cabinet backplane carries four card-edge sockets at the current 25 mm slot pitch. Preliminary PCB envelope is 100 × 140 mm on the 110 × 145 mm metal base plate; verify footprints and mounting before freeze.
+- Each dual-simulation cabinet card uses 12 required electrical contacts. The earlier 28-contact Yamaichi PS44 proposal and its 16-contact reserve are withdrawn.
+- Microphone cards use a separate microphone backplane; OUTPUT/utility modules use a separate section/backplane. Their connector families and contact counts are selected independently from their own pin budgets. Cross-family card interchangeability is not a requirement.
+- Shared 2U mounting/retention geometry may be reused where practical, but do not force identical connector types or electrical pinouts across module families.
+- Tin-finished DIY edge pads are allowed as a candidate. The selected socket must be demonstrably compatible; gold-contact socket + tin-finished card pads is not assumed acceptable. Test an actual coupon before final card-edge artwork.
