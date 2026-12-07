@@ -1,4 +1,6 @@
 name: CAB-FENDER KiCad placement build
+permissions:
+  contents: write
 on:
   push:
     paths:
@@ -34,3 +36,18 @@ jobs:
             cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb
             cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt
             cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_DRC_R0.1.txt
+      - name: Commit generated KiCad placement sources to the project branch
+        if: success()
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb
+          git add cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt
+          git add cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_DRC_R0.1.txt
+          if git diff --cached --quiet; then
+            echo "Generated placement files are already current."
+          else
+            git commit -m "build: add generated CAB-FENDER KiCad placement [skip ci]"
+            git push origin "$GITHUB_REF_NAME"
+          fi
