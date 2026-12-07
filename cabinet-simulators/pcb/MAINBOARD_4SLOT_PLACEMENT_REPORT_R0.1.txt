@@ -28,3 +28,9 @@ TP3 centre=(88.00,26.00) bbox=(2.20,2.20) rot=0
 TP4 centre=(88.00,34.00) bbox=(2.20,2.20) rot=0
 TP5 centre=(88.00,104.00) bbox=(2.20,2.20) rot=0
 TP6 centre=(88.00,114.00) bbox=(2.20,2.20) rot=0
+
+PARTIAL ROUTING R0.1A — verified local connection only
+U6.2 (inverting input) to U6.6 (output): BUFFER_OUT unity-follower feedback.
+F.Cu only, 0.50 mm track, five straight segments, no vias, no footprint movement.
+All 805 slot contacts, selector harness throws, rails and external I/O remain unrouted.
+This is an engineering routing increment, NOT a fabrication release.
