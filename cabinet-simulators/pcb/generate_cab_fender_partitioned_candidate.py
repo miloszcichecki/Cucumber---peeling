@@ -162,9 +162,10 @@ for mod in ("TWIN","BASSMAN"):
     free=zones[mod]["free"]
     # Deterministic orientation-aware MaxRects BSSF. The large full-width
     # band gives each complete module its own packing space; no cross-borrow.
-    group=sorted(items[mod],key=lambda q:(
-        0 if q[0]["Ref"].startswith("C") else 1,
-        -max(bbox(q[1])[2:]),-(bbox(q[1])[2]*bbox(q[1])[3]),q[0]["Ref"]))
+    # Keep the controlled manifest's circuit-stage order (input/HP,
+    # active filters, summer, LP, output, then local bypass parts). Sorting
+    # globally by passive type would scatter each stage across the band.
+    group=items[mod]
     for row,fp in group:
         _,_,w0,h0=bbox(fp)
         is_ic=row["Ref"].startswith("U")
