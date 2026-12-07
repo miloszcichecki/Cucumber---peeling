@@ -1,0 +1,27 @@
+name: CAB-FENDER KiCad placement build
+on:
+  push:
+    paths:
+      - 'cabinet-simulators/pcb/**'
+      - '.github/workflows/cab-fender-kicad.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install KiCad CLI and pcbnew Python
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y kicad python3-pcbnew
+      - name: Generate native KiCad placement
+        run: |
+          /usr/bin/python3 cabinet-simulators/pcb/generate_cab_fender_placement.py
+      - name: Run KiCad DRC as diagnostic (expected unconnected pads until routing is complete)
+        continue-on-error: true
+        run: |
+          kicad-cli pcb drc --exit-code-violations --severity-all cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb -o cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_DRC_R0.1.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cab-fender-kicad-placement
+          path: cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT*
