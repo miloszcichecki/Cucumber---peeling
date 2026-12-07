@@ -49,6 +49,16 @@ pairs=[
     ("C23","1","R55","1","B4_X"),
     ("R62","1","R63","1","B_SUM_OUT"),
     ("U4","5","R42","2","AGND"),
+    # Further short pairs identified in the latest unconnected-item report.
+    ("U1","8","U1","9","TW_SPLIT"),
+    ("C28","1","C29","2","PWR_0V"),
+    ("R10","2","R9","2","TW_INV_N"),
+    ("R53","1","C21","2","B3_BP_OUT"),
+    ("U1","12","R1","2","AGND"),
+    ("U4","5","R34","2","AGND"),
+    ("R46","1","C18","1","B1_X"),
+    ("R52","1","C21","1","B3_X"),
+    ("R21","1","C10","1","T4_X"),
 ]
 
 for ra,na,rb,nb,label in pairs:
@@ -75,7 +85,7 @@ text=text.replace("Tracks: 0. This is placement + assigned pad-net data only, no
 with open(report,"w",encoding="utf-8") as f:
     f.write(text)
 with open(report,"a",encoding="utf-8") as f:
-    f.write("\\nLOCAL ROUTING R0.1B — 24 direct same-net F.Cu links\\n")
+    f.write("\\nLOCAL ROUTING R0.1C — 33 direct same-net F.Cu links\\n")
     for ra,na,rb,nb,label in pairs:
         f.write(f"{ra}.{na}-{rb}.{nb} {label}: direct 0.50 mm F.Cu link.\\n")
     f.write("All 24 links are local adjacent-pad connections. Longer signal runs, power distribution and AGND trunks remain open.\\n")
