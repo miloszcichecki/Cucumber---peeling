@@ -95,7 +95,8 @@ GitHub Actions run [47748559572](https://github.com/miloszcichecki/Cucumber---pe
 2. both complete ideal R0.6 cascades in ngspice;
 3. the 512-sample passive tolerance Monte Carlo;
 4. both complete R0.3 cascades using 20 TI SLOJ114 Level-2 TLE2074 channels at +/-12 V;
-5. a practical 1% resistor / 5% film-capacitor Monte Carlo;\n6. three TI transient/headroom and amplitude-linearity tests.
+5. a practical 1% resistor / 5% film-capacitor Monte Carlo;
+6. three TI transient/headroom and amplitude-linearity tests.
 
 The captured logs report:
 - Ideal R0.6 ngspice comparison: maximum deviation from the independent equations 0.1920% (Twin) and 0.0831% (Bassman).
