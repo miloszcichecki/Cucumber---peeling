@@ -37,7 +37,7 @@ for ref in ("U1", "U2", "U3", "U4", "U5"):
     assert set(mapping) == set(range(1, 15)), (ref, sorted(mapping))
     assert mapping[4] == "+12V" and mapping[11] == "-12V", (ref, mapping[4], mapping[11])
 
-# Edge interface logical position order; these net names are the card-side R0.7 nets.
+# Edge interface logical position order; these net names are the card-side R0.7 nets with the user-approved shared input.
 j1 = by_ref["J1"]
 jm = {}
 for pair in j1["PinNetMap"].split(";"):
@@ -49,15 +49,15 @@ for pair in j1["PinNetMap"].split(";"):
     else:
         jm[int(pin)] = net
 expected = {
-    1: "+12V", 2: "-12V", 3: "PWR_0V", 4: "IN_TWIN",
-    5: "TW_JACK", 6: "IN_BASS", 7: "BASS_JACK", 8: "AGND",
+    1: "+12V", 2: "-12V", 3: "PWR_0V", 4: "IN_SHARED",
+    5: "TW_JACK", 6: "BASS_JACK", 7: "NC", 8: "AGND",
 }
 assert {k: jm.get(k) for k in expected} == expected, ("J1 active-face map mismatch", jm)
 assert all(jm.get(k) == "NC" for k in range(9, 17)), ("J1 opposite-face positions must remain NC", jm)
 
 # The input and output nets must each terminate in the intended circuit section.
-assert by_ref["C1"]["PinNetMap"].split(";")[0] == "1=IN_TWIN"
-assert by_ref["C14"]["PinNetMap"].split(";")[0] == "1=IN_BASS"
+assert by_ref["C1"]["PinNetMap"].split(";")[0] == "1=IN_SHARED"
+assert by_ref["C14"]["PinNetMap"].split(";")[0] == "1=IN_SHARED"
 assert by_ref["R33"]["PinNetMap"].split(";")[1] == "2=TW_JACK"
 assert by_ref["R67"]["PinNetMap"].split(";")[1] == "2=BASS_JACK"
 
@@ -65,7 +65,7 @@ counts = Counter(r["Ref"][0] for r in rows)
 assert counts["U"] == 5 and counts["R"] == 68 and counts["C"] == 38, counts
 print("PASS: 112 unique references (68 R, 38 C, 5 IC, 1 connector);")
 print("      five TLE2074AIN DIP14 packages map pins 1..14 exactly once;")
-print("      all passive pin maps are 1/2; card-edge active face and NC face agree.")
+print("      all passive pin maps are 1/2; shared input, separate outputs, and NC positions agree.")
 print("OPEN: connector footprint is still a mechanical placeholder; exact 805 geometry")
 print("      and card-edge copper geometry are not validated by this script.")
 print("LIMIT: manifest audit only; not KiCad ERC/DRC, copper connectivity, or fabrication release.")
