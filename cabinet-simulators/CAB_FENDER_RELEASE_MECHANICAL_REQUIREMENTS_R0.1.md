@@ -270,3 +270,12 @@ This section supersedes earlier generic wording in Sections 6.3, 8.2 and 9.3 whe
 - The previous 58 mm card-height limit and 2.2 mm vertical margin were calculated using the withdrawn Yamaichi PS44 socket. They are no longer fabrication-frozen.
 - Keep 58 mm only as a provisional PCB-placement placeholder. Recalculate the vertical stack-up, insertion/extraction travel, top retention land and cover clearance after choosing the actual perpendicular vertical-card connector.
 - The KYOCERA AVX 9159-7X0 tin-plated candidate is a linear/coplanar family and must not be assumed to replace the PS44 in the existing vertical card geometry.
+
+
+## 12. User clarification — 5 mm top clearance and simple aluminium retention bar (2026-12-07)
+
+- Keep at least 5.0 mm clear vertical space between the top of the installed retention bar/fastener envelope and the inside of the enclosure top cover. Do not use the former 2.0 mm allowance.
+- Prefer one aluminium flat bar with slots/notches for the cabinet cards as the simplest home-fabricable first solution. Keep the mechanical datum compatible with a later three- or four-piece segmented bar; no 3D printing dependency.
+- The PCB must provide a dedicated top retention land. The full bar-contact footprint plus tolerance margin must be free of copper on both faces: no traces, copper pours, pads, vias, components, test points or solder joints. Prefer exposed FR-4 (no soldermask) in the actual contact patch.
+- The bar contacts only the retention land and provides gentle anti-lift/hold-down retention after the card is fully seated. It must not be used to force the card into the socket.
+- Bar thickness, slot/notch dimensions, screw positions and exact retention-land dimensions remain open until the selected connector and final card spacing are known.
