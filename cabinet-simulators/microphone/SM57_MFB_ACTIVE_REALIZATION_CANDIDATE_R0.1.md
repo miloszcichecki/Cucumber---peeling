@@ -57,26 +57,24 @@ These are first-pass ideal-op-amp calculations. Capacitor tolerance, actual op-a
 
 The complete E96 cascade was also evaluated with ideal op-amps, including the 310 Ω / 100 kΩ source-load pair, the buffered 12.4 kΩ / 100 nF HP, the loaded LP network and the normalization divider. Relative to 1 kHz, the 22-point 40 Hz–15 kHz RMS residual is 0.4560 dB; maximum absolute residual is 0.9781 dB at 9 kHz. This is a reproducible mathematical candidate result, not a physical OPA1656 simulation or microphone-accuracy claim.
 
-## 4. Candidate dry-plus-band-pass summer
+## 4. Candidate dry-plus-band-pass difference summer
 
-The MFB stage itself is designed for center-gain magnitude K. After the unity inverter restores its phase, the signal presented to the summer is already `+K·H_BP,norm(s)`. The summer must therefore add the two signals with unity coefficients; it must not apply K a second time.
+Use a matched unity-difference amplifier for each peak:
+- R_DRY = 10.0 kΩ from the dry signal to the non-inverting input.
+- R_GND = 10.0 kΩ from the non-inverting input to AGND.
+- R_MFB = 10.0 kΩ from the inverting MFB output to the inverting input.
+- R_FB = 10.0 kΩ from output to the inverting input.
 
-Use a non-inverting two-input summer:
-- R_DRY = 10.0 kΩ from the dry signal to the non-inverting node.
-- R_BPF = 10.0 kΩ from the phase-restored MFB output to the same node.
-- Rg = 10.0 kΩ from the inverting node to AGND.
-- Rf = 10.0 kΩ from output to the inverting node.
+With matched ratios, `V_OUT = V_DRY - V_MFB`. Because the MFB band-pass output is inverted, this yields the required `V_DRY + K·H_BP,norm(s)` section. The four resistors should be a matched 1% minimum set; 0.1% matching is preferred to reduce differential gain error.
 
-With equal source resistors, the non-inverting input receives `(V_DRY + V_BPF)/2`; gain 2 restores the exact sum. Thus the ideal summer gives `V_OUT = V_DRY + V_BPF`, preserving the intended `1 + K·H_BP,norm(s)` section.
-
-This equal-ratio summer is common to both peaks. Its source loading and finite op-amp behaviour still need to be checked in the complete SPICE circuit. These values are not a released BOM.
+A post-HP buffer isolates the 12.4 kΩ / 100 nF high-pass corner from the MFB input and differential-summer loading. The actual TI model deck must verify finite source impedance, resistor-ratio mismatch and common-mode behavior. These values are not a released BOM.
 
 ## 5. First-order ends and source/load treatment
 
 The physical candidate deck now includes the source and receiving load:
 - Microphone source: 310 Ω Thevenin resistance and 100 kΩ receiving load.
 - U1A is an input follower, so the 100 kΩ load is presented to the microphone independently of the filter networks.
-- Input HP: 100 nF series capacitor and 16.65 kΩ shunt resistor. The shunt resistor works in parallel with the Peak 1 low-frequency input resistance (R1+R3 = 47.2 kΩ), giving approximately 12.31 kΩ effective resistance and fc ≈129.3 Hz.
+- Input HP: 100 nF series capacitor and 12.4 kΩ shunt resistor, nominal fc ≈128.3 Hz. U1B buffers the HP node before the MFB and differential-summer stages.
 - Final LP: 16.2 kΩ series resistor and 1.0 nF shunt capacitor. The following 31.6 kΩ / 1 MΩ normalization divider loads this node; the resulting effective time-constant resistance is about 15.95 kΩ and fc ≈9.98 kHz.
 - The normalization divider ratio is 1 MΩ / (1 MΩ + 31.6 kΩ) = 0.96937, then U4B buffers the 100 kΩ output load.
 
