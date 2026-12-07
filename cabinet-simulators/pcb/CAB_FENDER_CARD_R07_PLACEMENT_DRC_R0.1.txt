@@ -1,5 +1,5 @@
 ** Drc report for CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb **
-** Created on 2026-12-07T23:24:52+0000 **
+** Created on 2026-12-07T23:26:14+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 8 DRC violations **
@@ -63,11 +63,11 @@
     @(17.5000 mm, 96.0000 mm): PTH pad 1 [+12V] of C31
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(36.8000 mm, 47.9100 mm): Track [+12V] on F.Cu, length 7.0000 mm
+    @(38.9150 mm, 47.9100 mm): Track [+12V] on F.Cu, length 2.1150 mm
     @(18.2500 mm, 43.8000 mm): PTH pad 1 [+12V] of C29
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(38.9150 mm, 54.9100 mm): PTH pad 1 [+12V] of C35
+    @(36.8000 mm, 54.9100 mm): Track [+12V] on F.Cu, length 2.1150 mm
     @(39.1950 mm, 76.0000 mm): PTH pad 4 [+12V] of U5
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -143,7 +143,7 @@
     @(18.8150 mm, 78.5400 mm): Track [AGND] on F.Cu, length 7.6200 mm
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(13.9600 mm, 94.1500 mm): Track [AGND] on F.Cu, length 3.5000 mm
+    @(12.0000 mm, 94.1500 mm): Track [AGND] on F.Cu, length 1.9600 mm
     @(25.1950 mm, 93.4600 mm): PTH pad 3 [AGND] of U3
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -164,7 +164,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(21.8650 mm, 16.5000 mm): PTH pad 2 [AGND] of R1
-    @(35.8650 mm, 16.5000 mm): PTH pad 2 [AGND] of R34
+    @(39.1950 mm, 19.5400 mm): Track [AGND] on F.Cu, length 4.5089 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(25.1950 mm, 93.4600 mm): PTH pad 3 [AGND] of U3
@@ -280,7 +280,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(34.7500 mm, 130.1700 mm): PTH pad 1 [B3_BP_OUT] of R60
-    @(42.4150 mm, 101.1500 mm): Track [B3_BP_OUT] on F.Cu, length 3.5415 mm
+    @(42.4150 mm, 101.1500 mm): PTH pad 1 [B3_BP_OUT] of R53
 [unconnected_items]: Missing connection between items
     Local override; error
     @(39.1950 mm, 68.3800 mm): PTH pad 1 [B3_BP_OUT] of U5
@@ -463,7 +463,7 @@
     @(27.0200 mm, 172.2500 mm): Pad 4 [IN_TWIN] of J1 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(17.0100 mm, 131.5700 mm): Track [PWR_0V] on F.Cu, length 8.0545 mm
+    @(11.2500 mm, 137.2000 mm): PTH pad 1 [PWR_0V] of C30
     @(11.2949 mm, 151.0000 mm): PTH pad 2 [PWR_0V] of C37
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -480,7 +480,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(22.5000 mm, 96.0000 mm): PTH pad 2 [PWR_0V] of C31
-    @(17.0100 mm, 131.5700 mm): PTH pad 2 [PWR_0V] of C27
+    @(17.0100 mm, 131.5700 mm): Track [PWR_0V] on F.Cu, length 8.0545 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(23.0600 mm, 172.2500 mm): Pad 3 [PWR_0V] of J1 on F.Cu
@@ -556,7 +556,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(18.8150 mm, 81.0800 mm): PTH pad 9 [T3_N] of U2
-    @(9.5000 mm, 59.6400 mm): Track [T3_N] on F.Cu, length 9.8600 mm
+    @(9.5000 mm, 69.5000 mm): Track [T3_N] on F.Cu, length 5.2500 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(4.2500 mm, 59.6400 mm): PTH pad 2 [T3_OUT] of C8
