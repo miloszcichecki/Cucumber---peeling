@@ -60,7 +60,9 @@ add_route(pwr_return,c3_return,[
     pwr_return.GetPosition(),
     pcbnew.VECTOR2I(pcbnew.FromMM(12.00),pcbnew.FromMM(14.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(8.50),pcbnew.FromMM(14.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(8.50),pcbnew.FromMM(23.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(8.50),pcbnew.FromMM(30.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(15.50),pcbnew.FromMM(30.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(15.50),pcbnew.FromMM(23.00)),
     c3_return.GetPosition(),
 ])
 add_route(c3_return,c4_return)
@@ -76,7 +78,8 @@ c4_negative=find_pad("C4","2")
 add_route(pwr_positive,c3_positive,[
     pwr_positive.GetPosition(),
     pcbnew.VECTOR2I(pcbnew.FromMM(6.92),pcbnew.FromMM(8.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(13.25),pcbnew.FromMM(8.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(8.50),pcbnew.FromMM(8.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(8.50),pcbnew.FromMM(20.00)),
     c3_positive.GetPosition(),
 ])
 add_route(pwr_negative,c4_negative)
@@ -208,16 +211,15 @@ add_route(pwr_negative,tp_minus,[
     pwr_negative.GetPosition(),
     pcbnew.VECTOR2I(pcbnew.FromMM(17.08),pcbnew.FromMM(7.20)),
     pcbnew.VECTOR2I(pcbnew.FromMM(80.00),pcbnew.FromMM(7.20)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(80.00),pcbnew.FromMM(26.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(80.00),pcbnew.FromMM(22.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(88.00),pcbnew.FromMM(22.00)),
     tp_minus.GetPosition(),
 ])
-# PWR_0V takes a lower corridor so it cannot cross either top-rail trunk.
-# PWR_0V test-point branch leaves the local return trunk to the right of
-# the INPUT corridor. The y=26 mm lane clears J_INPUT.1 and its horizontal pad escape.
+# PWR_0V takes a lower y=30 mm corridor, clear of the -12V test-point branch.
 add_route(pwr_return,tp_return,[
     pcbnew.VECTOR2I(pcbnew.FromMM(8.50),pcbnew.FromMM(23.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(8.50),pcbnew.FromMM(26.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(26.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(8.50),pcbnew.FromMM(30.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(30.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(18.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(88.00),pcbnew.FromMM(18.00)),
     tp_return.GetPosition(),
