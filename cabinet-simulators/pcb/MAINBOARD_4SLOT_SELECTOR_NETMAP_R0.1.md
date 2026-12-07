@@ -20,19 +20,28 @@ Active functional positions (not manufacturer pin numbers):
 
 All four slots use identical order. The 805 16P opposite face positions 1–8 are NC.
 
+Actual logical net names are slot-specific in the PCB netlist:
+- Slot 1: `S1_TWIN_IN`, `S1_TWIN_OUT`, `S1_BASSMAN_IN`, `S1_BASSMAN_OUT`
+- Slot 2: `S2_TWIN_IN`, `S2_TWIN_OUT`, `S2_BASSMAN_IN`, `S2_BASSMAN_OUT`
+- Slot 3: `S3_TWIN_IN`, `S3_TWIN_OUT`, `S3_BASSMAN_IN`, `S3_BASSMAN_OUT`
+- Slot 4: `S4_TWIN_IN`, `S4_TWIN_OUT`, `S4_BASSMAN_IN`, `S4_BASSMAN_OUT`
+
+This distinction is essential: the repeated function labels in the connector map are not common electrical nets.
+
 ## Input distribution
 
 - Panel INPUT enters MAINBOARD and feeds U6 TLE2071AIP non-inverting unity buffer.
 - U6 pin 3 = INPUT; pins 2 and 6 connected; pin 7 = +12V; pin 4 = -12V.
 - R1 1.00 MΩ from INPUT to AGND.
-- U6 output pin 6 fans out to all four card slots' TWIN_IN and BASSMAN_IN contacts.
+- U6 output pin 6 connects to Pole 1 common only. It must not be tied directly to the eight card input contacts.
 - No second input buffer is added to the cabinet card.
 
 ## Output selection
 
 One mechanically ganged 2P8T break-before-make selector:
-- Pole 1 common receives buffered input; throws 1–8 connect to the eight logical card inputs.
-- Pole 2 common is MAINBOARD OUTPUT; throws 1–8 connect to the eight logical card outputs.
+- Pole 1 common receives BUFFER_OUT from U6; throws 1–8 connect separately to the eight slot-specific card inputs.
+- Pole 2 common is MAINBOARD OUTPUT; throws 1–8 connect separately to the eight slot-specific card outputs.
+- The eight input nets and eight output nets are all distinct. Do not join the same functional pin across different slots; the selector must isolate every unselected card.
 - There is no shared output buffer after the selector.
 - Existing 680 Ω isolators remain on the cabinet daughtercard, before TWIN_OUT/BASSMAN_OUT.
 
