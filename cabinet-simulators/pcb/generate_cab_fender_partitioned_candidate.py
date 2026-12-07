@@ -38,7 +38,7 @@ for name in sorted(nets):
 
 def load_fp(row):
     lib,name=row["Footprint"].split(":",1)
-    path=os.path.join("/usr/share/kicad/footprints",lib+".pretty")
+    path=(os.path.join(ROOT,"footprints",lib+".pretty") if lib=="Cabinet_Simulator_Placeholders" else os.path.join("/usr/share/kicad/footprints",lib+".pretty"))
     if not os.path.isdir(path): raise RuntimeError("Missing KiCad footprint library "+path)
     fp=pcbnew.FootprintLoad(path,name)
     if fp is None: raise RuntimeError("Missing footprint "+row["Footprint"])
@@ -107,7 +107,7 @@ if len(assigned)!=len(rows) or len(set(assigned))!=len(rows):
 
 # Place the future card-edge placeholder first; its real mating geometry remains OPEN.
 jrow=byref["J1"]; j=load_fp(jrow)
-j.SetOrientationDegrees(90)
+j.SetOrientationDegrees(0)
 jbox=bbox(j); jw,jh=jbox[2],jbox[3]
 jbox=put_center(j,(BOARD_W)/2,BOARD_H-jh/2-0.45,90)
 j_top=jbox[1]
