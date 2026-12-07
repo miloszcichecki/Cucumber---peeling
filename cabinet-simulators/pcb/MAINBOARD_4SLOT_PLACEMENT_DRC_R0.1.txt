@@ -1,18 +1,18 @@
 ** Drc report for MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb **
-** Created on 2026-12-07T15:51:36+0000 **
+** Created on 2026-12-07T15:55:37+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 2 DRC violations **
-[tracks_crossing]: Tracks crossing
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1898 mm)
     Local override; error
-    @(21.9200 mm, 77.0000 mm): Track [INPUT] on F.Cu, length 18.4200 mm
-    @(13.0000 mm, 74.0000 mm): Track [+12V] on F.Cu, length 4.0000 mm
-[tracks_crossing]: Tracks crossing
+    @(3.5000 mm, 73.0000 mm): Track [INPUT] on F.Cu, length 5.0036 mm
+    @(8.1950 mm, 68.7300 mm): Track [BUFFER_OUT] on F.Cu, length 3.2298 mm
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1898 mm)
     Local override; error
-    @(21.9200 mm, 77.0000 mm): Track [INPUT] on F.Cu, length 18.4200 mm
-    @(8.1950 mm, 73.8100 mm): Track [-12V] on F.Cu, length 5.3928 mm
+    @(3.5000 mm, 73.0000 mm): Track [INPUT] on F.Cu, length 5.0036 mm
+    @(6.2000 mm, 71.2700 mm): Track [BUFFER_OUT] on F.Cu, length 8.7700 mm
 
-** Found 40 unconnected pads **
+** Found 41 unconnected pads **
 [unconnected_items]: Missing connection between items
     Local override; error
     @(15.8150 mm, 68.7300 mm): Track [+12V] on F.Cu, length 2.8150 mm
@@ -85,6 +85,10 @@
     Local override; error
     @(88.0000 mm, 34.0000 mm): PTH pad 1 [AGND] of TP4
     @(63.8600 mm, 16.0200 mm): PTH pad 8 [AGND] of J_SLOT1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(3.5000 mm, 73.0000 mm): Track [INPUT] on F.Cu, length 5.0036 mm
+    @(21.9200 mm, 70.0000 mm): PTH pad 1 [INPUT] of R1
 [unconnected_items]: Missing connection between items
     Local override; error
     @(44.0600 mm, 16.0200 mm): PTH pad 3 [PWR_0V] of J_SLOT1
