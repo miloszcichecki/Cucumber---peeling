@@ -210,11 +210,8 @@ for graphic in j.GraphicalItems():
         graphic.SetLayer(pcbnew.F_Fab)
 assign_nets(j,parse_pinmap(row))
 j.SetOrientationDegrees(0)
-bb=j.GetBoundingBox(False,False)
-jw=pcbnew.ToMM(bb.GetWidth()); jh=pcbnew.ToMM(bb.GetHeight())
-target_x=(BOARD_W-jw)/2
-target_y=BOARD_H-0.01
-j.SetPosition(v2(target_x-pcbnew.ToMM(bb.GetX()),target_y-pcbnew.ToMM(bb.GetY())))
+# Footprint origin is the edge datum; pad centers sit 2.75 mm inward.
+j.SetPosition(v2(BOARD_W/2,BOARD_H))
 board.Add(j)
 
 # Single-layer design intent; no copper tracks are fabricated by this placement generator.
