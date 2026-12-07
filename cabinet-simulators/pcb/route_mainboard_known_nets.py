@@ -199,8 +199,9 @@ add_route(pwr_negative,tp_minus,[
 # PWR_0V takes a lower corridor so it cannot cross either top-rail trunk.
 add_route(pwr_return,tp_return,[
     pwr_return.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(13.0449),pcbnew.FromMM(30.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(30.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(5.00),pcbnew.FromMM(16.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(5.00),pcbnew.FromMM(32.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(32.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(18.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(88.00),pcbnew.FromMM(18.00)),
     tp_return.GetPosition(),
