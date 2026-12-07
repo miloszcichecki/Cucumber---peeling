@@ -118,3 +118,5 @@ with open(os.path.join(ROOT,"CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt"),"w"
     f.write("DRC: not passed / not run as a release check. Do not fabricate.\n\n")
     for ref,x0,y0,w0,h0 in placed: f.write("%s %.2f %.2f %.2f %.2f\n"%(ref,x0,y0,w0,h0))
 print("WROTE",OUT,"components",len(placed)+1)
+
+# CI validation: KiCad package is expected to provide the pcbnew Python module.
