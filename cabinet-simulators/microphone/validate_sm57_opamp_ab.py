@@ -9,6 +9,7 @@ FILES = {
     "OPA1656": Path("/tmp/sm57-active-mfb.log"),
 }
 FREQUENCIES = (20, 100, 1000, 5360, 10513, 15000, 18000)
+MEASUREMENT_SUFFIX = {20: "20", 100: "100", 1000: "1k", 5360: "5360", 10513: "10513", 15000: "15k", 18000: "18k"}
 MAX_AC_DELTA_DB = 0.15
 MAX_TRANSIENT_REL_DELTA = 0.05
 
@@ -26,7 +27,7 @@ results = {}
 for device, path in FILES.items():
     results[device] = {}
     for frequency in FREQUENCIES:
-        results[device][frequency] = measurement(path, f"gain_{frequency}")
+        results[device][frequency] = measurement(path, f"gain_{MEASUREMENT_SUFFIX[frequency]}")
     results[device]["vmax"] = measurement(path, "vout_max")
     results[device]["vmin"] = measurement(path, "vout_min")
 
