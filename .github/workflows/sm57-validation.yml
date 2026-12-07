@@ -51,6 +51,13 @@ jobs:
       - name: Validate digitized on-axis transfer fit independently
         run: |
           python3 cabinet-simulators/microphone/validate_sm57_fit.py
+      - name: Simulate physical SM57 MFB candidate with TI TLE2074 model at +/-12 V
+        working-directory: cabinet-simulators/microphone
+        run: |
+          ngspice -b SM57_ACTIVE_MFB_TLE2074_TI_SLOJ114_R0.1.cir 2>&1 | tee /tmp/sm57-tle2074.log
+          grep -qi 'gain_1k' /tmp/sm57-tle2074.log
+          grep -qi 'vout_max' /tmp/sm57-tle2074.log
+          grep -qi 'vout_min' /tmp/sm57-tle2074.log
       - name: Validate MFB E96 component synthesis and summer
         run: |
           python3 cabinet-simulators/microphone/validate_sm57_mfb_candidate.py
