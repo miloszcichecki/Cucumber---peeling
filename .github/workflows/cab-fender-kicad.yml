@@ -14,12 +14,12 @@ jobs:
       - name: Install KiCad CLI, footprint libraries and pcbnew Python
         run: |
           apt-get update
-          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends kicad python3-pcbnew python3
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends kicad kicad-footprints python3
           kicad-cli version
           /usr/bin/python3 -c 'import pcbnew; print("pcbnew", pcbnew.GetBuildVersion())'
       - name: Validate controlled cabinet manifest
         run: |
-          /usr/bin/python3 cabinet-simulators/pcb/validate_cab_fender_physical_netlist.py
+          /usr/bin/python3 cabinet-simulators/pcb/validate_cab_fender_physical_netlist.py cabinet-simulators/pcb/CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.csv
       - name: Generate native KiCad daughtercard placement
         run: |
           /usr/bin/python3 cabinet-simulators/pcb/generate_cab_fender_placement.py
