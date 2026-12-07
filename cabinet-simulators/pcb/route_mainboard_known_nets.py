@@ -122,7 +122,7 @@ add_route(sel_buffer,tp_buffer,buffer_spur)
 # at its existing x=6.20, y=62.50 endpoint. No slot throw is fanned out.
 buffer_feedback_branch=[
     pcbnew.VECTOR2I(pcbnew.FromMM(78.00),pcbnew.FromMM(48.41)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(78.00),pcbnew.FromMM(46.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(78.00),pcbnew.FromMM(49.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(6.20),pcbnew.FromMM(46.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(6.20),pcbnew.FromMM(62.50)),
 ]
@@ -198,9 +198,9 @@ add_route(pwr_negative,tp_minus,[
 # PWR_0V takes a lower corridor so it cannot cross either top-rail trunk.
 add_route(pwr_return,tp_return,[
     pwr_return.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(13.0449),pcbnew.FromMM(28.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(78.00),pcbnew.FromMM(28.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(78.00),pcbnew.FromMM(18.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(13.0449),pcbnew.FromMM(30.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(30.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(18.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(88.00),pcbnew.FromMM(18.00)),
     tp_return.GetPosition(),
 ])
@@ -257,8 +257,8 @@ with open(report,"a",encoding="utf-8") as f:
 
     f.write("J_PWR.1-TP1.1: +12V test-point trunk via y=6.00 mm top corridor.\n")
     f.write("J_PWR.3-TP3.1: -12V test-point trunk via y=7.20 mm top corridor and x=92 mm drop, outside the PWR_0V x=84 mm drop.\n")
-    f.write("J_PWR.2-TP2.1: PWR_0V test-point trunk via y=28.00 mm lower corridor and x=84 mm drop, clear of -12V branch.\n")
-    f.write("TP4.1 joins the existing AGND trunk at (9.50,43.27) mm via x=17 mm inner corridor to avoid the OUTPUT trunk.\n")
+    f.write("J_PWR.2-TP2.1: PWR_0V test-point trunk via y=30.00 mm lower corridor and x=92 mm drop, outside the -12V x=80 mm branch.\n")
+    f.write("TP4.1 joins the existing AGND trunk at (9.50,43.27) mm via x=9.50 mm direct branch.\n")
     f.write("R1.2 exits rightward past its own pad/body, then uses y=70.00 mm to x=76 mm, returns at y=44.00 mm and joins the AGND trunk; clear of BUFFER_OUT and OUTPUT trunks.\n")
     f.write("All 805 slot contacts and selector harness throws remain intentionally isolated; TP1-TP4 are connected.\n")
     f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\n")
