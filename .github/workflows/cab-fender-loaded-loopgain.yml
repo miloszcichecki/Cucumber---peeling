@@ -1,4 +1,4 @@
-name: CAB-FENDER loaded output loop-gain screen\n# Validate the final two feedback loops under cable-capacitance stress.
+name: CAB-FENDER loaded output loop-gain screen
 on:
   push:
     branches:
