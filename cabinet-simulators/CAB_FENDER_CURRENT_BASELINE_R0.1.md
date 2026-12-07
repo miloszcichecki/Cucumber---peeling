@@ -27,7 +27,8 @@ Shared hardware concept: one +12 V / 0 V / -12 V supply bus, with local filterin
 - `cabinet-simulators/device-validation/validate_full_cascade_r06.py` — independent 2,001-point equation reference including the output divider.
 - `cabinet-simulators/device-validation/validate_full_cascade_ngspice_r06.py` — ngspice-vs-equation comparison.
 - `cabinet-simulators/device-validation/validate_tle2074_full_cascade_r03.py` — finite-device AC comparison.
-- `cabinet-simulators/device-validation/run_revised_full_cascade_tolerance_r01.py` — 512-sample passive Monte Carlo used by CI.
+- `cabinet-simulators/device-validation/run_revised_full_cascade_tolerance_r01.py` — precision-map 512-sample passive Monte Carlo used by CI.
+- `cabinet-simulators/device-validation/validate_practical_tolerance_r06.py` — procurement-grade 1% resistor / 5% film-capacitor Monte Carlo.
 - `cabinet-simulators/device-validation/validate_tle2074_transient_r02.py` — transient swing and amplitude-linearity checks at the isolated output jacks.
 
 R0.6 carries forward the R0.5 filter network unchanged (revised R3.34 low-frequency sections, reconciled upper-band PEQ values and Bassman K-CBM reference geometry) and adds 680 ohm series output isolators after the final-stage feedback nodes. The 100 kOhm output loads now sit at the external jack nodes. R0.5 is retained as the pre-isolator filter baseline; R0.4 is historical.
@@ -89,12 +90,12 @@ Nominal channel mismatch at 1 kHz: +0.0180 dB.
 
 ### Executed ngspice and TI device validation
 
-GitHub Actions run [47747977906](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47747977906) completed successfully. It executed:
+GitHub Actions run [47748559572](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47748559572) completed successfully. It executed:
 1. the 2,001-point independent R0.6 equation gate;
 2. both complete ideal R0.6 cascades in ngspice;
 3. the 512-sample passive tolerance Monte Carlo;
 4. both complete R0.3 cascades using 20 TI SLOJ114 Level-2 TLE2074 channels at +/-12 V;
-5. three TI transient/headroom and amplitude-linearity tests.
+5. a practical 1% resistor / 5% film-capacitor Monte Carlo;\n6. three TI transient/headroom and amplitude-linearity tests.
 
 The captured logs report:
 - Ideal R0.6 ngspice comparison: maximum deviation from the independent equations 0.1920% (Twin) and 0.0831% (Bassman).
@@ -111,24 +112,29 @@ The executed R0.6 CI map is not an all-standard-parts map. It uses 28 resistors 
 
 This proves the R0.6 filter network with that precision map. It does **not** mean those precision grades are mandatory for procurement.
 
-### Additional practical-grade screen (exploratory, not yet a committed CI job)
+### R0.6 practical-grade tolerance Monte Carlo — procurement gate
 
-A separate 512-sample / 2,001-point calculation was run with every resistor varied independently by +/-1% and every capacitor by +/-5%, seed 20261207, across the complete 20 Hz–20 kHz ideal R0.6 cascades (the output isolator is frequency-flat over the audio band at the nominal load). Each realization was normalized at 1 kHz and compared with the declared target.
+The practical-grade tolerance test is now a reproducible CI step, not an exploratory calculation. It uses 512 independent samples with seed 20261207 over 2,001 logarithmic frequency points from 20 Hz to 20 kHz. All 67 fitted resistors (including both 680 ohm output isolators) are varied by +/-1%; all 26 capacitors are varied by +/-5%. The two 100 kOhm external input loads are held fixed.
 
 | Metric | Twin | Bassman |
 |---|---:|---:|
-| RMS error p50 | 0.263 dB | 0.310 dB |
-| RMS error p95 | 0.473 dB | 0.518 dB |
-| RMS error p99 | 0.537 dB | 0.611 dB |
-| Maximum absolute error p50 | 0.620 dB | 0.751 dB |
-| Maximum absolute error p95 | 0.936 dB | 1.222 dB |
-| Maximum absolute error p99 | 1.108 dB | 1.380 dB |
-| Worst maximum absolute error in 512 draws | 1.287 dB | 1.484 dB |
-| Samples with max error <= 1.0 dB | 97.1% | 79.7% |
-| Samples with max error <= 1.2 dB | 99.2% | 93.9% |
-| Samples with max error <= 1.5 dB | 100% | 100% |
+| RMS error p50 | 0.273 dB | 0.306 dB |
+| RMS error p95 | 0.458 dB | 0.510 dB |
+| RMS error p99 | 0.573 dB | 0.611 dB |
+| Maximum RMS error in 512 samples | 0.712 dB | 0.739 dB |
+| Maximum absolute error p50 | 0.618 dB | 0.737 dB |
+| Maximum absolute error p95 | 0.939 dB | 1.184 dB |
+| Maximum absolute error p99 | 1.103 dB | 1.394 dB |
+| Worst absolute error in 512 samples | 1.438 dB | 1.529 dB |
 
-Interpretation: ordinary 1% resistors and 5% capacitors are viable without hand selection. The full-band Bassman transition has the wider spread. This screen is exploratory and has not yet been added as a reproducible repository CI script. It is not an exhaustive simultaneous-corner or hardware-yield guarantee.
+The maximum sampled 1 kHz inter-channel mismatch was 0.524 dB (sampled range -0.524 to +0.496 dB). All 512/512 samples passed:
+- Twin: RMS <= 0.75 dB and maximum absolute error <= 1.50 dB.
+- Bassman: RMS <= 0.75 dB and maximum absolute error <= 1.55 dB.
+- Inter-channel 1 kHz mismatch <= 0.60 dB.
+
+This supports ordinary 1% THT resistors and 5% film capacitors without hand selection. The 95th-percentile worst-point error is below 1.2 dB in both channels; the worst sample is about 1.53 dB. The precision-map Monte Carlo above remains an additional engineering margin test, not a procurement requirement.
+
+Limits: independent uniform tolerances do not prove all-components-at-one-extreme corners, correlated manufacturing lots, temperature coefficients, aging or hardware yield. This test also varies around the current nominal values; it does not yet validate substitutions caused by E24/E96 nominal-value rounding or actual Polish stock availability. Those are part of BOM closure.
 
 ## 5. Procurement rule — do not over-specify parts
 
@@ -138,7 +144,7 @@ The binding practical preference from R3.35 is:
 - no mandatory 0.1% resistors, 1% film capacitors or matched capacitor pairs;
 - accept approximately 1 dB as a practical acoustic-response deviation where it does not compromise electrical safety, stability, driver protection or thermal limits.
 
-The R0.6 precision Monte Carlo is retained as engineering evidence, not as the purchase specification. Before BOM release, map the active nominal values to practical purchasable E-series parts and rerun the standard-grade tolerance screen in repository CI. Do not silently substitute precision parts as a condition of passing.
+The R0.6 precision Monte Carlo is retained as engineering evidence, not as the purchase specification. Before BOM release, map the active nominal values to practical purchasable E-series parts and validate any rounded/substituted values; the standard-grade +/-1% / +/-5% tolerance screen is now in repository CI. Do not silently substitute precision parts as a condition of passing.
 
 ## 6. Superseded / historical material — do not mix into the active design
 
@@ -198,7 +204,7 @@ R0.6 has passed nominal analytical, ideal ngspice, TI finite-device AC, sampled 
 1. Stability under component corners, temperature and physical hardware variation. Nominal TI-model phase-margin screens passed; gain margin was not bounded because no -180 degree crossing occurred within the 100 MHz sweep.
 2. Noise and distortion assessment, including realistic source/load conditions.
 3. Physical quad-package/channel crosstalk and thermal verification. The model operating point and conservative supply budget are documented, but package-level and board-level measurements remain open.
-4. Full practical-grade tolerance CI using the agreed 1% resistor / 5% capacitor procurement policy.
+4. Polish-stock procurement mapping and E-series nominal-value substitution/rounding checks, including a tolerance rerun for any changed nominal values.
 5. Physical acoustic validation against actual cabinets/drivers; Bassman rear-opening geometry remains an explicit modelling convention.
 6. Final production schematic, Poland-available priced BOM, 60 x 90 mm PCB layout and DRC.
 7. Hardware prototype measurements.
