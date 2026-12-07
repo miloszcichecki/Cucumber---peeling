@@ -100,7 +100,12 @@ def split_free(free,used):
 
 # Main component field. Functional groups are placed in signal-flow order
 # with soft X-centre preferences; overflow is allowed within the common field.
-main_free=[(2.5,6.5,115.0,41.5)]
+main_free=[
+    (2.5,6.5,115.0,41.5),
+    (23.5,48.5,94.0,6.0),
+    (23.5,54.7,26.0,3.1),
+    (70.5,54.7,47.0,3.1)
+]
 centres={"TWIN_LF_HP":13.0,"TWIN_MFB":34.0,"TWIN_SUM_BASS_LF":59.0,"BASS_MFB":85.0,"BASS_SUM_LP":108.0}
 order=list(centres)
 placed=[]
