@@ -1,6 +1,6 @@
 MAINBOARD four-slot provisional KiCad placement R0.1
 Outline: 100 x 140 mm (legacy preliminary envelope; not mechanically frozen).
-Footprints placed: 21. Tracks: 61. Vias: 0.
+Footprints placed: 21. Tracks: 62. Vias: 0.
 Four HONGQIWEI 805 16P footprints are placeholders: 53 x 8.7 mm body, 3.96 mm pad pitch, provisional 3.96 mm row spacing, no mounting holes.
 The actual socket tail map, pad row spacing, mounting holes, PCB thickness and card-edge geometry remain OPEN.
 J_PWR, J_INPUT, J_OUTPUT and J_SEL are generic THT harness/terminal placeholders, not selected order codes.
@@ -45,9 +45,9 @@ J_INPUT.1-JP1.1-U6.3: input trunk, four F.Cu segments in the x=3.50 mm left corr
 R1.1-JP1.1: intentional 25 mm insulated THT wire jumper (18.42 mm straight pad spacing) (INPUT); crosses BUFFER_OUT feedback and local rail-bypass copper without a PCB short.
 JP1 is a single-pad THT wire-link anchor at (3.50,70.00) mm; this one open jumper is documented and expected in copper DRC.
 J_PWR.1-TP1.1: +12V test-point trunk via y=6.00 mm top corridor.
-J_PWR.3-TP3.1: -12V test-point trunk via y=7.20 mm top corridor and x=80 mm drop, clear of +12V test-point drop.
+J_PWR.3-TP3.1: -12V test-point trunk via y=7.20 mm top corridor and x=92 mm drop, outside the PWR_0V x=84 mm drop.
 J_PWR.2-TP2.1: PWR_0V test-point trunk via y=28.00 mm lower corridor and x=84 mm drop, clear of -12V branch.
-TP4.1 joins the existing AGND trunk at (9.50,43.27) mm via x=19 mm inner corridor to avoid the OUTPUT trunk.
-R1.2 exits rightward past its own pad/body, then uses y=70.00 mm to x=82 mm, returns at y=44.00 mm and joins the AGND trunk; clear of BUFFER_OUT and OUTPUT trunks.
+TP4.1 joins the existing AGND trunk at (9.50,43.27) mm via x=17 mm inner corridor to avoid the OUTPUT trunk.
+R1.2 exits rightward past its own pad/body, then uses y=70.00 mm to x=76 mm, returns at y=44.00 mm and joins the AGND trunk; clear of BUFFER_OUT and OUTPUT trunks.
 All 805 slot contacts and selector harness throws remain intentionally isolated; TP1-TP4 are connected.
 F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.
