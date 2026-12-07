@@ -92,7 +92,7 @@ def evaluate(name,lf,branches,lp_target,lp_circuit,rfb,rdry,rms_limit,max_limit)
 
 def main():
  lp_tw=(2210.0,2210.0,10e-9,10e-9,10500.0,5110.0)
- lp_ba=(2670.0,2610.0,10e-9,10e-9,10000.0,5110.0)
+ lp_ba=(2610.0,2610.0,10e-9,10e-9,10000.0,5110.0)
  gt=abs(twin_lf(FREF)*upper_circuit(FREF,TWIN_BRANCHES,lp_tw,6190.0,10000.0)*OUTPUT_DIVIDER)
  gb=abs(bass_lf(FREF)*upper_circuit(FREF,BASS_BRANCHES,lp_ba,5490.0,10000.0)*OUTPUT_DIVIDER)
  print(f"1 kHz channel gains: Twin={gt:.6f}; Bassman={gb:.6f}; mismatch={20*math.log10(gb/gt):+.4f} dB")
