@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Route three verified adjacent same-net THT DIP14 pad pairs on F.Cu only."""
+"""Route short verified adjacent same-net pad pairs on F.Cu only."""
 import os
 import pcbnew
 
@@ -75,9 +75,9 @@ text=text.replace("Tracks: 0. This is placement + assigned pad-net data only, no
 with open(report,"w",encoding="utf-8") as f:
     f.write(text)
 with open(report,"a",encoding="utf-8") as f:
-    f.write("\nLOCAL ROUTING R0.1A — three direct adjacent same-net DIP14 links\n")
-    f.write("U1.1-U1.2 TW_BUF: 2.54 mm F.Cu link.\n")
-    f.write("U3.8-U3.9 BASS_LF_BUF: 2.54 mm F.Cu link.\n")
-    f.write("U4.1-U4.2 BASS_OUT: 2.54 mm F.Cu link.\n")
-    f.write("F.Cu only, 0.50 mm width, no vias. All remaining signal, power and AGND nets remain open.\n")
+    f.write("\\nLOCAL ROUTING R0.1B — 24 direct same-net F.Cu links\\n")
+    for ra,na,rb,nb,label in pairs:
+        f.write(f"{ra}.{na}-{rb}.{nb} {label}: direct 0.50 mm F.Cu link.\\n")
+    f.write("All 24 links are local adjacent-pad connections. Longer signal runs, power distribution and AGND trunks remain open.\\n")
+    f.write("F.Cu only, 0.50 mm width, no vias. Eight J1 edge-finger clearances remain intentional placeholder DRC findings.\\n")
 print(f"ROUTED {len(list(board.GetTracks()))} verified local CAB-FENDER F.Cu links; 0 vias")
