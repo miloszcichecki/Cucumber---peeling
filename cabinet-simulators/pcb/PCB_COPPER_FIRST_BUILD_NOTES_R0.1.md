@@ -9,10 +9,11 @@ The physical board artwork is copper-first. Do not spend scarce board area or to
 
 ## Fabrication layers
 
-- F.Cu and B.Cu: copper tracks, pads, vias and copper zones only.
+- F.Cu: the primary single-sided copper-transfer artwork (pads, tracks and any assigned copper zone).
+- B.Cu: unused in the current home-etch design unless a later, explicit two-sided board revision is approved; do not assume plated vias.
 - Edge.Cuts: mechanical outline after connector and mounting geometry are frozen.
-- F.Fab: reference designators and component values for assembly/layout viewing and PDF output; excluded from copper-transfer artwork.
-- F.SilkS: intentionally blank.
+- F.Fab: reference designators, component values and footprint outlines for assembly/layout viewing and PDF output; excluded from copper-transfer artwork.
+- F.SilkS: intentionally blank; footprint silk graphics are moved to F.Fab by the generators.
 
 ## Routing order
 
