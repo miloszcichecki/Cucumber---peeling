@@ -101,9 +101,6 @@ items.sort(key=lambda q:(0 if q["is_cap"] else 1,zone_order[q["zone"]],
                          -max(q["w"],q["h"]),-(q["w"]*q["h"]),q["row"]["Ref"]))
 
 free=[(3.0,6.0,114.0,41.0),(3.0,47.5,45.0,9.5),(72.0,47.5,45.0,9.5)]
-for ref,z,x,y,w,h,a in placed:
-    free=split_free_rects(free,(x-GAP/2,y-GAP/2,w+GAP,h+GAP))
-
 def split_free_rects(free_rects,used):
     ux,uy,uw,uh=used; ur,ub=ux+uw,uy+uh; out=[]
     for fx,fy,fw,fh in free_rects:
@@ -121,6 +118,10 @@ def split_free_rects(free_rects,used):
         if not any(i!=j and ax>=b[0]-1e-6 and ay>=b[1]-1e-6 and ax+aw<=b[0]+b[2]+1e-6 and ay+ah<=b[1]+b[3]+1e-6 for j,b in enumerate(out)):
             keep.append(a)
     return keep
+
+# Reserve the anchored IC row before packing passives.
+for ref,z,x,y,w,h,a in placed:
+    free=split_free_rects(free,(x-GAP/2,y-GAP/2,w+GAP,h+GAP))
 
 for item in items:
     best=None
