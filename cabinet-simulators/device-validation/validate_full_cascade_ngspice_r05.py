@@ -7,8 +7,8 @@ bad=re.search(r"(?im)(Error:|Fatal error|unknown device|no such vector|singular 
 if bad: raise SystemExit("FAIL: ngspice reported "+bad.group(0))
 freqs=(20,40,50,70,80,97,100,150,200,500,1000,1500,2000,3000,4000,6000,8000,10000)
 cases=(
- ("TWIN","twin",v.twin_lf,v.TWIN_BRANCHES,(2260.0,2210.0,10e-9,10e-9,10200.0,5230.0),6040.0,10000.0),
- ("BASSMAN","bass",v.bass_lf,v.BASS_BRANCHES,(2640.0,2610.0,10e-9,10e-9,10000.0,5110.0),5490.0,10000.0),
+ ("TWIN","twin",v.twin_lf,v.TWIN_BRANCHES,(2210.0,2210.0,10e-9,10e-9,10500.0,5110.0),6190.0,10000.0),
+ ("BASSMAN","bass",v.bass_lf,v.BASS_BRANCHES,(2640.0,2610.0,10e-9,10e-9,10000.0,5110.0),5560.0,10000.0),
 )
 for label,prefix,lf,branches,lp,rfb,rdry in cases:
  worst=(0.0,None,None,None)
