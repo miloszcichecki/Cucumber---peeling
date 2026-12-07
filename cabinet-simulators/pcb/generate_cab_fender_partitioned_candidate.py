@@ -154,8 +154,8 @@ for mod in ("TWIN","BASSMAN"):
     zones[mod]["free"]=split(zones[mod]["free"],(bx-GAP/2,by-GAP/2,uw+GAP,uh+GAP))
 
 # U3's Twin/Bassman bypass capacitors are placed just outside the package body.
-fixed("C31",20.8,96.0,0,"TWIN")
-fixed("C32",37.2,96.0,0,"BASSMAN")
+fixed("C31",20.0,96.0,0,"TWIN")
+fixed("C32",38.0,96.0,0,"BASSMAN")
 
 # Shared supply bulk and the single-point ground link occupy the tail of the card.
 fixed("C37",10.0,151.0,0,None)
