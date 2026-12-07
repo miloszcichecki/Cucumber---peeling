@@ -174,33 +174,6 @@ for a,b in zip(branch_points,branch_points[1:]):
     tr.SetWidth(pcbnew.FromMM(0.50)); tr.SetNet(r1_input.GetNet())
     board.Add(tr)
 
-# Power-entry rails to their accessible THT service test points. These links
-# stay above the first slot connector field and to the right of the power jack;
-# no provisional 805 contact is used as a routing anchor.
-tp_plus=find_pad("TP1","1")
-tp_return=find_pad("TP2","1")
-tp_minus=find_pad("TP3","1")
-add_route(pwr_positive,tp_plus,[
-    pwr_positive.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(6.92),pcbnew.FromMM(8.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(88.00),pcbnew.FromMM(8.00)),
-    tp_plus.GetPosition(),
-])
-add_route(pwr_return,tp_return,[
-    pwr_return.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(12.00),pcbnew.FromMM(3.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(84.00),pcbnew.FromMM(3.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(84.00),pcbnew.FromMM(18.00)),
-    tp_return.GetPosition(),
-])
-add_route(pwr_negative,tp_minus,[
-    pwr_negative.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(17.08),pcbnew.FromMM(5.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(96.00),pcbnew.FromMM(5.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(96.00),pcbnew.FromMM(26.00)),
-    tp_minus.GetPosition(),
-])
-
 pcbnew.SaveBoard(BOARD_PATH,board)
 report=os.path.join(ROOT,"MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt")
 with open(report,"r",encoding="utf-8") as f:
@@ -211,7 +184,7 @@ report_text=report_text.replace(
 )
 report_text=report_text.replace(
     "Footprints placed: 20. Tracks: 0. Vias: 0.",
-    "Footprints placed: 20. Tracks: 54. Vias: 0."
+    "Footprints placed: 20. Tracks: 43. Vias: 0."
 )
 with open(report,"w",encoding="utf-8") as f:
     f.write(report_text)
@@ -230,6 +203,6 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("J_SEL.10-TP6.1: OUTPUT selector-common test-point spur, two F.Cu segments.\n")
     f.write("J_INPUT.1-R1.1-U6.3: input signal path, six F.Cu segments using the left-side x=5.50 mm corridor.\n")
     f.write("J_PWR.1/2/3 to TP1/TP2/TP3: +12V, PWR_0V and -12V service links, eleven F.Cu segments.\n")
-    f.write("All 805 slot contacts, selector harness throws, slot rail distribution and external I/O remain unrouted.\n")
+    f.write("All 805 slot contacts, selector harness throws, slot rail distribution, TP1-TP4 and external I/O remain unrouted.\n")
     f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\n")
-print("ROUTED 54 F.Cu segments including input path and power-entry service test points; 0 vias")
+print("ROUTED 43 F.Cu segments including input jack-to-buffer path; 0 vias")
