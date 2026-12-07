@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Generate the first native KiCad PCB placement from the controlled R0.7 manifest.
-This deliberately creates an unrouted placement/ratsnest; it is NOT a fabrication release.
+"""Generate provisional KiCad placement for the controlled R0.7 manifest.
+Fabrication intent is SINGLE-SIDED: F.Cu only; B.Cu must remain unused.
+This generator deliberately creates an unrouted placement/ratsnest, not a release.
+All future crossovers must be explicit insulated THT wire links, never hidden B.Cu routes.
 Run with KiCad's pcbnew Python module (Debian/Ubuntu package python3-pcbnew).
 """
 import csv, re, sys, os
@@ -180,7 +182,7 @@ board.Add(j)
 
 # Single-layer design intent; no copper tracks are fabricated by this placement generator.
 setup=board.GetDesignSettings()
-setup.SetCopperLayerCount(2)  # KiCad minimum physical stack; only F.Cu is intended to be routed.
+setup.SetCopperLayerCount(2)  # KiCad internal stack minimum; fabrication uses F.Cu only, B.Cu is forbidden.
 setup.SetBoardThickness(mm(1.6))
 pcbnew.SaveBoard(OUT,board)
 with open(os.path.join(ROOT,"CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt"),"w",encoding="utf-8") as f:
