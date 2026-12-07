@@ -62,3 +62,7 @@ This is a single-row THT socket candidate for a one-face 12-contact card interfa
 7. Only then freeze the socket footprint, card contact pattern, 16-position pin map and vertical stack-up.
 
 Until this coupon passes, connector and PCB edge/interface geometry remain OPEN. Do not issue final toner-transfer artwork for this interface.
+
+## 7. Superseding interface requirement — 2×8 (2026-12-07)
+
+The earlier 12-contact / 14-contact / 16-contact shortlist is no longer the active electrical contact budget. The required physical arrangement is 2×8, with one 8-contact row used and the second 8-contact row left NC. The active row has seven power/audio lines plus one separate AGND conductor: +12 V, −12 V, PWR_0V, Twin IN, Twin OUT, Bassman IN, Bassman OUT, AGND. A candidate connector must physically provide this arrangement or a documented mechanically equivalent 2×8 arrangement. The previously listed single-row 1×16 and 12-contact dual-edge candidates are not approved equivalents. Connector geometry, contact finish, THT mounting, board thickness and pin numbering remain OPEN.
