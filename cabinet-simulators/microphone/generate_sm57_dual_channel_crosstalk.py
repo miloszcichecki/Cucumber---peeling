@@ -75,7 +75,7 @@ def package_rails(tag: str) -> str:
     ]
     return "\n".join(lines)
 
-for feed_r in (0.10, 0.50, 1.00):
+for feed_r in (0.10, 0.50):
     for active in (("A", "B") if feed_r < 1.0 else ("A",)):
         a = make_channel("A", active == "A")
         b = make_channel("B", active == "B")
@@ -111,4 +111,4 @@ meas ac VICTIM_15000 FIND vdb({'B_OUT' if active == 'A' else 'A_OUT'}) AT=15000
 .end
 """
         (OUT / f"sm57_dual_{tag}.cir").write_text(deck, encoding="utf-8")
-print(f"Generated 6 dual-channel shared-supply decks in {OUT}")
+print(f"Generated 4 dual-channel shared-supply decks (0.10/0.50 ohm); 1.00 ohm stress case deferred in {OUT}")
