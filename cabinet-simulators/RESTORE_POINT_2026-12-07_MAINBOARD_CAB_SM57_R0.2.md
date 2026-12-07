@@ -2,7 +2,7 @@
 
 Date: 2026-12-07
 Branch: `cab-fender-twin-bassman`
-Checkpoint update after routing/candidate-source corrections: `02b18eb7333fcc5f021b301a1be2d412767215b4`
+Checkpoint update after routing/candidate-source and connector evidence review: `e3f5112e5589213e696bc9b49c83b61f510e8b01`
 Purpose: preserve current working state and prevent losing the next PCB/validation steps.
 
 ## User-approved priorities
@@ -30,6 +30,7 @@ Purpose: preserve current working state and prevent losing the next PCB/validati
 - Selector map: J_SEL pole 1 common BUFFER_OUT, pole 2 common OUTPUT; eight throws correspond to the four slots × Twin/Bassman. See `MAINBOARD_PAD_NETLIST_R0.1.csv` and `MAINBOARD_4SLOT_CONNECTOR_FUNCTION_MAP_R0.1.csv`.
 - J_PWR remains a provisional 3-position screw-terminal footprint: +12V, PWR_0V, -12V. PSU topology/order code not frozen.
 - Four 805 footprints remain placeholders; actual spring-contact tail map, pad spacing, accepted PCB thickness, edge pad dimensions and insertion orientation still require the actual part drawing/sample.
+- New comparison note `HONGQIWEI_805_VS_EDAC_305_MECHANICAL_COMPARISON_R0.1.md`: EDAC 305-016-556-202 is dual-row 16P, 3.96 mm pitch, 3.56 mm row spacing, accepts 1.37–1.78 mm PCB and has 54.71 mm overall length. HONGQIWEI 805 listing confirms 3.96 mm pitch but does not publish enough exact mechanical dimensions. EDAC is a reference style, not a confirmed drop-in replacement; measure the ordered Chinese sockets before footprint freeze.
 - Intentional insulated 25 mm THT wire jumper R1.1–JP1.1 remains documented.
 - Do not route the four slot edge-contact faces or release artwork until exact connector mechanics are checked.
 
