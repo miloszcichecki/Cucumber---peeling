@@ -31,32 +31,36 @@ The 79.7 mm internal PCB-slot height is the controlling vertical envelope for th
 
 Reference drawing: METCASE M5920035, engineering drawing issue 2 (2025-02-07), Detail B. The manufacturer's product page also lists 88 x 482.6 x 367.5 mm and provides 2D/3D CAD files.
 
-## 3. Vertical stack-up and card height
+## 3. Vertical stack-up and card height — provisional pending connector geometry
 
-The candidate card-edge socket is Yamaichi PS44, 2.54 mm pitch, 1.6 mm card thickness. The catalogue drawing gives approximately 11.0 mm socket body height and a 6.6 mm card-contact/insertion region. These are used as conservative layout dimensions pending confirmation against the exact order code and a physical sample.
+The earlier stack-up used the Yamaichi PS44 socket dimensions (approximately 11.0 mm body height and 6.6 mm insertion region). That 28-contact candidate has now been withdrawn, so **those connector dimensions and the derived 58.0 mm card-height limit are not frozen**.
 
-| Stack element | Allowance |
+The reference chassis internal PCB-slot height remains 79.7 mm. The provisional allowances previously used were:
+
+| Stack element | Provisional allowance |
 |---|---:|
 | Internal vertical envelope | 79.7 mm |
 | Metal base plate below backplane | 1.5 mm |
 | Backplane standoffs above base plate | 5.0 mm |
 | Backplane PCB thickness | 1.6 mm |
-| Card-edge socket body above backplane | 11.0 mm |
+| Edge-socket body and mating region | OPEN — depends on selected connector |
 | Shared top retention bar | 3.0 mm |
 | Screw-head/fastener allowance | 2.0 mm |
 | Top-cover clearance | 2.0 mm |
-| **Remaining exposed card height above socket body** | **53.6 mm** |
 
-Card PCB height includes the portion that enters the socket. With 6.6 mm insertion/contact engagement, the theoretical total PCB height is approximately 60.2 mm. Apply a practical tolerance/service margin and set the **maximum card PCB height target to 58.0 mm**.
+The earlier 58.0 mm card height and 2.2 mm remaining margin were calculated using the withdrawn PS44 geometry. They are retained only as a **layout placeholder**, not a guaranteed maximum or fabrication dimension.
 
-Check:
-- exposed card above socket body = 58.0 − 6.6 = 51.4 mm;
-- total occupied height = 1.5 + 5.0 + 1.6 + 11.0 + 51.4 + 3.0 + 2.0 + 2.0 = 77.5 mm;
-- remaining vertical margin = 79.7 − 77.5 = 2.2 mm.
+The newly identified KYOCERA AVX 9159-7X0 tin-contact family is not yet a replacement for the stack-up: it is specified for linear/coplanar PCB mating, and its suitability for the required perpendicular vertical daughtercard/backplane arrangement has not been established. Do not use its 11 mm body length as a vertical socket-height allowance.
 
-The top retention bar must contact only a dedicated bare PCB retention land, never components, solder joints or test points. The card can be lifted out after the top cover and bar are removed; the 6.6 mm engagement length is the minimum vertical disengagement travel, and the open top provides that travel.
+Once a connector suitable for the actual vertical card orientation is selected, recalculate:
+- connector body height above the backplane;
+- card insertion/contact depth and extraction travel;
+- exact card-edge datum and fully seated position;
+- top retention land position and clearance to cover;
+- the resulting maximum PCB height.
 
-**Mechanical target: card height 58.0 mm maximum**, measured from the bottom card edge to the top retention land. Do not increase it without revising the stack-up.
+Until then, keep 58 mm as a conservative placement placeholder only. Do not release the card outline or top retention geometry as fabrication-frozen.
+
 
 ## 4. Card depth and outline target
 
@@ -142,7 +146,7 @@ Toner-transfer copper alone is not a durable contact finish. Tinning the pads is
 ## 8. What is now fixed for PCB entry
 
 - 2U reference vertical envelope: 79.7 mm minimum internal PCB height, subject to the actual chassis.
-- Cabinet card maximum height target: 58.0 mm.
+- Cabinet card height placeholder: 58.0 mm, not frozen until the final vertical connector geometry is selected.
 - Cabinet card depth target: 120.0 mm.
 - Card thickness target: 1.6 mm at the edge interface, subject to the selected socket.
 - Four cabinet slots at 25.0 mm pitch.
