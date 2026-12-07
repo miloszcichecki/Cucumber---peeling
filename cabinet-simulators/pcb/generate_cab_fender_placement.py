@@ -37,7 +37,7 @@ for row in rows:
         if net not in ("NC",):
             net_objects.setdefault(net,None)
 # include connector nets and power
-for net in ["+12V","-12V","PWR_0V","AGND","TWIN_IN","TWIN_OUT","BASSMAN_IN","BASSMAN_OUT"]:
+for net in ["+12V","-12V","PWR_0V","AGND","IN_TWIN","TW_JACK","IN_BASS","BASS_JACK"]:
     net_objects.setdefault(net,None)
 for i,name in enumerate(sorted(net_objects),1):
     n=pcbnew.NETINFO_ITEM(board,name); board.Add(n); net_objects[name]=n
