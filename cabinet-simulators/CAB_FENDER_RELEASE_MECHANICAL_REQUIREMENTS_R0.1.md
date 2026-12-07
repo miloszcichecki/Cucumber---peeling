@@ -263,3 +263,10 @@ This section supersedes earlier generic wording in Sections 6.3, 8.2 and 9.3 whe
 - Do not use four individual cabinet backplane strips. Use one manageable four-slot cabinet backplane PCB, provisionally 100 × 140 mm, with four sockets at 25 mm pitch on the 110 × 145 mm base plate. Verify the actual socket footprints and mounting holes before freezing this outline.
 - The 28-contact Yamaichi PS44 proposal is withdrawn for the cabinet card. Exact 12-contact socket remains OPEN.
 - Tin-plated DIY edge pads are a valid candidate to investigate, but only if the selected socket's manufacturer confirms compatibility and a physical coupon passes contact-resistance, insertion and wear checks. Do not infer tin/tin compatibility from a generic card-edge connector listing.
+
+
+### 11.1 Connector-dependent card-height correction
+
+- The previous 58 mm card-height limit and 2.2 mm vertical margin were calculated using the withdrawn Yamaichi PS44 socket. They are no longer fabrication-frozen.
+- Keep 58 mm only as a provisional PCB-placement placeholder. Recalculate the vertical stack-up, insertion/extraction travel, top retention land and cover clearance after choosing the actual perpendicular vertical-card connector.
+- The KYOCERA AVX 9159-7X0 tin-plated candidate is a linear/coplanar family and must not be assumed to replace the PS44 in the existing vertical card geometry.
