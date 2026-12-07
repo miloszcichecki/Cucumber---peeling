@@ -1,10 +1,180 @@
 ** Drc report for MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb **
-** Created on 2026-12-07T23:22:27+0000 **
+** Created on 2026-12-07T23:24:53+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 0 DRC violations **
+** Found 43 DRC violations **
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(34.0000 mm, 70.0000 mm): Track [AGND] on F.Cu, length 42.0000 mm
+    @(55.9400 mm, 79.4800 mm): Track [S3_BASSMAN_IN] on F.Cu, length 35.7552 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(82.0000 mm, 74.0000 mm): Track [BUFFER_OUT] on F.Cu, length 64.2000 mm
+    @(59.9000 mm, 47.4800 mm): Track [S2_BASSMAN_OUT] on F.Cu, length 44.0705 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(48.0200 mm, 47.4800 mm): Track [S2_TWIN_IN] on F.Cu, length 40.8840 mm
+    @(82.0000 mm, 48.4100 mm): Track [BUFFER_OUT] on F.Cu, length 25.5900 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(55.9400 mm, 15.4800 mm): Track [S1_BASSMAN_IN] on F.Cu, length 49.7253 mm
+    @(88.0000 mm, 34.0000 mm): Track [AGND] on F.Cu, length 78.5000 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(76.0000 mm, 70.0000 mm): Track [AGND] on F.Cu, length 26.0000 mm
+    @(48.0200 mm, 47.4800 mm): Track [S2_TWIN_IN] on F.Cu, length 40.8840 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(55.9400 mm, 15.4800 mm): Track [S1_BASSMAN_IN] on F.Cu, length 49.7253 mm
+    @(13.0400 mm, 25.0000 mm): Track [PWR_0V] on F.Cu, length 56.9600 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(76.0000 mm, 44.0000 mm): Track [AGND] on F.Cu, length 60.0000 mm
+    @(59.9000 mm, 15.4800 mm): Track [S1_BASSMAN_OUT] on F.Cu, length 67.0430 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(88.0000 mm, 48.4100 mm): Track [BUFFER_OUT] on F.Cu, length 10.0000 mm
+    @(55.9400 mm, 15.4800 mm): Track [S1_BASSMAN_IN] on F.Cu, length 49.7253 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(78.0000 mm, 48.4100 mm): Track [BUFFER_OUT] on F.Cu, length 55.5900 mm
+    @(48.0200 mm, 47.4800 mm): Track [S2_TWIN_IN] on F.Cu, length 40.8840 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(55.9400 mm, 15.4800 mm): Track [S1_BASSMAN_IN] on F.Cu, length 49.7253 mm
+    @(94.0000 mm, 36.0000 mm): Track [OUTPUT] on F.Cu, length 74.0000 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(55.9400 mm, 15.4800 mm): Track [S1_BASSMAN_IN] on F.Cu, length 49.7253 mm
+    @(59.9000 mm, 15.4800 mm): Track [S1_BASSMAN_OUT] on F.Cu, length 67.0430 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(76.0000 mm, 70.0000 mm): Track [AGND] on F.Cu, length 26.0000 mm
+    @(59.9000 mm, 15.4800 mm): Track [S1_BASSMAN_OUT] on F.Cu, length 67.0430 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(55.9400 mm, 15.4800 mm): Track [S1_BASSMAN_IN] on F.Cu, length 49.7253 mm
+    @(48.0200 mm, 15.4800 mm): Track [S1_TWIN_IN] on F.Cu, length 53.4464 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(51.9800 mm, 15.4800 mm): Track [S1_TWIN_OUT] on F.Cu, length 68.5553 mm
+    @(76.0000 mm, 70.0000 mm): Track [AGND] on F.Cu, length 26.0000 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(55.9400 mm, 47.4800 mm): Track [S2_BASSMAN_IN] on F.Cu, length 33.9239 mm
+    @(76.0000 mm, 70.0000 mm): Track [AGND] on F.Cu, length 26.0000 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(76.0000 mm, 70.0000 mm): Track [AGND] on F.Cu, length 26.0000 mm
+    @(59.9000 mm, 47.4800 mm): Track [S2_BASSMAN_OUT] on F.Cu, length 44.0705 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(48.0200 mm, 47.4800 mm): Track [S2_TWIN_IN] on F.Cu, length 40.8840 mm
+    @(59.9000 mm, 15.4800 mm): Track [S1_BASSMAN_OUT] on F.Cu, length 67.0430 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(76.0000 mm, 70.0000 mm): Track [AGND] on F.Cu, length 26.0000 mm
+    @(51.9800 mm, 47.4800 mm): Track [S2_TWIN_OUT] on F.Cu, length 47.7915 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(76.0000 mm, 70.0000 mm): Track [AGND] on F.Cu, length 26.0000 mm
+    @(55.9400 mm, 79.4800 mm): Track [S3_BASSMAN_IN] on F.Cu, length 35.7552 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(51.9800 mm, 79.4800 mm): Track [S3_TWIN_OUT] on F.Cu, length 36.2988 mm
+    @(59.9000 mm, 79.4800 mm): Track [S3_BASSMAN_OUT] on F.Cu, length 28.9660 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(34.0000 mm, 70.0000 mm): Track [AGND] on F.Cu, length 42.0000 mm
+    @(48.0200 mm, 79.4800 mm): Track [S3_TWIN_IN] on F.Cu, length 43.9984 mm
+[shorting_items]: Items shorting two nets (nets S3_TWIN_OUT and S3_BASSMAN_IN)
+    Local override; error
+    @(51.9800 mm, 79.4800 mm): Track [S3_TWIN_OUT] on F.Cu, length 36.2988 mm
+    @(55.9400 mm, 79.4800 mm): Track [S3_BASSMAN_IN] on F.Cu, length 35.7552 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(55.9400 mm, 111.4800 mm): Track [S4_BASSMAN_IN] on F.Cu, length 53.4360 mm
+    @(59.9000 mm, 15.4800 mm): Track [S1_BASSMAN_OUT] on F.Cu, length 67.0430 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(59.9000 mm, 111.4800 mm): Track [S4_BASSMAN_OUT] on F.Cu, length 34.4271 mm
+    @(78.0000 mm, 48.4100 mm): Track [BUFFER_OUT] on F.Cu, length 55.5900 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(48.0200 mm, 111.4800 mm): Track [S4_TWIN_IN] on F.Cu, length 60.4118 mm
+    @(82.0000 mm, 48.4100 mm): Track [BUFFER_OUT] on F.Cu, length 25.5900 mm
+[tracks_crossing]: Tracks crossing
+    Local override; error
+    @(51.9800 mm, 111.4800 mm): Track [S4_TWIN_OUT] on F.Cu, length 42.4328 mm
+    @(55.9400 mm, 111.4800 mm): Track [S4_BASSMAN_IN] on F.Cu, length 53.4360 mm
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(55.9400 mm, 15.4800 mm): Track [S1_BASSMAN_IN] on F.Cu, length 49.7253 mm
+    @(59.9000 mm, 20.5200 mm): PTH pad 15 [<no net>] of J_SLOT1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(59.9000 mm, 15.4800 mm): Track [S1_BASSMAN_OUT] on F.Cu, length 67.0430 mm
+    @(63.8600 mm, 20.5200 mm): PTH pad 16 [<no net>] of J_SLOT1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(59.9000 mm, 15.4800 mm): Track [S1_BASSMAN_OUT] on F.Cu, length 67.0430 mm
+    @(88.0000 mm, 73.8100 mm): PTH pad 11 [S1_TWIN_OUT] of J_SEL
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(48.0200 mm, 15.4800 mm): Track [S1_TWIN_IN] on F.Cu, length 53.4464 mm
+    @(51.9800 mm, 20.5200 mm): PTH pad 13 [<no net>] of J_SLOT1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(48.0200 mm, 15.4800 mm): Track [S1_TWIN_IN] on F.Cu, length 53.4464 mm
+    @(55.9400 mm, 20.5200 mm): PTH pad 14 [<no net>] of J_SLOT1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(51.9800 mm, 15.4800 mm): Track [S1_TWIN_OUT] on F.Cu, length 68.5553 mm
+    @(55.9400 mm, 20.5200 mm): PTH pad 14 [<no net>] of J_SLOT1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(55.9400 mm, 47.4800 mm): Track [S2_BASSMAN_IN] on F.Cu, length 33.9239 mm
+    @(59.9000 mm, 47.4800 mm): PTH pad 7 [S2_BASSMAN_OUT] of J_SLOT2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(59.9000 mm, 47.4800 mm): Track [S2_BASSMAN_OUT] on F.Cu, length 44.0705 mm
+    @(63.8600 mm, 52.5200 mm): PTH pad 16 [<no net>] of J_SLOT2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(48.0200 mm, 47.4800 mm): Track [S2_TWIN_IN] on F.Cu, length 40.8840 mm
+    @(51.9800 mm, 47.4800 mm): PTH pad 5 [S2_TWIN_OUT] of J_SLOT2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(51.9800 mm, 47.4800 mm): Track [S2_TWIN_OUT] on F.Cu, length 47.7915 mm
+    @(55.9400 mm, 52.5200 mm): PTH pad 14 [<no net>] of J_SLOT2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(51.9800 mm, 47.4800 mm): Track [S2_TWIN_OUT] on F.Cu, length 47.7915 mm
+    @(59.9000 mm, 52.5200 mm): PTH pad 15 [<no net>] of J_SLOT2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(59.9000 mm, 79.4800 mm): Track [S3_BASSMAN_OUT] on F.Cu, length 28.9660 mm
+    @(63.8600 mm, 79.4800 mm): PTH pad 8 [AGND] of J_SLOT3
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(48.0200 mm, 79.4800 mm): Track [S3_TWIN_IN] on F.Cu, length 43.9984 mm
+    @(51.9800 mm, 79.4800 mm): PTH pad 5 [S3_TWIN_OUT] of J_SLOT3
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(51.9800 mm, 79.4800 mm): Track [S3_TWIN_OUT] on F.Cu, length 36.2988 mm
+    @(55.9400 mm, 79.4800 mm): PTH pad 6 [S3_BASSMAN_IN] of J_SLOT3
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(51.9800 mm, 79.4800 mm): Track [S3_TWIN_OUT] on F.Cu, length 36.2988 mm
+    @(59.9000 mm, 79.4800 mm): PTH pad 7 [S3_BASSMAN_OUT] of J_SLOT3
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(51.9800 mm, 79.4800 mm): Track [S3_TWIN_OUT] on F.Cu, length 36.2988 mm
+    @(63.8600 mm, 79.4800 mm): PTH pad 8 [AGND] of J_SLOT3
+[copper_sliver]: Copper sliver (F.Cu)
+    Local override; warning
 
-** Found 36 unconnected pads **
+** Found 20 unconnected pads **
 [unconnected_items]: Missing connection between items
     Local override; error
     @(36.1400 mm, 15.4800 mm): PTH pad 1 [+12V] of J_SLOT1
@@ -36,7 +206,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(40.1000 mm, 47.4800 mm): PTH pad 2 [-12V] of J_SLOT2
-    @(22.5000 mm, 16.0000 mm): Track [-12V] on F.Cu, length 6.0000 mm
+    @(22.5000 mm, 22.0000 mm): Track [-12V] on F.Cu, length 2.6510 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(40.1000 mm, 47.4800 mm): PTH pad 2 [-12V] of J_SLOT2
@@ -48,14 +218,14 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(63.8600 mm, 79.4800 mm): PTH pad 8 [AGND] of J_SLOT3
-    @(76.0000 mm, 70.0000 mm): Track [AGND] on F.Cu, length 26.0000 mm
+    @(34.0000 mm, 70.0000 mm): Track [AGND] on F.Cu, length 42.0000 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(63.8600 mm, 111.4800 mm): PTH pad 8 [AGND] of J_SLOT4
     @(63.8600 mm, 79.4800 mm): PTH pad 8 [AGND] of J_SLOT3
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(76.0000 mm, 44.0000 mm): Track [AGND] on F.Cu, length 60.0000 mm
+    @(76.0000 mm, 70.0000 mm): Track [AGND] on F.Cu, length 26.0000 mm
     @(63.8600 mm, 47.4800 mm): PTH pad 8 [AGND] of J_SLOT2
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -68,7 +238,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(44.0600 mm, 15.4800 mm): PTH pad 3 [PWR_0V] of J_SLOT1
-    @(70.0000 mm, 18.0000 mm): Track [PWR_0V] on F.Cu, length 18.0000 mm
+    @(70.0000 mm, 25.0000 mm): Track [PWR_0V] on F.Cu, length 7.0000 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(44.0600 mm, 47.4800 mm): PTH pad 3 [PWR_0V] of J_SLOT2
@@ -85,70 +255,6 @@
     Local override; error
     @(44.0600 mm, 111.4800 mm): PTH pad 3 [PWR_0V] of J_SLOT4
     @(44.0600 mm, 79.4800 mm): PTH pad 3 [PWR_0V] of J_SLOT3
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(55.9400 mm, 15.4800 mm): PTH pad 6 [S1_BASSMAN_IN] of J_SLOT1
-    @(88.0000 mm, 53.4900 mm): PTH pad 3 [S1_BASSMAN_IN] of J_SEL
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(59.9000 mm, 15.4800 mm): PTH pad 7 [S1_BASSMAN_OUT] of J_SLOT1
-    @(88.0000 mm, 76.3500 mm): PTH pad 12 [S1_BASSMAN_OUT] of J_SEL
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(48.0200 mm, 15.4800 mm): PTH pad 4 [S1_TWIN_IN] of J_SLOT1
-    @(88.0000 mm, 50.9500 mm): PTH pad 2 [S1_TWIN_IN] of J_SEL
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(51.9800 mm, 15.4800 mm): PTH pad 5 [S1_TWIN_OUT] of J_SLOT1
-    @(88.0000 mm, 73.8100 mm): PTH pad 11 [S1_TWIN_OUT] of J_SEL
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(55.9400 mm, 47.4800 mm): PTH pad 6 [S2_BASSMAN_IN] of J_SLOT2
-    @(88.0000 mm, 58.5700 mm): PTH pad 5 [S2_BASSMAN_IN] of J_SEL
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(59.9000 mm, 47.4800 mm): PTH pad 7 [S2_BASSMAN_OUT] of J_SLOT2
-    @(88.0000 mm, 81.4300 mm): PTH pad 14 [S2_BASSMAN_OUT] of J_SEL
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(48.0200 mm, 47.4800 mm): PTH pad 4 [S2_TWIN_IN] of J_SLOT2
-    @(88.0000 mm, 56.0300 mm): PTH pad 4 [S2_TWIN_IN] of J_SEL
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(51.9800 mm, 47.4800 mm): PTH pad 5 [S2_TWIN_OUT] of J_SLOT2
-    @(88.0000 mm, 78.8900 mm): PTH pad 13 [S2_TWIN_OUT] of J_SEL
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(55.9400 mm, 79.4800 mm): PTH pad 6 [S3_BASSMAN_IN] of J_SLOT3
-    @(88.0000 mm, 63.6500 mm): PTH pad 7 [S3_BASSMAN_IN] of J_SEL
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(59.9000 mm, 79.4800 mm): PTH pad 7 [S3_BASSMAN_OUT] of J_SLOT3
-    @(88.0000 mm, 86.5100 mm): PTH pad 16 [S3_BASSMAN_OUT] of J_SEL
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(48.0200 mm, 79.4800 mm): PTH pad 4 [S3_TWIN_IN] of J_SLOT3
-    @(88.0000 mm, 61.1100 mm): PTH pad 6 [S3_TWIN_IN] of J_SEL
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(51.9800 mm, 79.4800 mm): PTH pad 5 [S3_TWIN_OUT] of J_SLOT3
-    @(88.0000 mm, 83.9700 mm): PTH pad 15 [S3_TWIN_OUT] of J_SEL
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(55.9400 mm, 111.4800 mm): PTH pad 6 [S4_BASSMAN_IN] of J_SLOT4
-    @(88.0000 mm, 68.7300 mm): PTH pad 9 [S4_BASSMAN_IN] of J_SEL
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(59.9000 mm, 111.4800 mm): PTH pad 7 [S4_BASSMAN_OUT] of J_SLOT4
-    @(88.0000 mm, 91.5900 mm): PTH pad 18 [S4_BASSMAN_OUT] of J_SEL
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(48.0200 mm, 111.4800 mm): PTH pad 4 [S4_TWIN_IN] of J_SLOT4
-    @(88.0000 mm, 66.1900 mm): PTH pad 8 [S4_TWIN_IN] of J_SEL
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(51.9800 mm, 111.4800 mm): PTH pad 5 [S4_TWIN_OUT] of J_SLOT4
-    @(88.0000 mm, 89.0500 mm): PTH pad 17 [S4_TWIN_OUT] of J_SEL
 
 ** Found 0 Footprint errors **
 
