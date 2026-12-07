@@ -96,6 +96,16 @@ placed.append(add_component("C3","10u/25V",
 placed.append(add_component("C4","10u/25V",
     "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",19.0,23.0))
 
+# Accessible THT service test points for rails, reference and signal I/O.
+for ref,net,x,y in [
+    ("TP1","+12V",88.0,10.0),("TP2","PWR_0V",88.0,18.0),
+    ("TP3","-12V",88.0,26.0),("TP4","AGND",88.0,34.0),
+    ("TP5","BUFFER_OUT",88.0,104.0),("TP6","OUTPUT",88.0,114.0)
+]:
+    placed.append(add_component(ref,net,
+        "Cabinet_Simulator_Placeholders:TESTPOINT_1P_THT_PLACEHOLDER",x,y))
+
+
 setup=board.GetDesignSettings()
 setup.SetCopperLayerCount(2)
 setup.SetBoardThickness(mm(1.6))
