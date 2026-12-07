@@ -2,7 +2,7 @@
 """Screen the complete R0.5 cascades using 20 TI SLOJ114 Level-2 TLE2074 channels."""
 from pathlib import Path
 import math,re,sys
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 import validate_full_cascade_r05 as v
 log=Path(sys.argv[1]).read_text(encoding="utf-8",errors="replace")
 bad=re.search(r"(?im)(Error:|Fatal error|unknown device|no such vector|singular matrix|Timestep too small)",log)
