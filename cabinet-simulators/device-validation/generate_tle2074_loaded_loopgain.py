@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate loaded loop-gain cases for the two final Sallen-Key output stages."""
+"""Generate loaded loop-gain cases for the two final Sallen-Key stages in production R0.3."""
 from pathlib import Path
 import re
 
@@ -10,12 +10,8 @@ base=SOURCE.read_text(encoding="utf-8")
 base=re.sub(r"(?is)\.control.*?\.endc\s*\.end\s*$","",base)
 base=base.replace("V_TWIN IN_TWIN 0 AC 1","V_TWIN IN_TWIN 0 AC 0")
 base=base.replace("V_BASS IN_BASS 0 AC 1","V_BASS IN_BASS 0 AC 0")
-base=base.replace("R_TW_FINAL_LOAD TW_FINAL 0 100k",
-                  "R_TW_OUT TW_FINAL TW_JACK 680\nR_TW_FINAL_LOAD TW_JACK 0 100k",1)
-base=base.replace("R_B_FINAL_LOAD BASS_FINAL 0 100k",
-                  "R_B_OUT BASS_FINAL BASS_JACK 680\nR_B_FINAL_LOAD BASS_JACK 0 100k",1)
-if "TW_JACK" not in base or "BASS_JACK" not in base:
-    raise SystemExit("FAIL: unable to insert output isolators and jack loads")
+if "R_TW_OUT TW_FINAL TW_JACK 680" not in base or "R_B_OUT BASS_FINAL BASS_JACK 680" not in base:
+    raise SystemExit("FAIL: production R0.3 output isolators are missing")
 lines=[]
 instances=[]
 for line in base.splitlines():
@@ -57,4 +53,4 @@ wrdata artifacts/cab-fender-loaded-loopgain/{target}_{tag}.dat real(loopgain) im
 .end
 """
         (OUT/f"loaded_{target}_{tag}.cir").write_text(deck,encoding="utf-8")
-print("Generated 6 loaded loop-gain cases: final outputs, 680 ohm isolators, 100 pF/470 pF/1 nF.")
+print("Generated 6 loaded loop-gain cases using production 680-ohm output isolation.")
