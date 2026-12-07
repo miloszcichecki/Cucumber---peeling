@@ -1,11 +1,89 @@
 name: CAB FENDER R0.5 optimized device and tolerance validation
+
 on:
+  push:
+    branches:
+      - cab-fender-twin-bassman
+    paths:
+      - ".github/workflows/cab-fender-device-validation.yml"
+      - "cabinet-simulators/device-validation/**"
+      - "cabinet-simulators/TLE2074_TI_SLOJ114_LEVEL2_R0.1.lib"
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
   optimized-cabinet-validation:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Workflow paused while adding transient headroom checks
-        run: echo "Transient and output headroom checks are being added to R0.5."
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python with NumPy
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ngspice and numerical dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          python -m pip install numpy
+          ngspice --version
+      - name: Validate optimized R0.5 ideal equations
+        run: |
+          set -euo pipefail
+          python cabinet-simulators/device-validation/validate_full_cascade_r05.py
+      - name: Execute ideal R0.5 full cascades in ngspice
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/cab-fender-r0.5
+          ngspice -b cabinet-simulators/device-validation/CAB_FENDER_FULL_CASCADE_AC_R0.5.cir > artifacts/cab-fender-r0.5/ideal-full-cascade-r0.5.log 2>&1
+          if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix|Timestep too small)' artifacts/cab-fender-r0.5/ideal-full-cascade-r0.5.log; then
+            cat artifacts/cab-fender-r0.5/ideal-full-cascade-r0.5.log
+            exit 1
+          fi
+          python cabinet-simulators/device-validation/validate_full_cascade_ngspice_r05.py artifacts/cab-fender-r0.5/ideal-full-cascade-r0.5.log
+          cp CAB_FENDER_FULL_CASCADE_R0.5.raw artifacts/cab-fender-r0.5/
+      - name: Run 512-sample passive tolerance Monte Carlo on optimized R0.5 values
+        shell: bash
+        run: |
+          set -euo pipefail
+          python cabinet-simulators/device-validation/run_revised_full_cascade_tolerance_r01.py | tee artifacts/cab-fender-r0.5/passive-tolerance-mc-r0.1.log
+      - name: Execute full cascades with 20 TI SLOJ114 Level-2 TLE2074 channels at +/-12 V
+        shell: bash
+        run: |
+          set -euo pipefail
+          ngspice -b cabinet-simulators/device-validation/CAB_FENDER_FULL_CASCADE_TLE2074_TI_R0.2.cir > artifacts/cab-fender-r0.5/ti-full-cascade-r0.2.log 2>&1
+          if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix|Timestep too small)' artifacts/cab-fender-r0.5/ti-full-cascade-r0.2.log; then
+            cat artifacts/cab-fender-r0.5/ti-full-cascade-r0.2.log
+            exit 1
+          fi
+          python cabinet-simulators/device-validation/validate_tle2074_full_cascade_r02.py artifacts/cab-fender-r0.5/ti-full-cascade-r0.2.log
+          cp CAB_FENDER_FULL_CASCADE_TLE2074_TI_R0.2.raw artifacts/cab-fender-r0.5/
+      - name: Run TI TLE2074 transient headroom and amplitude-linearity tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_case() {
+            local tag="$1" amp="$2" freq="$3" rail="$4" tol="$5" deck="$6"
+            local log="artifacts/cab-fender-r0.5/transient-$tag.log"
+            ngspice -b "cabinet-simulators/device-validation/$deck" > "$log" 2>&1
+            if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix|Timestep too small)' "$log"; then
+              cat "$log"
+              exit 1
+            fi
+            python cabinet-simulators/device-validation/validate_tle2074_transient_r01.py "$log" "$amp" "$freq" "$rail" "$tol"
+            cp "CAB_FENDER_TLE2074_TRAN_$tag.raw" artifacts/cab-fender-r0.5/
+          }
+          run_case 2V_1KHZ 2 1000 8.0 0.05 CAB_FENDER_TLE2074_TRAN_2V_1KHZ_R0.1.cir
+          run_case 2V_4KHZ 2 4000 8.0 0.05 CAB_FENDER_TLE2074_TRAN_2V_4KHZ_R0.1.cir
+          run_case 4V_4KHZ 4 4000 10.5 0.08 CAB_FENDER_TLE2074_TRAN_4V_4KHZ_R0.1.cir
+      - name: Upload R0.5 simulation, tolerance and transient evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cab-fender-r0.5-device-tolerance-transient-validation
+          path: artifacts/cab-fender-r0.5/
+          if-no-files-found: error
