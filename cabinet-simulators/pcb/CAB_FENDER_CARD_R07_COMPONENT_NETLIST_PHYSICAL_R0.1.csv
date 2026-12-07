@@ -45,7 +45,7 @@
 "R31","10.5k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","R_TW_LP_G","1=TW_LP_N;2=AGND","FITTED"
 "R32","5.11k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","R_TW_LP_F","1=TW_FINAL;2=TW_LP_N","FITTED"
 "R33","680","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","R_TW_OUT","1=TW_FINAL;2=TW_JACK","FITTED"
-"C14","47n","Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm","C_BASS_DIP","1=IN_TWIN;2=BASS_LF_HP1","FITTED"
+"C14","47n","Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm","C_BASS_DIP","1=IN_BASS;2=BASS_LF_HP1","FITTED"
 "R34","33.2k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","R_BASS_DIP","1=BASS_LF_HP1;2=AGND","FITTED"
 "C15","22n","Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm","C_BASS_HP2_1","1=BASS_LF_BUF;2=BASS_LF_N1","FITTED"
 "C16","22n","Capacitor_THT:C_Rect_L7.2mm_W2.5mm_P5.00mm","C_BASS_HP2_2","1=BASS_LF_N1;2=BASS_LF_N2","FITTED"
