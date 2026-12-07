@@ -145,7 +145,10 @@ fixed("C32",37.0,52.0,0,"BASSMAN")
 # Shared bulk rails and the single-point PWR_0V/AGND star link sit beside the card interface.
 fixed("C37",6.0,lane_y1-3.0,0,"TWIN")
 fixed("C38",52.0,lane_y1-3.0,0,"BASSMAN")
-r68_box=fixed("R68",29.0,lane_y1-3.0,0,None)\nfor _lane in ("TWIN","BASSMAN"):\n    bx,by,bw,bh=r68_box\n    lanes[_lane]["free"]=split(lanes[_lane]["free"],(bx-GAP/2,by-GAP/2,bw+GAP,bh+GAP))
+r68_box=fixed("R68",29.0,lane_y1-3.0,0,None)
+for _lane in ("TWIN","BASSMAN"):
+    bx,by,bw,bh=r68_box
+    lanes[_lane]["free"]=split(lanes[_lane]["free"],(bx-GAP/2,by-GAP/2,bw+GAP,bh+GAP))
 
 items={"TWIN":[],"BASSMAN":[]}
 for row in rows:
