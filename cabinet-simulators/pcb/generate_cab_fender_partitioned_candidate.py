@@ -133,19 +133,19 @@ def fixed(ref,x,y,angle=0,lane=None):
 
 # Sequential IC backbone: Twin runs from the card input toward U1 -> U2 -> U3;
 # Bassman runs from its independent input through U3 -> U4 -> U5.
-fixed("U1",14.0,83.0,90,"TWIN")
-fixed("U2",14.0,62.0,90,"TWIN")
-fixed("U4",44.0,34.0,90,"BASSMAN")
-fixed("U5",44.0,14.0,90,"BASSMAN")
+fixed("U1",14.0,82.0,90,"TWIN")
+fixed("U2",14.0,60.0,90,"TWIN")
+fixed("U4",44.0,37.0,90,"BASSMAN")
+fixed("U5",44.0,15.5,90,"BASSMAN")
 fixed("U3",29.0,52.0,90,None)  # one physical DIP14; Twin/Bassman amplifier sections stay separate
 
 # U3's two local bypass capacitors sit on their respective sides of the boundary.
 fixed("C31",21.0,52.0,0,"TWIN")
 fixed("C32",37.0,52.0,0,"BASSMAN")
 # Shared bulk rails and the single-point PWR_0V/AGND star link sit beside the card interface.
-fixed("C37",8.5,lane_y1-3.0,0,"TWIN")
-fixed("C38",49.5,lane_y1-3.0,0,"BASSMAN")
-fixed("R68",29.0,lane_y1-3.0,0,None)
+fixed("C37",6.0,lane_y1-3.0,0,"TWIN")
+fixed("C38",52.0,lane_y1-3.0,0,"BASSMAN")
+r68_box=fixed("R68",29.0,lane_y1-3.0,0,None)\nfor _lane in ("TWIN","BASSMAN"):\n    bx,by,bw,bh=r68_box\n    lanes[_lane]["free"]=split(lanes[_lane]["free"],(bx-GAP/2,by-GAP/2,bw+GAP,bh+GAP))
 
 items={"TWIN":[],"BASSMAN":[]}
 for row in rows:
