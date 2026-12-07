@@ -8,6 +8,10 @@
 
 This file is the only current design index. Older R0.5/R0.6 netlists and experimental E96 candidate files are historical evidence, not the active circuit.
 
+## 0. Latest interface correction — R0.1 (2026-12-07)
+
+The physical cabinet-card interface is **2×8**, with one 8-contact row used and the other row entirely NC. The active row has +12 V, −12 V, PWR_0V, Twin IN/OUT, Bassman IN/OUT and a separate AGND conductor. This supersedes all earlier 12-contact/duplicated-rail pin-budget statements in the pre-PCB documents. AGND↔PWR_0V single-point bonding is still an engineering gate; do not short them by default. See [CAB_FENDER_2X8_INTERFACE_AND_GROUNDING_R0.1.md](CAB_FENDER_2X8_INTERFACE_AND_GROUNDING_R0.1.md). No connector, pin numbering or PCB is fabrication-frozen.
+
 ## 1. Active implementation
 
 Use only these files for the current R0.7 design:
