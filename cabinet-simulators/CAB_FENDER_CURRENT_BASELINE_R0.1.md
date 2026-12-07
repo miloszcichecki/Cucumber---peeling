@@ -147,7 +147,19 @@ The R0.5 precision Monte Carlo is retained as engineering evidence, not as the p
 - Earlier TI full-cascade diagnostic R0.1 that showed gross gain error is superseded by the corrected TI R0.2 deck and the successful run 47723903208. Do not cite the first failed TI device run as the current result.
 - Do not use any older candidate PEQ or tolerance map unless a new checkpoint explicitly restores it.
 
-## 7. Remaining release gates
+## 7. Electrical loading and supply-budget follow-up
+
+### TLE2074 rail-current budget
+
+The R0.5 combined Twin + Bassman cascade uses 20 TLE2074 amplifier channels total (10 per cabinet), corresponding to five quad packages if implemented with TLE2074s. TI Rev. D specifies 2.4 mA typical and 2.8 mA maximum supply current per amplifier at +/-15 V, no load. A conservative card-pair budget is therefore 56 mA per rail for the 20 channels, with a 50% design reserve giving approximately 84 mA per rail. This excludes the planned microphone and Master cards. The datasheet current specification is at +/-15 V; the actual +/-12 V macro-model OP current is being measured separately in the new CI screen. See [TI TLE207x datasheet, Rev. D](https://www.ti.com/lit/ds/symlink/tle2074.pdf).
+
+### Output capacitive-load finding
+
+The first no-isolator full-cascade test with 100 pF directly across each output showed high-frequency peaking above the 100 kHz reference: Twin +3.86 dB at approximately 4.17 MHz; Bassman +4.82 dB at approximately 3.94 MHz. This is an observed output-response peak, not a measured phase margin and not proof of sustained oscillation. It is sufficient reason not to close output-load stability yet.
+
+A test-only 100 ohm series output isolator has been added after each Sallen-Key feedback node, with the 100 kOhm output load and 100 pF–4.7 nF external capacitance on the jack side. The updated CI screen measures both rail currents and checks for more than 1 dB high-frequency output peaking. This isolator is a candidate only; it is not yet part of the production R0.5 schematic. Adopt it only after the corrected CI run passes and its audio-band effect is checked.
+
+## 8. Remaining release gates
 
 R0.5 has passed nominal analytical, ideal ngspice, TI finite-device AC, sampled precision-map tolerance, and the specified transient tests. The following are still open and must not be reported as passed:
 
