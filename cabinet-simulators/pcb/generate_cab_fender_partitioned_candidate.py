@@ -5,8 +5,8 @@ import pcbnew
 
 ROOT=os.path.dirname(os.path.abspath(__file__))
 MANIFEST=os.path.join(ROOT,"CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.csv")
-OUT=os.path.join(ROOT,"CAB_FENDER_CARD_R07_ZONED_CANDIDATE_R0.1.kicad_pcb")
-REPORT=os.path.join(ROOT,"CAB_FENDER_CARD_R07_ZONED_CANDIDATE_REPORT_R0.1.txt")
+OUT=os.path.join(ROOT,"CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb")
+REPORT=os.path.join(ROOT,"CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt")
 BOARD_W,BOARD_H=58.0,175.0
 GAP=0.45
 EPS=1e-6
@@ -119,12 +119,15 @@ lane_y1=min(165.0,j_top-1.0)
 if lane_y1-lane_y0<80:
     raise RuntimeError("J1 placeholder leaves insufficient usable placement height: %.2f mm"%(lane_y1-lane_y0))
 
-# Two complete modules occupy separate full-width bands. This avoids
-# fragmenting the narrow side-by-side lanes and keeps all Twin/Bassman parts
-# physically segregated. U3 is the single package on their shared boundary.
+# Two complete modules occupy side-by-side columns on the same 58 x 175 mm card.
+# Twin uses the left column; Bassman uses the right column. Both run along
+# the card depth so neither module is forced into a short, stacked half-board.
+# A narrow central seam is reserved for the shared U3 package and its bypass pair.
+COL_Y0=7.0
+COL_Y1=140.0
 zones={
- "TWIN":{"free":[(2.5,5.0,53.0,60.0)]},
- "BASSMAN":{"free":[(2.5,78.0,53.0,60.0)]}
+ "TWIN":{"free":[(2.5,COL_Y0,25.0,COL_Y1-COL_Y0)]},
+ "BASSMAN":{"free":[(30.5,COL_Y0,25.0,COL_Y1-COL_Y0)]}
 }
 placed=[]
 
@@ -136,23 +139,21 @@ def fixed(ref,x,y,angle=0,zone=None):
         zones[zone]["free"]=split(zones[zone]["free"],(bx-GAP/2,by-GAP/2,w+GAP,h+GAP))
     return box
 
-# Sequential IC backbone in each independent band. DIP packages are kept
-# vertical; Twin signal order is U1 -> U2 -> U3, Bassman is U3 -> U4 -> U5.
-fixed("U1",15.0,15.0,0,"TWIN")
-fixed("U2",43.0,50.0,0,"TWIN")
-fixed("U4",15.0,93.0,0,"BASSMAN")
-fixed("U5",43.0,126.0,0,"BASSMAN")
-fixed("U3",29.0,71.0,90,None)  # one physical DIP14 at the Twin/Bassman boundary
+# Main ICs anchor each signal-flow column. U3 is the shared boundary package.
+fixed("U1",15.0,17.0,0,"TWIN")
+fixed("U2",15.0,76.0,0,"TWIN")
+fixed("U4",43.0,17.0,0,"BASSMAN")
+fixed("U5",43.0,76.0,0,"BASSMAN")
+fixed("U3",29.0,96.0,90,None)
 
-# U3's separate bypass capacitors sit immediately on their respective sides.
-fixed("C31",29.0,64.0,0,"TWIN")
-fixed("C32",29.0,78.0,0,"BASSMAN")
+# U3's Twin/Bassman bypass capacitors are placed on their respective sides.
+fixed("C31",24.8,96.0,0,"TWIN")
+fixed("C32",33.2,96.0,0,"BASSMAN")
 
-# Shared bulk supply and single-point AGND/PWR_0V link sit in a dedicated
-# power strip below the unverified J1 interface, outside both signal bands.
-fixed("C37",10.0,145.0,0,None)
-fixed("C38",48.0,145.0,0,None)
-fixed("R68",29.0,145.0,0,None)
+# Shared supply bulk and the single-point ground link occupy the tail of the card.
+fixed("C37",10.0,151.0,0,None)
+fixed("C38",48.0,151.0,0,None)
+fixed("R68",29.0,151.0,0,None)
 
 items={"TWIN":[],"BASSMAN":[]}
 for row in rows:
@@ -162,20 +163,13 @@ for row in rows:
 
 for mod in ("TWIN","BASSMAN"):
     free=zones[mod]["free"]
-    # Deterministic orientation-aware MaxRects BSSF. The large full-width
-    # band gives each complete module its own packing space; no cross-borrow.
-    # Keep the controlled manifest's circuit-stage order (input/HP,
-    # active filters, summer, LP, output, then local bypass parts). Sorting
-    # globally by passive type would scatter each stage across the band.
-    group=items[mod]
-    for row,fp in group:
+    # Deterministic orientation-aware MaxRects BSSF. The controlled manifest
+    # order is retained within each independent module column.
+    for row,fp in items[mod]:
         _,_,w0,h0=bbox(fp)
         is_ic=row["Ref"].startswith("U")
         orientations=[(w0,h0,0)]
-        # Keep long axial resistors horizontal: their 12.31 x 3.05 mm
-        # footprint packs efficiently in short rows and avoids tall vertical
-        # columns that fragment the limited module-band height. Capacitors
-        # may rotate to fill the remaining gaps.
+        # Axial resistors remain horizontal; non-resistor passives may rotate.
         if not is_ic and not row["Ref"].startswith("R") and abs(w0-h0)>0.1:
             orientations.append((h0,w0,90))
         best=None
@@ -188,7 +182,7 @@ for mod in ("TWIN","BASSMAN"):
                     if best is None or score<best[0]:
                         best=(score,fx,fy,w,h,angle,pw,ph)
         if best is None:
-            raise RuntimeError("%s independent band overflow at %s (%.2f x %.2f mm); fixed 58 x 175 mm outline retained"%(mod,row["Ref"],w0,h0))
+            raise RuntimeError("%s column overflow at %s (%.2f x %.2f mm); 58 x 175 mm two-column envelope retained"%(mod,row["Ref"],w0,h0))
         _,fx,fy,w,h,angle,pw,ph=best
         if angle: fp.SetOrientationDegrees(angle)
         bx,by,_,_=bbox(fp)
