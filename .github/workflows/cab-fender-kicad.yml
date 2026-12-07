@@ -11,19 +11,27 @@ jobs:
     container: debian:bookworm
     steps:
       - uses: actions/checkout@v4
-      - name: Install KiCad CLI and pcbnew Python
+      - name: Install KiCad CLI, footprint libraries and pcbnew Python
         run: |
           apt-get update
-          apt-get install -y kicad
-          python3 -c 'import pcbnew; print(pcbnew.GetBuildVersion())'
-      - name: Generate native KiCad placement
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends kicad python3-pcbnew python3
+          kicad-cli version
+          /usr/bin/python3 -c 'import pcbnew; print("pcbnew", pcbnew.GetBuildVersion())'
+      - name: Validate controlled cabinet manifest
         run: |
-          python3 cabinet-simulators/pcb/generate_cab_fender_placement.py
-      - name: Run KiCad DRC as diagnostic (expected unconnected pads until routing is complete)
+          /usr/bin/python3 cabinet-simulators/pcb/validate_cab_fender_physical_netlist.py
+      - name: Generate native KiCad daughtercard placement
+        run: |
+          /usr/bin/python3 cabinet-simulators/pcb/generate_cab_fender_placement.py
+      - name: Run KiCad DRC as diagnostic (unrouted placement is not a release)
         continue-on-error: true
         run: |
-          kicad-cli pcb drc --exit-code-violations --severity-all cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb -o cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_DRC_R0.1.txt
-      - uses: actions/upload-artifact@v4
+          kicad-cli pcb drc --severity-all --output cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_DRC_R0.1.txt cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb
+      - name: Upload native KiCad placement and diagnostics
+        uses: actions/upload-artifact@v4
         with:
           name: cab-fender-kicad-placement
-          path: cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT*
+          path: |
+            cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb
+            cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt
+            cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_DRC_R0.1.txt
