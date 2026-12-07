@@ -278,6 +278,26 @@ jobs:
         run: |
           set -euo pipefail
           python3 cabinet-simulators/run_tle2074_output_load_sweep_r01.py | tee artifacts/cab-fender/tle2074-full-network-output-load-r0.1.log
+      - name: Run complete R0.4 Twin and Bassman cascades in ngspice
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/cab-fender
+          ngspice -b cabinet-simulators/CAB_FENDER_FULL_CASCADE_AC_R0.4.cir > artifacts/cab-fender/full-cascade-r0.4.log 2>&1
+          if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|cannot open|singular matrix|Timestep too small)' artifacts/cab-fender/full-cascade-r0.4.log; then
+            cat artifacts/cab-fender/full-cascade-r0.4.log
+            exit 1
+          fi
+          cat artifacts/cab-fender/full-cascade-r0.4.log
+          python3 cabinet-simulators/validate_full_cascade_ngspice_r04.py artifacts/cab-fender/full-cascade-r0.4.log
+          cp CAB_FENDER_FULL_CASCADE_R0.4.raw artifacts/cab-fender/
+      - name: Smoke-test provenance-verified TI SLOJ114 Level-2 TLE2074 model
+        shell: bash
+        run: |
+          set -euo pipefail
+          ngspice -b cabinet-simulators/TLE2074_TI_SLOJ114_SMOKE_R0.1.cir > artifacts/cab-fender/tle2074-ti-sloj114-smoke-r0.1.log 2>&1
+          cat artifacts/cab-fender/tle2074-ti-sloj114-smoke-r0.1.log
+          python3 cabinet-simulators/validate_tle2074_ti_sloj114_smoke_r01.py artifacts/cab-fender/tle2074-ti-sloj114-smoke-r0.1.log
       - name: Upload SPICE evidence
         if: always()
         uses: actions/upload-artifact@v4
