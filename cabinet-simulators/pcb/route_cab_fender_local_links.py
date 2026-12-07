@@ -120,6 +120,14 @@ add_detour("U4","10","U4","12","AGND",44.50,19.54,14.46)
 add_detour("R47","2","C18","2","B1_BP_N",55.40,42.02,34.12)
 add_detour("R37","1","U3","14","BASS_LF_HP2_OUT",33.50,81.34,88.38)
 add_detour("R30","1","C12","1","TW_LP_A",2.00,129.15,137.50)
+# T1_N feedback branch passes below C5.1 (T1_X) and approaches C5.2 from the lower side.
+a=find_pad("R13","2"); b=find_pad("C5","2")
+if a.GetNetname()!="T1_N" or b.GetNetname()!="T1_N":
+    raise RuntimeError("T1_N feedback path map changed")
+pts=[a.GetPosition(),pcbnew.VECTOR2I(pcbnew.FromMM(21.865),pcbnew.FromMM(101.15)),b.GetPosition()]
+for p1,p2 in zip(pts,pts[1:]):
+    tr=pcbnew.PCB_TRACK(board); tr.SetStart(p1); tr.SetEnd(p2); tr.SetLayer(pcbnew.F_Cu)
+    tr.SetWidth(pcbnew.FromMM(0.50)); tr.SetNet(a.GetNet()); board.Add(tr)
 # T3_N route avoids C9.1 (T3_X) and R20.2 (T4_X) with a lower dog-leg.
 a=find_pad("C9","2"); b=find_pad("R19","2")
 if a.GetNetname()!="T3_N" or b.GetNetname()!="T3_N":
@@ -156,9 +164,9 @@ text=text.replace("Tracks: 0. This is placement + assigned pad-net data only, no
 with open(report,"w",encoding="utf-8") as f:
     f.write(text)
 with open(report,"a",encoding="utf-8") as f:
-    f.write("\\nLOCAL ROUTING R0.1N — 38 direct links plus ten detours\\n")
+    f.write("\\nLOCAL ROUTING R0.1O — 38 direct links plus eleven local escapes\\n")
     for ra,na,rb,nb,label in pairs:
         f.write(f"{ra}.{na}-{rb}.{nb} {label}: direct 0.50 mm F.Cu link.\\n")
-    f.write("The 38 direct links are local same-net pad connections; ten detours route C33.1-C35.1 (+12V) around C34.1; R5.2-R7.2 (AGND) around R6.2; R38.2-R40.2 (AGND) around R39.2; U2.12-U2.10, U5.5-U5.3 and U4.10-U4.12 (AGND) around their intervening -12V pins; R47.2-C18.2 (B1_BP_N) around C18.1. Longer signal runs, power distribution and AGND trunks remain open.\\n")
+    f.write("The 38 direct links are local same-net pad connections; eleven detours/escapes route C33.1-C35.1 (+12V) around C34.1; R5.2-R7.2 (AGND) around R6.2; R38.2-R40.2 (AGND) around R39.2; U2.12-U2.10, U5.5-U5.3 and U4.10-U4.12 (AGND) around their intervening -12V pins; R47.2-C18.2 (B1_BP_N) around C18.1. Longer signal runs, power distribution and AGND trunks remain open.\\n")
     f.write("F.Cu only, 0.50 mm width, no vias. Eight J1 edge-finger clearances remain intentional placeholder DRC findings.\\n")
 print(f"ROUTED {len(list(board.GetTracks()))} verified local CAB-FENDER F.Cu links; 0 vias")
