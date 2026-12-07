@@ -114,7 +114,7 @@ PRECISION_R={
 MFB_R={f"R_{n}_{k}" for n in ("T1","T2","T3","T4","B1","B2","B3","B4") for k in ("IN","FB","GND")}
 TIGHT_C={
 "C_TW_DIPOLE","C_TW_HP2_1","C_TW_HP2_2","C_TW_LP1","C_TW_LP2","C_BASS_DIP","C_BASS_HP2_1","C_BASS_HP2_2","C_B_LP1","C_B_LP2",
-"C_B1_INV","C_B3_INV","C_T3_OUT","C_T3_INV","C_T2_OUT","C_T2_INV","C_B3_OUT","C_B4_INV","C_B2_OUT","C_T1_OUT","C_T4_INV","C_T4_OUT"
+"C_B1_INV","C_B3_INV","C_T1_INV","C_T3_OUT","C_T3_INV","C_T2_OUT","C_T2_INV","C_B3_OUT","C_B4_INV","C_B2_OUT","C_T1_OUT","C_T4_INV","C_T4_OUT"
 }
 MEDIUM_C={f"C_{n}_{side}" for n in ("T1","T2","T3","T4","B1","B2","B3","B4") for side in ("OUT","INV")}
 
