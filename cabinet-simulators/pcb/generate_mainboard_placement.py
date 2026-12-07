@@ -9,7 +9,7 @@ import pcbnew
 ROOT=os.path.dirname(os.path.abspath(__file__))
 MANIFEST=os.path.join(ROOT,"MAINBOARD_PAD_NETLIST_R0.1.csv")
 OUT=os.path.join(ROOT,"MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb")
-BOARD_W,BOARD_H=100.0,140.0
+BOARD_W,BOARD_H=252.0,140.0
 
 def mm(v): return pcbnew.FromMM(float(v))
 def v2(x,y): return pcbnew.VECTOR2I(mm(x),mm(y))
@@ -75,11 +75,14 @@ def add_component(ref,value,fp_id,x,y,angle=0):
     return (ref,x,y,w,h,angle)
 
 placed=[]
-# Four identical 805 16P socket placeholders; 32 mm slot pitch is a layout datum only.
-slot_y=[18.0,50.0,82.0,114.0]
-for slot,y in enumerate(slot_y,1):
+# Four identical 805 16P sockets on ONE straight card-bank line.
+# 64 mm centre pitch accommodates a 58 mm daughtercard plus 6 mm nominal gap.
+# All sockets share the same insertion/mating datum (Y=125 mm) and orientation.
+slot_x=[30.0,94.0,158.0,222.0]
+SLOT_LINE_Y=125.0
+for slot,x in enumerate(slot_x,1):
     placed.append(add_component(f"J_SLOT{slot}","805 16P PLACEHOLDER",
-        "Cabinet_Simulator_Placeholders:HONGQIWEI_805_16P_PLACEHOLDER",50.0,y))
+        "Cabinet_Simulator_Placeholders:HONGQIWEI_805_16P_PLACEHOLDER",x,SLOT_LINE_Y))
 
 # Power, panel and selector harness connectors remain provisional THT footprints.
 placed.append(add_component("J_PWR","3P 5.08 TERMINAL PLACEHOLDER",
@@ -123,10 +126,10 @@ pcbnew.SaveBoard(OUT,board)
 report=os.path.join(ROOT,"MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt")
 with open(report,"w",encoding="utf-8") as f:
     f.write("MAINBOARD four-slot provisional KiCad placement R0.1\n")
-    f.write("Outline: 100 x 140 mm (legacy preliminary envelope; not mechanically frozen).\n")
+    f.write("Outline: 252 x 140 mm (provisional widened backplane for four-card inline bank; chassis envelope still requires verification).\n")
     f.write("Footprints placed: %d. Tracks: 0. Vias: 0.\n"%len(placed))
-    f.write("Four HONGQIWEI 805 16P footprints use TYPE-A THT placeholder geometry: 3.96 mm pitch along rows, 5.04 mm footprint row spacing for the user's nominal 5.08 mm connector, 1.5 mm drills, 2.2 mm pads, 53 x 8.7 mm body.\n")
-    f.write("Footprint row spacing is set to 5.04 mm against the user's nominal 5.08 mm purchased connector; verify insertion fit against the physical part before fabrication. Exact tail numbering/orientation, mounting features, PCB thickness and insertion geometry remain mechanical checks. Connector-facing copper remains intentionally unrouted.\n")
+    f.write("Four HONGQIWEI 805 16P footprints use TYPE-A THT placeholder geometry: 3.96 mm contact pitch, 5.04 mm opposing-row spacing, 1.5 mm drills, 2.2 mm pads, 53 x 8.7 mm body. All socket centres share Y=125.00 mm and are spaced 64.00 mm along X (58 mm card width + 6 mm nominal gap).\n")
+    f.write("All four card-edge sockets now lie on one straight line with identical orientation and mating datum. The 252 x 140 mm outline is provisional, not a chassis-frozen size. Verify socket dimensions, actual connector pin numbering, board thickness and insertion geometry against the physical part before fabrication. Connector-facing copper remains intentionally unrouted.\n")
     f.write("J_PWR, J_INPUT, J_OUTPUT and J_SEL are generic THT harness/terminal placeholders, not selected order codes.\n")
     f.write("U6 is TLE2071AIP; Pole 1 common is BUFFER_OUT; Pole 2 common is OUTPUT.\n")
     f.write("Slot-specific input/output nets are isolated by the 2P8T selector map.\n")
