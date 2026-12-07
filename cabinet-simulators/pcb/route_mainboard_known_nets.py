@@ -105,6 +105,36 @@ agnd_detour=[
 ]
 add_route(input_gnd,output_gnd,agnd_detour)
 
+# Verified selector common connections to the panel output and accessible test points.
+# Route outside the J_SEL footprint on the right-hand side; no slot throw is fanned out.
+sel_buffer=find_pad("J_SEL","1")
+tp_buffer=find_pad("TP5","1")
+buffer_spur=[
+    sel_buffer.GetPosition(),
+    pcbnew.VECTOR2I(pcbnew.FromMM(96.00),pcbnew.FromMM(48.41)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(96.00),pcbnew.FromMM(104.00)),
+    tp_buffer.GetPosition(),
+]
+add_route(sel_buffer,tp_buffer,buffer_spur)
+
+sel_output=find_pad("J_SEL","10")
+panel_output=find_pad("J_OUTPUT","1")
+tp_output=find_pad("TP6","1")
+output_junction=pcbnew.VECTOR2I(pcbnew.FromMM(94.00),pcbnew.FromMM(71.27))
+add_route(sel_output,panel_output,[sel_output.GetPosition(),output_junction])
+add_route(sel_output,panel_output,[
+    output_junction,
+    pcbnew.VECTOR2I(pcbnew.FromMM(94.00),pcbnew.FromMM(36.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(20.00),pcbnew.FromMM(36.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(20.00),pcbnew.FromMM(40.73)),
+    panel_output.GetPosition(),
+])
+add_route(sel_output,tp_output,[
+    output_junction,
+    pcbnew.VECTOR2I(pcbnew.FromMM(94.00),pcbnew.FromMM(114.00)),
+    tp_output.GetPosition(),
+])
+
 pcbnew.SaveBoard(BOARD_PATH,board)
 report=os.path.join(ROOT,"MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt")
 with open(report,"r",encoding="utf-8") as f:
@@ -115,12 +145,12 @@ report_text=report_text.replace(
 )
 report_text=report_text.replace(
     "Footprints placed: 20. Tracks: 0. Vias: 0.",
-    "Footprints placed: 20. Tracks: 24. Vias: 0."
+    "Footprints placed: 20. Tracks: 34. Vias: 0."
 )
 with open(report,"w",encoding="utf-8") as f:
     f.write(report_text)
 with open(report,"a",encoding="utf-8") as f:
-    f.write("\nPARTIAL ROUTING R0.1H — verified local connections only\n")
+    f.write("\nPARTIAL ROUTING R0.1I — verified local connections only\n")
     f.write("U6.2-U6.6: BUFFER_OUT unity-follower feedback, five F.Cu segments.\n")
     f.write("J_PWR.2-C3.2-C4.1: PWR_0V local power-entry bypass return, two F.Cu segments.\n")
     f.write("J_INPUT.2-J_OUTPUT.2: AGND local reference link, three F.Cu segments routed around J_OUTPUT signal pad.\n")
@@ -129,6 +159,9 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("U6.7-C1.1: +12V local buffer bypass, seven F.Cu segments routed below feedback-loop endpoint and around unused U6.5 pad.\n")
     f.write("U6.4-C2.2: -12V local buffer bypass, four F.Cu segments routed around feedback loop.\n")
     f.write("C1.2-C2.1: local PWR_0V bypass return link, one F.Cu segment.\n")
+    f.write("J_SEL.1-TP5.1: BUFFER_OUT selector-common test-point spur, three F.Cu segments routed outside J_SEL.\\n")
+    f.write("J_SEL.10-J_OUTPUT.1: OUTPUT selector common to panel output jack, five F.Cu segments including shared trunk.\\n")
+    f.write("J_SEL.10-TP6.1: OUTPUT selector-common test-point spur, two F.Cu segments.\\n")
     f.write("All 805 slot contacts, selector harness throws, supply distribution and external I/O remain unrouted.\n")
     f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\n")
-print("ROUTED 24 F.Cu segments across BUFFER_OUT, PWR_0V, AGND and local +/-12V power entry; 0 vias")
+print("ROUTED 34 F.Cu segments across BUFFER_OUT, PWR_0V, AGND and local +/-12V power entry; 0 vias")
