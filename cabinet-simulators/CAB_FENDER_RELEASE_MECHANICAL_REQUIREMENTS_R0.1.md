@@ -154,7 +154,7 @@ The mechanical and interconnect design must be sized for the intended complete c
 
 The current pre-PCB electrical definition fixes the first-release selector architecture as follows:
 
-- One TI TLE2071AIN single op-amp in DIP-8 is used as the unity-gain input buffer before the cabinet selector.
+- One TI TLE2071AIP single op-amp in DIP-8 is used as the unity-gain input buffer before the cabinet selector.
 - The front-panel rotary switch is a mechanically ganged 2P8T break-before-make selector. Pole 1 routes the buffered input to one of eight logical cabinet circuits; pole 2 returns the selected circuit's output.
 - A shared output buffer is deliberately omitted. Each cabinet circuit already has its own final active stage and 680 Ω output isolator. Adding a buffer after the selector would change the validated output-stage loading/isolation arrangement and would require renewed stability/load validation.
 - The switch is mounted through the front panel using its bushing/nut. A short keyed/polarized harness connects its two commons and 16 throws to the selector/interface wiring.
@@ -247,6 +247,6 @@ Until these artefacts exist, connector family, contact count, pitch, pin numberi
 
 ### 10.4 Selector buffer device count
 
-- The selector interface requires one unity-gain input buffer channel only. Use one TI TLE2071AIN single op-amp in 8-pin DIP, from the same TLE207x family as the TLE2074AIN devices on the cabinet card.
+- The selector interface requires one unity-gain input buffer channel only. Use one TI TLE2071AIP single op-amp in 8-pin DIP, from the same TLE207x family as the TLE2074AIN devices on the cabinet card.
 - Do not use a fourth/fifth/sixth quad package on the selector board just to obtain one buffer; the three unused channels and their termination components would be needless complexity.
-- TLE2071AIN pinout, decoupling, model and stability are verified separately before the selector board is released. The cabinet-card R0.7 validation remains unchanged.
+- TLE2071AIP pinout, decoupling, model and stability are verified separately before the selector board is released. The cabinet-card R0.7 validation remains unchanged.
