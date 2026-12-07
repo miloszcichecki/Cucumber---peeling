@@ -59,7 +59,7 @@ def mfb_bp(f,r1,r2,r3):
 
 def sk_lp(f,r1,r2,c1,c2,rg,rf):
  k=1.0+rf/rg; s=1j*2*math.pi*f
- den=1.0+s*(r1*c1+r1*c2+(1.0-k)*r2*c2)+s*s*r1*r2*c1*c2
+ den=1.0+s*(r2*c2+r1*c2+(1.0-k)*r1*c1)+s*s*r1*r2*c1*c2
  return k/den
 
 def upper_target(f,branches,lp):
@@ -90,10 +90,10 @@ def evaluate(name,lf,branches,lp_target,lp_circuit,rfb,rdry,rms_limit,max_limit)
  if rms>rms_limit or mx>max_limit: raise SystemExit(f"FAIL {name}: R0.5 ideal-equation gate")
 
 def main():
- lp_tw=(2260.0,2210.0,10e-9,10e-9,10200.0,5230.0)
+ lp_tw=(2210.0,2210.0,10e-9,10e-9,10500.0,5110.0)
  lp_ba=(2640.0,2610.0,10e-9,10e-9,10000.0,5110.0)
- gt=abs(twin_lf(FREF)*upper_circuit(FREF,TWIN_BRANCHES,lp_tw,6040.0,10000.0))
- gb=abs(bass_lf(FREF)*upper_circuit(FREF,BASS_BRANCHES,lp_ba,5490.0,10000.0))
+ gt=abs(twin_lf(FREF)*upper_circuit(FREF,TWIN_BRANCHES,lp_tw,6190.0,10000.0))
+ gb=abs(bass_lf(FREF)*upper_circuit(FREF,BASS_BRANCHES,lp_ba,5560.0,10000.0))
  print(f"1 kHz channel gains: Twin={gt:.6f}; Bassman={gb:.6f}; mismatch={20*math.log10(gb/gt):+.4f} dB")
  evaluate("TWIN",twin_lf,TWIN_BRANCHES,(7134.99480,.683152882),lp_tw,6040.0,10000.0,.10,.20)
  evaluate("BASSMAN",bass_lf,BASS_BRANCHES,(6032.50383,.673256749),lp_ba,5490.0,10000.0,.10,.20)
