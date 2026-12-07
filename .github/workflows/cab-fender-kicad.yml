@@ -1,6 +1,6 @@
 name: CAB-FENDER KiCad placement build
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}-placement-v4
+  group: ${{ github.workflow }}-${{ github.ref }}-placement-v5
   cancel-in-progress: false
 permissions:
   contents: write
