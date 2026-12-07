@@ -114,6 +114,7 @@ Run 47751003144 passed:
 - Selector buffer is one TI TLE2071AIP single-channel DIP-8 device, not a spare channel on another quad package. The TI PSpice macro-model SLOJ112 is available but still needs importing/conversion and ngspice validation.
 - Empty selector positions 3–8 are not intended operating positions in the first build. No per-throw bleeder resistors or dummy loads are fitted; if an empty position is selected, the output may be silent or pick up hum/switching noise, without creating an expected component-damage condition.
 - The backplane is planned as multiple small home-etched PCB sections, with common mechanical envelope/mounting/card-edge datums where practical, rather than one full-rack-width PCB. Cabinet slots, microphone slots and OUTPUT/system interface can occupy separate sections joined by keyed, rated interconnects.
+- Dimensioned pre-PCB mechanical proposal: [CAB_FENDER_PRE_PCB_MECHANICAL_ENVELOPE_R0.1.md](CAB_FENDER_PRE_PCB_MECHANICAL_ENVELOPE_R0.1.md). It uses a 79.7 mm internal 2U reference envelope, a 58 mm maximum card height, 120 mm card depth target, 25 mm slot pitch and four small single-slot backplane strips. Exact connector finish and final chassis confirmation remain acceptance checks.
 - BOM value/quantity closure is not the same as a fully priced purchasing basket. Exact Polish stock for all resistor values, connector/selector/socket part numbers, PSU parts and chassis hardware remain open.
 
 Confirmed candidate examples:
