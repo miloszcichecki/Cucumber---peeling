@@ -184,3 +184,7 @@ KYOCERA AVX 9159-7X0 is a possible 12-contact tin/tin edge interface because its
 - Keep the separate 5 mm vertical clearance above the installed bar/fasteners to the enclosure cover; this is not the PCB edge-band dimension.
 - The card-edge socket is not required to be vertical/top-entry. Horizontal, vertical, angled and API-500-style card-edge arrangements are all candidates if the card inserts/removes cleanly and the connector meets electrical, mechanical, finish and service constraints.
 - TME remains first-source for connector and hardware selection; use another Polish/EU distributor only where TME has no technically suitable available part.
+
+## 9. Superseding physical interface correction — 2×8 (2026-12-07)
+
+The earlier 12-contact card-interface line in Sections 6 and 7 is superseded. The agreed physical interface is 2×8 contacts: one 8-contact row is used; the other 8-contact row is NC. The used row carries +12 V, −12 V, PWR_0V, TWIN_IN, TWIN_OUT, BASSMAN_IN, BASSMAN_OUT and a separate AGND conductor. No duplicated rail contacts and no separate Twin/Bassman ground contacts are assigned. The AGND↔PWR_0V bond point remains OPEN pending full system ground-path analysis. The 2×8 correction does not change the R0.7 filter circuit BOM or validated component values. See CAB_FENDER_2X8_INTERFACE_AND_GROUNDING_R0.1.md. Connector part number, footprint and pin numbering remain unfrozen.
