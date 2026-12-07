@@ -1,6 +1,6 @@
 MAINBOARD four-slot provisional KiCad placement R0.1
 Outline: 100 x 140 mm (legacy preliminary envelope; not mechanically frozen).
-Footprints placed: 21. Tracks: 67. Vias: 0.
+Footprints placed: 21. Tracks: 68. Vias: 0.
 Four HONGQIWEI 805 16P footprints use TYPE-A THT placeholder geometry: 3.96 mm pitch along rows, 5.04 mm footprint row spacing for the user's nominal 5.08 mm connector, 1.5 mm drills, 2.2 mm pads, 53 x 8.7 mm body.
 Footprint row spacing is set to 5.04 mm against the user's nominal 5.08 mm purchased connector; verify insertion fit against the physical part before fabrication. Exact tail numbering/orientation, mounting features, PCB thickness and insertion geometry remain mechanical checks. Connector-facing copper remains intentionally unrouted.
 J_PWR, J_INPUT, J_OUTPUT and J_SEL are generic THT harness/terminal placeholders, not selected order codes.
