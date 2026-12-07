@@ -176,6 +176,50 @@ input_trunk=[
 ]
 add_route(input_jack,u6_input,input_trunk)
 
+# Close accessible rail and analogue-ground test points without touching the
+# provisional 805-facing connector pads or selector throws.
+tp_plus=find_pad("TP1","1")
+tp_return=find_pad("TP2","1")
+tp_minus=find_pad("TP3","1")
+tp_agnd=find_pad("TP4","1")
+add_route(pwr_positive,tp_plus,[
+    pwr_positive.GetPosition(),
+    pcbnew.VECTOR2I(pcbnew.FromMM(6.92),pcbnew.FromMM(6.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(88.00),pcbnew.FromMM(6.00)),
+    tp_plus.GetPosition(),
+])
+add_route(pwr_negative,tp_minus,[
+    pwr_negative.GetPosition(),
+    pcbnew.VECTOR2I(pcbnew.FromMM(17.08),pcbnew.FromMM(7.20)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(7.20)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(26.00)),
+    tp_minus.GetPosition(),
+])
+# PWR_0V takes a lower corridor so it cannot cross either top-rail trunk.
+add_route(pwr_return,tp_return,[
+    pwr_return.GetPosition(),
+    pcbnew.VECTOR2I(pcbnew.FromMM(13.0449),pcbnew.FromMM(28.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(96.00),pcbnew.FromMM(28.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(96.00),pcbnew.FromMM(18.00)),
+    tp_return.GetPosition(),
+])
+# Join the existing AGND trunk at its (9.50,43.27) mm branch point.
+add_route(tp_agnd,output_gnd,[
+    tp_agnd.GetPosition(),
+    pcbnew.VECTOR2I(pcbnew.FromMM(96.00),pcbnew.FromMM(34.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(96.00),pcbnew.FromMM(43.27)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(9.50),pcbnew.FromMM(43.27)),
+])
+# R1.2 is the input-bias return. Route around the left side of J_SLOT2;
+# no copper passes through or underneath a provisional 805 connector.
+r1_agnd=find_pad("R1","2")
+add_route(r1_agnd,output_gnd,[
+    r1_agnd.GetPosition(),
+    pcbnew.VECTOR2I(pcbnew.FromMM(20.50),pcbnew.FromMM(70.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(20.50),pcbnew.FromMM(43.27)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(9.50),pcbnew.FromMM(43.27)),
+])
+
 pcbnew.SaveBoard(BOARD_PATH,board)
 report=os.path.join(ROOT,"MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt")
 with open(report,"r",encoding="utf-8") as f:
@@ -186,7 +230,7 @@ report_text=report_text.replace(
 )
 report_text=report_text.replace(
     "Footprints placed: 20. Tracks: 0. Vias: 0.",
-    "Footprints placed: 21. Tracks: 41. Vias: 0."
+    "Footprints placed: 21. Tracks: 58. Vias: 0."
 )
 with open(report,"w",encoding="utf-8") as f:
     f.write(report_text)
@@ -207,6 +251,11 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("R1.1-JP1.1: intentional 25 mm insulated THT wire jumper (18.42 mm straight pad spacing) (INPUT); crosses BUFFER_OUT feedback and local rail-bypass copper without a PCB short.\n")
     f.write("JP1 is a single-pad THT wire-link anchor at (3.50,70.00) mm; this one open jumper is documented and expected in copper DRC.\n")
 
-    f.write("All 805 slot contacts, selector harness throws, slot rail distribution, TP1-TP4 and external I/O remain unrouted.\n")
+    f.write("J_PWR.1-TP1.1: +12V test-point trunk via y=6.00 mm top corridor.\\n")
+    f.write("J_PWR.3-TP3.1: -12V test-point trunk via y=7.20 mm top corridor and x=92 mm drop.\\n")
+    f.write("J_PWR.2-TP2.1: PWR_0V test-point trunk via y=28.00 mm lower corridor.\\n")
+    f.write("TP4.1 joins the existing AGND trunk at (9.50,43.27) mm via x=96 mm right corridor.\\n")
+    f.write("R1.2 joins AGND at (9.50,43.27) mm via x=20.50 mm left corridor, clear of J_SLOT2.\\n")
+    f.write("All 805 slot contacts and selector harness throws remain intentionally isolated; TP1-TP4 are connected.\n")
     f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\n")
-print("ROUTED 41 F.Cu segments including input trunk and one documented THT jumper; 0 vias")
+print("ROUTED 58 F.Cu segments including input trunk, four test points and one documented THT jumper; 0 vias")
