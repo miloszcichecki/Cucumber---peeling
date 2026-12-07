@@ -166,3 +166,12 @@ KYOCERA AVX 9159-7X0 is a possible 12-contact tin/tin edge interface because its
 - Reserve at least 5.0 mm clearance above the complete bar/fastener envelope to the top-cover underside.
 - Each card requires a copper-free bare-FR4 retention land on both faces at the bar contact; no traces, pours, pads, vias, components, test points or solder joints in the land/keepout.
 - Exact flat-bar dimensions, notches, screws and surface treatment are open pending connector and card-layout freeze.
+
+
+### Procurement consolidation rule — user clarification (2026-12-07)
+
+- TME is the preferred first-source supplier for the complete first-release BOM, including passives, IC sockets, connectors, terminals, electromechanical parts and ordinary mounting hardware, wherever the exact part meets the project's electrical and mechanical requirements.
+- Build the purchasing basket around TME to reduce the number of shipments. Add a second Polish/EU supplier only for a documented exception: no suitable TME listing, unavailable stock/lead time, or a TME part that fails the required specification.
+- Do not substitute an electrically/mechanically unsuitable part merely to preserve a one-supplier order. In particular, keep the validated TLE2074AIN baseline unless an alternative passes the required validation.
+- The common cabinet-card retainer is one aluminium flat bar/strip spanning all four cards, preferably with shallow anti-wobble notches. Its width is not yet fixed; leave a generous card-top keepout and do not design around an assumed 20 mm bar. Reserve at least a 5 mm copper/component-free strip from the relevant card edge on both faces, expanding it when the actual stock bar/contact geometry is selected. Exact bar dimensions and hardware remain open.
+- Before release, consolidate all exact order codes, quantities, current Polish stock, prices, minimum order quantities and supplier exceptions into one purchasing table. Refresh availability/prices at order time.
