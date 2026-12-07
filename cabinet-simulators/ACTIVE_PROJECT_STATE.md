@@ -20,6 +20,8 @@ SM57 source characterization and first approximate on-axis transfer fit have sta
 - `microphone/SM57_ON_AXIS_CHARACTERIZATION_R0.1.md`
 - `microphone/SM57_ON_AXIS_DIGITIZED_APPROX_R0.1.csv`
 - `microphone/SM57_ON_AXIS_FIT_XSPICE_R0.1.cir`
+- `microphone/SM57_TRANSFER_FIT_AUDIT_AND_ANALOG_DERIVATION_R0.1.md`
+- `microphone/SM57_ON_AXIS_FIT_ERROR_TABLE_R0.1.csv`
 
 User-confirmed staged microphone plan is in `microphone/MICROPHONE_CARD_SM57_MD421_CONCEPT_R0.1.md` (content R0.5): Stage 1 one active MIC 1 path and one manipulator; Stage 2 two independent MIC 1/MIC 2 paths on the SAME microphone-simulation card, each fed by its own position/axis path on separate control card(s); Stage 3 separate blend/master/monitor module with four independent output-level controls. Continue SM57 work in parallel without changing cabinet PCB electrical source files.
 
