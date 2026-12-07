@@ -45,6 +45,7 @@ Only the first two positions are populated in the initial cabinet release. Unpop
 **Pole 2 — selected output**
 - Each module output, after its own validated 680 Ω series output isolator, connects to the corresponding pole-2 throw.
 - Pole-2 common connects directly to the system OUTPUT jack.
+- Fit one 1.00 MΩ bleed resistor from each of the eight pole-2 throws to analogue 0 V, on the selector/interface wiring. When a card is absent, its selected throw is therefore defined to 0 V rather than floating. When a card is present, the 1 MΩ resistor is a light output load; verify the combined real receiving load in the system-level output test.
 - Exactly one module output is connected at a time.
 - The switch must be break-before-make so two filter outputs are never momentarily paralleled.
 
@@ -103,11 +104,13 @@ Use five socketed 14-pin DIP packages. The following channel allocation is a pro
 | U5C | 8, 9, 10 | Bassman signed summer |
 | U5D | 14, 13, 12 | Bassman final LP2 stage |
 
-For U1–U5 TLE2074AIN packages and the U6 TLE2071AIN package:
+For U1–U5 TLE2074AIN packages:
 - pin 4 = +12 V;
 - pin 11 = −12 V;
 - each package gets a 100 nF bypass from pin 4 to analogue 0 V and a separate 100 nF bypass from analogue 0 V to pin 11.
-- the DIP14 package pinout is the TI TLE2074/TLE2074A J/N/W pinout (top view): A = pins 1/2/3, B = 7/6/5, C = 8/9/10, D = 14/13/12. Verify pin-1 orientation and symbol/footprint mapping against the TI datasheet before PCB capture.
+- the DIP14 package pinout is the TI TLE2074/TLE2074A J/N/W pinout (top view): A = pins 1/2/3, B = 7/6/5, C = 8/9/10, D = 14/13/12.
+
+For U6 TLE2071AIN (DIP-8): use the single-amplifier AIN pinout from the current TI datasheet and its matching DIP-8 footprint; do not reuse the TLE2074 DIP14 pin mapping. Add one 100 nF capacitor from +12 V to 0 V and one from 0 V to −12 V close to U6 supply pins. Confirm exact pin numbering and polarity in the CAD symbol/footprint check before PCB capture.
 
 Unused quad sections are not expected on the cabinet card: all 20 amplifier sections are allocated. Keep the actual TLE2074AIN pinout from the TI datasheet when drawing the symbol/footprint; do not infer package pin numbers from the abstract channel names.
 
@@ -150,7 +153,7 @@ Use the exact R0.7 component values and topology in the same R0.7 AC deck:
 - Provide local bulk filtering on each PCB: one 10 µF capacitor from +12 V to 0 V and one 10 µF from 0 V to −12 V. Use a voltage rating with suitable margin for a 12 V rail (25 V minimum for the proposed electrolytics).
 - Observe electrolytic polarity: positive terminal to +12 V for the positive-rail capacitor; positive terminal to 0 V for the negative-rail capacitor.
 - Power-return and audio-reference routing must be designed as a deliberate star/plane/trace topology; do not assume the connector's single 0 V contact can carry all return currents without a voltage-drop check.
-- The current TI datasheet (TLE2074AI, ±15 V electrical-characteristics table) lists 2.4 mA typical and 2.8 mA maximum supply current per amplifier channel at 25°C, no load. Six quad packages therefore imply 24 channels × 2.4 mA = **57.6 mA typical per rail**, and 24 × 2.8 mA = **67.2 mA per rail at the tabulated maximum**. The first five-package cabinet card accounts for 48.0 mA typical / 56.0 mA max per rail; U6 on the selector board accounts for another 9.6 mA typical / 11.2 mA max. These figures exclude output-load current, transient/startup margin and future modules. They are a minimum supply-budget baseline, not a final PSU rating. The PSU must be sized from maximum datasheet limits and measured simultaneous load of all populated modules; do not declare supply current closed from the AC transfer-function simulation alone. Datasheet: https://www.ti.com/lit/ds/symlink/tle2072a.pdf (TLE2074AI package/pinout and electrical-characteristics tables).
+- For the five TLE2074AIN packages, use the ±15 V datasheet supply-current values of 2.4 mA typical / 2.8 mA maximum per channel; 20 channels therefore budget 48.0 mA typical / 56.0 mA maximum per rail. The TLE2071AIN single buffer uses 2.48 mA typical / 2.92 mA maximum at ±15 V. Combined first-release planning total: 50.48 mA typical / 58.92 mA maximum per rail, no load. These are datasheet figures at ±15 V; confirm the actual ±12 V operating point/model and include output load, temperature, startup and future-module margin before PSU freeze. Datasheet: https://www.ti.com/lit/ds/symlink/tle2072a.pdf (TLE2074AI package/pinout and electrical-characteristics tables).
 
 ## 5. Selector/interface board — preliminary schematic
 
@@ -159,6 +162,7 @@ Reference designators:
 - R1: 1.00 MΩ input impedance resistor from J1 signal to analogue 0 V.
 - U6: TLE2071AIN single op-amp, DIP-8, unity-gain input buffer.
 - J2: keyed harness to the front-panel 2P8T switch (pole commons and eight throws per pole; reserve keyed/polarized mating).
+- R2–R9: 1.00 MΩ each from pole-2 throw 1–8 to analogue 0 V; defines empty-card selections and prevents a floating output.
 - J3: cabinet-card/backplane interface for the selected input and eight returned outputs, as appropriate to the final backplane topology.
 - J4: OUTPUT jack/connector.
 - No spare amplifier channels are present on the selector/interface board.
@@ -169,7 +173,7 @@ The rotary switch is front-panel mounted and remains mechanically independent of
 
 ## 6. Logical backplane interface
 
-The exact physical pin numbers are deliberately not assigned until an edge socket is selected from its datasheet. The electrical functions to be carried are:
+The exact physical pin numbers are deliberately not assigned until an edge socket is selected from its datasheet. The backplane is not one full-rack PCB: use multiple manageable PCB sections with a common external mechanical envelope, mounting-hole pattern and edge-socket/card datum. The first section serves the four cabinet-card slots; a separate section can serve microphone/output/utility functions. Interconnect sections using short, keyed harnesses or board-to-board connectors with an explicit pinout. Keep high-current supply returns away from low-level microphone signal returns; do not assume copper continuity between separate sections unless deliberately connected. The electrical functions to be carried are:
 
 **Cabinet dual-simulation card**
 - +12 V
