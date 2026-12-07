@@ -163,8 +163,8 @@ The user accepts a compact PCB carrying the common input and output buffers if t
 
 ### 8.5 Required next design artefacts before connector selection
 
-1. A system block diagram showing all six speaker simulations, eight microphone options, two independent mic-selection paths, OUTPUT, PSU, transformer and the reserved expansion module.
-2. A physical-card inventory mapping each function to a 60 x 90 mm card (including any combined functions) and giving the resulting slot count.
+1. A system block diagram showing all eight logical speaker simulations on four dual-simulation cards, eight microphone options, two independent mic-selection paths, OUTPUT, PSU, transformer and the reserved expansion module.
+2. A physical-card inventory mapping each function to a card/slot, including combined functions and provisional PCB envelopes; do not treat 60 × 90 mm as a frozen card size.
 3. A per-card edge-connector pin budget: power rails and currents, audio inputs/outputs, returns, control/ID, test/service needs and explicit spare contacts.
 4. A preliminary enclosure envelope with card stack, selector location, PSU area, transformer mounting, ventilation and cable entry.
 5. A shortlist of real card-edge sockets with datasheets and Polish/EU availability. Select the socket only after the pin budget and board thickness constraints are known.
