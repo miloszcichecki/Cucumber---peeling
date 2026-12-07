@@ -41,7 +41,7 @@ C1.2-C2.1: local PWR_0V bypass return link, one F.Cu segment.
 J_SEL.1-TP5.1: BUFFER_OUT selector-common test-point spur, three F.Cu segments routed at x=80 mm, left of J_SEL and clear of OUTPUT trunk at x=94 mm.
 J_SEL.10-J_OUTPUT.1: OUTPUT selector common to panel output jack, five F.Cu segments including shared trunk.
 J_SEL.10-TP6.1: OUTPUT selector-common test-point spur, two F.Cu segments.
-J_INPUT.1-R1.1-U6.3: input signal path, five F.Cu segments using the x=4.80 mm left corridor and a diagonal below-loop approach to U6.3.
+J_INPUT.1-R1.1-U6.3: input signal path, five F.Cu segments using the x=3.50 mm left corridor and a below-loop branch at y=77 mm.
 J_PWR.1/2/3 to TP1/TP2/TP3: +12V, PWR_0V and -12V service links, eleven F.Cu segments.
 All 805 slot contacts, selector harness throws, slot rail distribution, TP1-TP4 and external I/O remain unrouted.
 F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.
