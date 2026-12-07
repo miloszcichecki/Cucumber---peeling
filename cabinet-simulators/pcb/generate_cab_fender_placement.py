@@ -89,7 +89,7 @@ for row in rows:
 # Place largest footprints first; THT resistor/capacitor orientation may rotate 90 degrees.
 items.sort(key=lambda q:(-(q["w"]*q["h"]), q["row"]["Ref"]))
 gap=0.45
-free=[(3.0,6.0,114.0,42.0)]  # bottom edge at y=48; connector zone begins below it
+free=[(3.0,6.0,114.0,41.0), (3.0,47.5,45.0,9.5), (72.0,47.5,45.0,9.5)]  # reserve the lower-centre 24 mm for J1 placeholder
 placed=[]
 
 def split_free_rects(free_rects, used):
