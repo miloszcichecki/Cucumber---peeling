@@ -121,8 +121,8 @@ if lane_y1-lane_y0<80:
 # fragmenting the narrow side-by-side lanes and keeps all Twin/Bassman parts
 # physically segregated. U3 is the single package on their shared boundary.
 zones={
- "TWIN":{"free":[(2.5,7.0,53.0,42.0)]},
- "BASSMAN":{"free":[(2.5,62.0,53.0,42.0)]}
+ "TWIN":{"free":[(2.5,5.0,53.0,45.0)]},
+ "BASSMAN":{"free":[(2.5,62.0,53.0,45.0)]}
 }
 placed=[]
 
@@ -136,21 +136,21 @@ def fixed(ref,x,y,angle=0,zone=None):
 
 # Sequential IC backbone in each independent band. DIP packages are kept
 # vertical; Twin signal order is U1 -> U2 -> U3, Bassman is U3 -> U4 -> U5.
-fixed("U1",15.0,17.0,0,"TWIN")
+fixed("U1",15.0,15.0,0,"TWIN")
 fixed("U2",43.0,39.0,0,"TWIN")
 fixed("U4",15.0,72.0,0,"BASSMAN")
 fixed("U5",43.0,94.0,0,"BASSMAN")
-fixed("U3",29.0,55.0,90,None)  # one physical DIP14 at the Twin/Bassman boundary
+fixed("U3",29.0,56.0,90,None)  # one physical DIP14 at the Twin/Bassman boundary
 
 # U3's separate bypass capacitors sit immediately on their respective sides.
-fixed("C31",29.0,47.5,0,"TWIN")
-fixed("C32",29.0,62.5,0,"BASSMAN")
+fixed("C31",29.0,48.75,0,"TWIN")
+fixed("C32",29.0,63.25,0,"BASSMAN")
 
 # Shared bulk supply and single-point AGND/PWR_0V link sit in a dedicated
 # power strip below the unverified J1 interface, outside both signal bands.
-fixed("C37",10.0,109.0,0,None)
-fixed("C38",48.0,109.0,0,None)
-fixed("R68",29.0,109.0,0,None)
+fixed("C37",10.0,111.0,0,None)
+fixed("C38",48.0,111.0,0,None)
+fixed("R68",29.0,111.0,0,None)
 
 items={"TWIN":[],"BASSMAN":[]}
 for row in rows:
@@ -215,8 +215,8 @@ pcbnew.SaveBoard(OUT,board)
 with open(REPORT,"w",encoding="utf-8") as f:
     f.write("CAB-FENDER R0.7 INDEPENDENT MODULE-LANE CANDIDATE\n")
     f.write("Outline fixed at 58 x 120 mm; top 5 mm retention band reserved.\n")
-    f.write("Twin band: x=2.5..55.5 mm, y=7..49 mm; Bassman band: x=2.5..55.5 mm, y=62..104 mm.\n")
-    f.write("U3: one physical DIP14 at y=55 mm boundary, rotated so Twin and Bassman pin banks face their own module bands.\n")
+    f.write("Twin band: x=2.5..55.5 mm, y=5..50 mm; Bassman band: x=2.5..55.5 mm, y=62..107 mm.\n")
+    f.write("U3: one physical DIP14 at y=56 mm boundary, rotated so Twin and Bassman pin banks face their own module bands.\n")
     f.write("J1 remains an unverified 2x8 placeholder; its full body envelope is reserved.\n")
     f.write("Shared nets only: +12V, -12V, PWR_0V, AGND. Signal paths remain disjoint.\n")
     f.write("Placed references: %d / %d; F.Cu tracks: 0; vias: 0.\n"%(len(placed)+1,len(rows)))
