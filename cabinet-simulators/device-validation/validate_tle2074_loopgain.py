@@ -55,7 +55,11 @@ if gm_cross:
     gm=min(gms)
 else:
     gm=float("inf")
-print(f"{Path(path).stem}: UGF={min(x[0] for x in ugfs):.3g} Hz; PM_min={pm:.2f} deg; GM_min={gm:.2f} dB")
+if math.isfinite(gm):
+    gm_text=f"{gm:.2f} dB"
+else:
+    gm_text="no -180 deg crossing in 1 Hz–100 MHz sweep"
+print(f"{Path(path).stem}: UGF={min(x[0] for x in ugfs):.3g} Hz; PM_min={pm:.2f} deg; GM={gm_text}")
 if pm<45.0:
     raise SystemExit(f"FAIL: phase margin {pm:.2f} deg < 45 deg")
 if gm<6.0:
