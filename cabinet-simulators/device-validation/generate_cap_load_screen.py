@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 
 ROOT=Path(__file__).resolve().parents[2]
-SOURCE=ROOT/"cabinet-simulators/device-validation/CAB_FENDER_FULL_CASCADE_TLE2074_TI_R0.3.cir"
+SOURCE=ROOT/"cabinet-simulators/device-validation/CAB_FENDER_FULL_CASCADE_TLE2074_TI_R0.4.cir"
 OUT=ROOT/"artifacts/cab-fender-cap-load"
 loads=(100e-12,470e-12,1e-9,2.2e-9,4.7e-9)
 tags=("100p","470p","1n","2n2","4n7")
