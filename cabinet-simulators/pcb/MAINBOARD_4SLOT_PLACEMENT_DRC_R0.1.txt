@@ -1,12 +1,12 @@
 ** Drc report for MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb **
-** Created on 2026-12-07T14:52:43+0000 **
+** Created on 2026-12-07T14:53:28+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 2 DRC violations **
 [tracks_crossing]: Tracks crossing
     Local override; error
-    @(96.0000 mm, 104.0000 mm): Track [BUFFER_OUT] on F.Cu, length 8.0000 mm
     @(94.0000 mm, 71.2700 mm): Track [OUTPUT] on F.Cu, length 42.7300 mm
+    @(96.0000 mm, 104.0000 mm): Track [BUFFER_OUT] on F.Cu, length 8.0000 mm
 [tracks_crossing]: Tracks crossing
     Local override; error
     @(88.0000 mm, 48.4100 mm): Track [BUFFER_OUT] on F.Cu, length 8.0000 mm
@@ -56,7 +56,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(40.1000 mm, 112.0200 mm): PTH pad 2 [-12V] of J_SLOT4
-    @(4.8000 mm, 96.0000 mm): Track [-12V] on F.Cu, length 15.4500 mm
+    @(20.2500 mm, 96.0000 mm): Track [-12V] on F.Cu, length 5.0000 mm
 [unconnected_items]: Missing connection between items
     Local override; error
     @(88.0000 mm, 26.0000 mm): PTH pad 1 [-12V] of TP3
@@ -87,7 +87,7 @@
     @(63.8600 mm, 16.0200 mm): PTH pad 8 [AGND] of J_SLOT1
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(6.2000 mm, 62.5000 mm): Track [BUFFER_OUT] on F.Cu, length 11.6000 mm
+    @(17.8000 mm, 62.5000 mm): Track [BUFFER_OUT] on F.Cu, length 8.7700 mm
     @(88.0000 mm, 48.4100 mm): Track [BUFFER_OUT] on F.Cu, length 8.0000 mm
 [unconnected_items]: Missing connection between items
     Local override; error

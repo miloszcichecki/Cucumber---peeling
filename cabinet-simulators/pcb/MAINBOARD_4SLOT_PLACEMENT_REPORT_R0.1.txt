@@ -38,5 +38,8 @@ J_PWR.3-C4.2: -12V power-entry feed, one F.Cu segment.
 U6.7-C1.1: +12V local buffer bypass, seven F.Cu segments routed below feedback-loop endpoint and around unused U6.5 pad.
 U6.4-C2.2: -12V local buffer bypass, four F.Cu segments routed around feedback loop.
 C1.2-C2.1: local PWR_0V bypass return link, one F.Cu segment.
-J_SEL.1-TP5.1: BUFFER_OUT selector-common test-point spur, three F.Cu segments routed outside J_SEL.\nJ_SEL.10-J_OUTPUT.1: OUTPUT selector common to panel output jack, five F.Cu segments including shared trunk.\nJ_SEL.10-TP6.1: OUTPUT selector-common test-point spur, two F.Cu segments.\nAll 805 slot contacts, selector harness throws, supply distribution and external I/O remain unrouted.
+J_SEL.1-TP5.1: BUFFER_OUT selector-common test-point spur, three F.Cu segments routed outside J_SEL.
+J_SEL.10-J_OUTPUT.1: OUTPUT selector common to panel output jack, five F.Cu segments including shared trunk.
+J_SEL.10-TP6.1: OUTPUT selector-common test-point spur, two F.Cu segments.
+All 805 slot contacts, selector harness throws, supply distribution and external I/O remain unrouted.
 F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.
