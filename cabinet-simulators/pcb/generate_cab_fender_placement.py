@@ -209,7 +209,7 @@ for graphic in j.GraphicalItems():
     if graphic.GetLayer()==pcbnew.F_SilkS:
         graphic.SetLayer(pcbnew.F_Fab)
 assign_nets(j,parse_pinmap(row))
-j.SetOrientationDegrees(0)
+j.SetOrientationDegrees(90)
 bb=j.GetBoundingBox(False,False)
 jw=pcbnew.ToMM(bb.GetWidth()); jh=pcbnew.ToMM(bb.GetHeight())
 target_x=(BOARD_W-jw)/2
@@ -224,7 +224,7 @@ setup.SetBoardThickness(mm(1.6))
 pcbnew.SaveBoard(OUT,board)
 with open(os.path.join(ROOT,"CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt"),"w",encoding="utf-8") as f:
     f.write("CAB-FENDER R0.7 first native KiCad placement\n")
-    f.write("Board outline: 58 x 120 mm (120 mm card depth x 58 mm card height); top 5 mm retention band reserved; connector placeholder along the 58 mm card edge.\n")
+    f.write("Board outline: 58 x 120 mm (120 mm card depth x 58 mm card height); top 5 mm retention band reserved; 2x8 interface placeholder rotated parallel to the 58 mm card edge.\n")
     f.write("Components placed: %d / %d (J1 temporary placeholder placed separately).\n"%(len(placed),len(rows)))
     f.write("Tracks: 0. This is placement + assigned pad-net data only, not a routed PCB.\n")
     f.write("DRC: not passed / not run as a release check. Do not fabricate.\n\n")
