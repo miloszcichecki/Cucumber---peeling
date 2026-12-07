@@ -1,3 +1,8 @@
+* TI OPA1656 Rev A macro-model, ngspice compatibility shim.
+* TI model expressions use IF(a,b,c), which ngspice does not define natively.
+* Map the vendor syntax to ngspice's documented ternary_fcn.
+.func if(a,b,c) 'ternary_fcn(a,b,c)'
+
 * OPA1656 - Rev. A
 * Created by Alexander Davis; February 01, 2019
 * Created with Green-Williams-Lis Op Amp Macro-model Architecture
