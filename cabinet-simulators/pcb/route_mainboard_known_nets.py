@@ -157,7 +157,6 @@ input_trunk=[
     input_jack.GetPosition(),
     pcbnew.VECTOR2I(pcbnew.FromMM(4.80),pcbnew.FromMM(30.73)),
     pcbnew.VECTOR2I(pcbnew.FromMM(4.80),pcbnew.FromMM(73.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(8.195),pcbnew.FromMM(73.00)),
     u6_input.GetPosition(),
 ]
 add_route(input_jack,u6_input,input_trunk)
@@ -184,7 +183,7 @@ report_text=report_text.replace(
 )
 report_text=report_text.replace(
     "Footprints placed: 20. Tracks: 0. Vias: 0.",
-    "Footprints placed: 20. Tracks: 44. Vias: 0."
+    "Footprints placed: 20. Tracks: 42. Vias: 0."
 )
 with open(report,"w",encoding="utf-8") as f:
     f.write(report_text)
@@ -201,8 +200,8 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("J_SEL.1-TP5.1: BUFFER_OUT selector-common test-point spur, three F.Cu segments routed at x=80 mm, left of J_SEL and clear of OUTPUT trunk at x=94 mm.\n")
     f.write("J_SEL.10-J_OUTPUT.1: OUTPUT selector common to panel output jack, five F.Cu segments including shared trunk.\n")
     f.write("J_SEL.10-TP6.1: OUTPUT selector-common test-point spur, two F.Cu segments.\n")
-    f.write("J_INPUT.1-R1.1-U6.3: input signal path, seven F.Cu segments using the x=4.80 mm left corridor and a below-loop approach to U6.3.\n")
+    f.write("J_INPUT.1-R1.1-U6.3: input signal path, five F.Cu segments using the x=4.80 mm left corridor and a diagonal below-loop approach to U6.3.\n")
     f.write("J_PWR.1/2/3 to TP1/TP2/TP3: +12V, PWR_0V and -12V service links, eleven F.Cu segments.\n")
     f.write("All 805 slot contacts, selector harness throws, slot rail distribution, TP1-TP4 and external I/O remain unrouted.\n")
     f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\n")
-print("ROUTED 44 F.Cu segments including revised input jack-to-buffer path; 0 vias")
+print("ROUTED 42 F.Cu segments including revised input jack-to-buffer path; 0 vias")
