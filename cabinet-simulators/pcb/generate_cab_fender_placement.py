@@ -166,6 +166,9 @@ j=load_footprint(row["Footprint"])
 j.SetReference("J1"); j.SetValue(row["Value"])
 j.Reference().SetLayer(pcbnew.F_Fab)
 j.Value().SetVisible(False)
+for graphic in j.GraphicalItems():
+    if graphic.GetLayer()==pcbnew.F_SilkS:
+        graphic.SetLayer(pcbnew.F_Fab)
 assign_nets(j,parse_pinmap(row))
 j.SetOrientationDegrees(90)
 bb=j.GetBoundingBox(False,False)
