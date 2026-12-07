@@ -27,9 +27,6 @@ jobs:
       - name: Generate native KiCad daughtercard placement
         run: |
           /usr/bin/python3 cabinet-simulators/pcb/generate_cab_fender_placement.py
-      - name: Generate functional-zone daughtercard candidate
-        run: |
-          /usr/bin/python3 cabinet-simulators/pcb/generate_cab_fender_zoned_candidate.py
       - name: Generate native KiCad MAINBOARD placement
         run: |
           /usr/bin/python3 cabinet-simulators/pcb/generate_mainboard_placement.py
@@ -38,9 +35,6 @@ jobs:
         run: |
           kicad-cli pcb drc --severity-all --output cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_DRC_R0.1.txt cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb
           kicad-cli pcb drc --severity-all --output cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_DRC_R0.1.txt cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb
-          if [ -f cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_R0.1.kicad_pcb ]; then
-            kicad-cli pcb drc --severity-all --output cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_DRC_R0.1.txt cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_R0.1.kicad_pcb
-          fi
       - name: Upload native KiCad placement and diagnostics
         uses: actions/upload-artifact@v4
         with:
@@ -50,9 +44,6 @@ jobs:
             cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb
             cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt
             cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_DRC_R0.1.txt
-            cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_R0.1.kicad_pcb
-            cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_REPORT_R0.1.txt
-            cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_DRC_R0.1.txt
             cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb
             cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt
             cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_DRC_R0.1.txt
