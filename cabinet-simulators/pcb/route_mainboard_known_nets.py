@@ -191,23 +191,23 @@ add_route(pwr_positive,tp_plus,[
 add_route(pwr_negative,tp_minus,[
     pwr_negative.GetPosition(),
     pcbnew.VECTOR2I(pcbnew.FromMM(17.08),pcbnew.FromMM(7.20)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(7.20)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(92.00),pcbnew.FromMM(26.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(80.00),pcbnew.FromMM(7.20)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(80.00),pcbnew.FromMM(26.00)),
     tp_minus.GetPosition(),
 ])
 # PWR_0V takes a lower corridor so it cannot cross either top-rail trunk.
 add_route(pwr_return,tp_return,[
     pwr_return.GetPosition(),
     pcbnew.VECTOR2I(pcbnew.FromMM(13.0449),pcbnew.FromMM(28.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(96.00),pcbnew.FromMM(28.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(96.00),pcbnew.FromMM(18.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(84.00),pcbnew.FromMM(28.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(84.00),pcbnew.FromMM(18.00)),
     tp_return.GetPosition(),
 ])
 # Join the existing AGND trunk at its (9.50,43.27) mm branch point.
 add_route(tp_agnd,output_gnd,[
     tp_agnd.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(96.00),pcbnew.FromMM(34.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(96.00),pcbnew.FromMM(43.27)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(19.00),pcbnew.FromMM(34.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(19.00),pcbnew.FromMM(43.27)),
     pcbnew.VECTOR2I(pcbnew.FromMM(9.50),pcbnew.FromMM(43.27)),
 ])
 # R1.2 is the input-bias return. Route around the left side of J_SLOT2;
@@ -216,9 +216,10 @@ r1_agnd=find_pad("R1","2")
 add_route(r1_agnd,output_gnd,[
     r1_agnd.GetPosition(),
     pcbnew.VECTOR2I(pcbnew.FromMM(34.00),pcbnew.FromMM(70.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(34.00),pcbnew.FromMM(76.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(20.50),pcbnew.FromMM(76.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(20.50),pcbnew.FromMM(43.27)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(82.00),pcbnew.FromMM(70.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(82.00),pcbnew.FromMM(44.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(16.00),pcbnew.FromMM(44.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(16.00),pcbnew.FromMM(43.27)),
     pcbnew.VECTOR2I(pcbnew.FromMM(9.50),pcbnew.FromMM(43.27)),
 ])
 
@@ -255,10 +256,10 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("JP1 is a single-pad THT wire-link anchor at (3.50,70.00) mm; this one open jumper is documented and expected in copper DRC.\n")
 
     f.write("J_PWR.1-TP1.1: +12V test-point trunk via y=6.00 mm top corridor.\n")
-    f.write("J_PWR.3-TP3.1: -12V test-point trunk via y=7.20 mm top corridor and x=92 mm drop.\n")
-    f.write("J_PWR.2-TP2.1: PWR_0V test-point trunk via y=28.00 mm lower corridor.\n")
-    f.write("TP4.1 joins the existing AGND trunk at (9.50,43.27) mm via x=96 mm right corridor.\n")
-    f.write("R1.2 exits rightward past its own pad/body, then uses y=76.00 mm and x=20.50 mm left corridor to reach AGND; clear of J_SLOT2 and the INPUT pad.\n")
+    f.write("J_PWR.3-TP3.1: -12V test-point trunk via y=7.20 mm top corridor and x=80 mm drop, clear of +12V test-point drop.\n")
+    f.write("J_PWR.2-TP2.1: PWR_0V test-point trunk via y=28.00 mm lower corridor and x=84 mm drop, clear of -12V branch.\n")
+    f.write("TP4.1 joins the existing AGND trunk at (9.50,43.27) mm via x=19 mm inner corridor to avoid the OUTPUT trunk.\n")
+    f.write("R1.2 exits rightward past its own pad/body, then uses y=70.00 mm to x=82 mm, returns at y=44.00 mm and joins the AGND trunk; clear of BUFFER_OUT and OUTPUT trunks.\n")
     f.write("All 805 slot contacts and selector harness throws remain intentionally isolated; TP1-TP4 are connected.\n")
     f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\n")
 print(f"ROUTED {track_count} F.Cu segments including input trunk, four test points and one documented THT jumper; 0 vias")
