@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 
 ROOT=Path(__file__).resolve().parents[2]
-SOURCE=ROOT/"cabinet-simulators/device-validation/CAB_FENDER_FULL_CASCADE_TLE2074_TI_R0.3.cir"
+SOURCE=ROOT/"cabinet-simulators/device-validation/CAB_FENDER_FULL_CASCADE_TLE2074_TI_R0.4.cir"
 OUT=ROOT/"artifacts/cab-fender-loopgain"
 text=SOURCE.read_text(encoding="utf-8")
 text=re.sub(r"(?is)\.control.*?\.endc\s*\.end\s*$","",text)
