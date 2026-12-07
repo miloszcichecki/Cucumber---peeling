@@ -7,13 +7,16 @@ Status: **PCB input package and electrical placement constraints; routing/DRC no
 
 ## 1. User-approved mechanical flexibility
 
-The edge connector is not allowed to block the rest of the board design. For this PCB iteration use a generic 2×8 contact placeholder:
-- 2 rows × 8 contacts, 2.54 mm pitch and 2.54 mm row spacing as a temporary CAD datum only;
-- one row carries the eight active nets; the second row is entirely NC;
-- the active row is +12 V, −12 V, PWR_0V, TWIN_IN, TWIN_OUT, BASSMAN_IN, BASSMAN_OUT, AGND;
-- keep the connector footprint isolated as a replaceable mechanical block at the bottom edge of the card;
-- do not treat the temporary pin pitch, pad width, finger length, plating, chamfer or insertion depth as a purchased connector specification;
-- later connector adaptation is limited to moving/narrowing the contact pads and matching the mating socket footprint. Do not move or alter the R0.7 filter network to accommodate a connector.
+The selected mating interface is the HONGQIWEI 805 16P card-edge socket, 3.96 mm pitch, with opposing spring contacts engaging both PCB faces. The 16P convention is eight contact positions on one face plus eight opposing positions on the other; it is not a two-row 2×8 header on one face.
+
+For this iteration:
+- use eight logical active contacts on the selected face in this order: +12 V, −12 V, PWR_0V, TWIN_IN, TWIN_OUT, BASSMAN_IN, BASSMAN_OUT, AGND;
+- leave the opposing eight contact positions NC; do not assume opposing spring contacts are internally common;
+- keep the edge interface as a replaceable mechanical block at the bottom edge of the card;
+- exact contact numbering/orientation, accepted PCB thickness, edge-pad width/length, bevel, plating, insertion depth, socket tail and mounting-hole geometry remain provisional until checked against the actual 805 drawing/sample;
+- do not move or alter the R0.7 filter network to accommodate connector changes.
+
+The previous generic 2×8 / 2.54 mm placeholder is superseded. The current native placement generator still carries a generic 2×8 header solely as a temporary visual/electrical placeholder; it must not be used as the final mating footprint or fabricated.
 
 The 120 mm depth × 58 mm height card outline remains provisional. Preserve the 5 mm copper/component-free retention band along the top edge on both faces. Keep the card vertical in service and the backplane horizontal.
 
