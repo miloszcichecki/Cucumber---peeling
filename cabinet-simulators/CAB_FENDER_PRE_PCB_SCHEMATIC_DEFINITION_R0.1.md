@@ -67,7 +67,7 @@ If later measurements show that the selector/contact/cable load needs buffering,
 The selector/interface board contains one unity-gain non-inverting input buffer:
 - input connector -> high-impedance input node;
 - 1.00 MΩ input resistor from input node to 0 V;
-- TLE2071AIN single op-amp wired as a voltage follower;
+- TLE2071AIP single op-amp wired as a voltage follower;
 - follower output -> pole-1 common;
 - input and output grounds return to the analogue 0 V reference.
 
@@ -77,7 +77,7 @@ A dedicated input coupling capacitor is not included in the baseline because the
 
 ## 3. Dual-simulation cabinet card — channel allocation
 
-The first card carries both complete cabinet circuits. Each circuit has ten active amplifier sections; total: 20 sections, five TLE2074AIN quad packages. The separate selector/interface board uses one TLE2071AIN single amplifier in DIP-8.
+The first card carries both complete cabinet circuits. Each circuit has ten active amplifier sections; total: 20 sections, five TLE2074AIN quad packages. The separate selector/interface board uses one TLE2071AIP single amplifier in DIP-8.
 
 Use five socketed 14-pin DIP packages. The following channel allocation is a proposed schematic reference designator map; it does not alter any electrical stage connections:
 
@@ -110,7 +110,7 @@ For U1–U5 TLE2074AIN packages:
 - each package gets a 100 nF bypass from pin 4 to analogue 0 V and a separate 100 nF bypass from analogue 0 V to pin 11.
 - the DIP14 package pinout is the TI TLE2074/TLE2074A J/N/W pinout (top view): A = pins 1/2/3, B = 7/6/5, C = 8/9/10, D = 14/13/12.
 
-For U6 TLE2071AIN (DIP-8): use the single-amplifier AIN pinout from the current TI datasheet and its matching DIP-8 footprint; do not reuse the TLE2074 DIP14 pin mapping. Add one 100 nF capacitor from +12 V to 0 V and one from 0 V to −12 V close to U6 supply pins. Confirm exact pin numbering and polarity in the CAD symbol/footprint check before PCB capture.
+For U6 TLE2071AIP (DIP-8, plastic package P): pin 2 = IN−, pin 3 = IN+, pin 4 = VCC− (−12 V), pin 6 = OUT, pin 7 = VCC+ (+12 V); pins 1, 5 and 8 are NC and must remain unconnected. Wire as a voltage follower by connecting pin 6 directly to pin 2; feed the buffered input to pin 3. Add one 100 nF capacitor from pin 7 to analogue 0 V and one from analogue 0 V to pin 4 close to U6. This is the TI Figure 5-1 D/P-package pinout, not the ceramic JG pinout.
 
 Unused quad sections are not expected on the cabinet card: all 20 amplifier sections are allocated. Keep the actual TLE2074AIN pinout from the TI datasheet when drawing the symbol/footprint; do not infer package pin numbers from the abstract channel names.
 
@@ -153,14 +153,14 @@ Use the exact R0.7 component values and topology in the same R0.7 AC deck:
 - Provide local bulk filtering on each PCB: one 10 µF capacitor from +12 V to 0 V and one 10 µF from 0 V to −12 V. Use a voltage rating with suitable margin for a 12 V rail (25 V minimum for the proposed electrolytics).
 - Observe electrolytic polarity: positive terminal to +12 V for the positive-rail capacitor; positive terminal to 0 V for the negative-rail capacitor.
 - Power-return and audio-reference routing must be designed as a deliberate star/plane/trace topology; do not assume the connector's single 0 V contact can carry all return currents without a voltage-drop check.
-- For the five TLE2074AIN packages, use the ±15 V datasheet supply-current values of 2.4 mA typical / 2.8 mA maximum per channel; 20 channels therefore budget 48.0 mA typical / 56.0 mA maximum per rail. The TLE2071AIN single buffer uses 2.48 mA typical / 2.92 mA maximum at ±15 V. Combined first-release planning total: 50.48 mA typical / 58.92 mA maximum per rail, no load. These are datasheet figures at ±15 V; confirm the actual ±12 V operating point/model and include output load, temperature, startup and future-module margin before PSU freeze. Datasheet: https://www.ti.com/lit/ds/symlink/tle2072a.pdf (TLE2074AI package/pinout and electrical-characteristics tables).
+- For the five TLE2074AIN packages, use the ±15 V datasheet supply-current values of 2.4 mA typical / 2.8 mA maximum per channel; 20 channels therefore budget 48.0 mA typical / 56.0 mA maximum per rail. The TLE2071AIP single buffer uses 2.48 mA typical / 2.92 mA maximum at ±15 V. Combined first-release planning total: 50.48 mA typical / 58.92 mA maximum per rail, no load. These are datasheet figures at ±15 V; confirm the actual ±12 V operating point/model and include output load, temperature, startup and future-module margin before PSU freeze. Datasheet: https://www.ti.com/lit/ds/symlink/tle2072a.pdf (TLE2074AI package/pinout and electrical-characteristics tables).
 
 ## 5. Selector/interface board — preliminary schematic
 
 Reference designators:
 - J1: INPUT jack/connector.
 - R1: 1.00 MΩ input impedance resistor from J1 signal to analogue 0 V.
-- U6: TLE2071AIN single op-amp, DIP-8, unity-gain input buffer.
+- U6: TLE2071AIP single op-amp, DIP-8, unity-gain input buffer.
 - J2: keyed harness to the front-panel 2P8T switch (pole commons and eight throws per pole; reserve keyed/polarized mating).
 - R2–R9: 1.00 MΩ each from pole-2 throw 1–8 to analogue 0 V; defines empty-card selections and prevents a floating output.
 - J3: cabinet-card/backplane interface for the selected input and eight returned outputs, as appropriate to the final backplane topology.
