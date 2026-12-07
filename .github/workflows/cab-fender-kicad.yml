@@ -33,7 +33,7 @@ jobs:
           /usr/bin/python3 cabinet-simulators/pcb/validate_mainboard_pad_netlist.py cabinet-simulators/pcb/MAINBOARD_PAD_NETLIST_R0.1.csv
       - name: Generate native KiCad daughtercard placement
         run: |
-          /usr/bin/python3 cabinet-simulators/pcb/generate_cab_fender_placement.py
+          /usr/bin/python3 cabinet-simulators/pcb/generate_cab_fender_partitioned_candidate.py
       - name: Route verified local CAB-FENDER THT links
         run: |
           /usr/bin/python3 cabinet-simulators/pcb/route_cab_fender_local_links.py
@@ -43,10 +43,6 @@ jobs:
       - name: Route verified MAINBOARD local feedback link
         run: |
           /usr/bin/python3 cabinet-simulators/pcb/route_mainboard_known_nets.py
-      - name: Generate independent Twin and Bassman physical-lane candidate
-        continue-on-error: true
-        run: |
-          /usr/bin/python3 cabinet-simulators/pcb/generate_cab_fender_partitioned_candidate.py
       - name: Enforce single-sided F.Cu-only copper contract
         run: |
           boards=(cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb)
