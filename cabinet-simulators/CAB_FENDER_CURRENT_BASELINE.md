@@ -181,3 +181,11 @@ The 58 mm card-height figure is not a frozen maximum: it was derived using the n
 - Preferred first implementation: a single slotted/notched aluminium flat bar, simple to fabricate at home. It may later be split into three or four sections without changing the card retention datum.
 - Each card must have a dedicated bare-FR4 retention land with a copper-free keepout on both faces, including no tracks, pours, pads, vias, components, test points or solder joints. Prefer no soldermask in the contact patch.
 - Bar geometry and land dimensions are not frozen until connector geometry and final card spacing are known.
+
+## 10. PCB execution baseline — temporary geometry accepted (2026-12-07)
+
+The exact mating socket is no longer a blocker to the card electrical layout. Use a temporary 2×8 CAD contact block at 2.54 mm pitch and 2.54 mm row spacing, one active row plus one all-NC row. Keep the contact block replaceable; later socket selection may change pad width, finger length, plating, chamfer and local footprint only. Preserve the R0.7 circuit and provisional 120 × 58 mm card envelope and 5 mm top retention keepout.
+
+The first machine-readable card netlist is in CAB_FENDER_CARD_R07_COMPONENT_NETLIST_R0.1.csv (67 fitted filter resistors, 26 signal capacitors, five TLE2074AIN packages, 10 local 100 nF bypass capacitors, two local 10 µF bulk capacitors, R68 0 Ω ground-star link and temporary 2×8 interface). The placement/ground constraints are in CAB_FENDER_CARD_PCB_PLACEMENT_AND_GROUND_PLAN_R0.1.md. All SPICE node-0 signal returns map to AGND; PWR_0V remains separate at the connector and is bonded to AGND only through R68 at the card power-entry star. The full system must be checked for duplicate bonds before final wiring.
+
+This authorizes placement and routing work to proceed; it does not mark the native schematic, routed copper, ERC, DRC or manufacturing artwork complete.
