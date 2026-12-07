@@ -11,7 +11,7 @@ import pcbnew
 ROOT=os.path.dirname(os.path.abspath(__file__))
 MANIFEST=os.path.join(ROOT,"CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.csv")
 OUT=os.path.join(ROOT,"CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb")
-BOARD_W, BOARD_H = 58.0, 120.0
+BOARD_W, BOARD_H = 58.0, 175.0
 TOP_KEEP=5.0
 GAP=0.8
 
@@ -48,7 +48,7 @@ def lib_and_name(fp):
 
 def load_footprint(fp_id):
     lib, name = lib_and_name(fp_id)
-    lib_path = os.path.join("/usr/share/kicad/footprints", lib + ".pretty")
+    lib_path = (os.path.join(ROOT,"footprints",lib+".pretty") if lib=="Cabinet_Simulator_Placeholders" else os.path.join("/usr/share/kicad/footprints",lib+".pretty"))
     if not os.path.isdir(lib_path):
         raise RuntimeError("KiCad footprint library directory not found: " + lib_path)
     fp = pcbnew.FootprintLoad(lib_path, name)
@@ -118,7 +118,7 @@ for row in rows:
 ZONE_X0=2.5
 ZONE_W=53.0
 ZONE_Y=7.0
-ZONE_H=103.0
+ZONE_H=158.0
 GAP=0.45
 
 # MaxRects Best-Short-Side-Fit packing. Free rectangles may overlap; after
@@ -184,9 +184,9 @@ for item in group:
                 if best is None or score<best[0]:
                     best=(score,fx,fy,w,h,angle,pw,ph)
     if best is None:
-        raise RuntimeError("120 x 58 mm CAB-FENDER envelope overflow at "+
+        raise RuntimeError("175 x 58 mm CAB-FENDER envelope overflow at "+
             item["row"]["Ref"]+" (footprint %.2f x %.2f mm)"%(item["w"],item["h"])+
-            "; all components must remain THT and the outline must not be enlarged.")
+            "; all components must remain THT inside the 58 x 175 mm outline.")
     _,fx,fy,w,h,angle,pw,ph=best
     fp=item["fp"]
     if angle: fp.SetOrientationDegrees(angle)
@@ -198,8 +198,8 @@ for item in group:
     placed.append((item["row"]["Ref"],zone_names[item["zone"]],target_x,target_y,w,h,angle))
     free=split_maxrects(free,(fx,fy,pw,ph))
 
-# Keep the current 2x8 header only as a visual/electrical placeholder for the future
-# HONGQIWEI 805 16P two-face card-edge interface. It is not a mating socket footprint.
+# J1 is a single-row eight-pad edge-finger placeholder for the active face of the
+# 805 16P socket. The opposite contact row remains unused; final finger geometry is OPEN.
 row=next(r for r in rows if r["Ref"]=="J1")
 j=load_footprint(row["Footprint"])
 j.SetReference("J1"); j.SetValue(row["Value"])
@@ -209,11 +209,11 @@ for graphic in j.GraphicalItems():
     if graphic.GetLayer()==pcbnew.F_SilkS:
         graphic.SetLayer(pcbnew.F_Fab)
 assign_nets(j,parse_pinmap(row))
-j.SetOrientationDegrees(90)
+j.SetOrientationDegrees(0)
 bb=j.GetBoundingBox(False,False)
 jw=pcbnew.ToMM(bb.GetWidth()); jh=pcbnew.ToMM(bb.GetHeight())
 target_x=(BOARD_W-jw)/2
-target_y=BOARD_H-jh-0.45
+target_y=BOARD_H-0.01
 j.SetPosition(v2(target_x-pcbnew.ToMM(bb.GetX()),target_y-pcbnew.ToMM(bb.GetY())))
 board.Add(j)
 
@@ -224,7 +224,7 @@ setup.SetBoardThickness(mm(1.6))
 pcbnew.SaveBoard(OUT,board)
 with open(os.path.join(ROOT,"CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt"),"w",encoding="utf-8") as f:
     f.write("CAB-FENDER R0.7 first native KiCad placement\n")
-    f.write("Board outline: 58 x 120 mm (120 mm card depth x 58 mm card height); top 5 mm retention band reserved; 2x8 interface placeholder rotated parallel to the 58 mm card edge.\n")
+    f.write("Board outline: 58 x 175 mm (175 mm card depth x 58 mm card height); top 5 mm retention band reserved; single-row 1x8 edge-finger placeholder, 3.96 mm pitch; final pad dimensions/finish remain OPEN.\n")
     f.write("Components placed: %d / %d (J1 temporary placeholder placed separately).\n"%(len(placed),len(rows)))
     f.write("Tracks: 0. This is placement + assigned pad-net data only, not a routed PCB.\n")
     f.write("DRC: not passed / not run as a release check. Do not fabricate.\n\n")
