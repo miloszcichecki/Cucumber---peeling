@@ -84,3 +84,10 @@ jobs:
       - name: Compare integrated noise of TLE2074 and OPA1656 cascades
         run: |
           python3 cabinet-simulators/microphone/validate_sm57_noise.py
+
+      - name: Generate dual-channel shared-supply crosstalk cases
+        run: |
+          python3 cabinet-simulators/microphone/generate_sm57_dual_channel_crosstalk.py
+      - name: Run shared-rail crosstalk diagnostic (both directions, three feed impedances)
+        run: |
+          python3 cabinet-simulators/microphone/validate_sm57_dual_channel_crosstalk.py
