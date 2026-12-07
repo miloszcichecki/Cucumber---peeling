@@ -73,8 +73,8 @@ User's preferred direction (2026-12-07):
 - Keep signal and power paths short by placing the backplane/selector interface close to the card connectors. This also avoids a bundle of long individual flying leads.
 
 Standard card format confirmed by user (2026-12-07):
-- All cards in this modular system use the same nominal PCB envelope: 60 mm card height (vertical insertion direction) x 90 mm card depth/length.
-- The same mechanical format is intended not only for the four cabinet-simulator cards, but also for future selector, microphone and other expansion cards. Treat this as the common card standard; do not create separate card formats without an explicit reason.
+- The earlier 60 mm card height x 90 mm depth/length is a provisional envelope, not a released dimension. The system is intended for a 2U rack enclosure; therefore the usable internal vertical height must be calculated after allowing for the bottom backplane, edge-socket body, PCB seating, guides, top retention, enclosure skins and card extraction clearance. Reduce card height if required.
+- Prefer a common card interface and repeatable mechanical format for cabinet, microphone, selector and expansion modules, but do not force every module to use an identical PCB outline if doing so wastes 2U space or creates unnecessary complexity. Keep the card-edge mating datum and electrical interface common wherever practical.
 - All cards use the same edge-connector position, orientation and mating geometry. Exact finger count/pitch and connector family remain open until a specific socket is selected from its datasheet.
 - The card is pushed fully home into its edge socket. The socket's fully-mated position defines insertion depth; no separate bottom stop or additional depth limiter is required unless the selected connector datasheet or mechanical test shows one is needed.
 - Side guides are deliberately minimal: their job is only to prevent lateral wobble and keep the card aligned with the socket. They are not intended to set insertion depth or carry connector insertion force.
@@ -129,8 +129,8 @@ The mechanical and interconnect design must be sized for the intended complete c
 
 ### 8.1 Functional module inventory
 
-- Six cabinet/speaker simulations are planned in total. The current Twin and Bassman work is to be extended by three additional speaker-simulation PCBs. The exact mapping of six speaker models to physical cards/modules must be made explicit in the system block diagram before slot count is frozen; do not silently assume one speaker simulation equals one PCB.
-- Eight microphone models/positions are planned. The user wants two independently selectable microphone paths, each with its own front-panel selector and level/control arrangement. Each path must be able to select any of the eight microphone options; both paths may select the same microphone option simultaneously, including with different placement/position settings. The number of physical microphone PCBs and the distribution of microphone models across those PCBs remain to be defined.
+- Eight cabinet/speaker simulations are planned in total, arranged as four dual-simulation cards (two selectable simulations per card). Two simulations are already implemented: Fender Twin and Fender Bassman. Six further speaker simulations are future expansion work. The initial release is limited to the current Fender pair; after that, work proceeds to the microphone module. The platform should allow the remaining six simulations to be added later, but they are not required to be populated in the first hardware build.
+- Eight microphone models/positions are planned. The user wants two independently selectable microphone paths, each with its own front-panel selector and level/control arrangement. Each path must be able to select any of the eight microphone options; both paths may select the same microphone option simultaneously, including with different placement/position settings. The number of physical microphone PCBs and the distribution of microphone models across those PCBs remain to be defined. This is the next module family after the initial Fender cabinet pair is completed.
 - Provide a dedicated OUTPUT board/module.
 - Provide a dedicated PSU board/module and a defined mounting/clearance area for it. The mains transformer is mechanically separate and bolted to the enclosure; its location, wiring route, magnetic-field separation and safety clearances must be included in the enclosure plan.
 - Reserve capacity and physical envelope for at least one further utility/expansion board whose function is not yet fixed. Do not consume all backplane capacity with the currently named modules.
@@ -149,7 +149,7 @@ The mechanical and interconnect design must be sized for the intended complete c
 - Closely spaced slots are acceptable in principle because the edge connector/backplane removes the need to plug and unplug individual cable assemblies at every card. This is not permission to minimize spacing blindly.
 - Establish minimum slot pitch from the widest component/connector on each card, card thickness and tolerance, side-guide width, insertion/removal clearance, thermal dissipation, access to test points, and the ability to remove one card without disturbing its neighbours.
 - Check whether tall electrolytics, DIP sockets, trim controls or test clips project into the neighbouring-card envelope. Component placement should keep the card edges and guide zones clear.
-- Keep the 60 x 90 mm common card envelope unless a documented mechanical or electrical exception is approved. The number and spacing of slots are not frozen until the actual enclosure envelope is measured.
+- Keep a common card-edge interface and common insertion orientation wherever practical. The earlier 60 x 90 mm envelope is not binding: card height is specifically OPEN pending a dimensioned 2U cross-section. The number and spacing of slots are not frozen until the actual enclosure envelope is measured.
 
 ### 8.4 Selector/interface board mounted at the front-panel selector
 
@@ -171,3 +171,52 @@ The user accepts a compact PCB carrying the common input and output buffers if t
 5. A shortlist of real card-edge sockets with datasheets and Polish/EU availability. Select the socket only after the pin budget and board thickness constraints are known.
 
 Until these artefacts exist, connector family, contact count, pitch, pin numbering, slot pitch and enclosure layout remain OPEN. The requirements above extend the earlier four-card concept; they do not alter the validated R0.7 electrical filters or their simulation results.
+
+
+## 9. Corrected speaker-simulation count and 2U mechanical envelope — user clarification 2026-12-07
+
+### 9.1 Corrected total capacity
+
+- The target is **eight speaker/cabinet simulations**, not six.
+- They are planned as **four dual-simulation cards**, with two independently selectable speaker simulations on each card.
+- Two simulations are already present in the current Fender work: Twin and Bassman.
+- Six further speaker simulations are future expansion, not part of the immediate release.
+- The initial hardware effort remains focused on completing and implementing the current Fender Twin/Bassman pair. The next development family after that is the microphone module.
+- The platform should support adding further dual-simulation cards later, or replacing a card with another compatible card. The user does not require all eight simulations to be populated from day one.
+- The selector architecture must ultimately allow selection among all eight speaker simulations. The existing 2P8T selector concept may be suitable for an eight-choice bank, but its exact role and pole/contact requirements must be checked against the full signal-routing architecture, including the two simulations per physical card. Do not assume one 2P8T switch alone automatically selects the correct input and output of all eight circuits without a complete switching truth table.
+
+### 9.2 2U rack height is the controlling mechanical constraint
+
+- The enclosure target is 2U rack format. Nominal external 2U height is 88.9 mm; usable internal height is smaller and must be measured from the selected enclosure/chassis drawing or actual sample.
+- The previous 60 mm vertical card height is **not frozen**. It is only a provisional target and may need to be reduced.
+- Produce a dimensioned vertical cross-section including: chassis bottom, backplane PCB, edge-socket body and mating depth, card bottom/finger region, usable active PCB height, guide rails, top retention bar, top cover and the clearance needed to lift a card out.
+- The card's vertical insertion/removal path must fit through the top opening. Check whether a full-height card can be lifted far enough to disengage the edge socket before it hits the top cover or other hardware.
+- The edge connector may sit on a narrow lower backplane strip, but the connector body and PCB seating geometry must be included in the height budget; do not count only the PCB outline.
+- A moderate enclosure depth is acceptable. Do not make the chassis deeper than needed, but choose depth only after accounting for the 90 mm provisional card depth, connector/backplane, rear-panel wiring bend radius, front-panel selector clearance, PSU area and transformer separation.
+
+### 9.3 Common interface versus identical card outline
+
+Compare two compatible approaches before fixing the mechanics:
+
+A. **Common card format:** all cabinet and microphone cards share the same PCB outline and edge connector location. This simplifies spare cards, guides, backplane and future replacement, but the outline must fit the 2U height.
+
+B. **Common electrical/mechanical interface with more than one PCB outline:** all cards share the same edge-contact datum, pin assignment conventions and insertion direction, while some cards may be shorter or use a different depth if the 2U packaging or component layout benefits. This offers flexibility but must not create incompatible mechanical insertion or ambiguous slot assignment.
+
+Preferred direction: preserve one common card-edge interface and insertion datum; keep the PCB outline common if it fits without compromising the 2U envelope. Do not insist on a 60 mm card height if the dimensioned stack-up proves it too tall.
+
+### 9.4 Modular population and future replacement
+
+- The chassis/backplane should be designed for the intended future module count, but initial assembly may populate only the Fender pair and the modules needed for the first working system.
+- Future dual-simulation cards should be replaceable without redesigning the backplane, provided their power, signal, grounding and control requirements stay within the defined interface.
+- Do not reserve one physical slot per speaker simulation if two simulations can reliably share one card and one selector-controlled module interface.
+- Establish whether each dual-simulation card has its own local selector or whether a central selector addresses all eight logical simulations. Compare switch complexity, signal loading, control wiring and user operation before choosing.
+- The two microphone paths are independent functional channels. Their selection and level controls must remain independent even if microphone simulation circuits share physical cards.
+
+### 9.5 Immediate design sequence
+
+1. Close the current Fender Twin/Bassman electrical and physical implementation scope without designing all future speaker cards now.
+2. Draw a system-level block diagram for eight logical speaker simulations, four dual-simulation card positions, two independent microphone paths with eight options each, output stage, PSU and separately mounted transformer.
+3. Draw a 2U vertical cross-section and derive the maximum card height from the actual chassis and connector stack-up.
+4. Decide whether the common card outline can fit; if not, retain the common edge interface and reduce card height or use a documented shorter outline.
+5. Define how the selector addresses eight logical speaker simulations across four physical cards; produce a switching truth table before selecting the switch.
+6. Continue with the microphone module after the current Fender pair is closed. Keep future speaker-card circuits as planned expansion, not as a blocker to the current release.
