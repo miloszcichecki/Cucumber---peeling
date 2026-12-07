@@ -74,13 +74,14 @@ All fitted filter-card resistors: axial THT metal-film, 1%, nominal 0.25 W minim
 
 The two 680 Ω resistors are the individual Twin and Bassman output isolators and remain on the cabinet card. The 100 kΩ loads at the outputs in the SPICE deck represent external receiving-input assumptions; they are not fitted shunt resistors.
 
-## 3. Additional selector/interface resistor — 1 total
+## 3. Additional selector/interface resistors — 9 total
 
 | Refdes | Value | Qty | Type / purpose |
 |---|---:|---:|---|
-| R1 | 1.00 MΩ | 1 | THT metal-film, 1%, 0.25 W; input impedance from buffered input node to analogue 0 V |
+| R1 | 1.00 MΩ | 1 | THT metal-film, 1%, 0.25 W; input impedance from input node to analogue 0 V |
+| R2–R9 | 1.00 MΩ | 8 | THT metal-film, 1%, 0.25 W; one from each 2P8T pole-2 throw to analogue 0 V, so an unpopulated card selection does not leave OUTPUT floating |
 
-**Total fitted resistors across the first cabinet card and selector/interface board: 68.** This 1 MΩ input resistor belongs to the new system interface, not the R0.7 filter cascade.
+**Total fitted resistors across the first cabinet card and selector/interface board: 76.** This comprises 67 R0.7 filter-card resistors plus one 1 MΩ input resistor and eight 1 MΩ empty-slot output bleed resistors. The eight bleed resistors add a light 1 MΩ load to each selected module output; verify the combined receiving load during system-level validation.
 
 ## 4. Signal capacitors — 26 total
 
@@ -117,7 +118,7 @@ For the negative-rail bulk capacitor, connect its positive terminal to analogue 
 | Rotary selector | 1 | Mechanically ganged 2P8T, break-before-make/non-shorting, suitable for low-level audio; front-panel mount | Exact model and terminal numbering open |
 | Selector harness connector pair | 1 pair | Keyed/polarized; carries both poles' commons and 16 throws (18 signal contacts minimum, plus any required shield/return contacts) | Pinout/connector open |
 | Cabinet-card edge socket | 1 per cabinet slot | Socket selected from datasheet before defining PCB fingers; compatible board thickness and finish | Exact model open |
-| Backplane PCB | 1 | Carries +12 V, 0 V, −12 V and cabinet input/output nets; spare contacts included | Pin count/geometry open |
+| Backplane PCB sections | 2 or more | Separate manageable home-etched sections with common external envelope, mounting datum and card-edge socket positions; cabinet slots on one section, microphone/OUTPUT/utility functions on another as defined later | Section dimensions, interconnect and pinout open |
 | Panel INPUT connector | 1 | Rack-panel mounted, compatible with chosen system-level input format | Exact type open |
 | Panel OUTPUT connector | 1 | Rack-panel mounted, compatible with chosen system-level output format | Exact type open |
 | Power connector(s) | As required | Keyed/polarized and rated for total rail current and return current | Exact family/pinout open |
@@ -130,7 +131,8 @@ Do not choose generic edge fingers before choosing the mating socket. Freeze soc
 ## 7. Current procurement position
 
 - Filter-card resistor values and quantities are closed against the R0.7 active netlist: 67 parts.
-- Interface input resistor is added: 1 × 1.00 MΩ.
+- Interface resistors: 1 × 1.00 MΩ input resistor plus 8 × 1.00 MΩ selector-output bleed resistors.
+- Total first-release fitted resistor count: 76.
 - Signal capacitor values and quantities are closed: 26 parts.
 - System IC count is corrected to five quad packages plus one single amplifier: five on the cabinet card plus one on the selector/interface board.
 - Decoupling and socket quantities are now included: 12 × 100 nF, 4 × 10 µF and 6 × DIP14 sockets.
