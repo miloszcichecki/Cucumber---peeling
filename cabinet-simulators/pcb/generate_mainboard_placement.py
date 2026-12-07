@@ -9,7 +9,7 @@ import pcbnew
 ROOT=os.path.dirname(os.path.abspath(__file__))
 MANIFEST=os.path.join(ROOT,"MAINBOARD_PAD_NETLIST_R0.1.csv")
 OUT=os.path.join(ROOT,"MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb")
-BOARD_W,BOARD_H=252.0,140.0
+BOARD_W,BOARD_H=140.0,170.0
 
 def mm(v): return pcbnew.FromMM(float(v))
 def v2(x,y): return pcbnew.VECTOR2I(mm(x),mm(y))
@@ -22,7 +22,7 @@ for r in rows:
 
 board=pcbnew.BOARD()
 board.SetFileName(OUT)
-# Provisional 100 x 140 mm outline from the coordinated-layout checkpoint.
+# Compact 140 x 170 mm candidate outline using the agreed card pitch and orientation.
 pts=[(0,0),(BOARD_W,0),(BOARD_W,BOARD_H),(0,BOARD_H)]
 for a,b in zip(pts,pts[1:]+pts[:1]):
     edge=pcbnew.PCB_SHAPE()
@@ -75,14 +75,17 @@ def add_component(ref,value,fp_id,x,y,angle=0):
     return (ref,x,y,w,h,angle)
 
 placed=[]
-# Four identical 805 16P sockets on ONE straight card-bank line.
-# 64 mm centre pitch accommodates a 58 mm daughtercard plus 6 mm nominal gap.
-# All sockets share the same insertion/mating datum (Y=125 mm) and orientation.
-slot_x=[30.0,94.0,158.0,222.0]
-SLOT_LINE_Y=125.0
+# Four 805 sockets serve four vertical cards parallel to the enclosure side walls.
+# Card-laminate face clearance = 25.0 mm; PCB thickness = 1.6 mm.
+# Therefore card/socket centreline pitch = 25.0 + 0.8 + 0.8 = 26.6 mm.
+# The connector's 53 mm long axis follows each card's lower edge (board Y axis),
+# so the footprint is rotated 90 degrees; the four card planes are spaced on X.
+# The four axes span 79.8 mm from slot 1 to slot 4.
+slot_x=[24.0,50.6,77.2,103.8]
+SLOT_LINE_Y=137.0
 for slot,x in enumerate(slot_x,1):
     placed.append(add_component(f"J_SLOT{slot}","805 16P PLACEHOLDER",
-        "Cabinet_Simulator_Placeholders:HONGQIWEI_805_16P_PLACEHOLDER",x,SLOT_LINE_Y))
+        "Cabinet_Simulator_Placeholders:HONGQIWEI_805_16P_PLACEHOLDER",x,SLOT_LINE_Y,90))
 
 # Power, panel and selector harness connectors remain provisional THT footprints.
 placed.append(add_component("J_PWR","3P 5.08 TERMINAL PLACEHOLDER",
@@ -126,10 +129,10 @@ pcbnew.SaveBoard(OUT,board)
 report=os.path.join(ROOT,"MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt")
 with open(report,"w",encoding="utf-8") as f:
     f.write("MAINBOARD four-slot provisional KiCad placement R0.1\n")
-    f.write("Outline: 252 x 140 mm (provisional widened backplane for four-card inline bank; chassis envelope still requires verification).\n")
+    f.write("Outline: 140 x 170 mm compact candidate (within preferred 140 x 170 mm envelope; chassis mounting holes/edge margins still require verification).\n")
     f.write("Footprints placed: %d. Tracks: 0. Vias: 0.\n"%len(placed))
-    f.write("Four HONGQIWEI 805 16P footprints use TYPE-A THT placeholder geometry: 3.96 mm contact pitch, 5.04 mm opposing-row spacing, 1.5 mm drills, 2.2 mm pads, 53 x 8.7 mm body. All socket centres share Y=125.00 mm and are spaced 64.00 mm along X (58 mm card width + 6 mm nominal gap).\n")
-    f.write("All four card-edge sockets now lie on one straight line with identical orientation and mating datum. The 252 x 140 mm outline is provisional, not a chassis-frozen size. Verify socket dimensions, actual connector pin numbering, board thickness and insertion geometry against the physical part before fabrication. Connector-facing copper remains intentionally unrouted.\n")
+    f.write("Four HONGQIWEI 805 16P footprints use provisional TYPE-A THT geometry: 3.96 mm contact pitch, 5.04 mm opposing-row spacing, 1.5 mm drills, 2.2 mm pads, 53 x 8.7 mm body. Footprints rotated 90 degrees: 53 mm axis follows each card lower edge along Y; socket axes are X=24.00/50.60/77.20/103.80 mm at Y=137.00 mm, giving 26.60 mm centreline pitch and 79.80 mm first-to-fourth span. With 1.6 mm cards, this yields 25.00 mm free laminate-face clearance.\n")
+    f.write("All four card-edge sockets lie on one straight line with identical orientation and mating datum. This is a compact placement candidate, not a chassis-frozen or fabrication-ready board. Verify the actual socket dimensions, contact numbering, board thickness, insertion depth, edge clearances and chassis mounting geometry against the delivered parts before fabrication. Connector-facing copper remains intentionally unrouted.\n")
     f.write("J_PWR, J_INPUT, J_OUTPUT and J_SEL are generic THT harness/terminal placeholders, not selected order codes.\n")
     f.write("U6 is TLE2071AIP; Pole 1 common is BUFFER_OUT; Pole 2 common is OUTPUT.\n")
     f.write("Slot-specific input/output nets are isolated by the 2P8T selector map.\n")
