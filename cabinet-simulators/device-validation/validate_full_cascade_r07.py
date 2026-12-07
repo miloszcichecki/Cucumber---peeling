@@ -15,8 +15,8 @@ TWIN_BRANCHES=(
 )
 BASS_BRANCHES=(
  ("B1",1500.0,1.5,5.39307883,15000.0,30900.0,4420.0,26700.0,+1),
- ("B2",3000.0,2.0,7.57861827,10700.0,19600.0,1740.0,15000.0,+1),
- ("B3",4200.0,3.0,-6.68873243,11500.0,20500.0,768.0,20500.0,-1),
+ ("B2",3000.0,2.0,7.57861827,10900.0,19800.0,1740.0,15000.0,+1),
+ ("B3",4200.0,3.0,-6.68873243,11500.0,20900.0,768.0,20500.0,-1),
  ("B4",5500.0,3.0,3.81156615,8660.0,16500.0,549.0,31600.0,+1),
 )
 
@@ -92,9 +92,9 @@ def evaluate(name,lf,branches,lp_target,lp_circuit,rfb,rdry,rms_limit,max_limit)
 
 def main():
  lp_tw=(2210.0,2210.0,10e-9,10e-9,10500.0,5110.0)
- lp_ba=(2610.0,2610.0,10e-9,10e-9,10000.0,5110.0)
+ lp_ba=(2640.0,2610.0,10e-9,10e-9,10000.0,5110.0)
  gt=abs(twin_lf(FREF)*upper_circuit(FREF,TWIN_BRANCHES,lp_tw,6190.0,10000.0)*OUTPUT_DIVIDER)
- gb=abs(bass_lf(FREF)*upper_circuit(FREF,BASS_BRANCHES,lp_ba,5490.0,10000.0)*OUTPUT_DIVIDER)
+ gb=abs(bass_lf(FREF)*upper_circuit(FREF,BASS_BRANCHES,lp_ba,5560.0,10000.0)*OUTPUT_DIVIDER)
  print(f"1 kHz channel gains: Twin={gt:.6f}; Bassman={gb:.6f}; mismatch={20*math.log10(gb/gt):+.4f} dB")
  evaluate("TWIN",twin_lf,TWIN_BRANCHES,(7134.99480,.683152882),lp_tw,6190.0,10000.0,.10,.20)
  evaluate("BASSMAN",bass_lf,BASS_BRANCHES,(6032.50383,.673256749),lp_ba,5490.0,10000.0,.11,.30)
