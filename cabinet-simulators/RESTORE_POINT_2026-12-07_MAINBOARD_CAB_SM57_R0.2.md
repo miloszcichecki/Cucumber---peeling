@@ -2,7 +2,7 @@
 
 Date: 2026-12-07
 Branch: `cab-fender-twin-bassman`
-Checkpoint update after routing/candidate-source and connector evidence review: `e3f5112e5589213e696bc9b49c83b61f510e8b01`
+Latest checkpoint HEAD: `26058c4021e1302c22f3b785afd01c1089ad7183`
 Purpose: preserve current working state and prevent losing the next PCB/validation steps.
 
 ## User-approved priorities
@@ -24,7 +24,7 @@ Purpose: preserve current working state and prevent losing the next PCB/validati
   - move -12 V test-point drop to x=92 mm;
   - move TP4 AGND corridor to x=17 mm;
   - move R1 AGND return corridor to x=76 mm.
-- These are corrective geometry edits, NOT yet validated by a fresh KiCad DRC. Do not mark the crossings cleared until a new KiCad report confirms it.
+- These are corrective geometry edits, NOT yet validated by a fresh KiCad DRC. The first run on the corrected route script, 47899917526, failed at runner startup before any job was created; this is infrastructure failure, not a route pass or a route failure. A new concurrency group v4 and 45-minute timeout were committed in `26058c4021e1302c22f3b785afd01c1089ad7183` to give the next run a clean slot. Do not mark the crossings cleared until a new KiCad report confirms it.
 - 36 unconnected pads in the last DRC include slot power/ground distribution and per-slot Twin/Bassman input/output connections to the external 2P8T selector harness. These are not all intentional opens; the remaining electrical routing is still required.
 - Slot pad function map: each 805 slot active face is +12V, -12V, PWR_0V, TWIN_IN, TWIN_OUT, BASSMAN_IN, BASSMAN_OUT, AGND. Opposite face NC.
 - Selector map: J_SEL pole 1 common BUFFER_OUT, pole 2 common OUTPUT; eight throws correspond to the four slots × Twin/Bassman. See `MAINBOARD_PAD_NETLIST_R0.1.csv` and `MAINBOARD_4SLOT_CONNECTOR_FUNCTION_MAP_R0.1.csv`.
