@@ -11,7 +11,7 @@ MANIFEST=os.path.join(ROOT,"CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.
 OUT=os.path.join(ROOT,"CAB_FENDER_CARD_R07_ZONED_CANDIDATE_R0.1.kicad_pcb")
 REPORT=os.path.join(ROOT,"CAB_FENDER_CARD_R07_ZONED_CANDIDATE_REPORT_R0.1.txt")
 W,H=120.0,58.0
-GAP=0.35
+GAP=0.30
 
 def mm(x): return pcbnew.FromMM(float(x))
 def v2(x,y): return pcbnew.VECTOR2I(mm(x),mm(y))
@@ -97,7 +97,9 @@ for item in list(items):
         items.remove(item)
 
 # Preserve the proven component priority for the remaining passives.
-items.sort(key=lambda q:(0 if q["is_cap"] else 1,zone_order[q["zone"]],
+zone_counts={z:sum(1 for q in items if q["zone"]==z) for z in zone_order}
+items.sort(key=lambda q:(0 if q["is_cap"] else 1,0 if q["zone"]=="POWER" else 1,
+                         -zone_counts[q["zone"]],zone_order[q["zone"]],
                          -max(q["w"],q["h"]),-(q["w"]*q["h"]),q["row"]["Ref"]))
 
 free=[(3.0,6.0,114.0,41.0),(3.0,47.5,45.0,9.5),(72.0,47.5,45.0,9.5)]
