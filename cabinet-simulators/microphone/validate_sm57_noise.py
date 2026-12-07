@@ -36,12 +36,12 @@ print inoise_total
                                 text=True, stdout=subprocess.PIPE,
                                 stderr=subprocess.STDOUT, timeout=120)
         if result.returncode:
-            raise RuntimeError(f"{label}: ngspice exit {result.returncode}\\n{result.stdout[-5000:]}")
+            raise RuntimeError(f"{label}: ngspice exit {result.returncode}\n{result.stdout[-5000:]}")
         values = {}
         for key in ("onoise_total", "inoise_total"):
-            match = re.search(rf"(?im)^\\s*{key}\\s*=\\s*([-+]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[-+]?\\d+)?)", result.stdout)
+            match = re.search(rf"(?im)^\s*{key}\s*=\s*([-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?)", result.stdout)
             if not match:
-                raise RuntimeError(f"{label}: {key} missing from noise output\\n{result.stdout[-5000:]}")
+                raise RuntimeError(f"{label}: {key} missing from noise output\n{result.stdout[-5000:]}")
             values[key] = float(match.group(1))
             if not math.isfinite(values[key]) or values[key] <= 0:
                 raise RuntimeError(f"{label}: invalid {key}={values[key]}")
