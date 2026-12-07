@@ -161,13 +161,13 @@ The R0.6 precision Monte Carlo is retained as engineering evidence, not as the p
 
 ### TLE2074 rail-current budget
 
-The R0.6 combined Twin + Bassman cascade uses 20 TLE2074 amplifier channels total (10 per cabinet), corresponding to five quad packages if implemented with TLE2074s. TI Rev. D specifies 2.4 mA typical and 2.8 mA maximum supply current per amplifier at +/-15 V, no load. A conservative card-pair budget is therefore 56 mA per rail for the 20 channels, with a 50% design reserve giving approximately 84 mA per rail. This excludes the planned microphone and Master cards. The datasheet current specification is at +/-15 V; the actual +/-12 V macro-model OP current was measured in run 47748035878. See [TI TLE207x datasheet, Rev. D](https://www.ti.com/lit/ds/symlink/tle2074.pdf).
+The R0.6 combined Twin + Bassman cascade uses 20 TLE2074 amplifier channels total (10 per cabinet), corresponding to five quad packages if implemented with TLE2074s. TI Rev. D specifies 2.4 mA typical and 2.8 mA maximum supply current per amplifier at +/-15 V, no load. A conservative card-pair budget is therefore 56 mA per rail for the 20 channels, with a 50% design reserve giving approximately 84 mA per rail. This excludes the planned microphone and Master cards. The datasheet current specification is at +/-15 V; the actual +/-12 V macro-model OP current was measured in run 47748540424. See [TI TLE207x datasheet, Rev. D](https://www.ti.com/lit/ds/symlink/tle2074.pdf).
 
 ### Output capacitive-load finding
 
 The first no-isolator full-cascade test with 100 pF directly across each output showed high-frequency peaking above the 100 kHz reference: Twin +3.86 dB at approximately 4.17 MHz; Bassman +4.82 dB at approximately 3.94 MHz. This is an observed output-response peak, not a measured phase margin and not proof of sustained oscillation. It motivated the 680 ohm output-isolator revision.
 
-The 680 ohm series output isolator is now part of the active R0.6 SPICE netlists after each final Sallen-Key feedback node, with the 100 kOhm output load at the jack. GitHub Actions run [47748035878](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47748035878) passed all five external-capacitance cases for both R0.6 cascades. The worst high-frequency peak was +0.136 dB (Bassman at 100 pF); Twin had no peak above its 100 kHz reference, and all 470 pF–4.7 nF cases peaked at the 100 kHz boundary.
+The 680 ohm series output isolator is now part of the active R0.6 SPICE netlists after each final Sallen-Key feedback node, with the 100 kOhm output load at the jack. GitHub Actions run [47748540424](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47748540424) passed all five external-capacitance cases for both R0.6 cascades. The worst high-frequency peak was +0.136 dB (Bassman at 100 pF); Twin had no peak above its 100 kHz reference, and all 470 pF–4.7 nF cases peaked at the 100 kHz boundary.
 
 The same run measured the TI macro-model operating-point currents at +/-12 V: 34.000 mA from the positive rail and 33.999 mA from the negative rail for the 20-channel combined cascade. This is a model result, not a measured physical-board current. The conservative TI datasheet design budget remains 56 mA per rail (2.8 mA maximum x 20 channels at +/-15 V), with about 84 mA per rail recommended including 50% reserve.
 
@@ -177,7 +177,7 @@ The 680 ohm isolator is part of the active R0.6 SPICE circuit and must be carrie
 
 ### Per-channel loop-gain screen
 
-A 20-channel Middlebrook-style series-injection test was executed using the TI SLOJ114 Level-2 model at +/-12 V. GitHub Actions run [47748036028](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47748036028) completed successfully. The test broke each amplifier's output-to-feedback connection in turn, injected 1 V AC, and reconstructed the local loop gain from the measured op-amp output.
+A 20-channel Middlebrook-style series-injection test was executed using the TI SLOJ114 Level-2 model at +/-12 V. GitHub Actions run [47748540312](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47748540312) completed successfully. The test broke each amplifier's output-to-feedback connection in turn, injected 1 V AC, and reconstructed the local loop gain from the measured op-amp output.
 
 - All 20 amplifier loops had a 0 dB crossover between 3.94 MHz and 9.69 MHz.
 - Minimum measured phase margin: 66.40 degrees (Twin and Bassman LF unity buffers).
@@ -189,7 +189,7 @@ This is a strong small-signal local-loop result for the TI Level-2 model, but th
 
 ### Loaded final-stage loop-gain screen
 
-A second Middlebrook-style test measured the two final Sallen-Key output-stage loops using the production R0.6 output interface, 100 kOhm output load and external capacitance connected on the jack side. GitHub Actions run [47748035884](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47748035884) passed all six cases:
+A second Middlebrook-style test measured the two final Sallen-Key output-stage loops using the production R0.6 output interface, 100 kOhm output load and external capacitance connected on the jack side. GitHub Actions run [47748540287](https://github.com/miloszcichecki/Cucumber---peeling/actions/runs/47748540287) passed all six cases:
 
 | Output stage | 100 pF | 470 pF | 1 nF |
 |---|---:|---:|---:|
