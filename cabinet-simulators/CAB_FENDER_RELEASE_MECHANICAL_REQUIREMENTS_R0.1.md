@@ -66,11 +66,21 @@ Use keyed, pluggable screw-terminal or equivalent polarized connectors where pra
 ## 6. Mechanical architecture — top-loading card cage is preferred, pending dimensional verification
 
 User's preferred direction (2026-12-07):
-- Four separate vertical cards inserted and removed from above after removing the enclosure's top cover.
+- Four separate vertical cards inserted and removed from above after removing the enclosure's top cover, using the common 60 x 90 mm card format defined below.
 - Cards sit in simple side guides/slots fixed to the enclosure or a small card cage; the guides provide alignment and take mechanical loads.
 - At the bottom (or lower rear edge) each card mates with a fixed backplane using a suitable card-edge socket. The connector is electrical, not the primary structural support.
 - To service one card, disconnect power, remove the top cover, release any simple retention bar, and lift only the required card vertically. No need to remove neighbouring cards.
 - Keep signal and power paths short by placing the backplane/selector interface close to the card connectors. This also avoids a bundle of long individual flying leads.
+
+Standard card format confirmed by user (2026-12-07):
+- All cards in this modular system use the same nominal PCB envelope: 60 mm card height (vertical insertion direction) x 90 mm card depth/length.
+- The same mechanical format is intended not only for the four cabinet-simulator cards, but also for future selector, microphone and other expansion cards. Treat this as the common card standard; do not create separate card formats without an explicit reason.
+- All cards use the same edge-connector position, orientation and mating geometry. Exact finger count/pitch and connector family remain open until a specific socket is selected from its datasheet.
+- The card is pushed fully home into its edge socket. The socket's fully-mated position defines insertion depth; no separate bottom stop or additional depth limiter is required unless the selected connector datasheet or mechanical test shows one is needed.
+- Side guides are deliberately minimal: their job is only to prevent lateral wobble and keep the card aligned with the socket. They are not intended to set insertion depth or carry connector insertion force.
+- One continuous removable retention strip/bar across the card tops is sufficient to prevent cards lifting out if the enclosure is inverted or moved. It should be easy to remove after opening the top cover and must not obstruct individual card extraction.
+- Side guides/enclosure supports, rather than the edge contacts, should take lateral handling loads. The card-edge socket provides electrical contact and the final seated position.
+- This is a low-cycle, power-off serviceable card cage, not a hot-swap system.
 
 Edge contacts and finish:
 - Gold plating is NOT a mandatory requirement. The intended use is low insertion-cycle count: cards are installed during assembly/service and are not expected to be frequently hot-swapped.
