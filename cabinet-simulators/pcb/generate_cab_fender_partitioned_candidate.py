@@ -170,7 +170,12 @@ for mod in ("TWIN","BASSMAN"):
         _,_,w0,h0=bbox(fp)
         is_ic=row["Ref"].startswith("U")
         orientations=[(w0,h0,0)]
-        if not is_ic and abs(w0-h0)>0.1: orientations.append((h0,w0,90))
+        # Keep long axial resistors horizontal: their 12.31 x 3.05 mm
+        # footprint packs efficiently in short rows and avoids tall vertical
+        # columns that fragment the limited module-band height. Capacitors
+        # may rotate to fill the remaining gaps.
+        if not is_ic and not row["Ref"].startswith("R") and abs(w0-h0)>0.1:
+            orientations.append((h0,w0,90))
         best=None
         for fx,fy,fw,fh in free:
             for w,h,angle in orientations:
