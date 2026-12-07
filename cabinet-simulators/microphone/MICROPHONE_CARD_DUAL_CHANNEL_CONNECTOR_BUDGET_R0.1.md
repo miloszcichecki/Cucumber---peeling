@@ -37,8 +37,8 @@ If the two model selectors are mounted directly on the microphone card, the back
 
 - Retain the HONGQIWEI 805 family as the first mechanical candidate so the card system can share one connector family.
 - Do not copy the cabinet-card 8-active-contact pinout blindly. The microphone card needs two separate audio outputs and may need two independent model-select control lines.
-- Budget **12 active contacts** for the microphone-card interface, with a **16-contact connector class** as the sensible target. This leaves four contacts of margin.
-- If the selected 805 16P implementation is restricted to eight active contacts on one PCB face, either keep model selection local to the card and use a separate small THT control header, or explicitly validate a two-face edge-pad implementation. Do not silently assume the opposing spring contacts are common.
+- **Preferred first-build arrangement for a single-sided card:** use eight active contacts on one selected face: +12 V, -12 V, PWR_0V, AGND, CAB_SIM_IN, MIC1_OUT, MIC2_OUT and one spare. Put the two remote model-select lines on a separate 3-pin THT header (MODEL1_SEL, MODEL2_SEL, AGND). If the model switches are mounted directly on the card, that small header is not needed.
+- **Alternative if one connector must carry everything:** budget 12 active contacts and use a 16-contact connector class, but this requires a verified two-face edge-pad implementation. Do not assume the opposing spring contacts are internally common.
 - Keep the existing cabinet-card decision unchanged: its current 805 interface remains eight active logical conductors on the selected face and eight opposing NC positions until its mechanical sample is verified.
 
 ## Separate manipulator-card interface
