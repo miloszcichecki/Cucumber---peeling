@@ -195,3 +195,7 @@ When the user returns with an AliExpress candidate:
 7. Resume the physical component mapping and single-sided placement plan without changing or re-running the validated R0.7 electrical baseline unless an electrical change is required.
 
 Do not restart the cabinet simulations, do not change the validated Twin/Bassman filter values, and do not claim a connector, footprint, PCB layout or fabrication release has been selected/completed during this pause.
+
+## 11. Superseding 2×8 interface clarification (2026-12-07)
+
+This section supersedes the earlier 12-net/12-contact pin budget in Sections 3 and 6. Required physical interface: 2×8 contacts; one 8-contact row used, the other row entirely NC. Active row: +12 V, −12 V, PWR_0V, Twin IN, Twin OUT, Bassman IN, Bassman OUT and separate AGND. Do not use the former duplicated rails or two separate per-simulation analogue returns. Preserve separate AGND and PWR_0V conductors through the harness; determine their one intentional bond point only after tracing the PSU, both main boards, input/output sleeves, cable shields and chassis bond. Connector and pin numbering remain OPEN; do not generate final card-edge artwork from the superseded 12-contact connector research.
