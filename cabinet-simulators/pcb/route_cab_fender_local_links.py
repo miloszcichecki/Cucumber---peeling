@@ -61,6 +61,7 @@ pairs=[
     # Shared Bassman decoupling return links.
     ("C34","1","C33","2","PWR_0V"),
     ("C34","1","C35","2","PWR_0V"),
+    ("C25","2","R66","1","BASS_FINAL"),
 ]
 
 # +12V links C33.1 to C35.1 around the intervening PWR_0V pad C34.1.
@@ -75,6 +76,25 @@ pts=[a.GetPosition(),
 for p1,p2 in zip(pts,pts[1:]):
     tr=pcbnew.PCB_TRACK(board)
     tr.SetStart(p1); tr.SetEnd(p2); tr.SetLayer(pcbnew.F_Cu)
+    tr.SetWidth(pcbnew.FromMM(0.50)); tr.SetNet(a.GetNet()); board.Add(tr)
+
+# AGND Twin attenuation return: detour around R6.2 (TW_OUT).
+a=find_pad("R5","2"); b=find_pad("R7","2")
+if a.GetNetname()!="AGND" or b.GetNetname()!="AGND":
+    raise RuntimeError("Twin AGND attenuation return mapping changed")
+pts=[a.GetPosition(),pcbnew.VECTOR2I(pcbnew.FromMM(12.00),pcbnew.FromMM(87.15)),
+     pcbnew.VECTOR2I(pcbnew.FromMM(12.00),pcbnew.FromMM(94.15)),b.GetPosition()]
+for p1,p2 in zip(pts,pts[1:]):
+    tr=pcbnew.PCB_TRACK(board); tr.SetStart(p1); tr.SetEnd(p2); tr.SetLayer(pcbnew.F_Cu)
+    tr.SetWidth(pcbnew.FromMM(0.50)); tr.SetNet(a.GetNet()); board.Add(tr)
+# AGND Bassman attenuation return: detour around R39.2 (BASS_LF_OUT).
+a=find_pad("R38","2"); b=find_pad("R40","2")
+if a.GetNetname()!="AGND" or b.GetNetname()!="AGND":
+    raise RuntimeError("Bassman AGND attenuation return mapping changed")
+pts=[a.GetPosition(),pcbnew.VECTOR2I(pcbnew.FromMM(55.20),pcbnew.FromMM(87.15)),
+     pcbnew.VECTOR2I(pcbnew.FromMM(55.20),pcbnew.FromMM(94.15)),b.GetPosition()]
+for p1,p2 in zip(pts,pts[1:]):
+    tr=pcbnew.PCB_TRACK(board); tr.SetStart(p1); tr.SetEnd(p2); tr.SetLayer(pcbnew.F_Cu)
     tr.SetWidth(pcbnew.FromMM(0.50)); tr.SetNet(a.GetNet()); board.Add(tr)
 
 for ra,na,rb,nb,label in pairs:
@@ -101,9 +121,9 @@ text=text.replace("Tracks: 0. This is placement + assigned pad-net data only, no
 with open(report,"w",encoding="utf-8") as f:
     f.write(text)
 with open(report,"a",encoding="utf-8") as f:
-    f.write("\\nLOCAL ROUTING R0.1E — 34 local pad links plus a 3-segment +12V detour\\n")
+    f.write("\\nLOCAL ROUTING R0.1F — 35 local links plus three 3-segment detours\\n")
     for ra,na,rb,nb,label in pairs:
         f.write(f"{ra}.{na}-{rb}.{nb} {label}: direct 0.50 mm F.Cu link.\\n")
-    f.write("The 34 direct links are local same-net pad connections; the C33.1-C35.1 +12V branch uses a three-segment detour around C34.1 PWR_0V. Longer signal runs, power distribution and AGND trunks remain open.\\n")
+    f.write("The 35 direct links are local same-net pad connections; three additional detours route C33.1-C35.1 (+12V) around C34.1, R5.2-R7.2 (AGND) around R6.2, and R38.2-R40.2 (AGND) around R39.2. Longer signal runs, power distribution and AGND trunks remain open.\\n")
     f.write("F.Cu only, 0.50 mm width, no vias. Eight J1 edge-finger clearances remain intentional placeholder DRC findings.\\n")
 print(f"ROUTED {len(list(board.GetTracks()))} verified local CAB-FENDER F.Cu links; 0 vias")
