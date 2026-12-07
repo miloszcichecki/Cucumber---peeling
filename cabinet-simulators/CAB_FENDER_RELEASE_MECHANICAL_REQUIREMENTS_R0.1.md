@@ -329,3 +329,16 @@ This subsection supersedes any interpretation in Sections 13 and 13.1 that the s
 - “Connector type is unrestricted” means the card-edge connector family/design may be chosen freely **within this fixed mounting geometry**. It does not mean the socket mounting orientation or the backplane plane is free to change.
 - The bottom socket provides electrical contact and lower-card support. The shared horizontal aluminium comb bar engages the top edge of the vertical card to limit lateral rocking and accidental lift. The retainer must not force a misaligned card into the socket.
 - Before freezing a candidate, verify its manufacturer's mechanical drawing confirms horizontal mounting on the backplane PCB, upward-facing card entry, the intended card thickness/contact arrangement, and straight top-down insertion/removal. Confirm the assembled geometry with a physical fit check.
+
+
+### 13.3 Final clarification — horizontal backplane and upward-facing socket (2026-12-07)
+
+This subsection supersedes the earlier ambiguity in Sections 13.1–13.2 about connector orientation terminology. The physical arrangement is fixed as follows:
+
+- The cabinet backplane PCB lies **flat and horizontal** in the chassis.
+- The card-edge socket is mounted on the backplane in its normal horizontal mounting plane, with the **card-entry slot facing vertically upward**. The socket sits on the horizontal backplane; it is not mounted on a vertical backplane and is not tilted.
+- The daughtercard stands vertically. Its bottom edge is lowered straight down into the upward-facing slot. Removal is straight upward.
+- The socket body and its contact arrangement must physically support this top-entry mating arrangement. Do not select a right-angle/side-entry connector merely because its catalogue description says “horizontal”; inspect the manufacturer's drawing and 3D model.
+- Connector family/type remains open, but the assembled orientation is not: horizontal backplane, upward-facing socket slot, vertical daughtercard, straight top-down insertion.
+- The socket supports and electrically connects the lower card edge. The common aluminium comb bar engages the upper edge to restrain rocking/lift. The bar must never be used to force the card into the socket.
+- The manufacturer's mounting-orientation terminology may call this arrangement “vertical card entry” even though the socket is mounted on a horizontal PCB. The physical drawing, not the catalogue adjective, is authoritative.
