@@ -114,7 +114,8 @@ def add_detour(ref_a,num_a,ref_b,num_b,net_name,x_lane,y_a,y_b):
         tr.SetWidth(pcbnew.FromMM(0.50)); tr.SetNet(a.GetNet()); board.Add(tr)
 
 add_detour("U2","12","U2","10","AGND",20.80,73.46,78.54)
-# Rejected candidate: the x=8.50 mm lane crosses R20.1 TW_SPLIT; keep U2.5 AGND open pending a safe escape.
+# U2 AGND pins 3 and 5 are separated by pin 4 (+12V); x=9.50 mm lane clears R20.1 TW_SPLIT by a wider margin than the rejected x=8.50 mm lane.
+add_detour("U2","5","U2","3","AGND",9.50,78.54,73.46)
 add_detour("U5","5","U5","3","AGND",37.20,78.54,73.46)
 add_detour("U4","10","U4","12","AGND",44.50,19.54,14.46)
 # Bassman B1_BP_N branch detours around C18.1 (B1_X).
