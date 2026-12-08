@@ -59,7 +59,4 @@ Buses are fed from TP1/TP3/TP2/TP4 respectively via non-crossing outer x=116/112
 Current F.Cu track count: 117; vias: 0.
 
 MAINBOARD FREEROUTING F.CU-ONLY DSN PASS R0.3
-Freerouting CLI exit code: 0
-Imported F.Cu track count: 304; vias: 0; non-F.Cu tracks: 0.
-Footprint positions/orientations unchanged. Remaining unconnected items are reported by KiCad DRC.
-Router log: MAINBOARD_FREEROUTING_LOG_R0.1.txt
+NO MAINBOARD ROUTE IMPORTED; original F.Cu board retained. Reason: Command '['/opt/freerouting/freerouting-cli', '-de', '/workspace/cabinet-simulators/pcb/MAINBOARD_FREEROUTING_INPUT_R0.1.dsn', '-do', '/workspace/cabinet-simulators/pcb/MAINBOARD_FREEROUTING_OUTPUT_R0.1.ses', '--gui.enabled=false', '--router.allowed_via_types=false', '--router.autorouter.max_passes=60', '--router.autorouter.stagnation_pass_limit=12', '--router.optimizer.enabled=false', '--router.copperToEdgeClearanceUm=500', '--feature_flags.offline_mode=true', '--usage_and_diagnostic_data.basic_telemetry=false']' timed out after 299.999945422 seconds
