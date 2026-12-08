@@ -37,7 +37,7 @@ Source A/B separation: 7.92 mm. All eight pads are fixed THT connector pads; the
 
 - Group 1 collects Slot 1 + Slot 2; Group 2 collects Slot 3 + Slot 4.
 - Both connector groups connect by separate cable bundles to the same external 1P8T selector.
-- Previously calculated aggregate endpoint Manhattan lower bound: approximately 352.7 mm for the considered group locations.
+- No single verified endpoint lower-bound number is carried forward for this option yet; it depends strongly on the two actual connector centers, pad arrangement and pair mapping. The two-group option should be recalculated after exact connector footprints are selected.
 - Advantages: halves the number of outputs converging at each connector; gives more freedom to place the two groups in separate routing regions.
 - Disadvantages: still requires each pair of slots to converge; connector locations and pin order must be coordinated with the fixed card slots.
 
@@ -48,7 +48,7 @@ A geometry-only placement trial was calculated to test the benefit of local coll
 - Hypothetical connector pair centers: x=37.0, 63.8, 90.0, 117.0 mm.
 - Hypothetical target pad rows: y=162.73 and 165.27 mm (2.54 mm pair spacing), preserving A/B order.
 - Manhattan lower-bound sum for the eight source-to-connector nets: approximately **253.1 mm**.
-- This is about 196 mm less than the one-group estimate and about 100 mm less than the two-group estimate above.
+- This is about 108 mm less than the explicit centered 2×4 hypothetical endpoint estimate above. A two-group 4-output arrangement remains unquantified on a directly comparable basis.
 
 The four 2-pin connectors are only a geometric concept. Their footprints, body dimensions, cable exit directions, THT pad geometry, voltage/audio suitability, strain relief and real mating plugs have not been selected. Their proposed positions lie in/near inter-card regions; the future CAB-card component and solder envelopes may make some positions unusable. The candidate at x≈117 is outside the slot-4 plane but still needs mounting/edge clearance.
 
