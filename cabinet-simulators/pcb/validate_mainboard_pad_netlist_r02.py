@@ -75,7 +75,7 @@ for k in range(1, 9):
 assert [by["J_SEL"][k] for k in range(1, 9)] == expected_outputs
 assert by["J_SEL"][9] == "CAB_SELECTED"
 assert by["J_MIC_IN"] == {1: "CAB_SELECTED", 2: "AGND"}
-assert by["J_MIC_OUT"] == {1: "MIC_OUT", 2: "AGND"}
+assert by["J_MIC_OUT"] == {1: "OUTPUT", 2: "AGND"}
 assert by["J_OUTPUT"] == {1: "OUTPUT", 2: "AGND"}
 
 # Power in and parallel onward distribution.
