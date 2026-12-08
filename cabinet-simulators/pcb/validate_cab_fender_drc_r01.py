@@ -29,7 +29,7 @@ blocks=[m.group(0) for m in re.finditer(r"(?ms)^\[[^\]]+\]:.*?(?=^\[|\Z)",violat
 edge=[]
 unexpected=[]
 for block in blocks:
-    if block.startswith("copper_edge_clearance"):
+    if block.startswith("[copper_edge_clearance]"):
         pad=re.search(r"Pad (\d+) \[[^\]]+\] of J1 on F\.Cu",block)
         edgepos=re.search(r"@\(([-\d.]+) mm, ([-\d.]+) mm\): Segment on Edge\.Cuts",block)
         padpos=re.search(r"@\(([-\d.]+) mm, ([-\d.]+) mm\): Pad (\d+)",block)
