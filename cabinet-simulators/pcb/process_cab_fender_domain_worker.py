@@ -126,7 +126,7 @@ def run(d):
  if not pcbnew.ExportSpecctraDSN(b,D):raise RuntimeError("DSN export failed "+d)
  shutil.copyfile(D,sd);front(sd);count,total=domain_dsn(sd,d)
  cmd=[router(),"-de",sd,"-do",se,"--gui.enabled=false","--router.allowed_via_types=false",
- "--router.autorouter.max_passes=80","--router.autorouter.stagnation_pass_limit=20",
+ "--router.autorouter.max_passes=160","--router.autorouter.stagnation_pass_limit=80",
  "--router.optimizer.enabled=false","--router.copperToEdgeClearanceUm=500",
  "--feature_flags.offline_mode=true","--usage_and_diagnostic_data.basic_telemetry=false"]
  t=time.monotonic()
