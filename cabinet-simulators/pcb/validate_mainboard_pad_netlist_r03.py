@@ -10,7 +10,11 @@ with open(path, newline="", encoding="utf-8") as f:
     rows = list(csv.DictReader(f))
 
 by = {}
+seen_pads = set()
 for r in rows:
+    key = (r["Ref"], int(r["Pad"]))
+    assert key not in seen_pads, ("duplicate reference/pad row", key)
+    seen_pads.add(key)
     by.setdefault(r["Ref"], {})[int(r["Pad"])] = r["Net"]
 
 # Four 16-way card sockets: shared selected input, independent outputs.
@@ -69,11 +73,6 @@ assert by["U7"][9] == by["U7"][10] == "CAB_INPUT"
 assert all(by[f"J_SLOT{s}"][p] == "CAB_INPUT" for s in range(1, 5) for p in (4, 6))
 
 # CAB output selector, MIC interface and final output path.
-expected_outputs = []
-for k in range(1, 9):
-    slot = (k + 1) // 2
-    kind = "SIM_A" if k % 2 else "SIM_B"
-    expected_outputs.append(f"SLOT{slot}_{kind}_OUT")
 row_a = [by["J_SEL"][k] for k in (1, 3, 5, 7)]
 row_b = [by["J_SEL"][k] for k in (2, 4, 6, 8)]
 expected_row_a = [f"SLOT{s}_SIM_A_OUT" for s in range(1, 5)]
@@ -82,6 +81,9 @@ assert row_a == expected_row_a, (row_a, expected_row_a)
 assert row_b == expected_row_b, (row_b, expected_row_b)
 assert set(by["J_SEL"]) == set(range(1, 9))
 assert "J_SEL_A" not in by and "J_SEL_B" not in by
+assert set(by["J_SEL"].values()) == {
+    f"SLOT{s}_SIM_{kind}_OUT" for s in range(1, 5) for kind in ("A", "B")
+}
 assert "J_MIC_IN" not in by
 assert "CAB_SELECTED" not in {net for pads in by.values() for net in pads.values()}
 assert "J_MIC_OUT" not in by and "J_OUTPUT" not in by
@@ -94,7 +96,6 @@ assert by["J_PWR_OUT"] == {1: "+12V", 2: "PWR_0V", 3: "-12V", 4: "AGND"}
 assert [by[f"TP{i}"][1] for i in range(1, 6)] == [
     "+12V", "PWR_0V", "-12V", "AGND", "CAB_INPUT"
 ]
-assert len(set(expected_outputs)) == 8
 assert not any(r["Net"] == "BUFFER_OUT" or r["Net"] == "INPUT" for r in rows)
 
 print("PASS: instrument input is high-impedance and independently buffered.")
