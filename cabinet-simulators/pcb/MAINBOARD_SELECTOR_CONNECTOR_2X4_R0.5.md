@@ -16,7 +16,7 @@ The previously investigated Anytek KE081151A000G + KD081050A000G 2×4 terminal-b
 
 ## Physical row and electrical map
 
-Use the standard 2×4 IDC pin numbering. Viewed from the mating face with pin 1 identified by the square pad/key:
+Use the standard Amphenol Quickie 2×4 IDC pin numbering. In the 75869 drawing, pin 1 is the lower-left pad when viewed from the component side in the selected 0° footprint orientation. The odd-numbered row is therefore the physical lower row (Row A); the even-numbered row is the upper row (Row B). The square pad marks pin 1:
 
 | Physical row | IDC pins | Signal assignment |
 |---|---|---|
@@ -48,7 +48,7 @@ This deliberately groups all SIM_A outputs in one physical row and all SIM_B out
 Footprint file:
 `cabinet-simulators/pcb/footprints/Cabinet_Simulator_Placeholders.pretty/FCI_75869_132LF_2x4_2.54_THT_CANDIDATE.kicad_mod`
 
-It is explicitly marked CANDIDATE. Before manufacture, verify the manufacturer's exact mechanical drawing, shroud/body outline, pin-tail dimensions, drill recommendation, pin-1 marking and mating direction against the delivered 75869-132LF and 71600-008LF. Confirm that the cable clamp clears adjacent components and the rack chassis. Do not treat the provisional footprint outline/drills as production-validated.
+It is explicitly marked CANDIDATE. The current geometry follows the Amphenol 75869 drawing: 2.54 mm grid, recommended drill Ø1.02 ±0.08 mm, 17.37 × 9.2 mm nominal body envelope for 2×4. Before manufacture, verify the manufacturer's exact mechanical drawing, shroud/body outline, pin-tail dimensions, pin-1 marking and mating direction against the delivered 75869-132LF and 71600-008LF. Confirm that the cable clamp clears adjacent components and the rack chassis. Do not treat the provisional footprint outline/drills as production-validated.
 
 ## Preserved constraints
 
