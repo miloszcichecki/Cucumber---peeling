@@ -84,7 +84,20 @@ The current Variant 2 pad-net mapping is consistent with the physical two-row la
 
 The pin map keeps the eight feeds independent until the external 1P8T selector. The external selector common remains a separate wire to MAINBOARD 2 (CAB_SELECTED); it is not one of the eight J_SEL contacts.
 
-## 7. Fallback connector arrangements
+## 7. Netlist-to-footprint consistency check
+
+The eight J_SEL pad assignments were independently read from both:
+- `MAINBOARD_PAD_NETLIST_R0.3.csv`, and
+- the actual `J_SEL` pad-net assignments embedded in the Variant 2 KiCad PCB.
+
+All eight assignments match pin-for-pin:
+- Pins 1/3/5/7 are the four SIM_A feeds for Slots 1/2/3/4.
+- Pins 2/4/6/8 are the four SIM_B feeds for Slots 1/2/3/4.
+- The physical footprint places pins 1/3/5/7 in one row and pins 2/4/6/8 in the opposite row.
+
+No pad/net reassignment is needed for the preferred 2×4 candidate. This is a static consistency check only; it is not an electrical continuity test or KiCad DRC result.
+
+## 8. Fallback connector arrangements
 
 The two-four-pin and four-two-pin alternatives are not dimensioned in this check because no exact real part numbers and mating cable assemblies have been selected for them. They should not be substituted based on an abstract pin-count comparison alone. If needed, each fallback must be checked for:
 - actual through-hole footprint and drill pattern,
@@ -95,7 +108,7 @@ The two-four-pin and four-two-pin alternatives are not dimensioned in this check
 - wide F.Cu track escape geometry,
 - availability and cost of the real mating parts.
 
-## 8. Current engineering conclusion
+## 9. Current engineering conclusion
 
 **Keep the single J_SEL 2×4 connector as the preferred Variant 2 solution.** Its nominal PCB footprint is compact and already present in the placement base. The fixed pad-to-pad gap is 0.84 mm; avoid routing between pads and escape laterally.
 
