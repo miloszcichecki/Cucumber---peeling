@@ -72,8 +72,25 @@ route(pad("U7", 10), pad("U7", 9))
 # External switch and output-selector wire pads: short direct THT links.
 route(pad("J_MODE", 1), pad("U6", 6))
 route(pad("J_SEL", 9), pad("TP6", 1))
-route(pad("J_SLOT4", 7), pad("J_SEL", 8))
-route(pad("J_SLOT4", 5), pad("J_SEL", 7))
+# Slot 4 output pins sit between adjacent AGND/CAB_INPUT pads on the active
+# connector row. Escape through the inter-pad gaps and route outside the
+# connector body before approaching the adjacent selector solder pads.
+route(pad("J_SLOT4", 7), pad("J_SEL", 8), [
+    pad("J_SLOT4", 7).GetPosition(),
+    pcbnew.VECTOR2I(mm(103.40), mm(129.08)),
+    pcbnew.VECTOR2I(mm(108.00), mm(129.08)),
+    pcbnew.VECTOR2I(mm(108.00), mm(87.00)),
+    pcbnew.VECTOR2I(mm(129.62), mm(87.00)),
+    pad("J_SEL", 8).GetPosition(),
+])
+route(pad("J_SLOT4", 5), pad("J_SEL", 7), [
+    pad("J_SLOT4", 5).GetPosition(),
+    pcbnew.VECTOR2I(mm(103.40), mm(137.00)),
+    pcbnew.VECTOR2I(mm(110.00), mm(137.00)),
+    pcbnew.VECTOR2I(mm(110.00), mm(93.00)),
+    pcbnew.VECTOR2I(mm(127.08), mm(93.00)),
+    pad("J_SEL", 7).GetPosition(),
+])
 
 # U7 negative-rail decoupler return bypasses the DIP body and nearby R8.
 a = pad("C8", 1)
