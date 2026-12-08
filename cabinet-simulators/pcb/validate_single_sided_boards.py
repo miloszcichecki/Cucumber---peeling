@@ -14,11 +14,9 @@ for filename in sys.argv[1:]:
         failed = True
         continue
     issues = []
-    settings = board.GetDesignSettings()
-    if settings.GetCopperLayerCount() != 1:
-        issues.append("board stack has %d copper layers; exactly 1 (F.Cu) is required" % settings.GetCopperLayerCount())
-    if settings.IsLayerEnabled(pcbnew.B_Cu):
-        issues.append("B.Cu is enabled in the board stack")
+    # KiCad requires a minimum two-copper-layer native stack. The actual
+    # single-sided fabrication contract is enforced on copper objects:
+    # no vias, no B.Cu tracks, and no B.Cu copper zones.
     for item in board.GetTracks():
         kind = item.GetClass()
         if kind == "PCB_VIA":

@@ -122,7 +122,7 @@ for ref,net,x,y in [
 
 
 setup=board.GetDesignSettings()
-setup.SetCopperLayerCount(1)  # Native one-copper-layer board: F.Cu only, no B.Cu routing surface.
+setup.SetCopperLayerCount(2)  # KiCad requires a 2-layer native stack; only F.Cu copper objects are permitted.
 setup.SetBoardThickness(mm(1.6))
 pcbnew.SaveBoard(OUT,board)
 
@@ -136,7 +136,7 @@ with open(report,"w",encoding="utf-8") as f:
     f.write("J_PWR, J_INPUT, J_OUTPUT and J_SEL are generic THT harness/terminal placeholders, not selected order codes.\n")
     f.write("U6 is TLE2071AIP; Pole 1 common is BUFFER_OUT; Pole 2 common is OUTPUT.\n")
     f.write("Slot-specific input/output nets are isolated by the 2P8T selector map.\n")
-    f.write("No copper routing, ERC, or fabrication release is included. Do not fabricate.\n\n")
+    f.write("F.Cu-only copper routing intent; B.Cu contains no tracks/zones and no vias are allowed. Not a fabrication release.\n\n")
     for ref,x,y,w,h,a in placed:
         f.write("%s centre=(%.2f,%.2f) bbox=(%.2f,%.2f) rot=%d\n"%(ref,x,y,w,h,a))
 print("WROTE",OUT,"footprints",len(placed),"nets",len(nets))
