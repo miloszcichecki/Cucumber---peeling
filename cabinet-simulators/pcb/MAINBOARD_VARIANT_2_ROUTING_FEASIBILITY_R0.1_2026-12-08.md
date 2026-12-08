@@ -59,3 +59,10 @@ The source file was fetched from the stated branch and its footprint/pad/net geo
 
 ## Next action
 Resolve the J_SEL A/B row mapping before routing the eight selector feeds. In parallel, prepare separate local routing candidates for the analog blocks and power/ground distribution without modifying the source baseline. Preserve this document and the source candidate as return points.
+
+## Additional local escape finding — INST_IN / R1 / U6
+The INST_IN net has three pads: J_INST_IN.1 (10.095,32.0), R1.1 (12.92,40.0) and U6.3 (26.195,39.27). A direct R1.1-to-U6.3 segment is blocked by the adjacent R1.2 AGND pad at (23.08,40.0): the proposed straight centerline passes far inside the required pad-to-track clearance envelope. This cannot be solved by a wider trace.
+
+A placement-only candidate worth testing in a separate PCB copy is to rotate R1 by 180 degrees, placing its INST_IN pad at approximately (23.08,40.0) and its AGND pad at (12.92,40.0). This would make the R1-to-U6.3 connection short and locally direct, but the J_INST_IN-to-R1 escape still needs a routed clearance check from the adjacent input connector pads. This rotation is a proposal only and has not been applied.
+
+This confirms that local component orientation, not only global trace width, must be part of the routing process. Do not start production routing of this block until the R1 escape and U6 pin fanout have been checked with actual copper geometry.
