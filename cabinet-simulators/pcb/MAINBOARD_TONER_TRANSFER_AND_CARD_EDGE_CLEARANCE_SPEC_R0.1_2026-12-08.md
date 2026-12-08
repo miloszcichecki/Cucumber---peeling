@@ -3,7 +3,7 @@
 Repository: miloszcichecki/Cucumber---peeling
 Working branch: cab-fender-twin-bassman
 Baseline restore: 8bc563e3f92c66db2601b6f66a813659fc90d7fc
-Updated restore record commit: 69369ff1e0e449867079a6096f78089fabc1940d
+Updated latest restore record commit: ca31ed250080d883e5bd2a46a781dffa8baa9bf2
 Electrical PCB baseline: cabinet-simulators/pcb/MAINBOARD_4SLOT_MOUNTING_CANDIDATE_R0.4.kicad_pcb
 Electrical PCB baseline blob SHA: f2acf7c9f24e9c5b7cb70f62663bc2e36cede2e5
 
