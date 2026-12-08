@@ -161,3 +161,32 @@ Important limitation:
 - No footprint or track was modified. No KiCad DRC, 3D Viewer, or physical check was run.
 
 Next action: use this X=36.8 placement as a geometry candidate and test explicit single-layer F.Cu escape routes for all four nets. If the route cannot be completed without violating clearance/topology, stop and report the exact obstruction; do not force a PCB edit.
+
+
+## 11. C5/C6 lying-flat alternative and toner-transfer track-width audit — 2026-12-08
+
+Source PCB re-fetched at blob SHA `f2acf7c9f24e9c5b7cb70f62663bc2e36cede2e5`. No PCB edits made.
+
+Verified capacitor dimensions from TME/SR PASSIVES data:
+- MPEM-4U7R20/100 body 22 × 11.5 × 19.6 mm, lead pitch 20 mm, lead diameter 0.8 mm.
+- Sources: https://www.tme.eu/pl/details/mpem-4u7r20_100/kondensatory-foliowe-tht/sr-passives/ and https://panda-bg.com/datasheet/2719-120927-Polyester-Film-Capacitor-MPEM-SR-PASSIVES.pdf
+
+Promising lying-flat geometry trial:
+- C5 center (35.6,64), 90°; C6 center (35.6,92), 90°.
+- Roll body onto 11.5 mm-thick side; body envelope in XY is assumed 19.6 mm across X × 22 mm along Y; height above MAINBOARD approximately 11.5 mm.
+- C5 body X=25.8…45.4, Y=53…75; C6 X=25.8…45.4, Y=81…103.
+- Relative to card facing surfaces X=24.8 and49.8: 1.0 mm clearance to slot 1 and4.4 mm to slot 2.
+- R4/R5 pad centers (46.92,68)/(46.92,89); with 0.8 mm pad radius, nominal body-to-pad-edge clearance about0.72 mm.
+- Body-to-body Y gap about6 mm.
+- Approximate rotated pad coordinates: C5 (35.6,54)/(35.6,74); C6 (35.6,82)/(35.6,102).
+- This lowers component height from19.6 to~11.5 mm, but is mechanically tighter than upright rotated placement (bare card clearances6.25/7.25 mm). Future CAB card must reserve low-profile/no-component region on the facing side if this option is selected.
+- A different lying orientation with 22 mm across X at the original Y rows is less promising due to R4/R5 pad proximity and overlap with C1 body region.
+
+Track-width audit of source PCB:
+- 763 F.Cu segments total: 755 at0.20 mm (98.95%), 7 at0.45 mm, 1 at0.15 mm.
+- This is a board-wide home toner-transfer concern, not just a local C5/C6 reroute issue.
+- Redesign target: >=0.40 mm ordinary signals, preferably about0.50 mm where geometry allows; wider power/return trunks according to current. Do not globally widen blindly; single-sided routing density may make that impossible. Explicitly identify/justify any narrow exceptions or reconsider manufacturing process.
+
+Detailed report: `cabinet-simulators/pcb/C5_C6_LYING_FLAT_AND_TRACE_WIDTH_STUDY_R0.1_2026-12-08.md`
+
+No PCB footprint or track was modified. No KiCad DRC, 3D Viewer, or physical fit check was run. Next: compare this low-profile placement against upright X=36.8 candidate, then attempt all four routes with fabrication-appropriate widths. No placement is accepted until electrical routing and clearance checks are complete.
