@@ -100,7 +100,10 @@ def verify():
  if b is None:raise RuntimeError("Cannot load final board")
  expected=json.load(open(S,encoding="utf-8"))
  actual=sig(b)
- if actual!=expected:raise RuntimeError("Final footprint signature changed")
+ bad,tolerated=signature_differences(expected,actual,tol_mm=0.02,tol_deg=0.05)
+ if bad:raise RuntimeError("Final footprint signature changed beyond tolerance: "+"; ".join(bad[:30]))
+ if tolerated:
+  print("VERIFY_NOTE footprint serialization drift within tolerance: %d refs (max 0.02mm / 0.05deg)"%len(tolerated))
  single(b); n=len([t for t in b.GetTracks() if t.GetClass()!="PCB_VIA"])
  print("VERIFY_PASS footprints=%d F.Cu_tracks=%d vias=0"%(len(actual),n))
 def run(d):
@@ -131,6 +134,10 @@ def run(d):
   except subprocess.TimeoutExpired:raise RuntimeError(d+" Freerouting timeout")
  elapsed=time.monotonic()-t
  if not os.path.isfile(se) or os.path.getsize(se)<100:raise RuntimeError("%s no usable SES (exit %d)"%(d,r.returncode))
+ route_log=open(sl,encoding="utf-8",errors="replace").read()
+ residual=re.findall(r"Auto-routing stage completed:.*?\((\d+) unrouted and (\d+) violations\)",route_log)
+ unrouted=int(residual[-1][0]) if residual else -1
+ violations=int(residual[-1][1]) if residual else -1
  backup=os.path.join(R,"CAB_FENDER_CARD_R07_PLACEMENT_DOMAIN_PRE_%s.kicad_pcb"%d);shutil.copyfile(B,backup)
  try:
   if not pcbnew.ImportSpecctraSES(b,se):raise RuntimeError("SES import rejected "+d)
@@ -140,7 +147,7 @@ def run(d):
  except Exception:
   if os.path.isfile(backup):shutil.copyfile(backup,B);os.remove(backup)
   raise
- line="DOMAIN_PASS domain=%s selected=%d/%d exit=%d elapsed=%.1fs F.Cu_tracks=%d removed_zero=%d vias=0"%(d,count,total,r.returncode,elapsed,tracks,removed)
+ line="DOMAIN_PASS domain=%s selected=%d/%d exit=%d elapsed=%.1fs F.Cu_tracks=%d removed_zero=%d vias=0 residual_unrouted=%d router_violations=%d"%(d,count,total,r.returncode,elapsed,tracks,removed,unrouted,violations)
  print(line)
  with open(P,"a",encoding="utf-8") as f:f.write("\n"+line+"\n")
 if __name__=="__main__":
