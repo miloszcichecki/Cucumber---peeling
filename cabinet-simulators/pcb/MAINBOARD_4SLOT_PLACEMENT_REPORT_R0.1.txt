@@ -6,7 +6,7 @@ All four card-edge sockets lie on one straight line with identical orientation a
 J_PWR, J_INPUT, J_OUTPUT and J_SEL are generic THT harness/terminal placeholders, not selected order codes.
 U6 is TLE2071AIP; Pole 1 common is BUFFER_OUT; Pole 2 common is OUTPUT.
 Slot-specific input/output nets are isolated by the 2P8T selector map.
-Partial F.Cu routing only; no fabrication release. Do not fabricate.
+F.Cu-only copper routing intent; B.Cu contains no tracks/zones and no vias are allowed. Not a fabrication release.
 
 J_SLOT1 centre=(24.00,137.00) bbox=(8.82,53.12) rot=90
 J_SLOT2 centre=(50.60,137.00) bbox=(8.82,53.12) rot=90
@@ -51,3 +51,21 @@ TP4.1 joins the existing AGND trunk at (9.50,43.27) mm via x=9.50 mm direct bran
 R1.2 exits rightward past its own pad/body, then uses y=70.00 mm to x=76 mm, returns at y=44.00 mm and joins the AGND trunk; clear of BUFFER_OUT and OUTPUT trunks.
 All 805 slot contacts and selector harness throws remain intentionally isolated; TP1-TP4 are connected.
 F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.
+
+SLOT POWER/REFERENCE DISTRIBUTION R0.1A
+Closed all four active slot connector buses: +12V, -12V, PWR_0V and AGND.
+Each bus uses an offset F.Cu lane and left-side pad escapes; unused opposing spring-row pads remain uncontacted.
+Buses are fed from TP1/TP3/TP2/TP4 respectively via outer x=110/112/114/116 mm corridors.
+Current F.Cu track count: 117; vias: 0.
+
+MAINBOARD FREEROUTING SINGLE-LAYER PASS R0.1
+Freerouting CLI exit code: 0
+Imported F.Cu track count: 309; vias: 0; non-F.Cu tracks: 0.
+Footprint positions/orientations unchanged. Remaining unconnected items are reported by KiCad DRC.
+Router log: MAINBOARD_FREEROUTING_LOG_R0.1.txt
+
+MAINBOARD FREEROUTING SINGLE-LAYER PASS R0.1
+Freerouting CLI exit code: 0
+Imported F.Cu track count: 309; vias: 0; non-F.Cu tracks: 0.
+Footprint positions/orientations unchanged. Remaining unconnected items are reported by KiCad DRC.
+Router log: MAINBOARD_FREEROUTING_LOG_R0.1.txt
