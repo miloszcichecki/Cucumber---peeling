@@ -48,8 +48,7 @@ for ref,val,x,y in [
  ("J_LINE_IN","BALANCED LINE INPUT HARNESS",12,78.5)]:
     add(ref,val,"Cabinet_Simulator_Placeholders:MC_1_5_2P_3.81_THT_CANDIDATE",x,y)
 add("J_MODE","MC 1,5 3P PLUG HEADER — CANDIDATE","Cabinet_Simulator_Placeholders:MC_1_5_3P_3.81_THT_CANDIDATE",40,25)
-add("J_SEL_A","EXTERNAL 1P8T SELECTOR — THROWS 1–4","Cabinet_Simulator_Placeholders:MC_1_5_4P_3.81_THT_CANDIDATE",120,75,90)
-add("J_SEL_B","EXTERNAL 1P8T SELECTOR — THROWS 5–8","Cabinet_Simulator_Placeholders:MC_1_5_4P_3.81_THT_CANDIDATE",120,98,90)
+add("J_SEL","8-WAY CAB SELECTOR — ROW A: SIM_A / ROW B: SIM_B","Cabinet_Simulator_Placeholders:FCI_75869_132LF_2x4_2.54_THT_CANDIDATE",120,86.5,0)
 add("JP_PAD","LINE PAD +4dBu / -10dBV","Cabinet_Simulator_Placeholders:HEADER_2X03_2.54_PLACEHOLDER",78,78.5)
 add("U6","TLE2071AIP","Package_DIP:DIP-8_W7.62mm",30,38)
 add("U7","INA2134PA","Package_DIP:DIP-14_W7.62mm",88,105)
@@ -82,7 +81,7 @@ with open(REPORT,"w",encoding="utf-8") as f:
     f.write("JP_PAD: 2x3 THT header; both rows must select the same +4dBu or -10dBV mode.\n")
     f.write("J_MODE selects the conditioned paths; U7 channel B buffers MODE_SELECTED to CAB_INPUT.\n")
     f.write("CAB_INPUT fans to SIM_A and SIM_B inputs on all four cards (eight independent simulations); 1P8T output-only selector common goes directly to MAINBOARD 2.\n")
-    f.write("Eight CAB throws leave MAINBOARD 1 on J_SEL_A/J_SEL_B (two 4-position plugs); the external selector common goes directly to MAINBOARD 2. MAINBOARD 1 to 2 carries only +12V, PWR_0V, -12V and AGND on J_PWR_OUT.\\n")
+    f.write("Eight CAB throws leave MAINBOARD 1 on J_SEL (one 2x4 plug; odd pins 1/3/5/7 are SIM_A, even pins 2/4/6/8 are SIM_B); the external selector common goes directly to MAINBOARD 2. MAINBOARD 1 to 2 carries only +12V, PWR_0V, -12V and AGND on J_PWR_OUT.\\n")
     f.write("THT-only. F.SilkS deliberately blank; assembly identifiers are on F.Fab. F.Cu-only routing intent. Not fabrication release.\n")
     for r in placed: f.write("%s value=%s centre=(%.2f,%.2f) bbox=(%.2f,%.2f) rot=%d\n"%r)
 print("WROTE",OUT,"footprints",len(placed),"manifest_rows",len(rows),"nets",len(nets))
