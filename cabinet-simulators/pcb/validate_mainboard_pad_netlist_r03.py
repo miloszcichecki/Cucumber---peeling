@@ -76,6 +76,7 @@ for k in range(1, 9):
     expected_outputs.append(f"SLOT{slot}_{kind}_OUT")
 assert [by["J_SEL_A"][k] for k in range(1, 5)] == expected_outputs[:4]
 assert [by["J_SEL_B"][k] for k in range(1, 5)] == expected_outputs[4:]
+assert "J_SEL" not in by
 assert "J_MIC_IN" not in by
 assert "CAB_SELECTED" not in {net for pads in by.values() for net in pads.values()}
 assert "J_MIC_OUT" not in by and "J_OUTPUT" not in by
