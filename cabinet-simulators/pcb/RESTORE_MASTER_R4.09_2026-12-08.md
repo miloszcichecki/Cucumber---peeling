@@ -360,7 +360,7 @@ The eight simulation output nets must remain isolated from one another. Each of 
 
 New connector grouping study:
 `cabinet-simulators/pcb/MAINBOARD_SELECTOR_HARNESS_CONNECTOR_OPTIONS_R0.1_2026-12-08.md`
-Latest report correction commit: `aabc3390563aa8562476fed3a4d8ef117256bf01`.
+Latest report correction commit: `63e1de957a883126292ead5ade74cdcd8a25ef4e`.
 
 Geometry-only candidate results:
 - Four 2-pin connector concept, one local A/B pair per slot, hypothetical centers X≈37.0, 63.8, 90.0, 117.0 mm and pad rows Y=162.73/165.27 mm: summed endpoint Manhattan lower bound ≈253.1 mm.
