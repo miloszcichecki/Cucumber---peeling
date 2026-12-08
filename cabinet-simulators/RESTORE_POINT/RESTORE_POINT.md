@@ -629,12 +629,12 @@ The complete snapshot is under `cabinet-simulators/PROJECT_STATE_CURRENT/FILES/`
 Do not reopen without new evidence: MAINBOARD outline candidate 140×170 mm; CAB-FENDER 58×175 mm; four HONGQIWEI socket centers (24.0,137.0), (50.6,137.0), (77.2,137.0), (103.8,137.0) mm; pitch 26.6 mm; 1.6 mm cards and 25.0 mm clear laminate-face gap; J1.1–J1.8 mate sequentially to the active spring row 1–8; reverse spring row 9–16 remains unused; no vias/B.Cu copper; preserve J1 fingers; Twin/Bassman signal domains separate. Physical connector sample/1:1 coupon still required before fabrication.
 
 Resume in this exact order:
-1. Inspect #311 completion/artifacts and current branch HEAD; inspect #312 after it leaves pending. Compare generated files against the HEAD and this snapshot.
+1. Inspect #311 completion/artifacts and current branch HEAD; then inspect #313 after it leaves pending. #312 was cancelled. Compare generated files against the HEAD and this snapshot.
 2. Confirm MAINBOARD zero-length artifacts are gone in the new DRC. Keep the five jumper nets listed above; verify the corrected CSV against the new DRC before any physical jumper installation.
 3. Inspect CAB-FENDER 1,500-second router result. If no SES import, partition routing; do not accept #310 as a route.
 4. Continue F.Cu-only routing, preserve signal separation, re-run DRC and validators; update this file and the canonical restore point before any fabrication claim.
 
-**Pause verdict:** all design sources and historical project files are preserved in the frozen snapshot. Both boards remain provisional and NOT FOR FABRICATION. The next session starts at CI #311/#312 and the exact DRC-open MAINBOARD nets above — not at an old R3.x checkpoint.
+**Pause verdict:** all design sources and historical project files are preserved in the frozen snapshot. Both boards remain provisional and NOT FOR FABRICATION. The next session starts at CI #311/#313 and the exact DRC-open MAINBOARD nets above — not at an old R3.x checkpoint.
 
 
 ### 13.6 Preserved CI artifact archive

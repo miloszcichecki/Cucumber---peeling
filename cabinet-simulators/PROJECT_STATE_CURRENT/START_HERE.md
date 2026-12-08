@@ -50,7 +50,7 @@ Run #310's complete ZIP (KiCad boards, DRC, DSN/SES and router logs) is also sav
 
 ## Start work tomorrow
 
-1. Check #311 and #312, then read the current branch HEAD and artifacts.
+1. Check #311 and #313, then read the current branch HEAD and artifacts. #312 was cancelled.
 2. Verify MAINBOARD cleanup and its five DRC-open nets.
 3. Evaluate CAB-FENDER's 1,500 s route; if it does not import, partition routing rather than just extending timeout.
 4. Continue routing, DRC and validation. Update the canonical restore point and this snapshot entry point after each meaningful milestone.
