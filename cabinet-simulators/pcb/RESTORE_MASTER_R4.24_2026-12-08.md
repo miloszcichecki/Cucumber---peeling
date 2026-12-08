@@ -12,7 +12,7 @@ Previous restore point: R4.23 at `99bce042f17e468176438c58ade2644ddc8d1602`
 The user expects rough trace edges and possible toner pinholes/undercut from home transfer and etching. Production routing must be deliberately conservative: ≥1.00 mm track width and ≥1.00 mm copper-edge clearance absolute minima, wider/greater preferred, no narrow necks, no tiny slivers, no relying on soldering to thin tracks.
 
 ## Coupon contents
-- 1.00 mm track-pair lanes at 0.6/0.8/1.0/1.2/1.5 mm copper-edge gaps.
+- 1.00 mm track-pair lanes at 0.6/0.8/1.0/1.2/1.5 mm copper-edge gaps, separated vertically to prevent overlap.
 - Track width ladder 0.8/1.0/1.2/1.5/2.0 mm.
 - Sub-1 mm features are calibration-only and do not relax production rules.
 
@@ -29,5 +29,5 @@ The user expects rough trace edges and possible toner pinholes/undercut from hom
 
 ## Validation state
 - Coupon source file and rules document committed.
-- No physical etch test, KiCad CLI parse, DRC, Gerber/plot inspection or production routing has been performed.
+- Coupon geometry was revised to separate all test lanes; no KiCad CLI parse, DRC, Gerber/plot inspection or physical etch test has been performed. No production routing has been performed.
 - Not a fabrication-ready MAINBOARD.
