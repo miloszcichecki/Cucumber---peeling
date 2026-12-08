@@ -111,9 +111,11 @@ def run(d):
  b=pcbnew.LoadBoard(B)
  if b is None:raise RuntimeError("Cannot load board for "+d)
  now=sig(b)
- if d=="TWIN" and not os.path.exists(S):json.dump(now,open(S,"w",encoding="utf-8"),sort_keys=True,indent=2)
+ if not os.path.isfile(S):
+  # The first routed domain is configurable (currently SHARED); capture the
+  # placement signature before any SES round-trip, regardless of domain name.
+  json.dump(now,open(S,"w",encoding="utf-8"),sort_keys=True,indent=2)
  else:
-  if not os.path.isfile(S):raise RuntimeError("Missing footprint signature before "+d)
   expected=json.load(open(S,encoding="utf-8"))
   bad,tolerated=signature_differences(expected,now)
   if bad:raise RuntimeError("Footprint signature mismatch before %s: %s"%(d,"; ".join(bad[:20])))
