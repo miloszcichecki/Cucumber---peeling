@@ -41,6 +41,7 @@ jobs:
             python3 cabinet-simulators/pcb/generate_mainboard_placement.py
             python3 cabinet-simulators/pcb/validate_card_edge_mating.py
             python3 cabinet-simulators/pcb/route_mainboard_known_nets.py
+            python3 cabinet-simulators/pcb/route_mainboard_slot_distribution.py
             python3 cabinet-simulators/pcb/route_mainboard_freerouting.py
             boards=(cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb)
             if [ -f cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_R0.1.kicad_pcb ]; then
