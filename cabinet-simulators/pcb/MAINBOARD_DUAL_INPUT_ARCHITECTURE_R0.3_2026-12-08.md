@@ -23,7 +23,7 @@ Signal path:
 2. Front/rear line connector selection (mechanical, external; HOT and COLD switched together) -> J_LINE_IN.
 3. Instrument path: high-Z bias/load -> TLE2071AIP unity buffer -> INST_OUT.
 4. Line path: balanced/unbalanced input -> phantom/DC blocking -> balanced symmetrical pad -> INA2134PA channel A differential receiver/desymmetrizer -> LINE_OUT.
-5. External mechanical SPDT INSTRUMENT/LINE selector chooses INST_OUT or LINE_OUT; common returns to J_MODE and forms CAB_INPUT.
+5. External mechanical SPDT INSTRUMENT/LINE selector chooses INST_OUT or LINE_OUT; common returns to J_MODE as MODE_SELECTED; INA2134 channel B buffers it to form CAB_INPUT.
 6. CAB_INPUT fans out to all eight Twin/Bassman module inputs.
 7. Eight CAB outputs -> 1P8T selector -> CAB_SELECTED -> J_MIC_IN -> separate MIC card.
 8. MIC card output -> J_MIC_OUT -> J_OUTPUT panel output harness.
@@ -62,7 +62,7 @@ The board is intended for LINE-level signals, not microphone-level inputs. It do
 
 ### 3.2 Phantom/DC protection and bias
 Because XLR can carry 48 V phantom from unsuitable upstream equipment, include one series AC-coupling capacitor in each line leg:
-- C5, C6: 4.7 uF, 100 V minimum, THT film, non-polar, one per leg.
+- C5, C6: SR PASSIVES MPEM-4U7R20/100, 4.7 uF, 100 VDC MKT film, THT, 20 mm lead pitch, one per leg. TME lists stock; select a pair with measured capacitance as close as practical.
 - Place matched parts in symmetrical positions. These capacitors block DC/phantom voltage before the INA2134 input network.
 - R2, R3: 1.0 MOhm, 1% minimum, preferably matched pair; from the post-capacitor HOT/COLD nodes to AGND to establish common-mode bias.
 - Differential high-pass corner is approximately 0.8 Hz in +4 dBu mode and 3.3 Hz in -10 dBV mode, using the specified 4.7 uF capacitors and pad values. This is comfortably below the audio band; verify with selected capacitor tolerance/ESR during simulation.
@@ -89,7 +89,7 @@ Thus both standard nominal line levels are brought to approximately -16 dBu, a u
 The exact resistor pair values and attenuation must be confirmed by SPICE/hand calculation with actual resistor tolerances, INA2134 input impedance range and source impedance. The figures above are nominal calculations, not production tolerance guarantees.
 
 ### 3.4 Differential receiver
-Use INA2134PA, THT DIP-14 in a socket. TI lists the PDIP-14 version as active; INA134PA single-channel PDIP-8 is obsolete, so do not substitute INA134PA:
+Use INA2134PA, THT DIP-14 in a socket. TI lists the PDIP-14 version as active; Mouser Poland listed 177 pcs at the time of research. The single-channel INA134PA PDIP-8 is obsolete and TME lists it as discontinued, so do not specify INA134PA for purchasing:
 - Channel A: pin 14 REF A -> AGND.
 - Channel A: pin 2 -IN A -> LINE_COLD_PAD.
 - Channel A: pin 3 +IN A -> LINE_HOT_PAD.
@@ -101,7 +101,7 @@ Use INA2134PA, THT DIP-14 in a socket. TI lists the PDIP-14 version as active; I
 - Local 100 nF THT bypass from +12V to PWR_0V and -12V to PWR_0V close to U7. Keep analog reference AGND distinct from PWR_0V except at the established single star-link arrangement.
 - INA2134 channel A is a unity-gain differential line receiver/desymmetrizer. Its output is single-ended relative to AGND and feeds the INSTRUMENT/LINE selector. Channel B is configured as a unity-gain buffer after that selector and drives the eight CAB inputs. This uses both channels of the DIP-14 device and isolates the mechanical selector from the parallel CAB load.
 - Keep both input legs symmetric in copper geometry and component placement. Do not route one input near a power rail while the other takes a long detour.
-- Datasheet: INA134/INA2134, TI/Burr-Brown, 14-pin DIP INA2134PA; ±4 V to ±18 V supply, fixed gain 1, typical CMRR 90 dB, nominal differential input impedance 50 kOhm, 7 uVrms output noise over 20 Hz–20 kHz. Actual system CMRR is limited by external source/pad impedance mismatch; do not claim 90 dB for the complete board.
+- Datasheet: INA134/INA2134, TI/Burr-Brown, 14-pin DIP INA2134PA; ±4 V to ±18 V supply, fixed gain 1, typical CMRR 90 dB, nominal differential input impedance 50 kOhm, 7 uVrms output noise over 20 Hz–20 kHz. TME's local catalogue currently shows only the SO14 INA2134UA; the PDIP INA2134PA was found at Mouser Poland, so the exact sourcing route is Mouser unless a lower-cost authorized THT source is confirmed. Actual system CMRR is limited by external source/pad impedance mismatch; do not claim 90 dB for the complete board.
 
 ## 4. INSTRUMENT/LINE selector and CAB fanout
 
@@ -125,10 +125,10 @@ MODE_SELECTED feeds INA2134 channel B as a unity buffer: pin 5 +IN B = MODE_SELE
 
 ## 6. PCB area assessment
 
-Current MAINBOARD candidate remains 140 x 170 mm with four 805 sockets on a common line at y=137 mm. Current placement has only 21 component references; the existing input/buffer components occupy a small area around x=12–27 mm, y=32–91 mm, and the 1P8T selector is around x=88 mm, y=70 mm. The board therefore has a plausible open region for a dedicated line receiver and post-selector buffer block.
+Current MAINBOARD candidate remains 140 x 170 mm with four 805 sockets on a common line at y=137 mm. Current placement has only 21 component references; the existing input/buffer components occupy a small area around x=12–27 mm, y=32–91 mm, and the 1P8T selector is around x=88 mm, y=70 mm. The board therefore has a plausible open region for a dedicated line receiver and post-selector buffer block. The two 4.7 uF film capacitors are the largest added parts, but their 20 mm pitch and approximately 22 mm body length can be accommodated in the reserved strip; this is a geometric estimate pending placement.
 
 Preliminary space reservation (not yet a verified KiCad placement):
-- Reserve approximately 45 x 40 mm for U7 INA2134PA DIP-14, two 4.7 uF film coupling capacitors, symmetrical pad resistors, SW_PAD, bias resistors and local bypass capacitors.
+- Reserve approximately 55 x 40 mm for U7 INA2134PA DIP-14, two MPEM-4U7R20/100 film coupling capacitors (22 x 11.5 x 19.6 mm bodies), symmetrical pad resistors, SW_PAD, bias resistors and local bypass capacitors.
 - Place the line connector and input filter near one board edge; keep the two line legs side-by-side and symmetric.
 - Keep U6 instrument buffer close to J_INST_IN and R1.
 - Place J_MODE near the existing selector/panel harness area; route only the selected CAB_INPUT onward to the eight slots.
