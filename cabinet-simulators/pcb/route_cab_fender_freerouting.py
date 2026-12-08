@@ -261,7 +261,7 @@ def main():
                         except Exception as restore_exc:
                             reason += "; rollback failed: " + repr(restore_exc)
                             with open(LOG_PATH, "a", encoding="utf-8") as diagnostic:
-                                diagnostic.write("\\nROLLBACK ERROR %s: %s\\n" % (domain, repr(restore_exc)))
+                                diagnostic.write("\nROLLBACK ERROR %s: %s\n" % (domain, repr(restore_exc)))
                             raise RuntimeError(reason)
                 finally:
                     if os.path.exists(backup_path):
@@ -290,7 +290,7 @@ def main():
     final_tracks = len([t for t in board.GetTracks() if t.GetClass() != "PCB_VIA"])
     with open(REPORT_PATH, "r", encoding="utf-8") as f:
         report = f.read()
-    report = re.sub(r"F\\.Cu tracks: \\d+; vias: 0\\.",
+    report = re.sub(r"F\.Cu tracks: \d+; vias: 0\.",
                     "F.Cu tracks: %d; vias: 0." % final_tracks, report)
     with open(REPORT_PATH, "w", encoding="utf-8") as f:
         f.write(report)
