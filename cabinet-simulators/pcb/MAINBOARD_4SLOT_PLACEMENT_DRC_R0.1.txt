@@ -1,20 +1,8 @@
 ** Drc report for MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb **
-** Created on 2026-12-08T01:11:16+0000 **
+** Created on 2026-12-08T01:12:28+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 4 DRC violations **
-[track_dangling]: Track has unconnected end
-    Local override; warning
-    @(13.3111 mm, 122.4968 mm): Track [-12V] on F.Cu, length 0.0000 mm
-[track_dangling]: Track has unconnected end
-    Local override; warning
-    @(13.3111 mm, 122.4968 mm): Track [-12V] on F.Cu, length 0.0000 mm
-[track_dangling]: Track has unconnected end
-    Local override; warning
-    @(15.5335 mm, 130.3517 mm): Track [S1_TWIN_IN] on F.Cu, length 0.0000 mm
-[track_dangling]: Track has unconnected end
-    Local override; warning
-    @(17.0669 mm, 123.1359 mm): Track [S2_BASSMAN_OUT] on F.Cu, length 0.0000 mm
+** Found 0 DRC violations **
 
 ** Found 5 unconnected pads **
 [unconnected_items]: Missing connection between items
@@ -23,8 +11,8 @@
     @(88.0000 mm, 63.6500 mm): PTH pad 7 [S3_BASSMAN_IN] of J_SEL
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(74.6800 mm, 135.0200 mm): PTH pad 5 [S3_TWIN_OUT] of J_SLOT3
-    @(88.0000 mm, 83.9700 mm): PTH pad 15 [S3_TWIN_OUT] of J_SEL
+    @(74.6800 mm, 127.1000 mm): PTH pad 7 [S3_BASSMAN_OUT] of J_SLOT3
+    @(88.0000 mm, 86.5100 mm): PTH pad 16 [S3_BASSMAN_OUT] of J_SEL
 [unconnected_items]: Missing connection between items
     Local override; error
     @(88.0000 mm, 68.7300 mm): PTH pad 9 [S4_BASSMAN_IN] of J_SEL
@@ -35,8 +23,8 @@
     @(101.2800 mm, 127.1000 mm): PTH pad 7 [S4_BASSMAN_OUT] of J_SLOT4
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(88.0000 mm, 66.1900 mm): PTH pad 8 [S4_TWIN_IN] of J_SEL
-    @(101.2800 mm, 138.9800 mm): PTH pad 4 [S4_TWIN_IN] of J_SLOT4
+    @(88.0000 mm, 89.0500 mm): PTH pad 17 [S4_TWIN_OUT] of J_SEL
+    @(101.2800 mm, 135.0200 mm): PTH pad 5 [S4_TWIN_OUT] of J_SLOT4
 
 ** Found 0 Footprint errors **
 
