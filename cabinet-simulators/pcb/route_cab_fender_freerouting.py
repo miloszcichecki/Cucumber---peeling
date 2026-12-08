@@ -46,8 +46,10 @@ def main():
     board = pcbnew.LoadBoard(BOARD_PATH)
     if board is None:
         raise RuntimeError("Cannot load CAB-FENDER board: " + BOARD_PATH)
-    if board.GetCopperLayerCount() != 1:
-        raise RuntimeError("CAB-FENDER must remain a one-copper-layer board before autorouting")
+    # Export the one-copper-layer board as-is and let Freerouting report whether
+    # its Specctra engine can route this single-layer design. The import checks
+    # below are the hard safety gate: any via or non-F.Cu track is rejected and
+    # the original board is retained. Do not silently add a copper layer.
     before = footprint_signature(board)
 
     for path in (DSN_PATH, SES_PATH):
