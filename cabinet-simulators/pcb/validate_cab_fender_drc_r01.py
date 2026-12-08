@@ -21,11 +21,11 @@ if not viol or not opens:
     raise SystemExit("FAIL: DRC report lacks summary counts")
 v=int(viol.group(1)); u=int(opens.group(1))
 
-unconnected_header=re.search(r"(?m)^\\*\\* Found \\d+ unconnected pads \\*\\*",s)
+unconnected_header=re.search(r"(?m)^\*\* Found \d+ unconnected pads \*\*",s)
 if not unconnected_header:
     raise SystemExit("FAIL: missing unconnected-pad section boundary")
 violation_text=s[:unconnected_header.start()]
-blocks=[m.group(0) for m in re.finditer(r"(?ms)^\\[[^\\]]+\\]:.*?(?=^\\[|\\Z)",violation_text)]
+blocks=[m.group(0) for m in re.finditer(r"(?ms)^\[[^\]]+\]:.*?(?=^\[|\Z)",violation_text)]
 edge=[]
 unexpected=[]
 for block in blocks:
