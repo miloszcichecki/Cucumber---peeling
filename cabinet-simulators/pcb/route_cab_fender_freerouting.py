@@ -182,6 +182,14 @@ def main():
         combined.flush()
 
         for domain in DOMAINS:
+            # Always start each pass from a freshly loaded, on-disk KiCad board.
+            # ImportSpecctraSES can invalidate SWIG-backed wrappers after an exception;
+            # never carry a mutated/failed BOARD object into the next domain.
+            board = pcbnew.LoadBoard(BOARD_PATH)
+            if board is None or not hasattr(board, "GetFootprints"):
+                raise RuntimeError("Could not reload a valid KiCad board before " + domain)
+            if before != footprint_signature(board):
+                raise RuntimeError("Footprint geometry changed before " + domain)
             stage_dsn = os.path.join(ROOT, "CAB_FENDER_CARD_R07_FREEROUTING_%s_R0.1.dsn" % domain)
             stage_ses = os.path.join(ROOT, "CAB_FENDER_CARD_R07_FREEROUTING_%s_R0.1.ses" % domain)
             stage_log = os.path.join(ROOT, "CAB_FENDER_CARD_R07_FREEROUTING_%s_R0.1.log" % domain)
@@ -251,8 +259,8 @@ def main():
                     validate_single_sided(board)
                     phase = "remove zero-length tracks"
                     removed_zero = remove_zero_length_tracks(board)
-                    phase = "post-cleanup single-sided verification"
-                    validate_single_sided(board)
+                    # No second iterator-based DRC precheck here: cleanup only deletes
+                    # zero-length F.Cu track items after the complete single-sided check.
                     phase = "save imported board"
                     if not pcbnew.SaveBoard(BOARD_PATH, board):
                         raise RuntimeError("pcbnew.SaveBoard returned false after " + domain + " pass")
@@ -264,11 +272,6 @@ def main():
                     if os.path.isfile(backup_path):
                         try:
                             shutil.copyfile(backup_path, BOARD_PATH)
-                            phase = "reload restored board"
-                            restored = pcbnew.LoadBoard(BOARD_PATH)
-                            if restored is None or not hasattr(restored, "GetFootprints"):
-                                raise RuntimeError("Reloaded backup is not a usable pcbnew.BOARD")
-                            board = restored
                         except Exception as restore_exc:
                             reason += "; rollback failed: " + repr(restore_exc) + "\\n" + traceback.format_exc()
                             with open(LOG_PATH, "a", encoding="utf-8") as diagnostic:
@@ -293,6 +296,9 @@ def main():
                     combined.write(log.read())
             combined.flush()
 
+    board = pcbnew.LoadBoard(BOARD_PATH)
+    if board is None or not hasattr(board, "GetFootprints"):
+        raise RuntimeError("Could not reload final CAB-FENDER KiCad board")
     if before != footprint_signature(board):
         raise RuntimeError("Freerouting moved one or more footprints")
     validate_single_sided(board)
