@@ -21,7 +21,7 @@ The user's principal concern is toner-transfer undercut/etching loss. Copper geo
 2. **High-current/return paths:** prioritize width and short, direct paths; avoid neck-downs and narrow bottlenecks.
 3. **Audio signal paths:** use at least 1.00 mm, but make them wider where practical. Keep sensitive input paths away from switching/power return paths where geometry permits.
 4. **Matched HOT/COLD paths:** preserve symmetry for LINE_HOT/LINE_HOT_AC and LINE_COLD/LINE_COLD_AC; do not make one leg needlessly narrower or longer.
-5. **Eight selector feeds:** keep all eight signals electrically independent and route them with robust spacing to the correct two physical 4-signal sockets.
+5. **Eight selector feeds:** keep all eight signals electrically independent and route them to the preferred single 2×4 connector (two rows of four pins). Use two separate four-pin connectors only if the single 2×4 cannot be made mechanically and electrically sound; use four separate two-pin connectors only if both preceding arrangements fail.
 6. **Local connections:** even short pad escapes must be checked for manufacturable width and copper separation; do not assume that a short neck-down is harmless.
 
 ## Geometry rules
@@ -48,13 +48,13 @@ Before any fabrication claim:
 ## Current known blockers (from R4.15 board and supporting scripts)
 
 - The R4.15 Variant 2 PCB remains a placement base: 38 footprints, 0 track segments, 0 vias. It is not a fabrication file.
-- The existing Variant 2 board was derived from the preserved Variant 1 electrical baseline. Its eight selector-feed nets exist, but the currently documented legacy placement/netlist uses a single 2x4 selector harness connector. The current approved physical architecture is **two separate 4-signal sockets feeding one external physical 1P8T selector**. The Variant 2 placement/netlist must be corrected to two physical sockets before selector routing is treated as complete.
+- The existing Variant 2 board was derived from the preserved Variant 1 electrical baseline. Its eight selector-feed nets exist, but the currently documented legacy placement/netlist uses a single 2x4 selector harness connector. The user's approved connector hierarchy is: (1) one 2×4 connector, two rows of four pins; (2) if that cannot fit/work, two separate four-pin connectors; (3) only if still necessary, four separate two-pin connectors. All options feed the same single external physical 1P8T selector. The existing Variant 2 board already contains one provisional 2×4 footprint, so retain it as the first candidate and test its full mating/cable envelope before considering fallbacks.
 - The available R0.3 freerouting scripts target the older `MAINBOARD_4SLOT_PLACEMENT_R0.3.kicad_pcb` and use legacy 0.45 mm local routes / 0.50 mm copper-to-edge settings. They are not suitable as-is for Variant 2 or the user's 1.00/1.00 mm minimum.
 - The available older placement scripts contain older connector/topology assumptions and must not be copied blindly into Variant 2.
 
 ## Next implementation order
 
-1. Reconcile Variant 2 pad-level netlist with the two-socket / one-selector architecture.
-2. Re-plan physical placement around broad copper corridors, especially the four slot interfaces, two selector sockets, power entry/distribution, audio input/output blocks and C5/C6 direct-solder lands.
+1. Verify the existing J_SEL 2×4 pad map, connector footprint, mating cable part and full mechanical envelope against the one-selector architecture; only then evaluate the two-4P and four-2P fallbacks.
+2. Re-plan physical placement around broad copper corridors, especially the four slot interfaces, the preferred 2×4 selector connector and its cable exit, power entry/distribution, audio input/output blocks and C5/C6 direct-solder lands.
 3. Route the most constrained local networks first, then broad power/return paths, then audio paths and selector feeds.
 4. Run independent geometry checks and KiCad DRC; revise placement rather than weakening the copper rules.
