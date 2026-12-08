@@ -20,7 +20,7 @@ def restrict_dsn_to_front_layer(path):
         if quoted:
             if escaped:
                 escaped = False
-            elif ch == "\\\\":
+            elif ch == "\\":
                 escaped = True
             elif ch == '"':
                 quoted = False
@@ -37,7 +37,8 @@ def restrict_dsn_to_front_layer(path):
     if end is None:
         raise RuntimeError("Could not parse exported DSN B.Cu layer block")
     data = data[:start] + data[end:]
-    data = "\\n".join(line for line in data.splitlines() if not line.strip().startswith("(via "))
+    lines = [line for line in data.splitlines() if not line.strip().startswith("(via ")]
+    data = "\n".join(lines) + "\n"
     if "(layer B.Cu" in data or "(via " in data:
         raise RuntimeError("DSN still contains a B.Cu layer or via declaration")
     if "(layer F.Cu" not in data:
