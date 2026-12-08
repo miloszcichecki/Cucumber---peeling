@@ -111,3 +111,15 @@ Additional near-clearance items: J_SLOT1 R1/U6/C2; J_SLOT2 R2/R3 pads; J_SLOT3 R
 No PCB geometry, routing, component placement, connector placement or mounting-hole position was changed by the audit. The board cannot be considered mechanically compatible with four fully inserted cards until these conflicts are resolved. No KiCad DRC or 3D collision simulation was run.
 
 The audit assumes the 200 mm card edge is centred on Y=137 mm. All definite conflicts are within Y=62…106 mm, so a modest longitudinal datum shift does not remove them.
+
+
+## 9. Card insertion relocation feasibility study (added 2026-12-08)
+
+Study: `cabinet-simulators/pcb/MAINBOARD_CARD_INSERTION_RELOCATION_STUDY_R0.1_2026-12-08.md`
+Source remains unchanged: `MAINBOARD_4SLOT_MOUNTING_CANDIDATE_R0.4.kicad_pcb`, SHA `f2acf7c9f24e9c5b7cb70f62663bc2e36cede2e5`.
+
+Placement-level conclusion: **a no-lift solution appears geometrically plausible** using 90° rotations of C5/C6 and R4/R5 plus small shifts of JP_PAD, C7, R1, U6, R2/R3, R8 and C8. Trial coordinates and rationale are in the study. These are not committed PCB moves; affected nets must be rerouted and all clearances rechecked before accepting a new board.
+
+Alternative card lift if C5/C6 are retained in place: approximately 19.6 mm to clear the capacitor body, or about **20.6 mm including 1 mm assembly allowance**. This is a substantial increase and would require a longer card insertion tongue / reduced connector engagement unless the connector arrangement is changed. The estimate is provisional pending actual component and 805 connector models.
+
+No PCB footprints/tracks were changed. R0.4 remains the rollback point. No KiCad DRC, 3D collision simulation or physical test was run.
