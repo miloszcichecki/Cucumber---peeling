@@ -62,12 +62,12 @@ Run #310's complete ZIP (KiCad boards, DRC, DSN/SES and router logs) is also sav
 
 For work resumed after this frozen snapshot, use section 14 of the live canonical restore point. The status below supersedes the older queue and engineering summaries in this historical snapshot.
 
-- Runs #311 and #313 completed successfully; their artifacts were inspected.
-- Run #314 (ID 48012954812, source 04c5ea54628a19b547ae2e2ddf9cdab4c94367cd) completed successfully; artifact ID 16146617446. The CAB-FENDER TWIN routing pass produced an SES but the script failed during rollback because its backup filename had the wrong extension. No CAB-FENDER autoroute was imported; DRC remained at 8 J1 edge findings and 174 unconnected pads.
-- MAINBOARD in #314 had 0 DRC violations, 0 dangling tracks and 5 unconnected pad pairs. Its open pairs differed from #313, so the static jumper CSV can become stale between routing runs.
-- Run #315 (ID 48013668939, source f7aa793bb8180c580cef65446137920cb1ea1b11) is in progress. It does not contain the later backup-extension fix or DRC-derived jumper generator.
-- The live CAB-FENDER router now has a backup-extension/diagnostic fix committed after #315's source SHA. The next integrated run must reveal the actual SES import result and then continue to Bassman and Shared.
-- A new generator, cabinet-simulators/pcb/generate_mainboard_wire_jumper_schedule.py, now derives WJ rows from the final MAINBOARD DRC and verifies each pad coordinate/net against the KiCad board. The workflow invokes it after DRC; this automation is not yet validated by a completed run.
-- A proposed MAINBOARD BUFFER_OUT route edit was reverted after #314 showed no dangling-track warning. Do not treat that old warning as a current open issue unless a fresh DRC reproduces it.
+- Runs #311, #313, #314 and #315 completed successfully as GitHub Actions jobs; artifacts were inspected.
+- #314 (artifact 16146617446) and #315 (artifact 16147680388) both produced a TWIN-only Freerouting SES, but the Python import/rollback failed because the backup filename ended with the wrong extension. No CAB-FENDER autoroute was imported; DRC stayed at 8 J1 edge findings and 174 unconnected pads.
+- MAINBOARD in #315 had 0 DRC violations, 0 dangling tracks and 5 unconnected pad pairs. The open pairs change between router runs, so the static jumper CSV cannot be treated as current.
+- The live CAB-FENDER router now has a corrected .kicad_pcb backup filename and better SES-import diagnostics. The next integrated run must reveal the actual import result and then continue to Bassman and Shared.
+- A new generator, cabinet-simulators/pcb/generate_mainboard_wire_jumper_schedule.py, derives WJ rows from the final MAINBOARD DRC and verifies each pad coordinate/net against the KiCad board. The workflow invokes it after DRC; this automation is not yet validated by a completed run.
+- Runs #314 and #315 ZIPs are saved in Library under Cabinet Simulator Project Snapshots.
+- A proposed MAINBOARD BUFFER_OUT route edit was reverted after #314/#315 showed no dangling-track warning. Do not treat the old warning as a current open issue unless a fresh DRC reproduces it.
 
-**Immediate order:** inspect #315; then run the integrated branch with the SES rollback fix and DRC-derived jumper generation. Keep both boards NOT FOR FABRICATION until routes, DRC, connector sample/coupon and mechanical checks pass. Preserve F.Cu-only construction, zero vias, frozen connector geometry and Twin/Bassman separation.
+**Immediate order:** trigger and inspect the next integrated CI run with the corrected SES rollback and DRC-derived jumper generation. Keep both boards NOT FOR FABRICATION until routes, DRC, connector sample/coupon and mechanical checks pass. Preserve F.Cu-only construction, zero vias, frozen connector geometry and Twin/Bassman separation.
