@@ -152,7 +152,7 @@ J_MODE,2,MODE_SELECTED,External mechanical INSTRUMENT/LINE switch common return 
 J_MODE,3,LINE_OUT,External mechanical INSTRUMENT/LINE switch line throw,NEW_THT_HARNESS
 J_MIC_IN,1,CAB_SELECTED,1P8T selector common to MIC card input,NEW_THT_HARNESS
 J_MIC_IN,2,AGND,MIC card input reference,NEW_THT_HARNESS
-J_MIC_OUT,1,MIC_OUT,MIC card output return,NEW_THT_HARNESS
+J_MIC_OUT,1,OUTPUT,MIC card output return to system output,NEW_THT_HARNESS
 J_MIC_OUT,2,AGND,MIC card output reference,NEW_THT_HARNESS
 J_PWR_OUT,1,+12V,Parallel onward power distribution,NEW_THT_TERMINAL
 J_PWR_OUT,2,PWR_0V,Parallel onward power distribution,NEW_THT_TERMINAL
