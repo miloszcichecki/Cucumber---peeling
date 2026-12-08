@@ -1,0 +1,54 @@
+Ref,Pad,Net,Function,Status
+J_INST_IN,1,INST_IN,Selected instrument signal from external front/rear mechanical jack selector,NEW_THT_HARNESS
+J_INST_IN,2,AGND,Instrument signal return,NEW_THT_HARNESS
+U6,1,NC,TLE2071AIP offset/null pin,VERIFY_DATASHEET
+U6,2,INST_OUT,Instrument unity-buffer feedback,EXISTING_DIP8
+U6,3,INST_IN,Instrument high-impedance buffer input,EXISTING_DIP8
+U6,4,-12V,Negative supply,EXISTING_DIP8
+U6,5,NC,TLE2071AIP offset/null pin,VERIFY_DATASHEET
+U6,6,INST_OUT,Instrument buffered output,EXISTING_DIP8
+U6,7,+12V,Positive supply,EXISTING_DIP8
+U6,8,NC,Not connected,EXISTING_DIP8
+R1,1,INST_IN,1M instrument input impedance,EXISTING_THT
+R1,2,AGND,1M instrument input impedance,EXISTING_THT
+J_LINE_IN,1,LINE_HOT,Selected balanced/unbalanced line hot from external mechanical front/rear selector,NEW_THT_HARNESS
+J_LINE_IN,2,LINE_COLD,Selected balanced/unbalanced line cold from external mechanical front/rear selector,NEW_THT_HARNESS
+C5,1,LINE_HOT,Coupling capacitor source side; phantom/DC blocking,NEW_THT_FILM_4U7_100V
+C5,2,LINE_HOT_AC,Line hot after DC blocking capacitor,NEW_THT_FILM_4U7_100V
+C6,1,LINE_COLD,Coupling capacitor source side; phantom/DC blocking,NEW_THT_FILM_4U7_100V
+C6,2,LINE_COLD_AC,Line cold after DC blocking capacitor,NEW_THT_FILM_4U7_100V
+R2,1,LINE_HOT_AC,Matched common-mode bias resistor 1M,NEW_THT_MATCHED
+R2,2,AGND,Matched common-mode bias resistor 1M,NEW_THT_MATCHED
+R3,1,LINE_COLD_AC,Matched common-mode bias resistor 1M,NEW_THT_MATCHED
+R3,2,AGND,Matched common-mode bias resistor 1M,NEW_THT_MATCHED
+R4,1,LINE_HOT_AC,+4dBu series pad resistor 37.4k,NEW_THT_0P1_PERCENT
+R4,2,LINE_HOT_PRO,+4dBu series pad resistor 37.4k,NEW_THT_0P1_PERCENT
+R5,1,LINE_HOT_AC,-10dBV series pad resistor 6.19k,NEW_THT_0P1_PERCENT
+R5,2,LINE_HOT_CONS,-10dBV series pad resistor 6.19k,NEW_THT_0P1_PERCENT
+R6,1,LINE_COLD_AC,+4dBu series pad resistor 37.4k matched to R4,NEW_THT_0P1_PERCENT
+R6,2,LINE_COLD_PRO,+4dBu series pad resistor 37.4k matched to R4,NEW_THT_0P1_PERCENT
+R7,1,LINE_COLD_AC,-10dBV series pad resistor 6.19k matched to R5,NEW_THT_0P1_PERCENT
+R7,2,LINE_COLD_CONS,-10dBV series pad resistor 6.19k matched to R5,NEW_THT_0P1_PERCENT
+SW_PAD,1,LINE_HOT_PRO,DPDT pad-standard switch pole A +4dBu throw,NEW_THT_DPDT
+SW_PAD,2,LINE_HOT_PAD,DPDT pad-standard switch pole A common to INA134 +IN path,NEW_THT_DPDT
+SW_PAD,3,LINE_HOT_CONS,DPDT pad-standard switch pole A -10dBV throw,NEW_THT_DPDT
+SW_PAD,4,LINE_COLD_PRO,DPDT pad-standard switch pole B +4dBu throw,NEW_THT_DPDT
+SW_PAD,5,LINE_COLD_PAD,DPDT pad-standard switch pole B common to INA134 -IN path,NEW_THT_DPDT
+SW_PAD,6,LINE_COLD_CONS,DPDT pad-standard switch pole B -10dBV throw,NEW_THT_DPDT
+R8,1,LINE_HOT_PAD,Fixed 10k differential pad shunt,NEW_THT_0P1_PERCENT
+R8,2,LINE_COLD_PAD,Fixed 10k differential pad shunt,NEW_THT_0P1_PERCENT
+U7,1,AGND,INA134 REF,NEW_DIP8_SOCKET
+U7,2,LINE_COLD_PAD,INA134 negative differential input,NEW_DIP8_SOCKET
+U7,3,LINE_HOT_PAD,INA134 positive differential input,NEW_DIP8_SOCKET
+U7,4,-12V,INA134 negative supply,NEW_DIP8_SOCKET
+U7,5,LINE_OUT,INA134 SENSE tied to output,NEW_DIP8_SOCKET
+U7,6,LINE_OUT,INA134 single-ended output,NEW_DIP8_SOCKET
+U7,7,+12V,INA134 positive supply,NEW_DIP8_SOCKET
+U7,8,NC,Not connected,NEW_DIP8_SOCKET
+C7,1,+12V,Local INA134 positive rail bypass 100nF,NEW_THT
+C7,2,PWR_0V,Local INA134 positive rail bypass 100nF,NEW_THT
+C8,1,PWR_0V,Local INA134 negative rail bypass 100nF,NEW_THT
+C8,2,-12V,Local INA134 negative rail bypass 100nF,NEW_THT
+J_MODE,1,INST_OUT,External mechanical INSTRUMENT/LINE switch instrument throw,NEW_THT_HARNESS
+J_MODE,2,CAB_INPUT,External mechanical INSTRUMENT/LINE switch common return,NEW_THT_HARNESS
+J_MODE,3,LINE_OUT,External mechanical INSTRUMENT/LINE switch line throw,NEW_THT_HARNESS
