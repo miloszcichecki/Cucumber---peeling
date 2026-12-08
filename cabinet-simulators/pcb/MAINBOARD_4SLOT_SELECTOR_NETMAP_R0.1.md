@@ -29,6 +29,17 @@ J_SEL is now a nine-contact panel-switch harness:
 
 The exact switch/harness order code and physical lug numbering remain provisional. Verify the manufacturer's contact numbering and break-before-make behavior before wiring. Do not infer the physical lug sequence from the PCB connector numbering.
 
+## Physical J_SEL wire-pad arrangement — R0.2 routing correction
+
+The external 1P8T selector remains off-board. J_SEL is only a group of nine isolated THT wire-solder pads; no switch, plug-in header or mechanical control is mounted on MAINBOARD.
+
+The previous single-row 1×9 pad footprint was replaced by a 2×4 throw-pad matrix plus the common pad. This is a physical routing change only; the electrical pad map above is unchanged:
+- Lower row: pads 1, 3, 5, 7 — Twin outputs for slots 1–4, left to right.
+- Upper row: pads 2, 4, 6, 8 — Bassman outputs for slots 1–4, left to right.
+- Pad 9: CAB_SELECTED common, placed to the right of the four paired columns.
+
+The row order follows the actual daughtercard output-pad geometry: Bassman output pads are the upper source row and Twin output pads are the lower source row. Keeping each slot's Twin/Bassman pair in corresponding rows and keeping slot columns in the same left-to-right order allows the eight F.Cu traces to fan out without crossed nets. All nine contacts remain THT solder pads for external switch wiring.
+
 ## Card-edge interface remains unchanged
 Each 805 socket active face remains:
 1. +12V
