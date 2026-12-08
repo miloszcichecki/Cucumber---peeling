@@ -749,3 +749,32 @@ The corrected CAB-FENDER backup filename now ends in .kicad_pcb and the original
 - A small follow-up commit be2c0ea4ed9fe58e9507c9e66defb67f596c9bc2 corrected the Python regex used to update the CAB-FENDER report's final F.Cu track count and fixed rollback diagnostic line breaks. It is after #316's pinned source SHA and does not change board geometry or routing. The next integrated run after #316 should include this reporting-only correction.
 - Current live branch HEAD at this update: be2c0ea4ed9fe58e9507c9e66defb67f596c9bc2.
 - Do not launch another run while #316 is active. Inspect its actual TWIN import reason, whether Bassman/Shared ran, final DRC counts, and generated MAINBOARD jumper report first.
+
+
+### 14.10 Run #316 completed and #317 diagnostic rerun
+
+Run #316, ID 48015629997, source SHA d4b2054e01aa245241bfa8959d2c51df3ec5a79f, completed successfully at 08:15:19 UTC. Artifact ID 16147852320 (235,046 bytes), archived in Library as run316-kicad(1).zip (Library file ID libfile_577f666a1dbc8191b46ef72e6d842bff).
+
+**CAB-FENDER #316**
+- All three Freerouting stages ran and produced SES files: TWIN (45,203 bytes), BASSMAN (31,581 bytes), SHARED (33,826 bytes).
+- None of the three SES files was imported into the KiCad board. The first stage failed with TypeError("'SwigPyObject' object is not iterable"); subsequent stages failed with AttributeError("'SwigPyObject' object has no attribute 'GetFootprints'").
+- The first stage removed 32 zero-length tracks in memory before failing; rollback/reload left an invalid SWIG proxy for subsequent stages. The final board therefore remained at its original 75 F.Cu tracks, 8 copper-edge findings at J1.1–J1.8, 174 unconnected pads, and 0 footprint errors. Do not count the SES track data as imported or validated.
+- Router-side residuals in its best attempts: TWIN 18 unrouted connections / 70 router violations; BASSMAN 16 / 67; SHARED 3 / 69. These are router diagnostics, not KiCad DRC counts. The final DRC is still the authoritative board-level check.
+
+**MAINBOARD #316**
+- 299 imported F.Cu tracks; 0 vias; 0 non-F.Cu tracks; footprint positions unchanged.
+- KiCad DRC: 0 violations, 6 unconnected pad pairs, 0 footprint errors.
+- The DRC-derived schedule generator succeeded: 6/6 pad pairs parsed, 0 unresolved; it verified coordinates and net names against the current board. The generated CSV and report are in the #316 artifact.
+- Exact proposed 30-AWG PTFE insulated links (not installed):
+  1. S2_BASSMAN_IN: J_SLOT2.6 (48.080,131.060) → J_SEL.5 (88.000,58.570), 82.8 mm straight, 95 mm cut.
+  2. S2_BASSMAN_OUT: J_SLOT2.7 (48.080,127.100) → J_SEL.14 (88.000,81.430), 60.7 mm straight, 73 mm cut.
+  3. S2_TWIN_OUT: J_SLOT2.5 (48.080,135.020) → J_SEL.13 (88.000,78.890), 68.9 mm straight, 81 mm cut.
+  4. S3_BASSMAN_IN: J_SLOT3.6 (74.680,131.060) → J_SEL.7 (88.000,63.650), 68.7 mm straight, 81 mm cut.
+  5. S3_TWIN_OUT: J_SLOT3.5 (74.680,135.020) → J_SEL.15 (88.000,83.970), 52.8 mm straight, 65 mm cut.
+  6. S4_BASSMAN_OUT: J_SEL.18 (88.000,91.590) → J_SLOT4.7 (101.280,127.100), 37.9 mm straight, 50 mm cut.
+- These are proposals only. No net is electrically closed until the physical wire is installed and continuity-tested.
+
+**#317 diagnostic instrumentation**
+- Run #317, ID 48018794976, source SHA acb16318e4f879d716682bc2a4913a35e186df3f, was in progress at the time of this update.
+- The CAB-FENDER router now records the exact Python traceback and failing phase for each SES transaction. Rollback copies the backup over the board file and reloads from the canonical board path, rejecting an object without a usable GetFootprints method. This should distinguish whether the failure is during SES import, footprint verification, zero-length cleanup, or board save.
+- Do not interpret #317 as a design release. Inspect its traceback before making another importer change.
