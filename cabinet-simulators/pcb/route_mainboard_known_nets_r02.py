@@ -70,6 +70,7 @@ route(pad("U7", 12), pad("U7", 13))
 route(pad("U7", 10), pad("U7", 9))
 
 # External switch and output-selector wire pads: short direct THT links.
+# J_MODE.1 exits U6.6 around the DIP-8 right edge, avoiding the adjacent +12V pad.
 route(pad("J_MODE", 1), pad("U6", 6), [
     pad("J_MODE", 1).GetPosition(),
     pcbnew.VECTOR2I(mm(43.00), mm(22.46)),
