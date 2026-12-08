@@ -42,6 +42,12 @@ def main():
     board=pcbnew.LoadBoard(BOARD_PATH)
     if board is None:
         raise RuntimeError("Cannot load MAINBOARD: "+BOARD_PATH)
+    # Export a genuinely one-copper-layer board. A two-layer DSN can yield
+    # B.Cu SES geometry even when the router is asked not to route that layer.
+    settings=board.GetDesignSettings()
+    settings.SetCopperLayerCount(1)
+    if settings.GetCopperLayerCount()!=1 or settings.IsLayerEnabled(pcbnew.B_Cu):
+        raise RuntimeError("Could not establish a native F.Cu-only KiCad stack")
     before=signature(board)
     for path in (DSN_PATH,SES_PATH):
         if os.path.exists(path):
