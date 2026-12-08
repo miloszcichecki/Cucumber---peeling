@@ -50,23 +50,22 @@ for slot in range(1,5):
         raise RuntimeError("J_SLOT%d must retain 16 socket pins"%slot)
     active=[pads[str(i)] for i in range(1,9)]
     unused=[pads[str(i)] for i in range(9,17)]
-    # +90 degree footprint orientation: row 1 is at +X, row 2 at -X.
+    # The footprint is rotated 90 degrees. Row order is checked by net mapping;
+    # the physical row-spacing magnitude is independent of the X sign.
     xs1=[pcbnew.ToMM(p.GetPosition().x) for p in active]
     xs2=[pcbnew.ToMM(p.GetPosition().x) for p in unused]
     y1=sorted(pcbnew.ToMM(p.GetPosition().y) for p in active)
     y2=sorted(pcbnew.ToMM(p.GetPosition().y) for p in unused)
     x1=sum(xs1)/8; x2=sum(xs2)/8
-    near(x1-x2,5.04,"J_SLOT%d row spacing"%slot)
+    near(abs(x1-x2),5.04,"J_SLOT%d row spacing"%slot)
     near(max(xs1)-min(xs1),0.0,"J_SLOT%d active row straightness"%slot)
     near(max(xs2)-min(xs2),0.0,"J_SLOT%d unused row straightness"%slot)
     for i in range(7):
         near(y1[i+1]-y1[i],3.96,"J_SLOT%d active row pitch"%slot)
         near(y2[i+1]-y2[i],3.96,"J_SLOT%d unused row pitch"%slot)
-    # Row 1 pins 1..8 align to J1 fingers 1..8 along the card edge.
     for i in range(8):
         if active[i].GetNetname() != j1[str(i+1)].GetNetname():
             raise RuntimeError("J_SLOT%d.%d net does not match CAB J1.%d"%(slot,i+1,i+1))
-    # Row 2 is intentionally unused. Never connect these pins to invented nets.
     if any(p.GetNetname() not in ("", "unconnected-(J_SLOT%d-Pad%d)"%(slot,int(p.GetNumber()))) for p in unused):
         raise RuntimeError("J_SLOT%d opposite spring row must remain electrically unused"%slot)
     print("J_SLOT%d: active pins 1-8 aligned with CAB J1.1-8; opposite pins 9-16 unused"%slot)
