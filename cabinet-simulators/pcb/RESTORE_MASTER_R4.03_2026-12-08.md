@@ -123,3 +123,23 @@ Placement-level conclusion: **a no-lift solution appears geometrically plausible
 Alternative card lift if C5/C6 are retained in place: approximately 19.6 mm to clear the capacitor body, or about **20.6 mm including 1 mm assembly allowance**. This is a substantial increase and would require a longer card insertion tongue / reduced connector engagement unless the connector arrangement is changed. The estimate is provisional pending actual component and 805 connector models.
 
 No PCB footprints/tracks were changed. R0.4 remains the rollback point. No KiCad DRC, 3D collision simulation or physical test was run.
+
+
+## 10. 805 card tongue / vertical clearance calculation (added 2026-12-08)
+
+Calculation record:
+`cabinet-simulators/pcb/CAB_CARD_805_TONGUE_LIFT_CALC_R0.1_2026-12-08.md`
+
+Using the user's working assumptions:
+- 805 connector usable insertion height assumed: 16.0 mm.
+- Existing tongue extension/overtravel: 2.0 mm.
+- Current tongue projection: 18.0 mm total.
+- Card PCB lower edge therefore sits nominally 18.0 mm above MAINBOARD.
+- C5/C6 body height: 19.6 mm; desired air gap: 1.0 mm.
+- Required card lower-edge height to clear C5/C6: 20.6 mm.
+- Additional card rise relative to current position: **2.6 mm**.
+- To retain full connector engagement, tongue projection would need to increase from 18.0 to **20.6 mm total** (additional 2.6 mm beyond the existing tongue).
+
+This is conditional on 16 mm being usable insertion depth, not merely the outside housing height. The delivered HONGQIWEI 805 connector must be checked before fabrication. Do not change the connector footprint based on this estimate alone.
+
+No PCB geometry changed in this calculation. R0.4 remains the unchanged rollback candidate. No KiCad DRC, 3D collision simulation or physical test was run.
