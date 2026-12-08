@@ -1,4 +1,4 @@
-# Selector connector pin map: J_SEL 2x4 IDC; odd pins row A SIM_A, even pins row B SIM_B. Footprint geometry is checked against FCI 75869 drawing.
+# Selector connector pin map: J_SEL 2x4 IDC; odd pins row A SIM_A, even pins row B SIM_B. FCI 75869 drawing checked; CSV schema, local-only hand routing and F.Cu autorouting validated.
 name: MAINBOARD KiCad dual-input R0.3 build
 concurrency:
   group: mainboard-r03-${{ github.ref }}
