@@ -29,8 +29,8 @@ The boards are intended for single-sided home toner transfer and chemical etchin
 ## Calibration coupon
 Companion file: `TONER_TRANSFER_ETCH_TEST_COUPON_R0.1_2026-12-08.kicad_pcb`.
 It includes:
-- five pairs of 1.00 mm tracks with edge gaps 0.6, 0.8, 1.0, 1.2 and 1.5 mm (clearance ladder);
-- isolated track-width samples 0.8, 1.0, 1.2, 1.5 and 2.0 mm.
+- five pairs of 1.00 mm tracks with edge gaps 0.6, 0.8, 1.0, 1.2 and 1.5 mm (clearance ladder), separated vertically to prevent overlap;
+- isolated track-width samples 0.8, 1.0, 1.2, 1.5 and 2.0 mm, separated vertically.
 The 0.6/0.8 mm gaps and 0.8 mm trace are **test-only calibration features**, not production design permissions.
 Print/transfer/etch the coupon using the same laminate, toner, paper, iron/press, exposure, etchant, temperature and agitation intended for the real boards. Check for shorts, opens, undercut and repeatability. Use the narrowest reliably reproduced dimensions only as evidence; project production rules remain 1.00 mm minimum width and clearance unless explicitly revised after repeatable coupon results.
 
