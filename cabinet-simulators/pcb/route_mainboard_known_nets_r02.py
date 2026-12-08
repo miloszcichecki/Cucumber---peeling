@@ -69,6 +69,22 @@ route(u6_minus, u6_out, [
 route(pad("U7", 12), pad("U7", 13))
 route(pad("U7", 10), pad("U7", 9))
 
+# External switch and output-selector wire pads: short direct THT links.
+route(pad("J_MODE", 1), pad("U6", 6))
+route(pad("J_SEL", 9), pad("TP6", 1))
+route(pad("J_SLOT4", 7), pad("J_SEL", 8))
+route(pad("J_SLOT4", 5), pad("J_SEL", 7))
+
+# U7 negative-rail decoupler return bypasses the DIP body and nearby R8.
+a = pad("C8", 1)
+b = pad("C7", 2)
+if a.GetNetname() != "PWR_0V" or b.GetNetname() != "PWR_0V":
+    raise RuntimeError("U7 PWR_0V bypass pad map changed")
+route(a, b, [a.GetPosition(), pcbnew.VECTOR2I(mm(70), mm(105)),
+             pcbnew.VECTOR2I(mm(70), mm(102)), pcbnew.VECTOR2I(mm(80), mm(102)),
+             pcbnew.VECTOR2I(mm(80), mm(92)), pcbnew.VECTOR2I(mm(103.25), mm(92)),
+             b.GetPosition()])
+
 # Local rail bypass connections only. Long rail feeds are left to the router.
 route(pad("U6", 4), pad("C2", 2))
 route(pad("U7", 11), pad("C7", 1))
