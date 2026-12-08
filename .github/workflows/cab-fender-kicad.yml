@@ -9,6 +9,8 @@ on:
   push:
     paths:
       - 'cabinet-simulators/pcb/CAB_FENDER_*'
+      - '!cabinet-simulators/pcb/CAB_FENDER_50x200*'
+      - '!cabinet-simulators/pcb/CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.csv'
       - 'cabinet-simulators/pcb/generate_cab_fender_*'
       - 'cabinet-simulators/pcb/route_cab_fender_*'
       - 'cabinet-simulators/pcb/import_cab_fender_*'
@@ -20,7 +22,6 @@ on:
       - '!cabinet-simulators/pcb/footprints/Cabinet_Simulator_Placeholders.pretty/HEADER_1X03_2.54_PLACEHOLDER.kicad_mod'
       - '!cabinet-simulators/pcb/footprints/Cabinet_Simulator_Placeholders.pretty/HEADER_2X03_2.54_PLACEHOLDER.kicad_mod'
       - '!cabinet-simulators/pcb/footprints/Cabinet_Simulator_Placeholders.pretty/C_MPEM_4U7_100V_P20.kicad_mod'
-      - '.github/workflows/cab-fender-kicad.yml'
   workflow_dispatch:
 jobs:
   build:
