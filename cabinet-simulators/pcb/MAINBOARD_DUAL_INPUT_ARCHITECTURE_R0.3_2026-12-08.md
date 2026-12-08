@@ -26,7 +26,7 @@ Signal path:
 5. External mechanical SPDT INSTRUMENT/LINE selector chooses INST_OUT or LINE_OUT; common returns to J_MODE as MODE_SELECTED; INA2134 channel B buffers it to form CAB_INPUT.
 6. CAB_INPUT fans out to all eight Twin/Bassman module inputs.
 7. Eight CAB outputs -> 1P8T selector -> CAB_SELECTED -> J_MIC_IN -> separate MIC card.
-8. MIC card output -> J_MIC_OUT -> J_OUTPUT panel output harness.
+8. MIC card output -> J_MIC_OUT -> same OUTPUT net -> J_OUTPUT panel output harness.
 
 No MIC return is routed back into the CAB input or CAB selector.
 
@@ -117,7 +117,7 @@ MODE_SELECTED feeds INA2134 channel B as a unity buffer: pin 5 +IN B = MODE_SELE
 ## 5. MIC and power connectors retained/added
 - J_SEL pins 1–8: eight CAB output throws; pin 9 common renamed CAB_SELECTED.
 - J_MIC_IN pin 1 CAB_SELECTED, pin 2 AGND.
-- J_MIC_OUT pin 1 MIC_OUT, pin 2 AGND.
+- J_MIC_OUT pin 1 OUTPUT (MIC card output return), pin 2 AGND. This is the same continuous net as J_OUTPUT pin 1; do not insert a second active stage.
 - J_OUTPUT pin 1 OUTPUT, pin 2 AGND; connect MIC_OUT to OUTPUT directly.
 - J_PWR input pins 1 +12V, 2 PWR_0V, 3 -12V.
 - J_PWR_OUT pins 1 +12V, 2 PWR_0V, 3 -12V, parallel distribution.
