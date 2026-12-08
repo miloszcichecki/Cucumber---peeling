@@ -94,9 +94,9 @@ Do not enlarge or split MAINBOARD without first reporting the exact constraint, 
 **Current generator:** `cabinet-simulators/pcb/generate_mainboard_placement.py`  
 **Controlling geometry record:** `cabinet-simulators/pcb/MAINBOARD_CARD_BANK_GEOMETRY_R0.2.md`
 
-The latest CI attempt generated a MAINBOARD placement with 20 footprints and 23 nets, but stopped at the card-edge mating validator before running MAINBOARD known-net routing, DRC, artifact upload or generated-file commit. Therefore the latest 140 × 170 geometry has not yet been fully verified by that run.
+The latest successful CI run generated a MAINBOARD placement with 21 footprints, 23 nets, 67 F.Cu segments and zero vias. It passed the single-sided validator and KiCad DRC reported **0 geometric DRC violations**, but still reported **36 unconnected pads/items**. The report shows the remaining work is principally the four shared supply/ground distribution paths, the input/bias link, and the 16 slot-specific input/output connections between the four card sockets and J_SEL. The current report and route notes are committed in the PCB folder.
 
-Previous, older MAINBOARD validation reported 36 unconnected pad pairs, largely around selector and card-slot connectivity. Treat that count as historical, not as the verified count for the latest geometry. Re-run the complete pipeline and use its new report.
+The 140 × 170 mm candidate geometry is therefore confirmed as a generated KiCad placement and partial route, not a fully connected or fabrication-ready board.
 
 ### MAINBOARD netlist baseline
 
@@ -212,15 +212,21 @@ Last placement report recorded:
 
 The local routing script covers short pad-to-pad links only. It is not complete routing.
 
-The latest CI attempt executed:
+The latest successful CI run executed:
 - physical manifest audit — PASS;
 - Twin/Bassman partition audit — PASS;
 - MAINBOARD netlist audit — PASS;
 - CAB-FENDER placement generation — completed;
 - 75 local F.Cu links — completed;
-- Freerouting wrapper — **NO ROUTE IMPORTED**; original F.Cu board retained. Its current reason string is: `CAB-FENDER must remain a one-copper-layer board before autorouting`.
+- Freerouting wrapper — **NO ROUTE IMPORTED**; original F.Cu board retained. The wrapper stops at its own guard because CAB-FENDER is set to one copper layer; it does not yet test a real routing pass. This is a software gate, not evidence that Freerouting itself failed to find a route.
+- Single-sided validation — PASS for CAB-FENDER and MAINBOARD (no vias, no non-F.Cu tracks/zones);
+- MAINBOARD partial known-net routing — PASS: 67 F.Cu segments including one documented THT jumper.
 
-This means the current autorouter wrapper refuses to import a result under the single-layer rule. Do not report the CAB-FENDER as routed. Next engineering task is to inspect/fix the wrapper and/or use a routing method that genuinely preserves F.Cu-only/no-via construction, with insulated THT jumpers for any unavoidable crossovers. Any imported result must be checked for track layer, vias, shorts, clearances and remaining unconnected nets.
+Latest KiCad DRC results from run 289:
+- CAB-FENDER: **8 geometric violations**, all eight are J1 edge fingers at the board edge with actual 0.000 mm clearance against a nominal 0.500 mm rule; these are the intentionally exposed edge fingers. It also reports **174 unconnected pads**. No other violation type appears in this report excerpt. These eight findings still need a narrowly scoped J1 exception; they are not to be hidden by a global clearance relaxation.
+- MAINBOARD: **0 geometric DRC violations**, **36 unconnected pads/items**. This confirms placement/track geometry is clean under current KiCad rules, but electrical routing is incomplete.
+
+Do not report CAB-FENDER as routed. Next engineering task is to replace the wrapper's premature one-layer abort with a routing strategy that genuinely preserves F.Cu-only/no-via construction, or route manually/deterministically. Any imported result must be checked for track layer, vias, shorts, clearances and remaining unconnected nets.
 
 ## 7. Mechanical front-panel envelope and retention
 
@@ -242,10 +248,10 @@ The mechanical standards are binding, but the complete dimensioned chassis fit h
 ## 8. CI failure record and immediate repair
 
 **Workflow:** CAB-FENDER KiCad placement build  
-**Run ID:** `47950424706` (run 288)  
-**Job ID:** `147086833868`  
-**Head commit tested:** `f2c3b53b36a6fe8327ecdad8447abf7b29c5c71a`  
-**Result:** failure in `validate_card_edge_mating.py`, before MAINBOARD known-net routing, DRC, artifact upload and generated-source commit.
+**Successful run:** `47951389922` (run 290), job `147090090907`  
+**Head commit tested:** `3efd0540445e46c2eb2605cbf5a9b806db800cad`  
+**Result:** overall CI success. The generation/validation/routing/DRC stage passed and generated sources were committed. Artifact `cab-fender-kicad-placement`, ID `16119066603`, created 2026-12-08 00:11:36Z, expires 2027-03-08.  
+**Generated-files commit:** `c186e7406f32a711969e03ce17b76bbc7de91cf3`.
 
 Exact first failure:
 `RuntimeError: J_SLOT1 row spacing: -5.040 != 5.040 mm`
@@ -265,9 +271,9 @@ Both changes preserve the exact one-row-of-eight card fingers and unused opposit
 
 The first validator repair then exposed a second false failure: `J_SLOT1.4` was compared by literal net-name equality with CAB `J1.4`. These names are intentionally different across the daughtercard/backplane boundary: CAB uses card-level names (`IN_TWIN`, `TW_JACK`, `IN_BASS`, `BASS_JACK`), while MAINBOARD uses slot-specific names (`S1_TWIN_IN`, `S1_TWIN_OUT`, `S1_BASSMAN_IN`, `S1_BASSMAN_OUT`, etc.). This is a functional mapping, not a short or missing contact.  
 
-**Second repair already committed:** `3efd0540445e46c2eb2605cbf5a9b806db800cad`. The validator now checks an explicit per-slot function map: pins 1/2/3/8 remain +12V/-12V/PWR_0V/AGND; pin 4 maps IN_TWIN to Sx_TWIN_IN; pin 5 maps TW_JACK to Sx_TWIN_OUT; pin 6 maps IN_BASS to Sx_BASSMAN_IN; pin 7 maps BASS_JACK to Sx_BASSMAN_OUT. It still checks 8 active positions, 3.96 mm pitch, 5.04 mm row spacing, and NC opposing row.  
+**Second repair committed:** `3efd0540445e46c2eb2605cbf5a9b806db800cad`. The validator now checks an explicit per-slot function map: pins 1/2/3/8 remain +12V/-12V/PWR_0V/AGND; pin 4 maps IN_TWIN to Sx_TWIN_IN; pin 5 maps TW_JACK to Sx_TWIN_OUT; pin 6 maps IN_BASS to Sx_BASSMAN_IN; pin 7 maps BASS_JACK to Sx_BASSMAN_OUT. It still checks 8 active positions, 3.96 mm pitch, 5.04 mm row spacing, and NC opposing row.  
 
-The CI run triggered by `3efd0540445e46c2eb2605cbf5a9b806db800cad` must now be checked. Do not assume it passed merely because the validator was edited.
+**Confirmed:** CI run `47951389922` passed the card-edge validator for all four slots. Log output explicitly reports J_SLOT1–J_SLOT4 each passed the eight active-position function map and opposite NC row check.
 
 ## 9. Source file index — authoritative project files
 
@@ -310,10 +316,10 @@ Generated native KiCad files are in `cabinet-simulators/pcb/` and are build outp
 ## 10. Exact resume checklist — do these in order
 
 1. Read this restore point fully; use the branch `cab-fender-twin-bassman`.
-2. Check the latest GitHub Actions run triggered by commit `6bb4123ca46ceecf95db5e19bf6e850698ff8d85`. Record run ID, head SHA, each step result, artifacts and generated reports.
-3. If mating validation still fails, inspect the actual KiCad pad coordinates and net mapping. Do not change the eight-finger J1 design to silence a validator.
-4. Fix the CAB-FENDER autorouting method so the output is genuinely F.Cu-only and via-free. Current wrapper refusal is an unresolved blocker, not a pass.
-5. Run MAINBOARD known-net routing on the corrected 140 × 170 mm geometry. Record each routed net and every remaining unconnected pad pair.
+2. The latest full generation/validation run is `47951389922` and has passed. Its output reports are committed on the branch; use them as the new baseline.
+3. Fix the CAB-FENDER autorouting method so the output is genuinely F.Cu-only and via-free. Current wrapper refusal is an unresolved blocker, not a pass.
+4. Finish CAB-FENDER power distribution, AGND trunks and signal routes. Reduce the 174 unconnected pads to zero or document each required insulated THT jumper.
+5. Finish MAINBOARD shared supply/ground distribution and selector/harness routes. Reduce the 36 unconnected pads/items to zero or document each required insulated THT jumper.
 6. Run KiCad 9 DRC on both boards. Separate geometric errors, shorts, edge-finger exceptions and unconnected nets. No masking with broad rule relaxations.
 7. Verify no B.Cu copper and no vias on either board. Document every THT jumper if needed.
 8. Complete selector/harness routing and verify selector switch pin mapping against the actual chosen switch/harness.
