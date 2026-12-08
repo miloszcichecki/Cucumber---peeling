@@ -142,11 +142,11 @@ J_PWR_OUT,1,+12V,Parallel onward power distribution,CANDIDATE_MC15_4P
 J_PWR_OUT,2,PWR_0V,Parallel onward power distribution,CANDIDATE_MC15_4P
 J_PWR_OUT,3,-12V,Parallel onward power distribution,CANDIDATE_MC15_4P
 J_PWR_OUT,4,AGND,Audio reference conductor to MAINBOARD 2; separate from PWR_0V,CANDIDATE_MC15_4P
-J_SEL,1,SLOT1_SIM_A_OUT,External 1P8T selector throw for Slot 1 SIM_A — row A, first card,CANDIDATE_FCI_QUICKIE_75869_132LF
-J_SEL,3,SLOT2_SIM_A_OUT,External 1P8T selector throw for Slot 2 SIM_A — row A, second card,CANDIDATE_FCI_QUICKIE_75869_132LF
-J_SEL,5,SLOT3_SIM_A_OUT,External 1P8T selector throw for Slot 3 SIM_A — row A, third card,CANDIDATE_FCI_QUICKIE_75869_132LF
-J_SEL,7,SLOT4_SIM_A_OUT,External 1P8T selector throw for Slot 4 SIM_A — row A, fourth card,CANDIDATE_FCI_QUICKIE_75869_132LF
-J_SEL,2,SLOT1_SIM_B_OUT,External 1P8T selector throw for Slot 1 SIM_B — row B, first card,CANDIDATE_FCI_QUICKIE_75869_132LF
-J_SEL,4,SLOT2_SIM_B_OUT,External 1P8T selector throw for Slot 2 SIM_B — row B, second card,CANDIDATE_FCI_QUICKIE_75869_132LF
-J_SEL,6,SLOT3_SIM_B_OUT,External 1P8T selector throw for Slot 3 SIM_B — row B, third card,CANDIDATE_FCI_QUICKIE_75869_132LF
-J_SEL,8,SLOT4_SIM_B_OUT,External 1P8T selector throw for Slot 4 SIM_B — row B, fourth card,CANDIDATE_FCI_QUICKIE_75869_132LF
+J_SEL,1,SLOT1_SIM_A_OUT,External 1P8T selector throw for Slot 1 SIM_A — row A first card,CANDIDATE_FCI_QUICKIE_75869_132LF
+J_SEL,3,SLOT2_SIM_A_OUT,External 1P8T selector throw for Slot 2 SIM_A — row A second card,CANDIDATE_FCI_QUICKIE_75869_132LF
+J_SEL,5,SLOT3_SIM_A_OUT,External 1P8T selector throw for Slot 3 SIM_A — row A third card,CANDIDATE_FCI_QUICKIE_75869_132LF
+J_SEL,7,SLOT4_SIM_A_OUT,External 1P8T selector throw for Slot 4 SIM_A — row A fourth card,CANDIDATE_FCI_QUICKIE_75869_132LF
+J_SEL,2,SLOT1_SIM_B_OUT,External 1P8T selector throw for Slot 1 SIM_B — row B first card,CANDIDATE_FCI_QUICKIE_75869_132LF
+J_SEL,4,SLOT2_SIM_B_OUT,External 1P8T selector throw for Slot 2 SIM_B — row B second card,CANDIDATE_FCI_QUICKIE_75869_132LF
+J_SEL,6,SLOT3_SIM_B_OUT,External 1P8T selector throw for Slot 3 SIM_B — row B third card,CANDIDATE_FCI_QUICKIE_75869_132LF
+J_SEL,8,SLOT4_SIM_B_OUT,External 1P8T selector throw for Slot 4 SIM_B — row B fourth card,CANDIDATE_FCI_QUICKIE_75869_132LF
