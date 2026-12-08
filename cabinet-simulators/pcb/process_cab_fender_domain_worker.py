@@ -72,13 +72,16 @@ def single(b):
  x=[t for t in b.GetTracks() if t.GetClass()!="PCB_VIA" and t.GetLayer()!=pcbnew.F_Cu]
  if v or x:raise RuntimeError("Not single-sided: vias=%d other_tracks=%d"%(len(v),len(x)))
 def zero(b):
- a=[]; lim=pcbnew.FromMM(.01)
- for t in b.GetTracks():
-  if t.GetClass()=="PCB_VIA":continue
+ # Snapshot the SWIG collection once; do not query GetTracks after removals.
+ tracks=list(b.GetTracks())
+ vias=[t for t in tracks if t.GetClass()=="PCB_VIA"]
+ copper=[t for t in tracks if t.GetClass()!="PCB_VIA"]
+ lim=pcbnew.FromMM(.01); degenerate=[]
+ for t in copper:
   dx=t.GetEnd().x-t.GetStart().x;dy=t.GetEnd().y-t.GetStart().y
-  if dx*dx+dy*dy<=lim*lim:a.append(t)
- for t in a:b.Remove(t)
- return len(a)
+  if dx*dx+dy*dy<=lim*lim:degenerate.append(t)
+ for t in degenerate:b.Remove(t)
+ return len(degenerate),len(copper)-len(degenerate)
 def verify():
  b=pcbnew.LoadBoard(B)
  if b is None:raise RuntimeError("Cannot load final board")
@@ -114,8 +117,7 @@ def run(d):
  backup=os.path.join(R,"CAB_FENDER_CARD_R07_PLACEMENT_DOMAIN_PRE_%s.kicad_pcb"%d);shutil.copyfile(B,backup)
  try:
   if not pcbnew.ImportSpecctraSES(b,se):raise RuntimeError("SES import rejected "+d)
-  single(b);removed=zero(b)
-  tracks=len([x for x in b.GetTracks() if x.GetClass()!="PCB_VIA"])
+  single(b);removed,tracks=zero(b)
   if not pcbnew.SaveBoard(B,b):raise RuntimeError("Save failed "+d)
   os.remove(backup)
  except Exception:
