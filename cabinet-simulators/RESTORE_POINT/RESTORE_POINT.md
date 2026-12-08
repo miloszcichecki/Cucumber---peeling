@@ -701,3 +701,11 @@ The workflow artifact list now captures each domain's DSN, SES and log alongside
 ### 14.5 Binding release state
 
 Both boards remain **IN PROGRESS / NOT FOR FABRICATION**. Preserve all frozen geometry, the 25.0 mm laminate-face clearance, HONGQIWEI 805 mating order, one-sided F.Cu-only construction, zero vias, and strict Twin/Bassman separation. A successful workflow status is not a substitute for electrical closure, fresh DRC, physical connector coupon/sample verification, harness review or chassis stack-up.
+
+
+### 14.6 Follow-up source edits after #314 was queued
+
+- Run #315, ID 48013668939, is **pending** behind #314. Its fixed source SHA is f7aa793bb8180c580cef65446137920cb1ea1b11. It includes the three-domain CAB-FENDER router and the correction that updates the placement report's F.Cu track count after routing.
+- After #315 was queued, inspection of the #313 MAINBOARD board identified the cause of the 55.59 mm dangling BUFFER_OUT segment: the TP5 spur was disconnected from the selector/feedback branch at its upper endpoint. The live route_mainboard_known_nets.py was revised in commit fc6aed535a6d11193297f60e53883a3ea8bed11 to connect the TP5 spur from the lower (82,74) junction, clear of the S4_BASSMAN_IN escape corridor. The associated engineering note was updated in commit c3618acbf09696febee864c78a66fab306485113.
+- This MAINBOARD routing correction is **not included in #315's fixed source SHA**. It needs a subsequent integrated CI run after #315 completes. Do not treat the proposed repair as validated until DRC confirms the dangling warning is gone and no new clearance violations appear.
+- Current live branch HEAD at this update: c3618acbf09696febee864c78a66fab306485113.
