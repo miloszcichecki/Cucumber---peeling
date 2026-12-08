@@ -4573,7 +4573,7 @@
 			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 20 "SLOT1_SIM_A_OUT")
+			(net 21 "SLOT1_SIM_B_OUT")
 			(uuid "16d42eb8-52d9-4810-8037-965673943389")
 		)
 		(pad "2" thru_hole circle
@@ -4582,7 +4582,7 @@
 			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 21 "SLOT1_SIM_A_OUT")
+			(net 20 "SLOT1_SIM_A_OUT")
 			(uuid "32bcccc8-6599-4216-ad9b-dce2a558f95f")
 		)
 		(pad "3" thru_hole circle
@@ -4591,7 +4591,7 @@
 			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 22 "SLOT2_SIM_A_OUT")
+			(net 23 "SLOT2_SIM_B_OUT")
 			(uuid "a063e85d-b5e9-4ffc-89db-761c7138545b")
 		)
 		(pad "4" thru_hole circle
@@ -4600,7 +4600,7 @@
 			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 23 "SLOT2_SIM_A_OUT")
+			(net 22 "SLOT2_SIM_A_OUT")
 			(uuid "29ac72b0-af42-4ed1-a1c2-1c35e8e85fb8")
 		)
 		(pad "5" thru_hole circle
@@ -4609,7 +4609,7 @@
 			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 24 "SLOT3_SIM_A_OUT")
+			(net 25 "SLOT3_SIM_B_OUT")
 			(uuid "619e67a2-e26d-4ed6-a879-8d1af94d0172")
 		)
 		(pad "6" thru_hole circle
@@ -4618,7 +4618,7 @@
 			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 25 "SLOT3_SIM_A_OUT")
+			(net 24 "SLOT3_SIM_A_OUT")
 			(uuid "d295ff24-c6a7-474d-9e46-d6753f446abb")
 		)
 		(pad "7" thru_hole circle
@@ -4627,7 +4627,7 @@
 			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 26 "SLOT4_SIM_A_OUT")
+			(net 27 "SLOT4_SIM_B_OUT")
 			(uuid "9df43d64-0008-494c-b96d-02f6a16a0d9d")
 		)
 		(pad "8" thru_hole circle
@@ -4636,7 +4636,7 @@
 			(drill 1.02)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net 27 "SLOT4_SIM_A_OUT")
+			(net 26 "SLOT4_SIM_A_OUT")
 			(uuid "a7e733ab-d274-4e36-b8a9-5cec4684f2cb")
 		)
 		(embedded_fonts no)
