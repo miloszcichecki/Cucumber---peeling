@@ -1,0 +1,89 @@
+# RESTORE MASTER R4.03 — 2026-12-08 — MAINBOARD support points candidate
+
+Repository: `miloszcichecki/Cucumber---peeling`
+Branch: `cab-fender-twin-bassman`
+Previous restore master: R4.02
+Current scope: MAINBOARD mechanical support-point candidate; no electrical redesign.
+
+## 1. User-confirmed CAB card / rack working envelope
+
+- Current working CAB-card size for mechanical sizing: **50 mm vertical height × 200 mm front-to-back depth**.
+- This replaces the earlier 58 × 175 mm working envelope for further mechanical calculations.
+- A 250–300 mm deep rack is acceptable as a procurement range; exact chassis model and internal dimensions are not yet selected.
+- Do not reopen the already clarified card-height/orientation question.
+- Do not modify the existing CAB or MAINBOARD connector/footprint geometry as part of this mounting-support task.
+
+## 2. MAINBOARD baseline
+
+- Correct repository: `miloszcichecki/Cucumber---peeling`.
+- Branch: `cab-fender-twin-bassman`.
+- Electrical baseline file: `cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_R0.3.kicad_pcb`.
+- Baseline board outline: 140 × 170 mm.
+- Laminate thickness: 1.6 mm.
+- Four 805 placeholder socket centres:
+  - J_SLOT1 (24.0,137.0)
+  - J_SLOT2 (50.6,137.0)
+  - J_SLOT3 (77.2,137.0)
+  - J_SLOT4 (103.8,137.0)
+- Baseline contains 763 F.Cu track segments, no vias and no copper zones.
+
+## 3. New mounting candidate
+
+File:
+`cabinet-simulators/pcb/MAINBOARD_4SLOT_MOUNTING_CANDIDATE_R0.4.kicad_pcb`
+
+Four candidate NPTH support holes were added to a separate copy of the electrical baseline:
+
+| Ref | X | Y | Role |
+|---|---:|---:|---|
+| H1 | 18.0 mm | 4.0 mm | Front-left |
+| H2 | 120.0 mm | 4.0 mm | Front-right |
+| H3 | 7.0 mm | 145.0 mm | Rear-left, near slot bank |
+| H4 | 117.0 mm | 145.0 mm | Rear-right, near slot bank |
+
+- H3/H4 are 8 mm behind the slot centreline at Y=137 mm.
+- H3/H4 flank the outer ends of the four-slot bank; this is intended to reduce MAINBOARD bending during card insertion and removal.
+- H1 is shifted inward to clear the J_PWR footprint/body.
+- Hole size: 3.2 mm NPTH, M3 clearance candidate.
+- Preliminary spacer/washer envelope: 6 mm maximum outside diameter.
+- Reference labels are on Cmts.User, not production silkscreen.
+- Existing nets, pads, component positions, tracks and Edge.Cuts were not intentionally changed.
+
+## 4. Static copper/component clearance results
+
+Measured from the original R0.3 board:
+- H1: nearest F.Cu track edge 5.981 mm from centre; nearest pad edge 6.356 mm; nearest footprint body edge 4.0 mm (J_PWR).
+- H2: nearest track edge 32.427 mm; nearest pad edge 31.002 mm; nearest body edge 74.988 mm.
+- H3: nearest track edge 6.924 mm; nearest pad edge 13.048 mm; nearest body edge 12.65 mm (J_SLOT1).
+- H4: nearest track edge 9.846 mm; nearest pad edge 9.292 mm; nearest body edge 8.85 mm (J_SLOT4).
+
+After subtracting the 1.6 mm hole radius, minimum hole-to-track clearance is 4.38 mm (H1); minimum hole-to-pad clearance is 4.76 mm (H1). With a 6 mm hardware envelope, minimum remaining copper gap is about 2.98 mm (H1). The four holes are geometrically clear of the existing tracks and pads in this static review.
+
+Board-edge distances from hole centres: H1/H2 4 mm; H3 7 mm; H4 23 mm. For a 6 mm OD spacer, remaining edge margins are 1 mm, 1 mm, 4 mm and 20 mm respectively.
+
+These are static geometry checks, not a KiCad DRC or physical assembly pass. The actual screw head, washer, standoff, connector housing, solder-tail and tool-access envelopes must still be confirmed.
+
+## 5. Verification status
+
+- Candidate board syntax/parenthesis balance: checked.
+- Candidate board: 38 footprints, 763 track segments, exactly 4 NPTH holes.
+- Original electrical baseline retained as a separate file.
+- KiCad DRC: **not run**.
+- Physical chassis fit: **not verified**.
+- Mounting hardware selection: **provisional**.
+- Four support-point coordinates: **candidate placed, not fabrication released**.
+
+## 6. Required next steps
+
+1. Confirm actual M3 hardware or revise hole diameter/clearances to the selected fastener.
+2. Select the 250–300 mm rack and obtain its internal floor, width, depth and mounting datums.
+3. Check bottom-side THT solder protrusions and tool access at H1…H4.
+4. Open candidate in KiCad 9 and run full DRC; inspect NPTH drill output and 1:1 print.
+5. Check the complete 50 × 200 mm CAB-card insertion/removal envelope and the top retaining bar/cover stack in the actual chassis.
+6. Only after these checks, promote the candidate to the production MAINBOARD file.
+
+## 7. Release disposition
+
+- Electrical design: unchanged from R0.3.
+- Mechanical support pattern: four-point candidate in R0.4.
+- Fabrication release: **NOT AUTHORIZED** pending DRC, hardware and chassis verification.
