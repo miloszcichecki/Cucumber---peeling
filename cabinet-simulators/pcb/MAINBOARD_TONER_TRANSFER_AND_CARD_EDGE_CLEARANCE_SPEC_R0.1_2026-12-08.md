@@ -52,13 +52,15 @@ The preferred first placement trial is the lying-flat arrangement documented in 
 ## 3. Electrical architecture that must remain intact
 
 - There is one physical external 1P8T selector.
-- MAINBOARD has two physically separate four-signal sockets feeding that one selector.
-- Socket group A: SLOT1_SIM_A_OUT, SLOT1_SIM_B_OUT, SLOT2_SIM_A_OUT, SLOT2_SIM_B_OUT.
-- Socket group B: SLOT3_SIM_A_OUT, SLOT3_SIM_B_OUT, SLOT4_SIM_A_OUT, SLOT4_SIM_B_OUT.
+- Preferred MAINBOARD feed connector: one 2×4 connector, with four pins in each of two rows.
+- Fallback only if the 2×4 cannot be made mechanically/electrically sound: two separate four-pin connectors.
+- Last-resort fallback only if the two-connector arrangement also fails: four separate two-pin connectors, positioned wherever the PCB allows.
+- All eight selector-feed nets remain independent until the one external 1P8T selector.
+- Existing J_SEL pin assignment on the preferred 2×4 candidate: row 1 (pins 1, 3, 5, 7) = SLOT1/2/3/4_SIM_A_OUT; row 2 (pins 2, 4, 6, 8) = SLOT1/2/3/4_SIM_B_OUT.
 - All eight output nets remain independent until the external selector.
 - CAB_SELECTED is the separate common-return signal from the selector to MAINBOARD 2, as documented in the project architecture.
 - PWR_0V and AGND remain separate nets.
-- The current real connector candidate is Amphenol FCI 75869-130LF (2×2, 2.54 mm pitch, THT) with mating receptacle 71600-104LF. It is not yet approved or placed in the PCB; its mated plug/cable envelope and strain relief still need review. The earlier 3.96 mm / 2.20 mm geometry is only a provisional alternate study.
+- The preferred real connector candidate is Amphenol FCI 75869-132LF, an active 8-position, double-row, 2.54 mm vertical through-hole shrouded header; its listed mating half is 71600-008LF. The Variant 2 board already has a provisional 2×4 J_SEL footprint at (120.0,86.5) mm. Its footprint courtyard is 18.4 × 10.2 mm and its pad drill is 1.02 mm, matching the manufacturer's recommended Ø1.02±0.08 mm hole pattern. The mating cable/IDC receptacle body, cable bend, extraction access and strain relief are not yet checked in 3D. Source: Amphenol product page and drawing.
 
 ## 4. Why the current R0.4 PCB cannot simply be widened
 
@@ -74,13 +76,13 @@ A global width edit would cause collisions and does not create missing routing s
 
 ## 5. Required redesign order
 
-1. Lock exact THT connector footprints and mating-plug body envelopes for the two four-signal sockets.
+1. Lock exact THT connector footprints and mating-plug body envelopes for the preferred 2×4 connector and its mating cable assembly.
 2. Reserve four card-edge height keep-out corridors on MAINBOARD using the actual card thickness, insertion position and 805 connector geometry.
 3. Relocate only the known >16 mm components that intersect those corridors; C5/C6 are the current known candidates.
 4. Rebuild the power distribution trunks (+12V, -12V, PWR_0V) with widths selected from verified current and voltage-drop requirements.
 5. Route AGND separately from PWR_0V.
 6. Route CAB_INPUT distribution.
-7. Route all eight independent selector feeds to the two four-signal sockets, with lateral escapes from the 805 pads. Do not thread traces between adjacent 805 pads.
+7. Route all eight independent selector feeds to the single 2×4 connector, with lateral escapes from the 805 pads. Do not thread traces between adjacent 805 pads.
 8. Complete all remaining signal nets on F.Cu only.
 9. Run a static copper geometry audit: minimum track width, track-to-track edge clearance, pad clearances, no orphan segments, and no unintended shorts.
 10. Run KiCad DRC using the 1.00 mm rules, inspect the 3D assembly and confirm the card-edge height corridors.
