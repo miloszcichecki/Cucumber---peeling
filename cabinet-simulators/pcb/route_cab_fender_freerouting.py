@@ -63,6 +63,8 @@ def main():
         router, "-de", DSN_PATH, "-do", SES_PATH,
         "--gui.enabled=false",
         "--router.allowed_via_types=false",
+        # KiCad DSN order is F.Cu then B.Cu: route only the top copper layer.
+        "--router.layers.routable=true,false",
         "--router.autorouter.max_passes=40",
         "--router.autorouter.stagnation_pass_limit=8",
         "--router.optimizer.enabled=false",
