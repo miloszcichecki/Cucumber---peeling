@@ -74,9 +74,14 @@ for k in range(1, 9):
     slot = (k + 1) // 2
     kind = "SIM_A" if k % 2 else "SIM_B"
     expected_outputs.append(f"SLOT{slot}_{kind}_OUT")
-assert [by["J_SEL_A"][k] for k in range(1, 5)] == expected_outputs[:4]
-assert [by["J_SEL_B"][k] for k in range(1, 5)] == expected_outputs[4:]
-assert "J_SEL" not in by
+row_a = [by["J_SEL"][k] for k in (1, 3, 5, 7)]
+row_b = [by["J_SEL"][k] for k in (2, 4, 6, 8)]
+expected_row_a = [f"SLOT{s}_SIM_A_OUT" for s in range(1, 5)]
+expected_row_b = [f"SLOT{s}_SIM_B_OUT" for s in range(1, 5)]
+assert row_a == expected_row_a, (row_a, expected_row_a)
+assert row_b == expected_row_b, (row_b, expected_row_b)
+assert set(by["J_SEL"]) == set(range(1, 9))
+assert "J_SEL_A" not in by and "J_SEL_B" not in by
 assert "J_MIC_IN" not in by
 assert "CAB_SELECTED" not in {net for pads in by.values() for net in pads.values()}
 assert "J_MIC_OUT" not in by and "J_OUTPUT" not in by
@@ -96,6 +101,6 @@ print("PASS: instrument input is high-impedance and independently buffered.")
 print("PASS: line input has separate HOT/COLD legs, paired DC blocks, bias and symmetrical pad.")
 print("PASS: INA2134 channel A receives balanced line; channel B buffers selected path to CAB_INPUT.")
 print("PASS: both mode-selector throws are conditioned outputs; all eight CAB inputs receive CAB_INPUT.")
-print("PASS: eight independent simulation outputs leave MAINBOARD 1 on two 4-position selector harnesses; selector common goes directly to MAINBOARD 2.")
+print("PASS: eight independent simulation outputs leave MAINBOARD 1 on one 2x4 IDC connector: odd pins 1/3/5/7 are SIM_A for Slots 1–4; even pins 2/4/6/8 are SIM_B for Slots 1–4; selector common goes directly to MAINBOARD 2.")
 print("PASS: MAINBOARD 1 to MAINBOARD 2 carries only +12V, PWR_0V, -12V and AGND; no CAB_SELECTED pin or audio return on MAINBOARD 1.")
 print("OPEN: component values/footprints, front/rear harness switching, physical connector mapping, routing and KiCad DRC still require validation.")
