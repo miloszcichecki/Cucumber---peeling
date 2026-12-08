@@ -1,0 +1,30 @@
+* CAB FENDER R0.1 — electrical impedance models only
+* Twin Reverb: 2 x Jensen C12N 8 ohm in parallel
+* Tweed Bassman 5F6-A: 4 x Jensen P10R 8 ohm in parallel
+* 1 A AC current injection: V(input) numerically equals Z(input) in ohms.
+* This deck does NOT model acoustic cabinet response.
+
+* ----- Twin 2x12 C12N array -----
+I_TWIN 0 TWIN_IN AC 1
+R_TWIN_RE TWIN_IN TWIN_LE 3.025
+L_TWIN_LE TWIN_LE TWIN_MOT 0.450m
+R_TWIN_MOT TWIN_MOT 0 21.25
+L_TWIN_MOT TWIN_MOT 0 3.6105m
+C_TWIN_MOT TWIN_MOT 0 546.56u
+
+* ----- Bassman 4x10 P10R array -----
+I_BASS 0 BASS_IN AC 1
+R_BASS_RE BASS_IN BASS_LE 1.670
+L_BASS_LE BASS_LE BASS_MOT 0.135m
+R_BASS_MOT BASS_MOT 0 13.6026
+L_BASS_MOT BASS_MOT 0 1.50401m
+C_BASS_MOT BASS_MOT 0 1788.82u
+
+.control
+set noaskquit
+ac dec 100 10 100k
+* Since each AC test current is 1 A, |V(input)| is |Z| in ohms.
+print vm(TWIN_IN) vm(BASS_IN)
+.endc
+
+.end

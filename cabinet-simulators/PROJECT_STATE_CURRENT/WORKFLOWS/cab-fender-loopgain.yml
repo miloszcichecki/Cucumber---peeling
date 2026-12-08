@@ -1,0 +1,52 @@
+name: CAB-FENDER TLE2074 loop-gain stability screen
+on:
+  push:
+    branches:
+      - cab-fender-twin-bassman
+    paths:
+      - ".github/workflows/cab-fender-loopgain.yml"
+      - "cabinet-simulators/device-validation/**"
+      - "cabinet-simulators/TLE2074_TI_SLOJ114_LEVEL2_R0.1.lib"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  loopgain-screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ngspice and NumPy
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          python -m pip install numpy
+          ngspice --version
+      - name: Generate 20 loop-injection cases
+        run: python cabinet-simulators/device-validation/generate_tle2074_loopgain.py
+      - name: Run loop-gain tests and calculate margins
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/cab-fender-loopgain
+          for deck in artifacts/cab-fender-loopgain/*.cir; do
+            tag="$(basename "$deck" .cir)"
+            log="artifacts/cab-fender-loopgain/$tag.log"
+            ngspice -b "$deck" > "$log" 2>&1
+            if grep -Eiq '(^|[[:space:]])(Error:|Fatal error|unknown device|no such vector|singular matrix|Timestep too small)' "$log"; then
+              cat "$log"
+              exit 1
+            fi
+            data="artifacts/cab-fender-loopgain/${tag#loop_}.dat"
+            python cabinet-simulators/device-validation/validate_tle2074_loopgain.py "$data" | tee -a artifacts/cab-fender-loopgain/summary.log
+          done
+      - name: Upload loop-gain evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cab-fender-tle2074-loopgain-margins
+          path: artifacts/cab-fender-loopgain/
+          if-no-files-found: error

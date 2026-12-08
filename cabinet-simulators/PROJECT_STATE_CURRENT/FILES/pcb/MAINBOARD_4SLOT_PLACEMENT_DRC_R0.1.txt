@@ -1,0 +1,31 @@
+** Drc report for MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb **
+** Created on 2026-12-08T01:12:28+0000 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 0 DRC violations **
+
+** Found 5 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(74.6800 mm, 131.0600 mm): PTH pad 6 [S3_BASSMAN_IN] of J_SLOT3
+    @(88.0000 mm, 63.6500 mm): PTH pad 7 [S3_BASSMAN_IN] of J_SEL
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(74.6800 mm, 127.1000 mm): PTH pad 7 [S3_BASSMAN_OUT] of J_SLOT3
+    @(88.0000 mm, 86.5100 mm): PTH pad 16 [S3_BASSMAN_OUT] of J_SEL
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(88.0000 mm, 68.7300 mm): PTH pad 9 [S4_BASSMAN_IN] of J_SEL
+    @(101.2800 mm, 131.0600 mm): PTH pad 6 [S4_BASSMAN_IN] of J_SLOT4
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(88.0000 mm, 91.5900 mm): PTH pad 18 [S4_BASSMAN_OUT] of J_SEL
+    @(101.2800 mm, 127.1000 mm): PTH pad 7 [S4_BASSMAN_OUT] of J_SLOT4
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(88.0000 mm, 89.0500 mm): PTH pad 17 [S4_TWIN_OUT] of J_SEL
+    @(101.2800 mm, 135.0200 mm): PTH pad 5 [S4_TWIN_OUT] of J_SLOT4
+
+** Found 0 Footprint errors **
+
+** End of Report **

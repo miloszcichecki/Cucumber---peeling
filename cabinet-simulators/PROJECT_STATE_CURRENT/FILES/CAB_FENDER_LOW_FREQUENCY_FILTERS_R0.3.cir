@@ -1,0 +1,67 @@
+* CAB FENDER low-frequency filter blocks R0.3
+* Twin: first-order open-back dipole envelope + C12N free-air resonance.
+* Bassman: Small 4th-order vented-box response, realized as two MFB HP sections.
+* Ideal op-amp voltage-controlled sources are used for linear transfer verification only.
+* Output dividers set the Twin passband gain to within 0.1 dB of the Bassman path.
+* No microphone, mic position, room, or axis model.
+
+V_TWIN IN_TWIN 0 AC 1
+C_TW_DIPOLE IN_TWIN TW_HP1 47n
+R_TW_DIPOLE TW_HP1 0 31k
+E_TW_BUF TW_BUF 0 TW_HP1 0 1e6
+C_TW_HP2_1 TW_BUF TW_N1 22n
+C_TW_HP2_2 TW_N1 TW_N2 22n
+R_TW_HP2_1 TW_N1 TW_HP2_OUT 63.4k
+R_TW_HP2_2 TW_N2 0 63.4k
+R_TW_FB TW_HP2_OUT TW_FB 102k
+R_TW_GND TW_FB 0 100k
+E_TW_OPAMP TW_HP2_OUT 0 TW_N2 TW_FB 1e6
+R_TW_ATTEN_SER TW_HP2_OUT TW_OUT 9.09k
+R_TW_ATTEN_SHUNT TW_OUT 0 10k
+R_TW_LOAD TW_OUT 0 100k
+
+V_BASS IN_BASS 0 AC 1
+C_B1_1 IN_BASS B1_A 56n
+C_B1_2 B1_A B1_INV 56n
+C_B1_3 B1_A B1_OUT 56n
+R_B1_1 B1_A 0 5.70k
+R_B1_2 B1_INV B1_OUT 640k
+E_B1_OPAMP B1_OUT 0 0 B1_INV 1e6
+
+C_B2_1 B1_OUT B2_A 33n
+C_B2_2 B2_A B2_INV 33n
+C_B2_3 B2_A B2_OUT 33n
+R_B2_1 B2_A 0 3.43k
+R_B2_2 B2_INV B2_OUT 249k
+E_B2_OPAMP B2_OUT 0 0 B2_INV 1e6
+R_B_LOAD BASS_OUT 0 100k
+E_B_OUT BASS_OUT 0 B2_OUT 0 1
+
+.control
+set noaskquit
+ac dec 100 10 20k
+meas ac TW_40HZ FIND vm(TW_OUT) AT=40
+meas ac TW_50HZ FIND vm(TW_OUT) AT=50
+meas ac TW_70HZ FIND vm(TW_OUT) AT=70
+meas ac TW_80HZ FIND vm(TW_OUT) AT=80
+meas ac TW_100HZ FIND vm(TW_OUT) AT=100
+meas ac TW_113HZ FIND vm(TW_OUT) AT=113
+meas ac TW_150HZ FIND vm(TW_OUT) AT=150
+meas ac TW_200HZ FIND vm(TW_OUT) AT=200
+meas ac TW_250HZ FIND vm(TW_OUT) AT=250
+meas ac TW_500HZ FIND vm(TW_OUT) AT=500
+meas ac TW_1000HZ FIND vm(TW_OUT) AT=1k
+meas ac BA_40HZ FIND vm(BASS_OUT) AT=40
+meas ac BA_50HZ FIND vm(BASS_OUT) AT=50
+meas ac BA_70HZ FIND vm(BASS_OUT) AT=70
+meas ac BA_80HZ FIND vm(BASS_OUT) AT=80
+meas ac BA_100HZ FIND vm(BASS_OUT) AT=100
+meas ac BA_113HZ FIND vm(BASS_OUT) AT=113
+meas ac BA_150HZ FIND vm(BASS_OUT) AT=150
+meas ac BA_200HZ FIND vm(BASS_OUT) AT=200
+meas ac BA_250HZ FIND vm(BASS_OUT) AT=250
+meas ac BA_500HZ FIND vm(BASS_OUT) AT=500
+meas ac BA_1000HZ FIND vm(BASS_OUT) AT=1k
+.endc
+
+.end

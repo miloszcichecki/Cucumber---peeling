@@ -1,0 +1,227 @@
+* CAB-FENDER full-band TI TLE2074 Level-2 transient headroom 2V_1KHZ
+* Twin C12N and Bassman P10R remain electrically independent.
+* Uses revised R0.6 LF targets: Twin C12N open-back; Bassman P10R partial-open TAD K-CBM reference.
+* One-channel TI SLOJ114 Level-2 TLE2074 macro-model replicated for 20 amplifier sections.
+* Macro-model header specifies +/-15 V; this is a small-signal exploratory run at +/-12 V.
+* No quad-package crosstalk, nonlinear production spread or hardware sign-off.
+* Twin splitter is a unity-gain TLE2074 buffer.
+* Device-level AC screening only; not a complete release or fabrication test.
+* All MFB branches use C1=C2=10nF; topology per TI Fig. 16-34.
+* Positive PEQ corrections are fed from the direct LF buffer.
+* Negative PEQ corrections and the dry/reference path use the unity inverter.
+* The inverting summer restores main-path polarity and adds signed corrections.
+
+.include cabinet-simulators/TLE2074_TI_SLOJ114_LEVEL2_R0.1.lib
+VCCP VCCP 0 12
+VCCN VCCN 0 -12
+
+* ================================================================
+* CAB-F1 — Fender Twin Reverb 2x12 C12N, R0.6 optimized
+* ================================================================
+V_TWIN IN_TWIN 0 SIN(0 2 1k)
+
+* Revised Twin LF R0.6: 31k/47n dipole; 64k/22n Sallen-Key, K=1+100k/98k.
+C_TW_DIPOLE IN_TWIN TW_HP1 47n
+R_TW_DIPOLE TW_HP1 0 31k
+X_TW_BUF TW_HP1 TW_BUF VCCP VCCN TW_BUF TLE2074_TI_L2
+C_TW_HP2_1 TW_BUF TW_N1 22n
+C_TW_HP2_2 TW_N1 TW_N2 22n
+R_TW_HP2_1 TW_N1 TW_HP2_OUT 64k
+R_TW_HP2_2 TW_N2 0 64k
+R_TW_FB TW_HP2_OUT TW_FB 100k
+R_TW_GND TW_FB 0 98k
+X_TW_HP2 TW_N2 TW_FB VCCP VCCN TW_HP2_OUT TLE2074_TI_L2
+R_TW_ATTEN_SER TW_HP2_OUT TW_OUT 9.09k
+R_TW_ATTEN_SHUNT TW_OUT 0 10k
+R_TW_LOAD TW_OUT 0 100k
+
+* Added splitter buffer: isolates the R0.4 output from parallel MFB inputs
+X_TW_SPLIT TW_OUT TW_SPLIT VCCP VCCN TW_SPLIT TLE2074_TI_L2
+
+* Unity input inverter for dry/reference path and negative PEQ branch T2
+R_TW_INV_IN TW_SPLIT TW_INV_N 10k
+R_TW_INV_FB TW_INV_OUT TW_INV_N 10k
+X_TW_INV 0 TW_INV_N VCCP VCCN TW_INV_OUT TLE2074_TI_L2
+
+* T1: + correction, 2.0kHz / Q1.5
+R_T1_IN TW_SPLIT T1_X 11.8k
+R_T1_GND T1_X 0 3.09k
+C_T1_OUT T1_X T1_OUT 10n
+C_T1_INV T1_X T1_N 10n
+R_T1_FB T1_OUT T1_N 24.9k
+X_T1 0 T1_N VCCP VCCN T1_OUT TLE2074_TI_L2
+
+* T2: - correction, 3.0kHz / Q3.0
+R_T2_IN TW_INV_OUT T2_X 16.2k
+R_T2_GND T2_X 0 825
+C_T2_OUT T2_X T2_OUT 10n
+C_T2_INV T2_X T2_N 10n
+R_T2_FB T2_OUT T2_N 34.0k
+X_T2 0 T2_N VCCP VCCN T2_OUT TLE2074_TI_L2
+
+* T3: + correction, 4.0kHz / Q2.5
+R_T3_IN TW_SPLIT T3_X 9.53k
+R_T3_GND T3_X 0 909
+C_T3_OUT T3_X T3_OUT 10n
+C_T3_INV T3_X T3_N 10n
+R_T3_FB T3_OUT T3_N 18.7k
+X_T3 0 T3_N VCCP VCCN T3_OUT TLE2074_TI_L2
+
+* T4: + correction, 6.0kHz / Q3.0
+R_T4_IN TW_SPLIT T4_X 7.87k
+R_T4_GND T4_X 0 464
+C_T4_OUT T4_X T4_OUT 10n
+C_T4_INV T4_X T4_N 10n
+R_T4_FB T4_OUT T4_N 17.0k
+X_T4 0 T4_N VCCP VCCN T4_OUT TLE2074_TI_L2
+
+* Signed parallel summer; dry path is inverted, MFB stages are inverting
+R_TW_DRY TW_INV_OUT TW_SUM_N 10k
+R_T1_SUM T1_OUT TW_SUM_N 24.9k
+R_T2_SUM T2_OUT TW_SUM_N 35.7k
+R_T3_SUM T3_OUT TW_SUM_N 14.3k
+R_T4_SUM T4_OUT TW_SUM_N 38.3k
+R_TW_SUM_FB TW_SUM_OUT TW_SUM_N 6.19k
+X_TW_SUM 0 TW_SUM_N VCCP VCCN TW_SUM_OUT TLE2074_TI_L2
+
+* Final LP2 Sallen-Key, equal R/C
+R_TW_LP1 TW_SUM_OUT TW_LP_A 2.21k
+R_TW_LP2 TW_LP_A TW_LP_B 2.21k
+C_TW_LP1 TW_LP_A TW_FINAL 10n
+C_TW_LP2 TW_LP_B 0 10n
+R_TW_LP_G TW_LP_N 0 10.5k
+R_TW_LP_F TW_FINAL TW_LP_N 5.11k
+X_TW_LP TW_LP_B TW_LP_N VCCP VCCN TW_FINAL TLE2074_TI_L2
+R_TW_OUT TW_FINAL TW_JACK 680
+R_TW_FINAL_LOAD TW_JACK 0 100k
+
+* ================================================================
+* CAB-F2 — Tweed Bassman 5F6-A 4x10 P10R
+* ================================================================
+V_BASS IN_BASS 0 SIN(0 2 1k)
+
+* Revised Bassman LF R0.6: TAD K-CBM two-part-open reference.
+* Dipole path scale uses the published 533.4 mm baffle width; P10R Fs/Qts=97 Hz/1.62.
+C_BASS_DIP IN_BASS BASS_LF_HP1 47n
+R_BASS_DIP BASS_LF_HP1 0 33.2k
+X_BASS_LF_BUF BASS_LF_HP1 BASS_LF_BUF VCCP VCCN BASS_LF_BUF TLE2074_TI_L2
+C_BASS_HP2_1 BASS_LF_BUF BASS_LF_N1 22n
+C_BASS_HP2_2 BASS_LF_N1 BASS_LF_N2 22n
+R_BASS_HP2_1 BASS_LF_N1 BASS_LF_HP2_OUT 75k
+R_BASS_HP2_2 BASS_LF_N2 0 75k
+R_BASS_HP2_FB BASS_LF_HP2_OUT BASS_LF_FB 13.8k
+R_BASS_HP2_GND BASS_LF_FB 0 10k
+X_BASS_HP2 BASS_LF_N2 BASS_LF_FB VCCP VCCN BASS_LF_HP2_OUT TLE2074_TI_L2
+R_BASS_ATTEN_SER BASS_LF_HP2_OUT BASS_LF_OUT 12.4k
+R_BASS_ATTEN_SHUNT BASS_LF_OUT 0 10k
+R_BASS_LF_LOAD BASS_LF_OUT 0 100k
+X_B_OUT BASS_LF_OUT BASS_OUT VCCP VCCN BASS_OUT TLE2074_TI_L2
+R_B_LOAD BASS_OUT 0 100k
+
+* BASS_OUT is already buffered by the preserved R0.4 output stage.
+* Unity input inverter for dry/reference path and negative PEQ branch B3
+R_B_INV_IN BASS_OUT B_INV_N 10k
+R_B_INV_FB B_INV_OUT B_INV_N 10k
+X_B_INV 0 B_INV_N VCCP VCCN B_INV_OUT TLE2074_TI_L2
+
+* B1: + correction, 1.5kHz / Q1.5
+R_B1_IN BASS_OUT B1_X 15.0k
+R_B1_GND B1_X 0 4.42k
+C_B1_OUT B1_X B1_BP_OUT 10n
+C_B1_INV B1_X B1_BP_N 10n
+R_B1_FB B1_BP_OUT B1_BP_N 30.9k
+X_B1_BP 0 B1_BP_N VCCP VCCN B1_BP_OUT TLE2074_TI_L2
+
+* B2: + correction, 3.0kHz / Q2.0
+R_B2_IN BASS_OUT B2_X 10.9k
+R_B2_GND B2_X 0 1.74k
+C_B2_OUT B2_X B2_BP_OUT 10n
+C_B2_INV B2_X B2_BP_N 10n
+R_B2_FB B2_BP_OUT B2_BP_N 19.8k
+X_B2_BP 0 B2_BP_N VCCP VCCN B2_BP_OUT TLE2074_TI_L2
+
+* B3: - correction, 4.2kHz / Q3.0
+R_B3_IN B_INV_OUT B3_X 11.5k
+R_B3_GND B3_X 0 768
+C_B3_OUT B3_X B3_BP_OUT 10n
+C_B3_INV B3_X B3_BP_N 10n
+R_B3_FB B3_BP_OUT B3_BP_N 20.9k
+X_B3_BP 0 B3_BP_N VCCP VCCN B3_BP_OUT TLE2074_TI_L2
+
+* B4: + correction, 5.5kHz / Q3.0
+R_B4_IN BASS_OUT B4_X 8.66k
+R_B4_GND B4_X 0 549
+C_B4_OUT B4_X B4_BP_OUT 10n
+C_B4_INV B4_X B4_BP_N 10n
+R_B4_FB B4_BP_OUT B4_BP_N 16.5k
+X_B4_BP 0 B4_BP_N VCCP VCCN B4_BP_OUT TLE2074_TI_L2
+
+* Signed parallel summer
+R_B_DRY B_INV_OUT B_SUM_N 10k
+R_B1_SUM B1_BP_OUT B_SUM_N 26.7k
+R_B2_SUM B2_BP_OUT B_SUM_N 15.0k
+R_B3_SUM B3_BP_OUT B_SUM_N 20.5k
+R_B4_SUM B4_BP_OUT B_SUM_N 31.6k
+R_B_SUM_FB B_SUM_OUT B_SUM_N 5.56k
+X_B_SUM 0 B_SUM_N VCCP VCCN B_SUM_OUT TLE2074_TI_L2
+
+* Final LP2 Sallen-Key, equal R/C
+R_B_LP1 B_SUM_OUT B_LP_A 2.64k
+R_B_LP2 B_LP_A B_LP_B 2.61k
+C_B_LP1 B_LP_A BASS_FINAL 10n
+C_B_LP2 B_LP_B 0 10n
+R_B_LP_G B_LP_N 0 10k
+R_B_LP_F BASS_FINAL B_LP_N 5.11k
+X_B_LP B_LP_B B_LP_N VCCP VCCN BASS_FINAL TLE2074_TI_L2
+R_B_OUT BASS_FINAL BASS_JACK 680
+R_B_FINAL_LOAD BASS_JACK 0 100k
+
+.control
+set noaskquit
+op
+print v(TW_BUF) v(TW_HP2_OUT) v(TW_SPLIT) v(TW_INV_OUT) v(T1_OUT) v(T2_OUT) v(T3_OUT) v(T4_OUT) v(TW_SUM_OUT) v(TW_JACK) v(BASS_LF_BUF) v(BASS_LF_HP2_OUT) v(BASS_OUT) v(B_INV_OUT) v(B1_BP_OUT) v(B2_BP_OUT) v(B3_BP_OUT) v(B4_BP_OUT) v(B_SUM_OUT) v(BASS_JACK)
+tran 1u 20m 10m 1u
+meas tran TWBUF_MAX MAX v(TW_BUF) FROM=10m TO=20m
+meas tran TWBUF_MIN MIN v(TW_BUF) FROM=10m TO=20m
+meas tran TWHP2_MAX MAX v(TW_HP2_OUT) FROM=10m TO=20m
+meas tran TWHP2_MIN MIN v(TW_HP2_OUT) FROM=10m TO=20m
+meas tran TWSPLIT_MAX MAX v(TW_SPLIT) FROM=10m TO=20m
+meas tran TWSPLIT_MIN MIN v(TW_SPLIT) FROM=10m TO=20m
+meas tran TWINV_MAX MAX v(TW_INV_OUT) FROM=10m TO=20m
+meas tran TWINV_MIN MIN v(TW_INV_OUT) FROM=10m TO=20m
+meas tran T1_MAX MAX v(T1_OUT) FROM=10m TO=20m
+meas tran T1_MIN MIN v(T1_OUT) FROM=10m TO=20m
+meas tran T2_MAX MAX v(T2_OUT) FROM=10m TO=20m
+meas tran T2_MIN MIN v(T2_OUT) FROM=10m TO=20m
+meas tran T3_MAX MAX v(T3_OUT) FROM=10m TO=20m
+meas tran T3_MIN MIN v(T3_OUT) FROM=10m TO=20m
+meas tran T4_MAX MAX v(T4_OUT) FROM=10m TO=20m
+meas tran T4_MIN MIN v(T4_OUT) FROM=10m TO=20m
+meas tran TWSUM_MAX MAX v(TW_SUM_OUT) FROM=10m TO=20m
+meas tran TWSUM_MIN MIN v(TW_SUM_OUT) FROM=10m TO=20m
+meas tran TWIN_MAX MAX v(TW_JACK) FROM=10m TO=20m
+meas tran TWIN_MIN MIN v(TW_JACK) FROM=10m TO=20m
+meas tran BASSBUF_MAX MAX v(BASS_LF_BUF) FROM=10m TO=20m
+meas tran BASSBUF_MIN MIN v(BASS_LF_BUF) FROM=10m TO=20m
+meas tran BASSHP2_MAX MAX v(BASS_LF_HP2_OUT) FROM=10m TO=20m
+meas tran BASSHP2_MIN MIN v(BASS_LF_HP2_OUT) FROM=10m TO=20m
+meas tran BASSOUT_MAX MAX v(BASS_OUT) FROM=10m TO=20m
+meas tran BASSOUT_MIN MIN v(BASS_OUT) FROM=10m TO=20m
+meas tran BASSINV_MAX MAX v(B_INV_OUT) FROM=10m TO=20m
+meas tran BASSINV_MIN MIN v(B_INV_OUT) FROM=10m TO=20m
+meas tran B1_MAX MAX v(B1_BP_OUT) FROM=10m TO=20m
+meas tran B1_MIN MIN v(B1_BP_OUT) FROM=10m TO=20m
+meas tran B2_MAX MAX v(B2_BP_OUT) FROM=10m TO=20m
+meas tran B2_MIN MIN v(B2_BP_OUT) FROM=10m TO=20m
+meas tran B3_MAX MAX v(B3_BP_OUT) FROM=10m TO=20m
+meas tran B3_MIN MIN v(B3_BP_OUT) FROM=10m TO=20m
+meas tran B4_MAX MAX v(B4_BP_OUT) FROM=10m TO=20m
+meas tran B4_MIN MIN v(B4_BP_OUT) FROM=10m TO=20m
+meas tran BASSSUM_MAX MAX v(B_SUM_OUT) FROM=10m TO=20m
+meas tran BASSSUM_MIN MIN v(B_SUM_OUT) FROM=10m TO=20m
+meas tran BASS_MAX MAX v(BASS_JACK) FROM=10m TO=20m
+meas tran BASS_MIN MIN v(BASS_JACK) FROM=10m TO=20m
+write CAB_FENDER_TLE2074_TRAN_2V_1KHZ.raw v(TW_BUF) v(TW_HP2_OUT) v(TW_SPLIT) v(TW_INV_OUT) v(T1_OUT) v(T2_OUT) v(T3_OUT) v(T4_OUT) v(TW_SUM_OUT) v(TW_JACK) v(BASS_LF_BUF) v(BASS_LF_HP2_OUT) v(BASS_OUT) v(B_INV_OUT) v(B1_BP_OUT) v(B2_BP_OUT) v(B3_BP_OUT) v(B4_BP_OUT) v(B_SUM_OUT) v(BASS_JACK)
+.endc
+
+.end

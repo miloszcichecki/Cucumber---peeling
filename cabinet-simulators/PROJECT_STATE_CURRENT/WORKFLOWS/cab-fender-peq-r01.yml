@@ -1,0 +1,50 @@
+name: CAB-FENDER parallel MFB R0.1 validation
+
+on:
+  push:
+    branches:
+      - cab-fender-twin-bassman
+    paths:
+      - "cabinet-simulators/CAB_FENDER_PEQ_PARALLEL_SYNTHESIS_R0.1.md"
+      - "cabinet-simulators/CAB_FENDER_PEQ_PARALLEL_AC_TEST_R0.1.cir"
+      - "cabinet-simulators/CAB_FENDER_PEQ_PARALLEL_AC_TEST_R0.2.cir"
+      - "cabinet-simulators/validate_peq_parallel_r01.py"
+      - ".github/workflows/cab-fender-peq-r01.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ideal-network-and-ngspice:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+
+      - name: Run analytical ideal-network checker
+        run: |
+          python3 cabinet-simulators/validate_peq_parallel_r01.py | tee cab-fender-peq-analytical.log
+
+      - name: Run ngspice AC deck
+        run: |
+          ngspice --version
+          ngspice -b cabinet-simulators/CAB_FENDER_PEQ_PARALLEL_AC_TEST_R0.1.cir 2>&1 | tee cab-fender-peq-ngspice-r01.log
+          ngspice -b cabinet-simulators/CAB_FENDER_PEQ_PARALLEL_AC_TEST_R0.2.cir 2>&1 | tee cab-fender-peq-ngspice-r02.log
+
+      - name: Upload validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cab-fender-peq-r01-evidence
+          path: |
+            cab-fender-peq-analytical.log
+            cab-fender-peq-ngspice-r01.log
+            cab-fender-peq-ngspice-r02.log
+            CAB_FENDER_PEQ_PARALLEL_R0.1.raw
+          if-no-files-found: warn

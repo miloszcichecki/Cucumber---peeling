@@ -569,3 +569,67 @@ The earlier CSV had two wrong net/pad assignments (S3_TWIN_OUT and S4_TWIN_IN). 
 - The boards remain provisional and **NOT FOR FABRICATION** until routing, DRC, connector/mechanical checks, chassis mounting and harness decisions are closed.
 
 **Pause state: project sources and current engineering decisions are saved. Next session starts at workflow #311 and the MAINBOARD jumper schedule above; do not restart from an old R3.x checkpoint.**
+
+
+---
+
+## 13. 2026-12-08 pause snapshot — verified CI evidence and exact resume point
+
+**Repository:** `miloszcichecki/Cucumber---peeling`  
+**Branch:** `cab-fender-twin-bassman`  
+**Snapshot source revision:** `09fb55396924a35f864ca7a27d3e9d2bd31ec8e0` (the commit immediately before this snapshot commit).  
+**Single entry point:** `cabinet-simulators/PROJECT_STATE_CURRENT/START_HERE.md`  
+**Complete frozen project copy:** `cabinet-simulators/PROJECT_STATE_CURRENT/FILES/` (all 360 files under `cabinet-simulators/`, copied by Git blob identity) and `WORKFLOWS/` (all 9 CAB-FENDER workflow definitions).  
+**Canonical running history:** this file remains authoritative; the snapshot directory is the self-contained frozen copy for this pause.
+
+### 13.1 Verified result from CI run #310
+
+Run #310: `47959266476`, source SHA `823ea508e2a45b5568b2ca4b40b055f5e9d76341`, completed successfully as a workflow. This means the scripts ran and artifacts uploaded; it does **not** mean both boards were fully routed.
+
+- MAINBOARD: 21 footprints; 1,051 imported F.Cu track segments; zero vias; zero non-F.Cu tracks. Four shared slot buses (+12V, -12V, PWR_0V, AGND) were routed. Freerouting ended with five unconnected signal connections; the native DRC showed those five exact open connections plus four zero-length/dangling SES artifacts. No short-circuit finding was present in that DRC report.
+- The five open MAINBOARD connections from the run #310 DRC are:
+  1. S3_BASSMAN_IN: J_SLOT3.6 (74.680,131.060) → J_SEL.7 (88.000,63.650), 68.7 mm straight.
+  2. S3_TWIN_OUT: J_SLOT3.5 (74.680,135.020) → J_SEL.15 (88.000,83.970), 52.8 mm straight.
+  3. S4_BASSMAN_IN: J_SLOT4.6 (101.280,131.060) → J_SEL.9 (88.000,68.730), 63.7 mm straight.
+  4. S4_BASSMAN_OUT: J_SLOT4.7 (101.280,127.100) → J_SEL.18 (88.000,91.590), 37.9 mm straight.
+  5. S4_TWIN_IN: J_SLOT4.4 (101.280,138.980) → J_SEL.8 (88.000,66.190), 74.0 mm straight.
+- The previous jumper CSV was wrong for two nets (it listed S3_BASSMAN_OUT and S4_TWIN_OUT instead of S3_TWIN_OUT and S4_TWIN_IN). It is corrected in this snapshot/live source to exactly the five DRC-open nets above. These are proposed insulated 30-AWG PTFE jumpers, not copper routes; do not mark them electrically closed until physical wire installation is decided and documented.
+- Four MAINBOARD DRC dangling-track warnings at coordinates (13.3111,122.4968) twice, (15.5335,130.3517), and (17.0669,123.1359) were zero-length SES import artifacts. The MAINBOARD router now removes track artifacts shorter than 0.01 mm after SES import; run #311 is the first CI validation of that cleanup. Its final DRC is not yet available at this snapshot.
+
+### 13.2 CAB-FENDER run #310 result — no successful route import
+
+- 112/112 footprints placed; baseline 75 F.Cu tracks; zero vias.
+- Freerouting timed out at 300 seconds during its SMD fanout stage (13 fanout passes recorded). The wrapper correctly rejected the absent/unfinished SES and retained the original F.Cu board. Therefore no CAB-FENDER autoroute was imported in #310.
+- CAB-FENDER DRC: 8 edge-clearance errors exactly at J1.1–J1.8 edge fingers (intentional edge-contact exception requiring a narrowly scoped rule); 174 unconnected pads/items remain. No fabrication release.
+- CAB-FENDER router timeout was increased from 300 to 1,500 seconds. Run #311 is testing that change. If it still stalls/times out, next step is partitioned routing by Twin/Bassman/supply signal domains, not blindly increasing timeout again.
+
+### 13.3 Workflow queue at pause
+
+- Run #311 `47960611650`, source SHA `0406e4330a9505744c977875bce424e580d6d7fb`, job `147121730068`: `in_progress`; main KiCad/container step was still running at last check. This run includes the 1,500-second CAB-FENDER timeout and MAINBOARD zero-length SES cleanup.
+- Run #312 `47961800487`, source SHA `09fb55396924a35f864ca7a27d3e9d2bd31ec8e0`: `pending` behind #311 in the workflow concurrency group. Do not start a duplicate build before inspecting these.
+- The latest branch head at snapshot start was `09fb55396924a35f864ca7a27d3e9d2bd31ec8e0`. Re-check branch head after workflow completion because the workflow commits generated board/report files back to this branch.
+
+### 13.4 Exact files and authoritative inputs
+
+The complete snapshot is under `cabinet-simulators/PROJECT_STATE_CURRENT/FILES/`; the following are the live source paths within the original project tree:
+
+- MAINBOARD CAD/placement: `pcb/MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb`, `pcb/MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt`, `pcb/MAINBOARD_4SLOT_PLACEMENT_DRC_R0.1.txt`.
+- MAINBOARD electrical truth: `pcb/MAINBOARD_PAD_NETLIST_R0.1.csv`, `pcb/MAINBOARD_4SLOT_CONNECTOR_FUNCTION_MAP_R0.1.csv`, `pcb/MAINBOARD_4SLOT_SELECTOR_NETMAP_R0.1.md`, corrected `pcb/MAINBOARD_WIRE_JUMPER_SCHEDULE_R0.1.csv`.
+- CAB-FENDER CAD/placement: `pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb`, matching report and DRC.
+- CAB-FENDER electrical truth: `pcb/CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.csv`, `pcb/CAB_FENDER_FUNCTIONAL_ZONE_MAP_R0.1.csv`, `pcb/CAB_FENDER_J1_EDGE_CONTACT_DECISION_R0.2.md`.
+- Routing/generation scripts: `pcb/route_mainboard_known_nets.py`, `pcb/route_mainboard_slot_distribution.py`, `pcb/route_mainboard_freerouting.py`, `pcb/route_cab_fender_local_links.py`, `pcb/route_cab_fender_freerouting.py`, `pcb/generate_mainboard_placement.py`, `pcb/generate_cab_fender_partitioned_candidate.py`.
+- Validators: `pcb/validate_mainboard_pad_netlist.py`, `pcb/validate_cab_fender_physical_netlist.py`, `pcb/validate_cab_fender_module_partition.py`, `pcb/validate_card_edge_mating.py`, `pcb/validate_single_sided_boards.py`.
+- Mechanical/connector decisions: `pcb/MAINBOARD_CARD_BANK_GEOMETRY_R0.2.md`, `pcb/HONGQIWEI_805_CONNECTOR_DECISION_R0.1.md`, `pcb/HONGQIWEI_805_16P_MECHANICAL_EVIDENCE_R0.1.md`, `pcb/EDAC_805_SUBSTITUTION_COMPATIBILITY_DECISION_R0.1.md`, `pcb/SINGLE_SIDED_FABRICATION_POLICY_R0.1.md`.
+- Workflow used: `.github/workflows/cab-fender-kicad.yml` (KiCad 9.0.9 container, pinned Freerouting 2.6.0; concurrency group prevents parallel builds).
+
+### 13.5 Frozen decisions and resume order
+
+Do not reopen without new evidence: MAINBOARD outline candidate 140×170 mm; CAB-FENDER 58×175 mm; four HONGQIWEI socket centers (24.0,137.0), (50.6,137.0), (77.2,137.0), (103.8,137.0) mm; pitch 26.6 mm; 1.6 mm cards and 25.0 mm clear laminate-face gap; J1.1–J1.8 mate sequentially to the active spring row 1–8; reverse spring row 9–16 remains unused; no vias/B.Cu copper; preserve J1 fingers; Twin/Bassman signal domains separate. Physical connector sample/1:1 coupon still required before fabrication.
+
+Resume in this exact order:
+1. Inspect #311 completion/artifacts and current branch HEAD; inspect #312 after it leaves pending. Compare generated files against the HEAD and this snapshot.
+2. Confirm MAINBOARD zero-length artifacts are gone in the new DRC. Keep the five jumper nets listed above; verify the corrected CSV against the new DRC before any physical jumper installation.
+3. Inspect CAB-FENDER 1,500-second router result. If no SES import, partition routing; do not accept #310 as a route.
+4. Continue F.Cu-only routing, preserve signal separation, re-run DRC and validators; update this file and the canonical restore point before any fabrication claim.
+
+**Pause verdict:** all design sources and historical project files are preserved in the frozen snapshot. Both boards remain provisional and NOT FOR FABRICATION. The next session starts at CI #311/#312 and the exact DRC-open MAINBOARD nets above — not at an old R3.x checkpoint.
