@@ -28,7 +28,9 @@ The CAB-FENDER J1 footprint is centred at X=29.00 mm on a 58 mm-wide card. Its e
 15.14, 19.10, 23.06, 27.02, 30.98, 34.94, 38.90 and 42.86 mm.
 This is the same 3.96 mm pitch and the same 27.72 mm first-to-last centre span. Finger pad size is provisionally 2.80 × 5.50 mm; the pads reach the card edge at Y=175.00 mm by design.
 
-Thus the eight active fingers remain. The other eight socket contacts are unused, not missing connections. The J1 fingers must meet the socket's active contact row on the F.Cu face; the socket's opposite contact row remains electrically unused.
+Thus the eight active fingers remain exactly as drawn: one row of eight copper fingers on the F.Cu face of the daughtercard. They enter between the two spring rows of the 16-contact socket. One spring row touches the F.Cu fingers; the opposite spring row presses against the bare reverse side of the single-sided laminate and is electrically unused. The second row is not a missing card contact row and must not be populated with additional copper fingers or signals.
+
+With the MAINBOARD placeholder footprint rotated +90 degrees, socket pins 1-8 form the row at X = socket centre +2.52 mm; pins 9-16 form the opposite row at X = socket centre -2.52 mm. The CAB-FENDER F.Cu face is oriented toward +X so J1.1-8 mate with socket pins 1-8 in the matching 3.96 mm sequence. All four cards use the same face orientation. The generated validation script checks the eight finger count, 3.96 mm pitch, 5.04 mm spring-row spacing, matching net order and unused opposite row.
 
 ## Items still requiring confirmation against the actual purchased 805 connector
 
