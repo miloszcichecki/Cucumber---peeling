@@ -157,14 +157,6 @@ if __name__ == "__main__":
         message = "NO ROUTE IMPORTED; original F.Cu board retained. Reason: %s" % exc
         append_report(message)
         print(message)
-, "", data, flags=re.MULTILINE)
-    if "(layer B.Cu" in data or "(via " in data:
-        raise RuntimeError("DSN still contains a B.Cu layer or via declaration")
-    if "(layer F.Cu" not in data:
-        raise RuntimeError("DSN lost its F.Cu layer declaration")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(data)
-
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BOARD_PATH = os.path.join(ROOT, "CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb")
 REPORT_PATH = os.path.join(ROOT, "CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt")
