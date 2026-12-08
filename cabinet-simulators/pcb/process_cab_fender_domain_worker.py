@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# KiCad 9 SES round-trip: footprint signature permits only <=0.02 mm / 0.05 deg serialization drift.
 import os,re,sys,json,shutil,subprocess,time,traceback,pcbnew
 R=os.path.dirname(os.path.abspath(__file__))
 B=os.path.join(R,"CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb")
