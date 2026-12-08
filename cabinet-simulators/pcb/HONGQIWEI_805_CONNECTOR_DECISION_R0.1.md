@@ -10,7 +10,7 @@ Authority: user-selected 805 16P / 3.96 mm variant and the electrical interface 
 - Variant: 16P
 - Pitch: 3.96 mm
 - Construction: card-edge socket with opposing spring contacts engaging both faces of the daughtercard.
-- Quantity/cost reported by user: six sockets for about 66 PLN delivered and inclusive of charges; four required on MAINBOARD, two spare.
+- Quantity ordered by user: four sockets total; one for each of the four MAINBOARD card slots. Any older statement that six were purchased is superseded and incorrect.
 
 ## Electrical interpretation — resolved for this revision
 
