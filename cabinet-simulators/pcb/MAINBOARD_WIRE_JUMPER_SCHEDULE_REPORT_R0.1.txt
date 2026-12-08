@@ -1,30 +1,9 @@
 MAINBOARD DRC-DERIVED INSULATED JUMPER SCHEDULE
 Source DRC: MAINBOARD_4SLOT_PLACEMENT_DRC_R0.1.txt
-Generated pad-to-pad jumper proposals: 16
-Total unconnected DRC pairs parsed: 20
-Unresolved/non-pad pairs requiring separate review: 4
+Generated pad-to-pad jumper proposals: 1
+Total unconnected DRC pairs parsed: 1
+Unresolved/non-pad pairs requiring separate review: 0
 
-WJ1 S1_BASSMAN_IN: J_SLOT1.6 (21.480,131.060) -> J_SEL.3 (88.000,53.490), 102.2 mm straight, 115 mm cut length
-WJ2 S1_BASSMAN_OUT: J_SLOT1.7 (21.480,127.100) -> J_SEL.12 (88.000,76.350), 83.7 mm straight, 96 mm cut length
-WJ3 S1_TWIN_IN: J_SLOT1.4 (21.480,138.980) -> J_SEL.2 (88.000,50.950), 110.3 mm straight, 123 mm cut length
-WJ4 S1_TWIN_OUT: J_SLOT1.5 (21.480,135.020) -> J_SEL.11 (88.000,73.810), 90.4 mm straight, 103 mm cut length
-WJ5 S2_BASSMAN_IN: J_SLOT2.6 (48.080,131.060) -> J_SEL.5 (88.000,58.570), 82.8 mm straight, 95 mm cut length
-WJ6 S2_BASSMAN_OUT: J_SLOT2.7 (48.080,127.100) -> J_SEL.14 (88.000,81.430), 60.7 mm straight, 73 mm cut length
-WJ7 S2_TWIN_IN: J_SLOT2.4 (48.080,138.980) -> J_SEL.4 (88.000,56.030), 92.1 mm straight, 105 mm cut length
-WJ8 S2_TWIN_OUT: J_SLOT2.5 (48.080,135.020) -> J_SEL.13 (88.000,78.890), 68.9 mm straight, 81 mm cut length
-WJ9 S3_BASSMAN_IN: J_SLOT3.6 (74.680,131.060) -> J_SEL.7 (88.000,63.650), 68.7 mm straight, 81 mm cut length
-WJ10 S3_BASSMAN_OUT: J_SLOT3.7 (74.680,127.100) -> J_SEL.16 (88.000,86.510), 42.7 mm straight, 55 mm cut length
-WJ11 S3_TWIN_IN: J_SLOT3.4 (74.680,138.980) -> J_SEL.6 (88.000,61.110), 79.0 mm straight, 92 mm cut length
-WJ12 S3_TWIN_OUT: J_SLOT3.5 (74.680,135.020) -> J_SEL.15 (88.000,83.970), 52.8 mm straight, 65 mm cut length
-WJ13 S4_BASSMAN_IN: J_SEL.9 (88.000,68.730) -> J_SLOT4.6 (101.280,131.060), 63.7 mm straight, 76 mm cut length
-WJ14 S4_BASSMAN_OUT: J_SEL.18 (88.000,91.590) -> J_SLOT4.7 (101.280,127.100), 37.9 mm straight, 50 mm cut length
-WJ15 S4_TWIN_IN: J_SEL.8 (88.000,66.190) -> J_SLOT4.4 (101.280,138.980), 74.0 mm straight, 86 mm cut length
-WJ16 S4_TWIN_OUT: J_SEL.17 (88.000,89.050) -> J_SLOT4.5 (101.280,135.020), 47.8 mm straight, 60 mm cut length
-
-UNRESOLVED — NOT REPRESENTED AS JUMPERS
-- DRC open pair 1 is not exactly two PTH pads: Local override; error | @(9.0000 mm, 21.0000 mm): Track [+12V] on F.Cu, length 2.8603 mm | @(13.0000 mm, 68.7300 mm): Track [+12V] on F.Cu, length 5.2700 mm
-- DRC open pair 2 is not exactly two PTH pads: Local override; error | @(4.8000 mm, 96.0000 mm): Track [-12V] on F.Cu, length 15.4500 mm | @(19.5000 mm, 145.2000 mm): Track [-12V] on F.Cu, length 79.8000 mm
-- DRC open pair 3 is not exactly two PTH pads: Local override; error | @(3.5000 mm, 74.0000 mm): Track [INPUT] on F.Cu, length 5.4310 mm | @(21.9200 mm, 70.0000 mm): PTH pad 1 [INPUT] of R1
-- DRC open pair 4 is not exactly two PTH pads: Local override; error | @(13.2500 mm, 91.0000 mm): Track [PWR_0V] on F.Cu, length 4.5000 mm | @(19.5000 mm, 141.2000 mm): Track [PWR_0V] on F.Cu, length 79.8000 mm
+WJ1 S3_BASSMAN_OUT: J_SLOT3.7 (74.680,127.100) -> J_SEL.6 (88.000,72.540), 56.2 mm straight, 69 mm cut length
 
 All WJ entries are proposals for insulated 30-AWG PTFE wires. They are not installed copper and must not be marked electrically closed until physical installation and continuity verification.
