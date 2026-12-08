@@ -100,3 +100,28 @@ Decision for this attempt:
 - If a safe route cannot be achieved without moving unrelated parts or violating single-sided construction, stop and evaluate approved notches in the CAB card. Do not silently add vias, jumpers, second-layer copper, or alter the electrical topology.
 
 This was a static text/geometry inspection only. KiCad DRC, 3D Viewer, and physical fit were not run.
+
+
+## 8. Inter-card routing corridor review — 2026-12-08
+
+User proposed using curved/arched routes in the free space between adjacent vertical CAB cards rather than straight routes.
+
+Measured nominal geometry:
+- Adjacent slot/card centerline pitch = 26.6 mm.
+- Assuming 1.6 mm card PCB thickness, clear gap between facing card surfaces = approximately **25.0 mm**.
+- With proposed rotated C5/C6 body width ≈11.5 mm across X, the nominal remaining width around each body is ≈13.5 mm total, or ≈6.75 mm per side if centered.
+- This is a useful amount of routing space in principle. Curved tracks are allowed in KiCad and can be implemented as short angled segments or arcs; arcs do not bypass electrical clearance requirements.
+
+Important actual copper geometry found in the source PCB:
+- In the slot-1/slot-2 corridor, the -12V net 2 rail runs at X=26.195 from Y=50 to 107.7379 mm.
+- The PWR_0V net 19 rail runs at X=38.4983 from Y=50.5754 to 103.1717 mm, with a diagonal net-19 connection from (28.5833,40.6604) to (38.4983,50.5754), and another diagonal continuation from (38.4983,103.1717) to (52.4583,117.1317).
+- Therefore the usable space is not one uninterrupted 25 mm routing lane: these existing power tracks divide it into narrow sub-corridors and the diagonal ground connections constrain the upper/lower bypasses.
+- The proposed rotated capacitor body envelope X≈29.75…41.25 overlaps the X=38.4983 PWR_0V track in XY. This is not automatically a 3D collision because the capacitor body may stand above the PCB, but it is a placement/copper-under-body condition that must be checked against the real capacitor body/lead geometry and soldering access before accepting the placement.
+- A simple arc around the middle of the vertical PWR_0V rail cannot cross the rail; the signal must route around a connected endpoint/diagonal network or the capacitor/track geometry must be changed.
+- There is still a plausible avenue to investigate: curved/angled escape paths through the local gaps around the ends of the power-track barrier, while staying clear of net 2 and net 19. No proof of a complete legal four-net route has been made yet.
+
+Status:
+- The inter-card gap is wide enough to justify trying shaped routes; it is not yet evidence that all four nets can be routed safely.
+- No PCB footprint or track was changed in this review.
+- Next: construct an explicit coordinate-level route sketch for each of nets 12, 13, 7 and 8, including track width and clearance envelopes, and check whether the end-bypass corridors remain open. If the route needs a jumper, via, second copper layer, or unrelated component movement, stop and ask before introducing it.
+- DRC, 3D Viewer and physical verification remain unperformed.
