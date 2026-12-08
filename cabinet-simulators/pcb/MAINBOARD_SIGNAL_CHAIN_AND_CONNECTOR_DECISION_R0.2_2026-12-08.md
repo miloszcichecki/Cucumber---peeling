@@ -1,10 +1,10 @@
-# MAINBOARD signal-chain and connector decision R0.2 — corrected implementation record
+# MAINBOARD input signal-chain decision R0.2 — historical reference, selector boundary superseded by R0.5
 
 Date: 2026-12-08
 Branch: `cab-fender-twin-bassman`
-Status: implemented dual-input architecture; PCB routing/DRC and mechanical verification remain open. Not a fabrication release.
+Status: dual-input front-end reference only. The selector connector, MAINBOARD 1/2 boundary, power harness and single-sided manufacturing rules are superseded by the binding R0.5 architecture. Not a fabrication release.
 
-> Correction: the earlier text in this file describing one shared input jack and a passive GUITAR/LINE switch before a common input buffer was stale and did not describe the implemented R0.2 netlist. The actual R0.2 implementation has two separate physical input connectors and two independently conditioned signal paths. The netlist and generated placement report are the implementation reference.
+> Correction: the earlier text in this file describing one shared input jack and a passive GUITAR/LINE switch before a common input buffer was stale and did not describe the implemented R0.2 netlist. The dual-input front-end concept remains: two separate physical input connectors and two independently conditioned signal paths. For current selector and inter-board wiring, use MAINBOARD_SELECTOR_AND_INTERBOARD_ARCHITECTURE_R0.4_2026-12-08.md (current contents R0.5), MAINBOARD_1_TO_MAINBOARD_2_INTERFACE_R0.2.md and MAINBOARD_SELECTOR_CONNECTOR_2X4_R0.5.md.
 
 ## 1. Signal-chain decision
 
@@ -67,24 +67,29 @@ Use an external mechanical SPDT ON-ON selector. It selects one of the two condit
 
 U7 channel B receives MODE_SELECTED, with its negative input and reference tied to AGND, and buffers the selected source to CAB_INPUT. CAB_INPUT fans out in parallel to both inputs of each of the four physical 805 slots (eight CAB inputs total).
 
-## 3. CAB output selection and MAINBOARD 2 interface
+## 3. CAB output selection and MAINBOARD 2 interface — corrected by R0.5
 
-- Four physical cards each provide two independent simulations, SIM_A and SIM_B: eight distinct outputs total.
-- The eight outputs go separately to throws 1–8 of the external 1P8T break-before-make selector.
-- Selector common is CAB_SELECTED; it routes directly to J_MIC_IN, the one-way audio input harness to MAINBOARD 2.
-- J_MIC_IN: pin 1 CAB_SELECTED, pin 2 AGND.
-- MAINBOARD 2 owns all microphone modules, microphone selection/manipulation, final low-impedance output driver and system OUTPUT jack.
-- MAINBOARD 1 has no MIC_OUT return connector and no system OUTPUT jack connector. No audio signal returns from MAINBOARD 2 to MAINBOARD 1.
-- Do not feed any microphone/output signal back into CAB selection or any CAB input.
+- Four physical CAB cards each provide two independent simulations, SIM_A and SIM_B: eight distinct outputs total.
+- MAINBOARD 1 has one 2×4 IDC connector J_SEL. Pins 1,3,5,7 carry SIM_A from Slots 1,2,3,4; pins 2,4,6,8 carry SIM_B from Slots 1,2,3,4.
+- Those eight lines go to throws 1–8 of the external mechanical 1P8T break-before-make selector.
+- The selector common CAB_SELECTED runs directly from the external selector to MAINBOARD 2. It does not enter MAINBOARD 1 and there is no ninth selector contact.
+- MAINBOARD 1 does not contain J_MIC_IN, J_MIC_OUT or J_OUTPUT. MAINBOARD 2 owns the microphone modules, microphone selection/manipulation, final output driver and system OUTPUT.
+- No audio signal returns from MAINBOARD 2 to MAINBOARD 1. Do not feed any microphone/output signal back into CAB selection or any CAB input.
 
-## 4. Power entry and onward distribution
+## 4. Power entry and onward distribution — corrected by R0.5
 
-Retain the 3-position THT screw-terminal power input J_PWR:
+Retain the 3-position THT power input J_PWR:
 1. +12V
 2. PWR_0V
 3. -12V
 
-J_PWR_OUT is a second, mechanically equivalent 3-position THT screw-terminal power output with the same pin order. It is a parallel distribution point, not a switched or regulated output. Keep local bypassing at the MAINBOARD and check connector current rating and wire gauge against the combined maximum load. AGND remains a separate audio-reference conductor and is not substituted for PWR_0V.
+J_PWR_OUT is a 4-position THT connector carrying the MAINBOARD 1 → MAINBOARD 2 harness:
+1. +12V
+2. PWR_0V
+3. -12V
+4. AGND
+
+This is a parallel distribution point, not a switched or regulated output. AGND is a separate audio-reference conductor and must not be joined to PWR_0V in the harness.
 
 ## 5. Backplane and manufacturing constraints
 
@@ -93,24 +98,21 @@ J_PWR_OUT is a second, mechanically equivalent 3-position THT screw-terminal pow
 - Opposing spring row remains NC.
 - Eight independent simulation outputs remain separate through the 1P8T selector.
 - THT parts and socketed DIP ICs only; no bare SMD.
-- Copper routing must remain single-sided F.Cu, with no vias and no B.Cu tracks/zones. Insulated THT wire links may be proposed only where unavoidable and must be documented and continuity-tested.
+- Copper routing must remain single-sided F.Cu, with no vias and no B.Cu tracks/zones. No loose-wire jumper is accepted as a substitute for complete PCB routing.
 - F.SilkS is deliberately blank; assembly identifiers are on F.Fab.
 
 ## 6. Current implementation and release gate
 
-The actual dual-input implementation is present in:
-- `MAINBOARD_PAD_NETLIST_R0.2.csv`
-- `generate_mainboard_placement_r02.py`
-- `MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.2.txt` (generated during Actions)
+The dual-input front-end concept is retained in the current R0.3 source files. The R0.2 netlist/generator and R0.2 generated report are historical artifacts only; they must not be used as current selector or inter-board pinout authority.
 
-The generator places J_INST_IN, J_LINE_IN and J_MODE separately, U6 TLE2071AIP and U7 INA2134PA. The pad-netlist validator has explicitly passed checks for:
+The generator places J_INST_IN, J_LINE_IN and J_MODE separately, U6 TLE2071AIP and U7 INA2134PA. The earlier R0.2 pad-netlist validator was intended to check:
 - independent high-impedance instrument input and buffer;
 - separate HOT/COLD line input, paired DC blocks, bias and symmetrical pad;
 - INA2134 channel A line reception and channel B selected-path buffer;
 - two conditioned selector throws and eight parallel CAB inputs;
 - output-only 1P8T selection, one-way MAINBOARD 2 input and parallel power distribution.
 
-The first MAINBOARD R0.2 routing run (#13, source commit `d07f1c6070263d683ca3ce1dc435b73b31065b61`) failed KiCad DRC: 20 violations and 16 unconnected items. Its artifact is diagnostic only and is not fabrication-ready. Several hand-drawn long routes crossed unrelated nets. The follow-up routing script has therefore been changed to retain only short local feedback/bypass links and leave long input, selector, AGND and power paths to the F.Cu autorouter. New run #14 is validating that correction.
+The first MAINBOARD R0.2 routing run (#13) failed KiCad DRC and is retained only as historical diagnostic evidence. The current R0.3 workflow is a separate source generation/routing pass; use its own DRC report and artifacts for any current validation claim.
 
 Remaining release gates:
 1. Obtain a clean KiCad DRC or an explicitly reviewed, electrically valid wire-link schedule with no copper shorts/crossings.
@@ -120,4 +122,4 @@ Remaining release gates:
 5. Confirm all connector ratings, wire gauges, THT footprints and assembly clearances.
 6. Only then create fabrication plots/drills and the thermotransfer package.
 
-No CAB filter topology, Twin/Bassman isolation, 805 pin function order, or selector throw order is changed by this correction.
+No CAB filter topology, Twin/Bassman isolation or 805 pin function order is changed by the R0.5 selector correction.
