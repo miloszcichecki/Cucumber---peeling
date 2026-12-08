@@ -722,3 +722,21 @@ Run #314 completed successfully; artifact ID 16146617446 (156,922 bytes), source
 To eliminate that recurring mismatch, a new generator was added at pcb/generate_mainboard_wire_jumper_schedule.py. It reads the final MAINBOARD DRC, accepts only matching PTH pad-to-pad opens, verifies each pad's coordinates and net against the current KiCad board, computes straight length and a 12 mm cut allowance, and writes the CSV plus a diagnostic report. The workflow now calls it **after** MAINBOARD DRC and archives/commits both outputs. This change is not present in the already queued #315 source; it requires the next integrated run.
 
 The CAB-FENDER partition importer was also corrected so its pre-import backup filename ends in .kicad_pcb and the original SES import exception is retained in diagnostics. That fix is committed after #315's fixed source SHA and requires a subsequent run to reveal the true import result.
+
+
+### 14.8 Run #315 completed — partition importer still blocked by backup-path bug
+
+Run #315, ID 48013668939, completed/success with artifact ID 16147680388; source SHA f7aa793bb8180c580cef65446137920cb1ea1b11.
+
+- CAB-FENDER repeated the same TWIN-only result as #314: Freerouting completed the TWIN pass in 217.21 s, saved a 32,378-byte SES, reported 16 remaining Twin connections and 71 pre-existing fixed trace/via clearance violations. The Python script again failed during rollback because the backup file extension was invalid. No SES was imported; no Bassman or Shared pass ran. Final KiCad DRC remained 8 J1 edge findings and 174 unconnected pads/items. The track-count report correction in #315 did not change this because the route was never imported.
+- MAINBOARD: 0 DRC violations, 0 dangling tracks, 5 unconnected pad pairs. The current five #315 pairs are:
+  1. S3_BASSMAN_IN: J_SLOT3.6 (74.680,131.060) → J_SEL.7 (88.000,63.650).
+  2. S3_BASSMAN_OUT: J_SLOT3.7 (74.680,127.100) → J_SEL.16 (88.000,86.510).
+  3. S3_TWIN_OUT: J_SLOT3.5 (74.680,135.020) → J_SEL.15 (88.000,83.970).
+  4. S4_BASSMAN_IN: J_SEL.9 (88.000,68.730) → J_SLOT4.6 (101.280,131.060).
+  5. S4_TWIN_OUT: J_SEL.17 (88.000,89.050) → J_SLOT4.5 (101.280,135.020).
+- The static CSV in the #315 artifact still reflects #313 and is therefore stale. The DRC-derived schedule generator and workflow integration have since been committed to the live branch; the next integrated run must validate that the CSV/report are regenerated from the exact DRC produced in that same run.
+- Artifacts #314 and #315 are now preserved in Library at /Cabinet Simulator Project Snapshots/run314-kicad.zip and run315-kicad.zip. Their Library IDs are libfile_b54e3640cb508191b41c1d92008a18da and libfile_ffe3fed93b1c8191b7d1b8c6b63863a7.
+- Current live branch HEAD at this update: 7bc0fb7d2d7875b69f3e417dd6a6ed17a02fc23d.
+
+The corrected CAB-FENDER backup filename now ends in .kicad_pcb and the original SES import exception is retained. The next integrated run is required to determine whether the filtered TWIN SES imports cleanly; if it does, continue through Bassman and Shared. The DRC-derived jumper generator must also be exercised in that run. Both boards remain NOT FOR FABRICATION.
