@@ -96,6 +96,7 @@ jobs:
             git add cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb
             git add cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt
             git add cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_DRC_R0.1.txt
+            if [ -f cabinet-simulators/pcb/CAB_FENDER_CARD_R07_FREEROUTING_LOG_R0.1.txt ]; then git add cabinet-simulators/pcb/CAB_FENDER_CARD_R07_FREEROUTING_LOG_R0.1.txt; fi
             for f in cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_R0.1.kicad_pcb cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_REPORT_R0.1.txt cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_DRC_R0.1.txt; do
               if [ -f "$f" ]; then git add "$f"; fi
             done

@@ -79,6 +79,7 @@ jobs:
             git add cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_R0.2.kicad_pcb
             git add cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.2.txt
             git add cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_DRC_R0.2.txt
+            if [ -f cabinet-simulators/pcb/MAINBOARD_FREEROUTING_LOG_R0.2.txt ]; then git add cabinet-simulators/pcb/MAINBOARD_FREEROUTING_LOG_R0.2.txt; fi
             git add cabinet-simulators/pcb/MAINBOARD_WIRE_JUMPER_SCHEDULE_R0.2.csv
             git add cabinet-simulators/pcb/MAINBOARD_WIRE_JUMPER_SCHEDULE_REPORT_R0.2.txt
             if git diff --cached --quiet; then

@@ -48,8 +48,8 @@ for ref,val,x,y in [
  ("J_LINE_IN","BALANCED LINE INPUT HARNESS",12,78.5),("J_MIC_IN","MIC CARD INPUT HARNESS",12,110),
  ("J_MIC_OUT","MIC CARD OUTPUT HARNESS",12,122)]:
     add(ref,val,"Cabinet_Simulator_Placeholders:HEADER_1X02_2.54_PLACEHOLDER",x,y)
-add("J_MODE","INSTRUMENT LINE SELECTOR HARNESS","Cabinet_Simulator_Placeholders:HEADER_1X03_2.54_PLACEHOLDER",116,90)
-add("J_SEL","1P8T CAB OUTPUT SELECTOR HARNESS","Cabinet_Simulator_Placeholders:HEADER_1X09_2.54_PLACEHOLDER",88,70)
+add("J_MODE","INSTRUMENT LINE SELECTOR HARNESS","Cabinet_Simulator_Placeholders:HEADER_1X03_2.54_PLACEHOLDER",100,90)
+add("J_SEL","1P8T CAB OUTPUT SELECTOR HARNESS","Cabinet_Simulator_Placeholders:HEADER_1X09_2.54_PLACEHOLDER",100,70)
 add("JP_PAD","LINE PAD +4dBu / -10dBV","Cabinet_Simulator_Placeholders:HEADER_2X03_2.54_PLACEHOLDER",78,78.5)
 add("U6","TLE2071AIP","Package_DIP:DIP-8_W7.62mm",30,38)
 add("U7","INA2134PA","Package_DIP:DIP-14_W7.62mm",88,105)
@@ -57,20 +57,20 @@ r_fp="Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 for ref,val,x,y in [
  ("R1","1M",18,40),("R2","1M",58,106),("R3","1M",58,116),
  ("R4","37.4k 0.1%",52,68),("R5","6.19k 0.1%",52,89),
- ("R6","37.4k 0.1%",64,68),("R7","6.19k 0.1%",64,89),("R8","10k 0.1%",78,96)]:
+ ("R6","37.4k 0.1%",65,68),("R7","6.19k 0.1%",65,89),("R8","10k 0.1%",72,96)]:
     add(ref,val,r_fp,x,y)
 cap="Cabinet_Simulator_Placeholders:C_MPEM_4U7_100V_P20"
 add("C5","MPEM-4U7R20/100 HOT",cap,30,68)
 add("C6","MPEM-4U7R20/100 COLD",cap,30,89)
 disc="Capacitor_THT:C_Disc_D3.0mm_W1.6mm_P2.50mm"
-for ref,val,x,y in [("C1","100n U6 +12V",40,38),("C2","100n U6 -12V",18,50),
+for ref,val,x,y in [("C1","100n U6 +12V",40,48),("C2","100n U6 -12V",18,50),
                     ("C7","100n U7 +12V",102,105),("C8","100n U7 -12V",74,105)]:
     add(ref,val,disc,x,y)
 rad="Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
 add("C3","10u/25V",rad,12,23); add("C4","10u/25V",rad,20,23)
 tp="Cabinet_Simulator_Placeholders:TESTPOINT_1P_THT_PLACEHOLDER"
 for ref,val,x,y in [("TP1","+12V",88,10),("TP2","PWR_0V",88,18),("TP3","-12V",88,26),
-                    ("TP4","AGND",88,34),("TP5","CAB_INPUT",125,110),("TP6","CAB_SELECTED",125,120)]:
+                    ("TP4","AGND",88,34),("TP5","CAB_INPUT",125,110),("TP6","CAB_SELECTED",108,80)]:
     add(ref,val,tp,x,y)
 setup=board.GetDesignSettings(); setup.SetCopperLayerCount(2); setup.SetBoardThickness(mm(1.6))
 if not pcbnew.SaveBoard(OUT,board): raise RuntimeError("Could not save MAINBOARD R0.2 placement")

@@ -40,7 +40,7 @@ if len(jumpers) != pair_count:
     raise SystemExit("FAIL: same-run jumper CSV has %d rows but DRC contains %d open pairs" % (len(jumpers), pair_count))
 
 required = ("Designator", "Net", "From_Ref", "From_Pad", "To_Ref", "To_Pad",
-            "Straight_Length_mm", "Cut_Length_mm", "Wire_Spec", "Installation")
+            "Straight_Length_mm", "Cut_Length_mm", "From_Source", "To_Source", "Wire_Spec", "Installation")
 for i, row in enumerate(jumpers, 1):
     if any(not row.get(k, "").strip() for k in required):
         raise SystemExit("FAIL: jumper row %d has missing required data" % i)
