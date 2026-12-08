@@ -1,6 +1,6 @@
 Designator,Net,From_Ref,From_Pad,From_X_mm,From_Y_mm,To_Ref,To_Pad,To_X_mm,To_Y_mm,Straight_Length_mm,Cut_Length_mm,Wire_Color,Wire_Spec,Installation
-WJ1,S3_BASSMAN_IN,J_SLOT3,6,74.680,131.060,J_SEL,7,88.000,63.650,68.7,80,Green,30AWG PTFE insulated wire,Direct solder to existing THT pads; insulated above F.Cu; keep clear of card insertion areas
-WJ2,S3_TWIN_OUT,J_SLOT3,5,74.680,135.020,J_SEL,15,88.000,83.970,52.8,65,Blue,30AWG PTFE insulated wire,Direct solder to existing THT pads; insulated above F.Cu; keep clear of card insertion areas
-WJ3,S4_BASSMAN_IN,J_SLOT4,6,101.280,131.060,J_SEL,9,88.000,68.730,63.7,75,Yellow,30AWG PTFE insulated wire,Direct solder to existing THT pads; insulated above F.Cu; keep clear of card insertion areas
-WJ4,S4_BASSMAN_OUT,J_SLOT4,7,101.280,127.100,J_SEL,18,88.000,91.590,37.9,50,Orange,30AWG PTFE insulated wire,Direct solder to existing THT pads; insulated above F.Cu; keep clear of card insertion areas
-WJ5,S4_TWIN_IN,J_SLOT4,4,101.280,138.980,J_SEL,8,88.000,66.190,74.0,85,Violet,30AWG PTFE insulated wire,Direct solder to existing THT pads; insulated above F.Cu; keep clear of card insertion areas
+WJ1,S2_TWIN_IN,J_SLOT2,4,48.080,138.980,J_SEL,4,88.000,56.030,92.1,105,Green,30AWG PTFE insulated wire,Direct solder to existing THT pads; insulated above F.Cu; keep clear of card insertion areas
+WJ2,S3_BASSMAN_OUT,J_SLOT3,7,74.680,127.100,J_SEL,16,88.000,86.510,42.7,55,Blue,30AWG PTFE insulated wire,Direct solder to existing THT pads; insulated above F.Cu; keep clear of card insertion areas
+WJ3,S3_TWIN_IN,J_SLOT3,4,74.680,138.980,J_SEL,6,88.000,61.110,79.0,92,Yellow,30AWG PTFE insulated wire,Direct solder to existing THT pads; insulated above F.Cu; keep clear of card insertion areas
+WJ4,S3_TWIN_OUT,J_SLOT3,5,74.680,135.020,J_SEL,15,88.000,83.970,52.8,65,Orange,30AWG PTFE insulated wire,Direct solder to existing THT pads; keep clear of card insertion areas
+WJ5,S4_BASSMAN_OUT,J_SLOT4,7,101.280,127.100,J_SEL,18,88.000,91.590,37.9,50,Violet,30AWG PTFE insulated wire,Direct solder to existing THT pads; keep clear of card insertion areas
