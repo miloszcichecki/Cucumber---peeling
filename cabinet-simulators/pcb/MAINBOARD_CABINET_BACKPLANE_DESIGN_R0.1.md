@@ -10,7 +10,7 @@ MAINBOARD is the first central board for the cabinet-simulator subsystem. It com
 - four physical dual-simulation card positions, each with a 2×8 interface;
 - distribution of the common ±12 V rails;
 - the central high-impedance input buffer;
-- the interface to the front-panel 2P8T break-before-make cabinet selector;
+- the interface to the front-panel 1P8T break-before-make output-only cabinet selector (R0.2);
 - the selected output connection to the system OUTPUT jack.
 
 The first installed cabinet card contains the validated Twin 2×12 and Bassman 4×10 R0.7 networks. Only selector positions 1 and 2 are populated initially. Positions 3–8 remain open for future cards; do not add dummy circuits, shorting links or bleeder loads.

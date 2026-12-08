@@ -175,7 +175,7 @@ def main():
     restrict_dsn_to_front_layer(DSN_PATH)
 
     with open(LOG_PATH, "w", encoding="utf-8") as combined:
-        combined.write("CAB-FENDER PARTITIONED F.CU-ONLY ROUTING R0.4\n")
+        combined.write("CAB-FENDER PARTITIONED F.CU-ONLY ROUTING R0.5\n")
         combined.write("Domains: Twin, Bassman, then shared rails/reference. Each pass sees previously imported copper as obstacles.\n")
         combined.write("Only the selected domain's pad pins are exposed to the router; all other copper remains fixed.\n")
         combined.write("No vias; F.Cu only; footprint locations locked. Per-domain timeout: %d s.\n" % TIMEOUT_SECONDS)
@@ -245,37 +245,43 @@ def main():
             elif not os.path.isfile(stage_ses) or os.path.getsize(stage_ses) < 100:
                 reason = "router produced no usable SES"
             else:
-                phase = "save pre-import backup"
+                phase = "fresh-process SES import"
                 try:
-                    if not pcbnew.SaveBoard(backup_path, board):
-                        raise RuntimeError("Could not create pre-import board backup")
-                    phase = "ImportSpecctraSES"
-                    if not pcbnew.ImportSpecctraSES(board, stage_ses):
-                        raise RuntimeError("KiCad rejected SES")
-                    phase = "footprint position verification"
-                    if before != footprint_signature(board):
+                    worker = os.path.join(ROOT, "import_cab_fender_ses_worker.py")
+                    result = subprocess.run(
+                        [sys.executable, worker, domain, stage_ses],
+                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                        text=True, check=False
+                    )
+                    if result.stdout:
+                        combined.write(result.stdout.rstrip() + "\n")
+                    if result.returncode != 0:
+                        raise RuntimeError("SES worker exited %d" % result.returncode)
+                    phase = "parent-process board reload and verification"
+                    verify_board = pcbnew.LoadBoard(BOARD_PATH)
+                    if verify_board is None or not hasattr(verify_board, "GetFootprints"):
+                        raise RuntimeError("Could not reload imported board in parent process")
+                    if before != footprint_signature(verify_board):
                         raise RuntimeError("Freerouting moved one or more footprints")
-                    phase = "pre-cleanup single-sided verification"
-                    validate_single_sided(board)
+                    phase = "single-sided verification"
+                    validate_single_sided(verify_board)
                     phase = "remove zero-length tracks"
-                    removed_zero = remove_zero_length_tracks(board)
-                    # No second iterator-based DRC precheck here: cleanup only deletes
-                    # zero-length F.Cu track items after the complete single-sided check.
-                    phase = "save imported board"
-                    if not pcbnew.SaveBoard(BOARD_PATH, board):
-                        raise RuntimeError("pcbnew.SaveBoard returned false after " + domain + " pass")
+                    removed_zero = remove_zero_length_tracks(verify_board)
+                    phase = "save verified board"
+                    if not pcbnew.SaveBoard(BOARD_PATH, verify_board):
+                        raise RuntimeError("Could not save verified board after " + domain)
                     imported = True
                 except Exception as exc:
-                    reason = "SES import/validation failed during %s: %s\\n%s" % (
+                    reason = "SES import/validation failed during %s: %s\n%s" % (
                         phase, repr(exc), traceback.format_exc()
                     )
                     if os.path.isfile(backup_path):
                         try:
                             shutil.copyfile(backup_path, BOARD_PATH)
                         except Exception as restore_exc:
-                            reason += "; rollback failed: " + repr(restore_exc) + "\\n" + traceback.format_exc()
+                            reason += "; rollback failed: " + repr(restore_exc) + "\n" + traceback.format_exc()
                             with open(LOG_PATH, "a", encoding="utf-8") as diagnostic:
-                                diagnostic.write("\\nROLLBACK ERROR %s: %s\\n" % (domain, repr(restore_exc)))
+                                diagnostic.write("\nROLLBACK ERROR %s: %s\n" % (domain, repr(restore_exc)))
                             raise RuntimeError(reason)
                 finally:
                     if os.path.exists(backup_path):
