@@ -45,6 +45,7 @@ add("J_PWR","3P 5.08 TERMINAL PLACEHOLDER","Cabinet_Simulator_Placeholders:TB_3P
 add("J_PWR_OUT","MC 1,5 4P PLUG HEADER — CANDIDATE","Cabinet_Simulator_Placeholders:MC_1_5_4P_3.81_THT_CANDIDATE",34,12)
 for ref,val,x,y in [
  ("J_INST_IN","INSTRUMENT INPUT HARNESS",12,32),
+ ("J_LINE_IN","BALANCED LINE INPUT HARNESS",12,78.5)]:
     add(ref,val,"Cabinet_Simulator_Placeholders:MC_1_5_2P_3.81_THT_CANDIDATE",x,y)
 add("J_MODE","MC 1,5 3P PLUG HEADER — CANDIDATE","Cabinet_Simulator_Placeholders:MC_1_5_3P_3.81_THT_CANDIDATE",40,25)
 add("J_SEL_A","EXTERNAL 1P8T SELECTOR — THROWS 1–4","Cabinet_Simulator_Placeholders:MC_1_5_4P_3.81_THT_CANDIDATE",120,75,90)
