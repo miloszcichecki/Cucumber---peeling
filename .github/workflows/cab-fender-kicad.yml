@@ -35,6 +35,7 @@ jobs:
             python3 cabinet-simulators/pcb/validate_cab_fender_physical_netlist.py cabinet-simulators/pcb/CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.csv
             python3 cabinet-simulators/pcb/validate_cab_fender_module_partition.py cabinet-simulators/pcb/CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.csv
             python3 cabinet-simulators/pcb/validate_mainboard_pad_netlist.py cabinet-simulators/pcb/MAINBOARD_PAD_NETLIST_R0.1.csv
+            python3 cabinet-simulators/pcb/validate_mainboard_pad_netlist_r02.py cabinet-simulators/pcb/MAINBOARD_PAD_NETLIST_R0.2.csv
             python3 cabinet-simulators/pcb/generate_cab_fender_partitioned_candidate.py
             python3 cabinet-simulators/pcb/route_cab_fender_local_links.py
             python3 cabinet-simulators/pcb/route_cab_fender_freerouting.py
