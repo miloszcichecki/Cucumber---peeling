@@ -1,14 +1,21 @@
-# MAINBOARD card-bank geometry R0.2
+# MAINBOARD card-bank geometry R0.3 — axis orientation corrected
 
 Date: 2026-12-08
 Branch: `cab-fender-twin-bassman`
-Status: corrected placement geometry candidate; not a fabrication release.
+Status: binding orientation clarification; board/connector manufacturing details remain provisional.
 
-## Binding card arrangement
+## Coordinate convention and installed orientation
 
-All four daughtercards stand vertically and are inserted downward from above. Their PCB planes are perpendicular to the enclosure floor and front panel, and parallel to the enclosure side walls. Viewed from the front, the narrow card edges are visible.
+- Chassis X: across the rack width, parallel to the front-panel width.
+- Chassis Y: front-to-back, along the enclosure depth.
+- Chassis Z: vertical, from chassis floor toward the top cover.
+- MAINBOARD/backplane lies horizontally, approximately in the chassis XY plane.
+- Each daughtercard stands vertically in an XZ? No: its broad PCB plane is vertical and parallel to the chassis YZ plane; its 175 mm long axis follows chassis Y (front-to-back), while its 58 mm short axis follows chassis Z (vertical).
+- The 58 mm lower card edge mates with the upward-facing 805 card-edge socket. Cards are inserted downward from above and extracted vertically upward after removing the top cover and shared aluminium comb retainer.
+- Viewed from the front, the narrow 58 mm card edge is visible; the 175 mm card dimension runs into the enclosure depth.
+- The 805 socket's approximately 53 mm long dimension follows the 58 mm card-edge width. On MAINBOARD this is the socket's long axis; the four card planes are separated across chassis X.
 
-The 805 socket's 53 mm long dimension follows the lower edge of each card. On MAINBOARD this is the board Y axis. The four card planes are separated across board X. The 805 footprint is therefore rotated 90 degrees relative to the old R0.1 placement.
+This is the intended and binding interpretation of the approved 58 x 175 mm CAB-FENDER card in the 2U rack. The 175 mm dimension is NOT the vertical height.
 
 ## Pitch calculation
 
@@ -31,10 +38,10 @@ The 53 mm connector length is not added to the 26.6 mm pitch. Connector body wid
 
 All four sockets share one straight mating datum and identical orientation.
 
-## Candidate outline
+## Candidate MAINBOARD outline
 
 - Width: 140.0 mm.
-- Height: 170.0 mm.
+- Depth: 170.0 mm.
 - This is within the user's preferred maximum envelope, not yet proven to be the smallest possible board.
 - Do not enlarge or split the board without reporting the exact constraint and asking the user to decide.
 
@@ -47,7 +54,8 @@ All four sockets share one straight mating datum and identical orientation.
 - Run KiCad 9 DRC after placement/routing. Report geometric violations separately from unconnected slot/selector nets.
 - The current HONGQIWEI 805 footprint is still a placeholder. Actual pin numbering, selected contact face, tail geometry, hole positions, accepted card thickness, insertion depth, edge-pad geometry and bevel remain unverified against the delivered part.
 - The common front-panel plane F0, card-front datum C0, top retaining bar and chassis mounting holes remain open mechanical checks.
+- Verify that the 58 mm vertical card envelope fits between MAINBOARD/socket seating datum and top-retainer/cover keepout in the real 2U chassis stack-up. Include chassis floor, standoffs, MAINBOARD thickness, socket body, card seating depth, retainer and cover tolerances.
 
 ## Release status
 
-This R0.2 geometry corrects the former 64 mm pitch and wrong connector orientation. It does not by itself establish electrical completion, full routing, mechanical fit, ERC/DRC closure or fabrication readiness.
+This revision clarifies the already intended axes: 58 mm vertical, 175 mm front-to-back. It does not alter PCB geometry or claim final 2U clearance. It does not by itself establish electrical completion, full routing, mechanical fit, ERC/DRC closure or fabrication readiness.
