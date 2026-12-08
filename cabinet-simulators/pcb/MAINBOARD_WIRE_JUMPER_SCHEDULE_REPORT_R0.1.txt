@@ -1,9 +1,10 @@
 MAINBOARD DRC-DERIVED INSULATED JUMPER SCHEDULE
 Source DRC: MAINBOARD_4SLOT_PLACEMENT_DRC_R0.1.txt
-Generated pad-to-pad jumper proposals: 1
-Total unconnected DRC pairs parsed: 1
+Generated pad-to-pad jumper proposals: 2
+Total unconnected DRC pairs parsed: 2
 Unresolved/non-pad pairs requiring separate review: 0
 
-WJ1 S4_TWIN_OUT: J_SEL.7 (88.000,75.080) -> J_SLOT4.5 (101.280,135.020), 61.4 mm straight, 74 mm cut length
+WJ1 S3_TWIN_OUT: J_SLOT3.5 (74.680,135.020) -> J_SEL.5 (88.000,70.000), 66.4 mm straight, 79 mm cut length
+WJ2 S4_TWIN_OUT: J_SEL.7 (88.000,75.080) -> J_SLOT4.5 (101.280,135.020), 61.4 mm straight, 74 mm cut length
 
 All WJ entries are proposals for insulated 30-AWG PTFE wires. They are not installed copper and must not be marked electrically closed until physical installation and continuity verification.
