@@ -70,8 +70,19 @@ route(pad("U7", 12), pad("U7", 13))
 route(pad("U7", 10), pad("U7", 9))
 
 # External switch and output-selector wire pads: short direct THT links.
-route(pad("J_MODE", 1), pad("U6", 6))
-route(pad("J_SEL", 9), pad("TP6", 1))
+route(pad("J_MODE", 1), pad("U6", 6), [
+    pad("J_MODE", 1).GetPosition(),
+    pcbnew.VECTOR2I(mm(43.00), mm(22.46)),
+    pcbnew.VECTOR2I(mm(43.00), mm(39.27)),
+    pcbnew.VECTOR2I(mm(37.00), mm(39.27)),
+    pad("U6", 6).GetPosition(),
+])
+route(pad("J_SEL", 9), pad("TP6", 1), [
+    pad("J_SEL", 9).GetPosition(),
+    pcbnew.VECTOR2I(mm(132.16), mm(70.00)),
+    pcbnew.VECTOR2I(mm(108.00), mm(70.00)),
+    pad("TP6", 1).GetPosition(),
+])
 # Slot 4 output pins sit between adjacent AGND/CAB_INPUT pads on the active
 # connector row. Escape through the inter-pad gaps and route outside the
 # connector body before approaching the adjacent selector solder pads.
@@ -79,16 +90,16 @@ route(pad("J_SLOT4", 7), pad("J_SEL", 8), [
     pad("J_SLOT4", 7).GetPosition(),
     pcbnew.VECTOR2I(mm(103.40), mm(129.08)),
     pcbnew.VECTOR2I(mm(108.00), mm(129.08)),
-    pcbnew.VECTOR2I(mm(108.00), mm(87.00)),
-    pcbnew.VECTOR2I(mm(129.62), mm(87.00)),
+    pcbnew.VECTOR2I(mm(108.00), mm(84.00)),
+    pcbnew.VECTOR2I(mm(129.62), mm(84.00)),
     pad("J_SEL", 8).GetPosition(),
 ])
 route(pad("J_SLOT4", 5), pad("J_SEL", 7), [
     pad("J_SLOT4", 5).GetPosition(),
     pcbnew.VECTOR2I(mm(103.40), mm(137.00)),
     pcbnew.VECTOR2I(mm(110.00), mm(137.00)),
-    pcbnew.VECTOR2I(mm(110.00), mm(93.00)),
-    pcbnew.VECTOR2I(mm(127.08), mm(93.00)),
+    pcbnew.VECTOR2I(mm(110.00), mm(96.00)),
+    pcbnew.VECTOR2I(mm(127.08), mm(96.00)),
     pad("J_SEL", 7).GetPosition(),
 ])
 
