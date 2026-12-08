@@ -9,10 +9,10 @@
 - All user-operated controls are mounted on the front panel, not soldered directly to a signal PCB.
 - Mechanical switches, rotary selectors, potentiometers and jack switching contacts connect to PCBs through keyed, latching wire-to-board connectors.
 - LINE and INSTRUMENT each have one dedicated input-conditioning stage. Both stages may remain powered and process signal simultaneously.
-- A front-panel mechanical LINE / INSTRUMENT selector chooses between the two already-conditioned outputs. It is downstream of both input stages and upstream of the common CAB distribution driver.
+- Each input stage first performs its own level matching/conditioning. Only after that, a front-panel mechanical LINE / INSTRUMENT selector chooses between the already-matched LINE_PREP and INST_PREP signals. It is upstream of the common downstream Mainboard 1 buffer / CAB distribution driver.
 - The common input driver distributes the selected source to all eight CAB signal paths simultaneously. CAB filtering, reference levels and power assumptions are unchanged.
-- The eight-position CAB selector is a panel-mounted mechanical selector. Its eight throws receive the eight CAB outputs; its common contact carries the selected CAB hot signal onward to Mainboard 2.
-- The selected CAB hot signal does **not** loop back through Mainboard 1. It is routed from the panel selector directly to the Mainboard 2 audio input.
+- The eight-position CAB selector is a panel-mounted mechanical selector. Its eight throws receive the eight CAB outputs from Mainboard 1; its common contact sends the selected CAB hot signal **directly to Mainboard 2**.
+- The selected CAB hot signal does **not** return to Mainboard 1 at any point. There is no loopback, intermediate Mainboard 1 connector, or second pass through Mainboard 1 after the selector.
 - Mainboard 1 ↔ Mainboard 2 power/reference interconnect is four conductors: +12 V, 0 V, −12 V and audio ground. The selected audio hot is a separate signal lead from the selector harness to Mainboard 2. A five-way combined connector is optional only if a mechanically suitable keyed/latching part is selected; it is not an electrical requirement.
 
 ## 2. LINE input connector selection
@@ -69,7 +69,7 @@ FRONT INSTRUMENT JACK -/              |
 
 LINE_PREP ----------------------\
                                  >-- PANEL LINE / INSTRUMENT SELECTOR
-INST_PREP ----------------------/                 |
+INST_PREP (LEVEL-MATCHED) ------/                 |
                                                   v
                                        COMMON BUFFER / CAB DRIVER
                                                   |
@@ -97,15 +97,15 @@ No front-panel switch, rotary selector or potentiometer is placed on Mainboard 1
 
 - One mechanical 1-pole, 8-position, break-before-make selector is the initial topology candidate for the unbalanced CAB hot path.
 - Eight CAB output hot conductors run from Mainboard 1 to the eight selector throws.
-- The selector common contact returns the selected hot signal on a separate lead directly to Mainboard 2.
+- The selector common contact sends the selected hot signal on a separate lead directly to Mainboard 2. It does not return to Mainboard 1.
 - The audio reference is the designated audio-ground conductor; do not switch or daisy-chain power 0 V as a substitute for the signal return.
 - The selector harness connector must be keyed and latching. Its pin count must accommodate eight throw signals plus the selector common return; additional pins may be reserved for a dedicated signal-reference/shield termination if the chosen harness construction requires it.
 - Selector contact resistance, break-before-make behavior, insulation and voltage/current ratings must be checked against the selected switch datasheet. The selector remains a mechanical panel component.
 
 ### 5.2 LINE / INSTRUMENT selector
 
-- Panel-mounted mechanical selector placed after the two input-conditioning stages.
-- Routes the prepared LINE or INSTRUMENT signal to the common CAB driver.
+- Panel-mounted mechanical selector placed **after each input stage's level-matching/conditioning section** and before the common downstream Mainboard 1 circuitry.
+- Routes the already level-matched LINE_PREP or INST_PREP signal to the common buffer / CAB distribution driver.
 - Selector poles and grounding arrangement are not frozen until the single-ended/differential boundaries and shield strategy are drawn at pin level.
 - Both input stages remain powered; the selector chooses the signal path only.
 
@@ -132,8 +132,9 @@ Four-conductor board-to-board harness:
 
 Selected CAB hot:
 - separate shielded or carefully routed signal conductor from the CAB selector common contact directly to the Mainboard 2 input;
+- this is a one-way signal path from the panel selector to Mainboard 2, not a return path to Mainboard 1;
 - referenced to the designated audio-ground conductor;
-- does not pass through a Mainboard 1 PCB input or output node after selection.
+- does not pass through any Mainboard 1 PCB input or output node after selection.
 
 A combined five-way connector may be used only if a keyed, latching connector with adequate contact rating and spacing is found. The four-wire power/reference harness plus separate selected-audio lead is the default arrangement. Keep the audio lead physically separated from switching supply/rectifier wiring and high-current returns.
 
