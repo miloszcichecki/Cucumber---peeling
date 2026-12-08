@@ -12,7 +12,6 @@ on:
       - 'cabinet-simulators/pcb/MAINBOARD_PAD_NETLIST_R0.3.csv'
       - 'cabinet-simulators/pcb/generate_mainboard_placement_r03.py'
       - 'cabinet-simulators/pcb/route_mainboard_*_r03.py'
-      - 'cabinet-simulators/pcb/generate_mainboard_wire_jumper_schedule_r03.py'
       - 'cabinet-simulators/pcb/validate_mainboard_*r03.py'
       - 'cabinet-simulators/pcb/validate_card_edge_mating_r03.py'
       - 'cabinet-simulators/pcb/footprints/Cabinet_Simulator_Placeholders.pretty/**'
@@ -40,7 +39,6 @@ jobs:
           docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e FREEROUTING_DIR=/opt/freerouting -v "$RUNNER_TEMP/freerouting:/opt/freerouting:ro" -v "$GITHUB_WORKSPACE:/workspace" -w /workspace ghcr.io/kicad/kicad:9.0.9 bash -lc '
             set -e
             kicad-cli version
-            python3 -m py_compile cabinet-simulators/pcb/generate_mainboard_placement_r03.py cabinet-simulators/pcb/route_mainboard_known_nets_r03.py cabinet-simulators/pcb/route_mainboard_slot_distribution_r03.py cabinet-simulators/pcb/route_mainboard_freerouting_r03.py cabinet-simulators/pcb/generate_mainboard_wire_jumper_schedule_r03.py cabinet-simulators/pcb/validate_mainboard_pad_netlist_r03.py cabinet-simulators/pcb/validate_mainboard_drc_r03.py
             python3 -c "import pcbnew; print(\"pcbnew\", pcbnew.GetBuildVersion())"
             python3 cabinet-simulators/pcb/validate_mainboard_pad_netlist_r03.py cabinet-simulators/pcb/MAINBOARD_PAD_NETLIST_R0.3.csv
             python3 cabinet-simulators/pcb/generate_mainboard_placement_r03.py
@@ -49,7 +47,6 @@ jobs:
             python3 cabinet-simulators/pcb/route_mainboard_freerouting_r03.py
             python3 cabinet-simulators/pcb/validate_single_sided_boards.py cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_R0.3.kicad_pcb
             kicad-cli pcb drc --severity-all --output cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_DRC_R0.3.txt cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_R0.3.kicad_pcb || true
-            python3 cabinet-simulators/pcb/generate_mainboard_wire_jumper_schedule_r03.py
             python3 cabinet-simulators/pcb/validate_mainboard_drc_r03.py
             python3 cabinet-simulators/pcb/validate_card_edge_mating_r03.py
           '
