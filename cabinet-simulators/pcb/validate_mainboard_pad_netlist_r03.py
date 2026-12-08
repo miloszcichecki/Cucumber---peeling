@@ -8,8 +8,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "MAINBOARD_PAD_NETLIST_R0.3.csv")
 with open(path, newline="", encoding="utf-8") as f:
     reader = csv.DictReader(f)
-rows = list(reader)
-assert reader.fieldnames == ["Ref", "Pad", "Net", "Function", "Status"], reader.fieldnames
+    fieldnames = reader.fieldnames
+    rows = list(reader)
+assert fieldnames == ["Ref", "Pad", "Net", "Function", "Status"], fieldnames
 for line_no, row in enumerate(rows, start=2):
     assert None not in row, ("CSV row has extra columns", line_no, row.get(None))
     assert all(row.get(field) not in (None, "") for field in ("Ref", "Pad", "Net", "Function", "Status")), ("CSV row has missing fields", line_no, row)
