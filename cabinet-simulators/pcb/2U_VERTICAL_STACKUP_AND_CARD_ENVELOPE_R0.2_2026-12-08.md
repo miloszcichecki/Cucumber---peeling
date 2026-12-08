@@ -11,7 +11,7 @@ Status: provisional envelope calculation; connector and chassis-specific measure
 - Speaker-card front-to-back length: **200.0 mm**.
 - PCB thickness: 1.6 mm nominal.
 - The 200 mm dimension follows chassis Y (front-to-back); 50 mm follows chassis Z (vertical).
-- The old 58 × 175 mm and 160 × 78 mm layouts are invalid and must not be used.
+- All earlier speaker-card outline variants are superseded.
 
 ## Chassis assumptions
 
@@ -52,7 +52,7 @@ That remainder must accommodate the connector's vertical projection below the se
 
 The 805 16P connector remains a placeholder. Seller-level overall dimensions do not establish its vertical projection from the MAINBOARD plane to the card seating datum, insertion depth, orientation or card engagement. Measure the delivered connector or obtain a controlled drawing before freezing the stack.
 
-Do not assume the previous 16 mm socket projection or 18 mm card seating datum is verified.
+Do not assume the previous socket projection or card seating datum is verified.
 
 ## MAINBOARD mounting
 

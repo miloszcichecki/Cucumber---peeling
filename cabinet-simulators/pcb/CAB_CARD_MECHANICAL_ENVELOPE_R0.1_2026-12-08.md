@@ -14,14 +14,14 @@ Status: binding dimensional correction; detailed connector datum and component p
 - The 50 mm dimension is the vertical height in the installed rack.
 - This is the only active mechanical envelope for the speaker cards.
 
-## Explicitly invalidated legacy geometry
+## Superseded geometry
 
-The former 58 × 175 mm and 160 × 78 mm layouts are obsolete and must not be used, copied, measured against, or cited as design targets. Their legacy placement files and reports have been removed from the active branch. Historical Git commits remain immutable checkpoints; they are not current design sources.
+All earlier speaker-card outline variants and their derived placement/clearance studies are obsolete. They are not active design inputs and must not be copied, measured against, or cited as current targets. Obsolete placement artifacts have been removed from the active branch. Historical checkpoint commits are retained for rollback and are not current design sources.
 
 ## MAINBOARD implications
 
 - Existing MAINBOARD outline candidate remains 140 × 170 mm; this is a separate board dimension and is not the card envelope.
-- Existing slot centre references remain X=24.0, 50.6, 77.2, 103.8 mm, Y=137.0 mm, pitch 26.6 mm, pending mechanical revalidation against the 50 × 200 mm card.
+- Existing slot centre references remain X=24.0, 50.6, 77.2, 103.8 mm, Y=137.0 mm, pitch 26.6 mm, pending mechanical revalidation against the corrected card.
 - Do not assume the previous 805 connector orientation, card insertion edge, card datum, or card swept volume remains valid merely because the slot footprints are unchanged.
 - Rebuild the card outline and both-face component placement at 50 × 200 mm first. Then derive the mating edge, connector orientation, insertion path, and card swept-volume corridors from the actual board and delivered 805 connector.
 - Do not use any former card outline or former insertion-corridor calculation as a clearance pass.
@@ -35,7 +35,7 @@ Taller MAINBOARD parts outside the corridor must clear the full component envelo
 ## Release status
 
 - Corrected card dimensions recorded: complete.
-- Corrected 50 × 200 mm card PCB outline and two-face placement: pending.
+- Corrected card PCB outline and two-face placement: pending.
 - Actual 805 mating datum and insertion path: pending physical measurement / controlled drawing.
 - MAINBOARD 3D insertion-corridor audit: pending corrected card and connector geometry.
 - No mechanical fit or fabrication release is claimed by this document.

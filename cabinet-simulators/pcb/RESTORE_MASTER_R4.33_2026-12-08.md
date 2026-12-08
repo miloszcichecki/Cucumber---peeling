@@ -1,4 +1,4 @@
-# RESTORE MASTER R4.33 — corrected 50 × 200 mm CAB card envelope
+# RESTORE MASTER R4.33 — corrected CAB card envelope
 
 Date: 2026-12-08
 Repository: `miloszcichecki/Cucumber---peeling`
@@ -18,7 +18,7 @@ Parent checkpoint: `122e6238989ba26bc6094c7239a683a3974522de`
 
 - CAB speaker card vertical height: **50.0 mm**.
 - CAB speaker card front-to-back length: **200.0 mm**.
-- The former 58 × 175 mm and 160 × 78 mm card/layout dimensions are invalid and removed from the active design tree.
+- All earlier speaker-card outline variants are invalid and removed from the active design tree.
 - The MAINBOARD 140 × 170 mm outline is a separate PCB dimension and is not the card size.
 
 ## What remains valid
@@ -36,7 +36,7 @@ Parent checkpoint: `122e6238989ba26bc6094c7239a683a3974522de`
 - Rebuild the CAB card at 50 × 200 mm and place components on both faces before deriving the actual insertion corridor.
 - Reconfirm the 805 mating edge, connector orientation, card seating datum, insertion depth, movement and tolerances against the delivered connector or a controlled drawing.
 - Taller MAINBOARD components outside the actual corridor must clear both faces of the corrected CAB card.
-- Do not rely on the deleted 58 × 175 mm or 160 × 78 mm placement models or any clearance result derived from them.
+- Do not rely on any deleted card-placement model or any clearance result derived from it.
 
 ## Next engineering action
 
