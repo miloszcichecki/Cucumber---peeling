@@ -49,7 +49,7 @@ for ref,val,x,y in [
  ("J_MIC_OUT","MIC CARD OUTPUT HARNESS",12,122)]:
     add(ref,val,"Cabinet_Simulator_Placeholders:HEADER_1X02_2.54_PLACEHOLDER",x,y)
 add("J_MODE","INSTRUMENT LINE SELECTOR HARNESS","Cabinet_Simulator_Placeholders:HEADER_1X03_2.54_PLACEHOLDER",100,90)
-add("J_SEL","1P8T CAB OUTPUT SELECTOR HARNESS","Cabinet_Simulator_Placeholders:HEADER_1X09_2.54_PLACEHOLDER",100,70)
+add("J_SEL","1P8T CAB OUTPUT SELECTOR HARNESS","Cabinet_Simulator_Placeholders:HEADER_1X09_2.54_PLACEHOLDER",60,100,90)
 add("JP_PAD","LINE PAD +4dBu / -10dBV","Cabinet_Simulator_Placeholders:HEADER_2X03_2.54_PLACEHOLDER",78,78.5)
 add("U6","TLE2071AIP","Package_DIP:DIP-8_W7.62mm",30,38)
 add("U7","INA2134PA","Package_DIP:DIP-14_W7.62mm",88,105)

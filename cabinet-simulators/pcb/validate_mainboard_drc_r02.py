@@ -30,7 +30,7 @@ with open(CSV, newline="", encoding="utf-8") as f:
 with open(REPORT, encoding="utf-8", errors="replace") as f:
     report = f.read()
 
-unresolved = re.search(r"Unresolved/non-pad pairs requiring separate review:\s*(\d+)", report)
+unresolved = re.search(r"Unresolved(?:/non-pad pairs requiring separate review| pairs):\s*(\d+)", report)
 if not unresolved:
     raise SystemExit("FAIL: jumper report has no unresolved-pair count")
 unresolved_count = int(unresolved.group(1))
