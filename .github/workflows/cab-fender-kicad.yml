@@ -16,10 +16,19 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+      - name: Download pinned Freerouting 2.6.0 native CLI
+        run: |
+          mkdir -p "$RUNNER_TEMP/freerouting"
+          curl --fail --location --retry 3 \
+            https://github.com/freerouting/freerouting/releases/download/v2.6.0/freerouting-cli-2.6.0-linux-x64.tar.gz \
+            -o "$RUNNER_TEMP/freerouting-cli.tar.gz"
+          echo "dafccebde17577c6752e755eaba40504a6b37df03842b57be8b1bc9d17132445  $RUNNER_TEMP/freerouting-cli.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/freerouting-cli.tar.gz" -C "$RUNNER_TEMP/freerouting"
+          find "$RUNNER_TEMP/freerouting" -maxdepth 4 -type f -perm -111 -print
       - name: Generate, route and DRC both boards in official KiCad container
         run: |
           docker pull ghcr.io/kicad/kicad:9.0.9
-          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$GITHUB_WORKSPACE:/workspace" -w /workspace ghcr.io/kicad/kicad:9.0.9 bash -lc '
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e FREEROUTING_DIR=/opt/freerouting -v "$RUNNER_TEMP/freerouting:/opt/freerouting:ro" -v "$GITHUB_WORKSPACE:/workspace" -w /workspace ghcr.io/kicad/kicad:9.0.9 bash -lc '
             set -e
             kicad-cli version
             python3 -c "import pcbnew; print(\"pcbnew\", pcbnew.GetBuildVersion())"
@@ -28,6 +37,7 @@ jobs:
             python3 cabinet-simulators/pcb/validate_mainboard_pad_netlist.py cabinet-simulators/pcb/MAINBOARD_PAD_NETLIST_R0.1.csv
             python3 cabinet-simulators/pcb/generate_cab_fender_partitioned_candidate.py
             python3 cabinet-simulators/pcb/route_cab_fender_local_links.py
+            python3 cabinet-simulators/pcb/route_cab_fender_freerouting.py
             python3 cabinet-simulators/pcb/generate_mainboard_placement.py
             python3 cabinet-simulators/pcb/route_mainboard_known_nets.py
             boards=(cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb)
@@ -50,6 +60,9 @@ jobs:
             cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb
             cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt
             cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_DRC_R0.1.txt
+            cabinet-simulators/pcb/CAB_FENDER_CARD_R07_FREEROUTING_LOG_R0.1.txt
+            cabinet-simulators/pcb/CAB_FENDER_CARD_R07_FREEROUTING_INPUT_R0.1.dsn
+            cabinet-simulators/pcb/CAB_FENDER_CARD_R07_FREEROUTING_OUTPUT_R0.1.ses
             cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_R0.1.kicad_pcb
             cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_REPORT_R0.1.txt
             cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_DRC_R0.1.txt
