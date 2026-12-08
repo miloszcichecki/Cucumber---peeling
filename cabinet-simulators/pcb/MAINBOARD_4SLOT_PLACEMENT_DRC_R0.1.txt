@@ -1,14 +1,10 @@
 ** Drc report for MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb **
-** Created on 2026-12-08T09:03:23+0000 **
+** Created on 2026-12-08T09:16:08+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 0 DRC violations **
 
-** Found 1 unconnected pads **
-[unconnected_items]: Missing connection between items
-    Local override; error
-    @(74.6800 mm, 127.1000 mm): PTH pad 7 [S3_BASSMAN_OUT] of J_SLOT3
-    @(88.0000 mm, 72.5400 mm): PTH pad 6 [S3_BASSMAN_OUT] of J_SEL
+** Found 0 unconnected pads **
 
 ** Found 0 Footprint errors **
 
