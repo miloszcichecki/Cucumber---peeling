@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Independent pad-level checks for MAINBOARD dual-input R0.2."""
 import csv
+import os
 import sys
 
-path = sys.argv[1] if len(sys.argv) > 1 else "MAINBOARD_PAD_NETLIST_R0.2.csv"
+ROOT = os.path.dirname(os.path.abspath(__file__))
+path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "MAINBOARD_PAD_NETLIST_R0.2.csv")
 with open(path, newline="", encoding="utf-8") as f:
     rows = list(csv.DictReader(f))
 
