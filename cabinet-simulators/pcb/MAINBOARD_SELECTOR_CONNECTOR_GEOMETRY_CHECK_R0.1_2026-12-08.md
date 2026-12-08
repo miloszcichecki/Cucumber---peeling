@@ -19,14 +19,18 @@ All three options carry the same eight independent selector throws to one extern
 - Header: **75869-132LF**.
 - Form: vertical, shrouded, through-hole, double row, 8 positions, 2.54 mm pitch.
 - Mating half listed by manufacturer: **71600-008LF**.
-- Manufacturer-listed housing height: 9.57 mm.
-- Manufacturer-listed tail length: 3.05 mm.
-- Manufacturer-listed continuous current rating: 3 A.
+- Header manufacturer-listed housing height: 9.57 mm.
+- Header manufacturer-listed tail length: 3.05 mm.
+- Header contact current rating: 3 A; the IDC receptacle 71600 series is listed at 1 A continuous, so treat the mated cable assembly as a 1 A-rated connection unless the exact specification says otherwise.
+- IDC receptacle drawing: low-profile strain relief maximum profile height 14.8 mm; standard strain relief 16.8 mm. These are receptacle profile dimensions, not a verified total mated height above the PCB.
+- 71600-008LF / 71600-208LF are IDC ribbon-cable receptacles for 28–30 AWG conductors.
 - The manufacturer's recommended PCB hole pattern specifies Ø1.02 ±0.08 mm holes and 2.54 ±0.08 mm row/column pitch.
 
 Sources:
-- Amphenol product page: https://www.amphenol-cs.com/product/75869132lf.html
+- Amphenol 75869-132LF product page: https://www.amphenol-cs.com/product/75869132lf.html
 - Amphenol 75869 drawing / dimensional data: https://datasheet.octopart.com/75869-132LF-Amphenol-Communications-Solutions-datasheet-13479546.pdf
+- Amphenol 71600 IDC receptacle drawing, including low-profile/standard strain-relief dimensions: https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/71600.pdf
+- 71600-208LF product listing and attributes: https://www.mouser.pl/pl/ProductDetail/Amphenol-FCI/71600-208LF
 
 The 3 A rating is a connector contact rating, not a reason to route any audio signal or power trace at a particular width. PCB copper width remains determined by the actual circuit current, voltage drop and fabrication robustness.
 
@@ -112,4 +116,4 @@ The two-four-pin and four-two-pin alternatives are not dimensioned in this check
 
 **Keep the single J_SEL 2×4 connector as the preferred Variant 2 solution.** Its nominal PCB footprint is compact and already present in the placement base. The fixed pad-to-pad gap is 0.84 mm; avoid routing between pads and escape laterally.
 
-Do not declare the connector mechanically released until the mating half 71600-008LF and its cable/strain-relief envelope are checked against the real rack geometry. Do not declare the PCB fabrication-ready: Variant 2 still has zero routed track segments and zero vias, and no KiCad DRC or 3D assembly validation has been run.
+Do not declare the connector mechanically released until the 71600-208LF low-profile mating receptacle and its cable/strain-relief envelope are checked against the real rack geometry. Do not declare the PCB fabrication-ready: Variant 2 still has zero routed track segments and zero vias, and no KiCad DRC or 3D assembly validation has been run.
