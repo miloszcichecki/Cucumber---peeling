@@ -928,3 +928,25 @@ This is designed to prevent one SES import from poisoning the SWIG wrapper state
 2. Inspect run #322 worker import logs for TWIN, BASSMAN and SHARED; confirm each domain reloads and imports sequentially.
 3. Recheck final CAB-FENDER track count, residual unconnected pads, J1 edge-contact DRC exceptions and F.Cu-only/no-via contract.
 4. Review the same-run MAINBOARD jumper schedule and TLE2071AIP loaded fanout validation.
+
+
+## 14.14 — Canonical restore masters R3.74–R3.76 (2026-12-08)
+
+### R3.74 — complete CAB-FENDER + MAINBOARD baseline
+- File: `cabinet-simulators/pcb/RESTORE_MASTER_R3.74_2026-12-08.md`
+- Captures the exact run #325 evidence, CAB-FENDER TWIN/BASSMAN/SHARED routing failure, J1 edge-contact DRC, and the then-current MAINBOARD signal-chain decision R0.2.
+- R3.74 is the full technical baseline; do not treat its run #325 SUCCESS as a fabrication pass.
+
+### R3.75 — two-input architecture and pad design
+- File: `cabinet-simulators/pcb/RESTORE_MASTER_R3.75_2026-12-08.md`
+- Captures the user's clarification that both instrument and balanced/unbalanced line paths are processed independently before external mechanical selection, then buffered to all eight CAB inputs.
+- Records the INA2134 differential receiver, 1 MΩ instrument input, symmetrical +4 dBu/−10 dBV pad, power distribution and MIC return topology.
+
+### R3.76 — current canonical state
+- File: `cabinet-simulators/pcb/RESTORE_MASTER_R3.76_2026-12-08.md`
+- Source commit: `46842f9eadc5f99b0c3d0fb94df13534e7a4a06b`; restore document commit: `e9a83ddca54b760d8b59a0300f2ba9629aa3aa44`.
+- MAINBOARD run #1 failed with 13 DRC violations, 10 unconnected pairs and 5 unresolved wire-link mappings. R0.2 placement and routing corrections are committed; MAINBOARD run #2 is active (ID `48062761311`).
+- CAB-FENDER run #341 exposed a SWIG `GetPosition` failure after SES import. The parent has been rewritten to orchestrate fresh pcbnew processes per entire domain; CAB run #342 is active (ID `48062761293`).
+- Both PCBs remain NOT FOR FABRICATION. R3.76 is the first-stop canonical document for resumption.
+
+Continue writing a complete new canonical restore master every 15 minutes of active work. Keep this ledger as an index; the linked restore master is the full state, not this short ledger entry.
