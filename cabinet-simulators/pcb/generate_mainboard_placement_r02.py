@@ -44,9 +44,8 @@ for i,x in enumerate([24.0,50.6,77.2,103.8],1):
 add("J_PWR","3P 5.08 TERMINAL PLACEHOLDER","Cabinet_Simulator_Placeholders:TB_3P_5.08_PLACEHOLDER",12,12)
 add("J_PWR_OUT","3P 5.08 TERMINAL PLACEHOLDER","Cabinet_Simulator_Placeholders:TB_3P_5.08_PLACEHOLDER",30,12)
 for ref,val,x,y in [
- ("J_INST_IN","INSTRUMENT INPUT HARNESS",12,32),("J_OUTPUT","PANEL OUTPUT HARNESS",12,48),
- ("J_LINE_IN","BALANCED LINE INPUT HARNESS",12,78.5),("J_MIC_IN","MIC CARD INPUT HARNESS",12,110),
- ("J_MIC_OUT","MIC CARD OUTPUT HARNESS",12,122)]:
+ ("J_INST_IN","INSTRUMENT INPUT HARNESS",12,32),
+ ("J_LINE_IN","BALANCED LINE INPUT HARNESS",12,78.5),("J_MIC_IN","MAINBOARD 2 INPUT HARNESS",12,110)]:
     add(ref,val,"Cabinet_Simulator_Placeholders:HEADER_1X02_2.54_PLACEHOLDER",x,y)
 add("J_MODE","EXTERNAL INSTRUMENT/LINE SWITCH — WIRE SOLDER PADS","Cabinet_Simulator_Placeholders:WIRE_SOLDER_PAD_1X03_2.54",40,25)
 add("J_SEL","EXTERNAL 1P8T CAB SELECTOR — WIRE SOLDER PADS","Cabinet_Simulator_Placeholders:WIRE_SOLDER_PAD_2X04_PLUS_COMMON",122,90)
@@ -81,8 +80,8 @@ with open(REPORT,"w",encoding="utf-8") as f:
     f.write("Line: J_LINE_IN HOT/COLD -> matched 4u7/100V film DC blocks -> symmetric pad -> U7 INA2134PA channel A -> LINE_OUT.\n")
     f.write("JP_PAD: 2x3 THT header; both rows must select the same +4dBu or -10dBV mode.\n")
     f.write("J_MODE selects the conditioned paths; U7 channel B buffers MODE_SELECTED to CAB_INPUT.\n")
-    f.write("CAB_INPUT fans to all eight daughtercard inputs; 1P8T CAB output selector remains output-only.\n")
-    f.write("J_MIC_IN/J_MIC_OUT and J_PWR_OUT included; J_MIC_OUT and J_OUTPUT share OUTPUT.\n")
+    f.write("CAB_INPUT fans to SIM_A and SIM_B inputs on all four cards (eight independent simulations); 1P8T output-only selector common goes directly to MAINBOARD 2.\n")
+    f.write("J_MIC_IN sends CAB_SELECTED directly to MAINBOARD 2; no audio return or system output connector is placed on MAINBOARD 1. J_PWR_OUT distributes rails onward.\n")
     f.write("THT-only. F.SilkS deliberately blank; assembly identifiers are on F.Fab. F.Cu-only routing intent. Not fabrication release.\n")
     for r in placed: f.write("%s value=%s centre=(%.2f,%.2f) bbox=(%.2f,%.2f) rot=%d\n"%r)
 print("WROTE",OUT,"footprints",len(placed),"manifest_rows",len(rows),"nets",len(nets))

@@ -20,8 +20,8 @@ for slot in range(1, 5):
     assert set(m) == set(range(1, 17)), (ref, sorted(m))
     expected = {
         1: "+12V", 2: "-12V", 3: "PWR_0V", 4: "CAB_INPUT",
-        5: f"S{slot}_TWIN_OUT", 6: "CAB_INPUT",
-        7: f"S{slot}_BASSMAN_OUT", 8: "AGND",
+        5: f"SLOT{slot}_SIM_A_OUT", 6: "CAB_INPUT",
+        7: f"SLOT{slot}_SIM_B_OUT", 8: "AGND",
     }
     assert {k: m[k] for k in expected} == expected, (ref, m)
     assert all(m[k] == "NC" for k in range(9, 17)), (ref, m)
@@ -72,13 +72,12 @@ assert all(by[f"J_SLOT{s}"][p] == "CAB_INPUT" for s in range(1, 5) for p in (4, 
 expected_outputs = []
 for k in range(1, 9):
     slot = (k + 1) // 2
-    kind = "TWIN" if k % 2 else "BASSMAN"
-    expected_outputs.append(f"S{slot}_{kind}_OUT")
+    kind = "SIM_A" if k % 2 else "SIM_B"
+    expected_outputs.append(f"SLOT{slot}_{kind}_OUT")
 assert [by["J_SEL"][k] for k in range(1, 9)] == expected_outputs
 assert by["J_SEL"][9] == "CAB_SELECTED"
 assert by["J_MIC_IN"] == {1: "CAB_SELECTED", 2: "AGND"}
-assert by["J_MIC_OUT"] == {1: "OUTPUT", 2: "AGND"}
-assert by["J_OUTPUT"] == {1: "OUTPUT", 2: "AGND"}
+assert "J_MIC_OUT" not in by and "J_OUTPUT" not in by
 
 # Power in and parallel onward distribution.
 assert by["J_PWR"] == {1: "+12V", 2: "PWR_0V", 3: "-12V"}
@@ -95,5 +94,5 @@ print("PASS: instrument input is high-impedance and independently buffered.")
 print("PASS: line input has separate HOT/COLD legs, paired DC blocks, bias and symmetrical pad.")
 print("PASS: INA2134 channel A receives balanced line; channel B buffers selected path to CAB_INPUT.")
 print("PASS: both mode-selector throws are conditioned outputs; all eight CAB inputs receive CAB_INPUT.")
-print("PASS: 1P8T output selection, MIC in/out, panel output and parallel power distribution map correctly.")
+print("PASS: eight independent simulation outputs feed the 1P8T selector; its common goes directly to MAINBOARD 2. No MIC/output return is routed to MAINBOARD 1.")
 print("OPEN: component values/footprints, front/rear harness switching, physical connector mapping, routing and KiCad DRC still require validation.")

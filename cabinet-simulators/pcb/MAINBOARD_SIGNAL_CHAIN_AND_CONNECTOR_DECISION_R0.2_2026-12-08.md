@@ -14,9 +14,9 @@ The system is a serial signal chain:
 2. The instrument path is high-impedance buffered; the line path is differentially received/desymmetrized and attenuated to the intended instrument-level operating range.
 3. A mechanical SPDT GUITAR/LINE selector chooses between the two already-conditioned outputs.
 4. The selected signal is buffered by channel B of U7 and distributed in parallel to all eight cabinet-simulation inputs (four physical slots, two independent simulations per card).
-5. The 1P8T break-before-make selector selects exactly one cabinet-simulation output.
-6. The selected CAB output leaves MAINBOARD through J_MIC_IN and enters the independent MIC card.
-7. MIC-card output returns through J_MIC_OUT and is routed to the system OUTPUT jack.
+5. The 1P8T break-before-make selector selects exactly one of the eight independent simulation outputs.
+6. The selected CAB output leaves MAINBOARD 1 through J_MIC_IN and goes directly to MAINBOARD 2, which contains the microphone modules, microphone selection/manipulation and final output driver.
+7. The microphone/output signal remains on MAINBOARD 2 and goes to the system OUTPUT jack there. It does not return to MAINBOARD 1.
 
 The selected CAB signal does not return to a speaker-simulation module. CAB processing is complete before the MIC stage. The MIC card is independent of which cabinet card produced the selected CAB output.
 
@@ -69,7 +69,7 @@ U7 channel B receives MODE_SELECTED, with its negative input and reference tied 
 
 ## 3. CAB output selection and MIC interfaces
 
-- Eight distinct CAB outputs go to throws 1–8 of the 1P8T output selector.
+- Eight distinct outputs (SIM_A and SIM_B from each of four cards) go to throws 1–8 of the 1P8T output selector.
 - Selector common is CAB_SELECTED; it is routed directly to J_MIC_IN.
 - J_MIC_IN: pin 1 CAB_SELECTED, pin 2 AGND.
 - J_MIC_OUT: pin 1 OUTPUT/MIC_OUT, pin 2 AGND.
@@ -89,10 +89,10 @@ J_PWR_OUT is a second, mechanically equivalent 3-position THT screw-terminal pow
 
 ## 5. Backplane and manufacturing constraints
 
-- Four HONGQIWEI 805 16P socket positions, one per dual-simulation card.
+- Four HONGQIWEI 805 16P socket positions, one per dual-simulation card; each card carries two independent simulations, for eight total.
 - Active contact row carries +12V, -12V, PWR_0V, CAB_INPUT for TWIN, TWIN_OUT, CAB_INPUT for BASSMAN, BASSMAN_OUT, AGND.
 - Opposing spring row remains NC.
-- Eight distinct CAB outputs remain separate through the 1P8T selector.
+- Eight independent simulation outputs remain separate through the 1P8T selector.
 - THT parts and socketed DIP ICs only; no bare SMD.
 - Copper routing must remain single-sided F.Cu, with no vias and no B.Cu tracks/zones. Insulated THT wire links may be proposed only where unavoidable and must be documented and continuity-tested.
 - F.SilkS is deliberately blank; assembly identifiers are on F.Fab.
@@ -109,7 +109,7 @@ The generator places J_INST_IN, J_LINE_IN and J_MODE separately, U6 TLE2071AIP a
 - separate HOT/COLD line input, paired DC blocks, bias and symmetrical pad;
 - INA2134 channel A line reception and channel B selected-path buffer;
 - two conditioned selector throws and eight parallel CAB inputs;
-- output-only 1P8T selection, MIC I/O and parallel power distribution.
+- output-only 1P8T selection, one-way MAINBOARD 2 input and parallel power distribution.
 
 The first MAINBOARD R0.2 routing run (#13, source commit `d07f1c6070263d683ca3ce1dc435b73b31065b61`) failed KiCad DRC: 20 violations and 16 unconnected items. Its artifact is diagnostic only and is not fabrication-ready. Several hand-drawn long routes crossed unrelated nets. The follow-up routing script has therefore been changed to retain only short local feedback/bypass links and leave long input, selector, AGND and power paths to the F.Cu autorouter. New run #14 is validating that correction.
 

@@ -2,10 +2,10 @@ Ref,Pad,Net,Function,Status
 J_SLOT1,1,+12V,Face A position 1,PROVISIONAL_805_PIN_NUMBER
 J_SLOT1,2,-12V,Face A position 2,PROVISIONAL_805_PIN_NUMBER
 J_SLOT1,3,PWR_0V,Face A position 3,PROVISIONAL_805_PIN_NUMBER
-J_SLOT1,4,CAB_INPUT,Shared buffered input bus -> Slot 1 TWIN input,SHARED_INPUT_BUS
-J_SLOT1,5,S1_TWIN_OUT,Face A position 5,PROVISIONAL_805_PIN_NUMBER
-J_SLOT1,6,CAB_INPUT,Shared buffered input bus -> Slot 1 BASSMAN input,SHARED_INPUT_BUS
-J_SLOT1,7,S1_BASSMAN_OUT,Face A position 7,PROVISIONAL_805_PIN_NUMBER
+J_SLOT1,4,CAB_INPUT,Shared buffered input bus -> Slot 1 SIM_A input,SHARED_INPUT_BUS
+J_SLOT1,5,SLOT1_SIM_A_OUT,Face A position 5,PROVISIONAL_805_PIN_NUMBER
+J_SLOT1,6,CAB_INPUT,Shared buffered input bus -> Slot 1 SIM_B input,SHARED_INPUT_BUS
+J_SLOT1,7,SLOT1_SIM_B_OUT,Face A position 7,PROVISIONAL_805_PIN_NUMBER
 J_SLOT1,8,AGND,Face A position 8,PROVISIONAL_805_PIN_NUMBER
 J_SLOT1,9,NC,Face B position 1,NC
 J_SLOT1,10,NC,Face B position 2,NC
@@ -18,10 +18,10 @@ J_SLOT1,16,NC,Face B position 8,NC
 J_SLOT2,1,+12V,Face A position 1,PROVISIONAL_805_PIN_NUMBER
 J_SLOT2,2,-12V,Face A position 2,PROVISIONAL_805_PIN_NUMBER
 J_SLOT2,3,PWR_0V,Face A position 3,PROVISIONAL_805_PIN_NUMBER
-J_SLOT2,4,CAB_INPUT,Shared buffered input bus -> Slot 2 TWIN input,SHARED_INPUT_BUS
-J_SLOT2,5,S2_TWIN_OUT,Face A position 5,PROVISIONAL_805_PIN_NUMBER
-J_SLOT2,6,CAB_INPUT,Shared buffered input bus -> Slot 2 BASSMAN input,SHARED_INPUT_BUS
-J_SLOT2,7,S2_BASSMAN_OUT,Face A position 7,PROVISIONAL_805_PIN_NUMBER
+J_SLOT2,4,CAB_INPUT,Shared buffered input bus -> Slot 2 SIM_A input,SHARED_INPUT_BUS
+J_SLOT2,5,SLOT2_SIM_A_OUT,Face A position 5,PROVISIONAL_805_PIN_NUMBER
+J_SLOT2,6,CAB_INPUT,Shared buffered input bus -> Slot 2 SIM_B input,SHARED_INPUT_BUS
+J_SLOT2,7,SLOT2_SIM_B_OUT,Face A position 7,PROVISIONAL_805_PIN_NUMBER
 J_SLOT2,8,AGND,Face A position 8,PROVISIONAL_805_PIN_NUMBER
 J_SLOT2,9,NC,Face B position 1,NC
 J_SLOT2,10,NC,Face B position 2,NC
@@ -34,10 +34,10 @@ J_SLOT2,16,NC,Face B position 8,NC
 J_SLOT3,1,+12V,Face A position 1,PROVISIONAL_805_PIN_NUMBER
 J_SLOT3,2,-12V,Face A position 2,PROVISIONAL_805_PIN_NUMBER
 J_SLOT3,3,PWR_0V,Face A position 3,PROVISIONAL_805_PIN_NUMBER
-J_SLOT3,4,CAB_INPUT,Shared buffered input bus -> Slot 3 TWIN input,SHARED_INPUT_BUS
-J_SLOT3,5,S3_TWIN_OUT,Face A position 5,PROVISIONAL_805_PIN_NUMBER
-J_SLOT3,6,CAB_INPUT,Shared buffered input bus -> Slot 3 BASSMAN input,SHARED_INPUT_BUS
-J_SLOT3,7,S3_BASSMAN_OUT,Face A position 7,PROVISIONAL_805_PIN_NUMBER
+J_SLOT3,4,CAB_INPUT,Shared buffered input bus -> Slot 3 SIM_A input,SHARED_INPUT_BUS
+J_SLOT3,5,SLOT3_SIM_A_OUT,Face A position 5,PROVISIONAL_805_PIN_NUMBER
+J_SLOT3,6,CAB_INPUT,Shared buffered input bus -> Slot 3 SIM_B input,SHARED_INPUT_BUS
+J_SLOT3,7,SLOT3_SIM_B_OUT,Face A position 7,PROVISIONAL_805_PIN_NUMBER
 J_SLOT3,8,AGND,Face A position 8,PROVISIONAL_805_PIN_NUMBER
 J_SLOT3,9,NC,Face B position 1,NC
 J_SLOT3,10,NC,Face B position 2,NC
@@ -50,10 +50,10 @@ J_SLOT3,16,NC,Face B position 8,NC
 J_SLOT4,1,+12V,Face A position 1,PROVISIONAL_805_PIN_NUMBER
 J_SLOT4,2,-12V,Face A position 2,PROVISIONAL_805_PIN_NUMBER
 J_SLOT4,3,PWR_0V,Face A position 3,PROVISIONAL_805_PIN_NUMBER
-J_SLOT4,4,CAB_INPUT,Shared buffered input bus -> Slot 4 TWIN input,SHARED_INPUT_BUS
-J_SLOT4,5,S4_TWIN_OUT,Face A position 5,PROVISIONAL_805_PIN_NUMBER
-J_SLOT4,6,CAB_INPUT,Shared buffered input bus -> Slot 4 BASSMAN input,SHARED_INPUT_BUS
-J_SLOT4,7,S4_BASSMAN_OUT,Face A position 7,PROVISIONAL_805_PIN_NUMBER
+J_SLOT4,4,CAB_INPUT,Shared buffered input bus -> Slot 4 SIM_A input,SHARED_INPUT_BUS
+J_SLOT4,5,SLOT4_SIM_A_OUT,Face A position 5,PROVISIONAL_805_PIN_NUMBER
+J_SLOT4,6,CAB_INPUT,Shared buffered input bus -> Slot 4 SIM_B input,SHARED_INPUT_BUS
+J_SLOT4,7,SLOT4_SIM_B_OUT,Face A position 7,PROVISIONAL_805_PIN_NUMBER
 J_SLOT4,8,AGND,Face A position 8,PROVISIONAL_805_PIN_NUMBER
 J_SLOT4,9,NC,Face B position 1,NC
 J_SLOT4,10,NC,Face B position 2,NC
@@ -84,16 +84,14 @@ C4,2,-12V,10 uF bulk negative,PROVISIONAL
 J_PWR,1,+12V,3-position power terminal,PROVISIONAL
 J_PWR,2,PWR_0V,3-position power terminal,PROVISIONAL
 J_PWR,3,-12V,3-position power terminal,PROVISIONAL
-J_OUTPUT,1,OUTPUT,Panel output jack signal,PROVISIONAL
-J_OUTPUT,2,AGND,Panel output jack sleeve/reference,PROVISIONAL
-J_SEL,1,S1_TWIN_OUT,1P8T output throw 1 <- Slot 1 TWIN output,PROVISIONAL
-J_SEL,2,S1_BASSMAN_OUT,1P8T output throw 2 <- Slot 1 BASSMAN output,PROVISIONAL
-J_SEL,3,S2_TWIN_OUT,1P8T output throw 3 <- Slot 2 TWIN output,PROVISIONAL
-J_SEL,4,S2_BASSMAN_OUT,1P8T output throw 4 <- Slot 2 BASSMAN output,PROVISIONAL
-J_SEL,5,S3_TWIN_OUT,1P8T output throw 5 <- Slot 3 TWIN output,PROVISIONAL
-J_SEL,6,S3_BASSMAN_OUT,1P8T output throw 6 <- Slot 3 BASSMAN output,PROVISIONAL
-J_SEL,7,S4_TWIN_OUT,1P8T output throw 7 <- Slot 4 TWIN output,PROVISIONAL
-J_SEL,8,S4_BASSMAN_OUT,1P8T output throw 8 <- Slot 4 BASSMAN output,PROVISIONAL
+J_SEL,1,SLOT1_SIM_A_OUT,1P8T throw 1 <- Slot 1 simulation A output,PROVISIONAL
+J_SEL,2,SLOT1_SIM_B_OUT,1P8T throw 2 <- Slot 1 simulation B output,PROVISIONAL
+J_SEL,3,SLOT2_SIM_A_OUT,1P8T throw 3 <- Slot 2 simulation A output,PROVISIONAL
+J_SEL,4,SLOT2_SIM_B_OUT,1P8T throw 4 <- Slot 2 simulation B output,PROVISIONAL
+J_SEL,5,SLOT3_SIM_A_OUT,1P8T throw 5 <- Slot 3 simulation A output,PROVISIONAL
+J_SEL,6,SLOT3_SIM_B_OUT,1P8T throw 6 <- Slot 3 simulation B output,PROVISIONAL
+J_SEL,7,SLOT4_SIM_A_OUT,1P8T throw 7 <- Slot 4 simulation A output,PROVISIONAL
+J_SEL,8,SLOT4_SIM_B_OUT,1P8T throw 8 <- Slot 4 simulation B output,PROVISIONAL
 J_SEL,9,CAB_SELECTED,1P8T common -> panel output jack,PROVISIONAL
 TP1,1,+12V,Positive rail test point,PROVISIONAL
 TP2,1,PWR_0V,Power return test point,PROVISIONAL
@@ -152,8 +150,6 @@ J_MODE,2,MODE_SELECTED,External mechanical INSTRUMENT/LINE switch common return 
 J_MODE,3,LINE_OUT,External mechanical INSTRUMENT/LINE switch line throw,NEW_THT_HARNESS
 J_MIC_IN,1,CAB_SELECTED,1P8T selector common to MIC card input,NEW_THT_HARNESS
 J_MIC_IN,2,AGND,MIC card input reference,NEW_THT_HARNESS
-J_MIC_OUT,1,OUTPUT,MIC card output return to system output,NEW_THT_HARNESS
-J_MIC_OUT,2,AGND,MIC card output reference,NEW_THT_HARNESS
 J_PWR_OUT,1,+12V,Parallel onward power distribution,NEW_THT_TERMINAL
 J_PWR_OUT,2,PWR_0V,Parallel onward power distribution,NEW_THT_TERMINAL
 J_PWR_OUT,3,-12V,Parallel onward power distribution,NEW_THT_TERMINAL
