@@ -146,3 +146,33 @@ A 140×200 outline is therefore the safer mechanical study candidate for these r
 - No PCB footprint, track, net assignment, outline or mounting hole was changed.
 - No complete 1.00/1.00 mm route has been demonstrated.
 - No KiCad DRC, 3D Viewer, connector mating-envelope check or physical toner-transfer test was run.
+
+
+## 11. Recheck against the user's 1.00 mm copper-clearance fabrication target
+
+The provisional 2.54 mm pitch / 1.7 mm pad model above leaves only:
+- 2.54 - 1.70 = **0.84 mm copper edge gap** between adjacent pads.
+
+Although the user's mandatory rule was stated specifically for track-to-track spacing, the user also prefers at least 1.00 mm copper separation wherever pad geometry permits. Since connector choice is still open, the 0.84 mm pad gap should not be carried forward as the preferred connector candidate.
+
+A wider-pitch alternative was calculated:
+- 2×2 connector pitch: **3.96 mm** in both axes.
+- Assumed THT pad diameter/width: **2.20 mm** (provisional; exact footprint must be selected).
+- Pad-to-pad copper edge gap: 3.96 - 2.20 = **1.76 mm**.
+- Socket centers remain (39.82,175.00) and (93.02,175.00) mm.
+- For socket A, target pad columns are X=37.84 and 41.80 mm; target rows are Y=173.02 and 176.98 mm.
+- Socket B uses the same local offsets around its center.
+- Mapping remains Slot 1 / Slot 2 to socket A left/right columns and Slot 3 / Slot 4 to socket B left/right columns; SIM_A and SIM_B remain on separate rows.
+
+Recalculated endpoint Manhattan lower bound:
+- Per two-slot group: **173.52 mm**.
+- Both groups: **347.04 mm**.
+- This remains close to the 352.72 mm 2.54 mm-pitch result because the wider pitch is balanced by slightly different endpoint offsets. It is also substantially better than the 448.96 mm central 2×4 hypothetical connector.
+
+The 3.96 mm-pitch option is the preferred geometry model for further work, subject to exact connector availability and body dimensions. A 5.08 mm-pitch locking connector may also be considered if its plug/body envelope fits the inter-card corridors.
+
+Important:
+- The 3.96 mm pad gap calculation does not prove track-to-pad clearances or fanout legality.
+- The eight outputs still must leave the 805 active pad rows laterally; no track may be threaded between adjacent 805 pads.
+- Connector body, plug and cable exit dimensions must be checked against the CAB-card 3D envelopes.
+- No PCB footprint or track was modified; this remains a placement study.
