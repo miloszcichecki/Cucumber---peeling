@@ -21,7 +21,7 @@ def restrict_dsn_to_front_layer(path):
         if quoted:
             if escaped:
                 escaped = False
-            elif ch == "\\":
+            elif ch == "\\\\":
                 escaped = True
             elif ch == '"':
                 quoted = False
@@ -38,8 +38,13 @@ def restrict_dsn_to_front_layer(path):
     if end is None:
         raise RuntimeError("Could not parse exported DSN B.Cu layer block")
     data = data[:start] + data[end:]
-    import re
-    data = re.sub(r'^\s*\(via\s+"[^"]+"\)\s*
+    data = "\\n".join(line for line in data.splitlines() if not line.strip().startswith("(via "))
+    if "(layer B.Cu" in data or "(via " in data:
+        raise RuntimeError("DSN still contains a B.Cu layer or via declaration")
+    if "(layer F.Cu" not in data:
+        raise RuntimeError("DSN lost its F.Cu layer declaration")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(data)
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BOARD_PATH = os.path.join(ROOT, "CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb")
 REPORT_PATH = os.path.join(ROOT, "CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt")
