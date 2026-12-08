@@ -28,3 +28,15 @@ The route joins the existing selector-common spur at its first endpoint and the 
 - If the DRC reports any collision or the missing connection remains, revert this candidate and do not call the route complete.
 
 This document does not authorize fabrication. The HONGQIWEI 805 connector geometry and slot-facing copper remain provisional.
+
+
+## R0.2 follow-up from CI run #313 — dangling spur diagnosis
+
+The #313 MAINBOARD DRC reported one non-zero dangling BUFFER_OUT track: a 55.59 mm segment from (78.00,48.41) to (78.00,104.00). Inspection of the imported board showed that this vertical TP5 spur was disconnected at its upper endpoint. The old route definition also duplicated the selector-to-spur segment in two overlapping route calls, and its upper corridor passed beside the S4_BASSMAN_IN escape.
+
+The live route_mainboard_known_nets.py has been revised (not yet validated at the time of this note) to create one unambiguous connected tree:
+
+- J_SEL.1 (88.00,48.41) → (82.00,48.41) → (82.00,74.00) → (17.80,74.00) → (17.80,71.27), joining the existing BUFFER_OUT feedback loop.
+- Branch from (82.00,74.00) → (78.00,74.00) → (78.00,104.00) → TP5.1 (88.00,104.00).
+
+This keeps the TP5 spur below the crowded selector-pin escape corridor and avoids duplicating the upper segment. It remains a candidate until a fresh KiCad DRC confirms that the dangling-track warning disappears without creating any clearance violations. Do not remove the 55.59 mm track by itself; the TP5 branch must remain connected to BUFFER_OUT.
