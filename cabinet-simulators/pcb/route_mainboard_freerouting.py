@@ -93,8 +93,8 @@ def main():
         find_router(), "-de", DSN_PATH, "-do", SES_PATH,
         "--gui.enabled=false",
         "--router.allowed_via_types=false",
-        "--router.autorouter.max_passes=15",
-        "--router.autorouter.stagnation_pass_limit=4",
+        "--router.autorouter.max_passes=60",
+        "--router.autorouter.stagnation_pass_limit=12",
         "--router.optimizer.enabled=false",
         "--router.copperToEdgeClearanceUm=500",
         "--feature_flags.offline_mode=true",
@@ -104,7 +104,7 @@ def main():
         log.write("COMMAND: " + " ".join(command) + "\n")
         log.flush()
         result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT,
-                                timeout=180, check=False)
+                                timeout=300, check=False)
     if not os.path.isfile(SES_PATH) or os.path.getsize(SES_PATH) < 100:
         raise RuntimeError("Freerouting produced no usable MAINBOARD SES; see " + LOG_PATH)
     if not pcbnew.ImportSpecctraSES(board, SES_PATH):
