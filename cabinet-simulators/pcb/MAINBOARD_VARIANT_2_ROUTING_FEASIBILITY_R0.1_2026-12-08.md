@@ -66,3 +66,19 @@ The INST_IN net has three pads: J_INST_IN.1 (10.095,32.0), R1.1 (12.92,40.0) and
 A placement-only candidate worth testing in a separate PCB copy is to rotate R1 by 180 degrees, placing its INST_IN pad at approximately (23.08,40.0) and its AGND pad at (12.92,40.0). This would make the R1-to-U6.3 connection short and locally direct, but the J_INST_IN-to-R1 escape still needs a routed clearance check from the adjacent input connector pads. This rotation is a proposal only and has not been applied.
 
 This confirms that local component orientation, not only global trace width, must be part of the routing process. Do not start production routing of this block until the R1 escape and U6 pin fanout have been checked with actual copper geometry.
+
+## Decision and implementation update — user approved
+The user approved arbitrary harness pin order and the A/B swap within each adjacent J_SEL pin pair. The remap is now implemented in the separate routing candidate (not in the immutable R0.2 source):
+- odd pins 1/3/5/7 = Slot 1/2/3/4 SIM_B;
+- even pins 2/4/6/8 = Slot 1/2/3/4 SIM_A.
+The connector remains one 2x4 connector feeding one physical external 1P8T selector. Full pinout and harness labelling instructions are in `J_SEL_EXTERNAL_1P8T_SELECTOR_PINOUT_R0.4_2026-12-08.md`. The old R0.3 netlist remains unchanged; use `MAINBOARD_PAD_NETLIST_R0.4_SELECTOR_REMAP.csv` for the remapped candidate.
+
+## First partial route completed
+A separate candidate was created:
+`MAINBOARD_VARIANT_2_ROUTING_CANDIDATE_R0.1_2026-12-08.kicad_pcb`
+It contains 10 F.Cu segments at 1.20 mm width:
+- 4 segments for INST_IN (J_INST_IN.1 → R1.1 → U6.3);
+- 6 segments for INST_OUT (U6.2 and U6.6 → J_MODE.1).
+R1 was repositioned and rotated in that candidate so R1.1 is at (23.08,40.00) and R1.2 at (12.92,40.00).
+
+A static geometry screening script found no pad-clearance violations against unrelated pads at the 1.00 mm threshold and no cross-net track-spacing violations among the 10 segments. This is not KiCad DRC and does not establish fabrication readiness. The candidate still has most nets unrouted.
