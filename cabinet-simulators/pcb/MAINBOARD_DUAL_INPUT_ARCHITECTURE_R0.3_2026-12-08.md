@@ -22,7 +22,7 @@ Signal path:
 1. Front/rear instrument jack selection (mechanical, external) -> J_INST_IN.
 2. Front/rear line connector selection (mechanical, external; HOT and COLD switched together) -> J_LINE_IN.
 3. Instrument path: high-Z bias/load -> TLE2071AIP unity buffer -> INST_OUT.
-4. Line path: balanced/unbalanced input -> phantom/DC blocking -> balanced symmetrical pad -> INA134PA differential receiver/desymmetrizer -> LINE_OUT.
+4. Line path: balanced/unbalanced input -> phantom/DC blocking -> balanced symmetrical pad -> INA2134PA channel A differential receiver/desymmetrizer -> LINE_OUT.
 5. External mechanical SPDT INSTRUMENT/LINE selector chooses INST_OUT or LINE_OUT; common returns to J_MODE and forms CAB_INPUT.
 6. CAB_INPUT fans out to all eight Twin/Bassman module inputs.
 7. Eight CAB outputs -> 1P8T selector -> CAB_SELECTED -> J_MIC_IN -> separate MIC card.
@@ -34,7 +34,7 @@ No MIC return is routed back into the CAB input or CAB selector.
 
 - Connector J_INST_IN: 2-pin THT harness; pin 1 INST_IN, pin 2 AGND.
 - The front/rear jack selector is upstream of J_INST_IN and is mechanical.
-- U6 remains TLE2071AIP in DIP-8 socket, configured as a unity-gain voltage follower.
+- U6 remains TLE2071AIP in DIP-14 socket, configured as a unity-gain voltage follower.
   - U6 pin 3 = INST_IN.
   - U6 pin 2 tied to U6 pin 6 (feedback).
   - U6 pin 6 = INST_OUT.
@@ -56,20 +56,20 @@ Cable shield/chassis is terminated directly to the metal chassis at the XLR/TRS 
 External connector wiring:
 - XLR: pin 2 HOT, pin 3 COLD, pin 1 shield/chassis.
 - Balanced TRS: tip HOT, ring COLD, sleeve shield/chassis.
-- Unbalanced TS: tip HOT; TS jack mechanically connects the COLD/ring return to sleeve at the jack. Sleeve/shield bonds to chassis at the connector; signal reference reaches AGND through the designed input/bias network. Do not connect XLR pin 1 directly to INA134 REF.
+- Unbalanced TS: tip HOT; TS jack mechanically connects the COLD/ring return to sleeve at the jack. Sleeve/shield bonds to chassis at the connector; signal reference reaches AGND through the designed input/bias network. Do not connect XLR pin 1 directly to INA2134 REF.
 
 The board is intended for LINE-level signals, not microphone-level inputs. It does not provide microphone gain or phantom-power delivery.
 
 ### 3.2 Phantom/DC protection and bias
 Because XLR can carry 48 V phantom from unsuitable upstream equipment, include one series AC-coupling capacitor in each line leg:
 - C5, C6: 4.7 uF, 100 V minimum, THT film, non-polar, one per leg.
-- Place matched parts in symmetrical positions. These capacitors block DC/phantom voltage before the INA134 input network.
+- Place matched parts in symmetrical positions. These capacitors block DC/phantom voltage before the INA2134 input network.
 - R2, R3: 1.0 MOhm, 1% minimum, preferably matched pair; from the post-capacitor HOT/COLD nodes to AGND to establish common-mode bias.
 - Differential high-pass corner is approximately 0.8 Hz in +4 dBu mode and 3.3 Hz in -10 dBV mode, using the specified 4.7 uF capacitors and pad values. This is comfortably below the audio band; verify with selected capacitor tolerance/ESR during simulation.
 - The input is not to be represented as phantom-power tolerant until the complete capacitor voltage rating, connector pin-1/chassis arrangement, surge protection and fault test are validated. Never apply phantom intentionally.
 
 ### 3.3 Balanced pad and nominal level calibration
-Use an external matched, symmetrical resistor pad before the INA134. The fixed 10 kOhm shunt is across the differential input after the two selected series resistors. INA134 differential input impedance is approximately 50 kOhm; therefore the effective shunt load is:
+Use an external matched, symmetrical resistor pad before the INA2134. The fixed 10 kOhm shunt is across the differential input after the two selected series resistors. INA2134 differential input impedance is approximately 50 kOhm; therefore the effective shunt load is:
 `RLOAD = 10k || 50k = 8.333kOhm`.
 
 Provide an internal THT DPDT ON-ON pad-standard switch (SW_PAD) selecting one matched series-resistor pair:
@@ -79,40 +79,40 @@ Provide an internal THT DPDT ON-ON pad-standard switch (SW_PAD) selecting one ma
 - SW_PAD changes both legs simultaneously. It is an internal calibration/configuration switch, not the front/rear source selector and not the INSTRUMENT/LINE operating selector.
 - Label positions clearly: +4 dBu and -10 dBV. Both positions are line-level modes; they do not change balanced/unbalanced wiring.
 
-Calculated using the INA134's nominal 50 kOhm differential input:
+Calculated using the INA2134's nominal 50 kOhm differential input:
 - +4 dBu mode: attenuation 0.10024 = -19.98 dB; source differential input impedance approx. 83.13 kOhm; +4 dBu (1.228 Vrms) becomes -15.98 dBu (0.123 Vrms).
 - -10 dBV mode: attenuation 0.40232 = -7.91 dB; source differential input impedance approx. 20.71 kOhm; -10 dBV (0.316 Vrms) becomes -15.69 dBu (0.127 Vrms).
 Thus both standard nominal line levels are brought to approximately -16 dBu, a useful nominal match to the instrument path reference. Actual guitar pickup output varies substantially; this is nominal standard matching, not a promise that every pickup and every line source has identical peak level.
-- At +24 dBu balanced input in +4 mode, predicted INA134 output is approximately +4 dBu, well below its output clipping limit on ±12 V rails. Check common-mode and transient conditions with the complete coupling/pad circuit before release.
-- The 10 kOhm differential shunt ensures line input loading remains practical. The pad is symmetrical; use matched series pairs. The INA134's internal laser-trimmed resistor ratios provide the active difference stage's CMRR.
+- At +24 dBu balanced input in +4 mode, predicted INA2134 output is approximately +4 dBu, well below its output clipping limit on ±12 V rails. Check common-mode and transient conditions with the complete coupling/pad circuit before release.
+- The 10 kOhm differential shunt ensures line input loading remains practical. The pad is symmetrical; use matched series pairs. The INA2134's internal laser-trimmed resistor ratios provide the active difference stage's CMRR.
 
-The exact resistor pair values and attenuation must be confirmed by SPICE/hand calculation with actual resistor tolerances, INA134 input impedance range and source impedance. The figures above are nominal calculations, not production tolerance guarantees.
+The exact resistor pair values and attenuation must be confirmed by SPICE/hand calculation with actual resistor tolerances, INA2134 input impedance range and source impedance. The figures above are nominal calculations, not production tolerance guarantees.
 
 ### 3.4 Differential receiver
-Use INA134PA, THT DIP-8 in a socket:
-- pin 1 REF -> AGND.
-- pin 2 -IN -> LINE_COLD_PAD.
-- pin 3 +IN -> LINE_HOT_PAD.
-- pin 4 V- -> -12V.
-- pin 5 SENSE -> pin 6 OUTPUT (local Kelvin connection).
-- pin 6 OUTPUT -> LINE_OUT.
-- pin 7 V+ -> +12V.
-- pin 8 NC.
+Use INA2134PA, THT DIP-14 in a socket. TI lists the PDIP-14 version as active; INA134PA single-channel PDIP-8 is obsolete, so do not substitute INA134PA:
+- Channel A: pin 14 REF A -> AGND.
+- Channel A: pin 2 -IN A -> LINE_COLD_PAD.
+- Channel A: pin 3 +IN A -> LINE_HOT_PAD.
+- Shared supply: pin 4 V- -> -12V.
+- Channel B is reused as the post-selector CAB distribution buffer: pin 5 +IN B <- MODE_SELECTED; pin 6 -IN B -> AGND; pin 8 REF B -> AGND; pin 10 SENSE B tied to pin 9 OUT B.
+- Channel A: pin 12 SENSE A tied to pin 13 OUT A; pin 13 OUT A -> LINE_OUT.
+- Shared supply: pin 11 V+ -> +12V.
+- Pins 1 and 7 NC.
 - Local 100 nF THT bypass from +12V to PWR_0V and -12V to PWR_0V close to U7. Keep analog reference AGND distinct from PWR_0V except at the established single star-link arrangement.
-- INA134 is a unity-gain differential line receiver/desymmetrizer. Its output is single-ended relative to AGND and low impedance; it can feed the INSTRUMENT/LINE selector directly. No additional line buffer is required at this stage.
+- INA2134 channel A is a unity-gain differential line receiver/desymmetrizer. Its output is single-ended relative to AGND and feeds the INSTRUMENT/LINE selector. Channel B is configured as a unity-gain buffer after that selector and drives the eight CAB inputs. This uses both channels of the DIP-14 device and isolates the mechanical selector from the parallel CAB load.
 - Keep both input legs symmetric in copper geometry and component placement. Do not route one input near a power rail while the other takes a long detour.
-- Datasheet: INA134/INA2134, TI/Burr-Brown, 8-pin DIP INA134PA; ±4 V to ±18 V supply, fixed gain 1, typical CMRR 90 dB, nominal differential input impedance 50 kOhm, 7 uVrms output noise over 20 Hz–20 kHz. Actual system CMRR is limited by external source/pad impedance mismatch; do not claim 90 dB for the complete board.
+- Datasheet: INA2134/INA2134, TI/Burr-Brown, 14-pin DIP INA2134PA; ±4 V to ±18 V supply, fixed gain 1, typical CMRR 90 dB, nominal differential input impedance 50 kOhm, 7 uVrms output noise over 20 Hz–20 kHz. Actual system CMRR is limited by external source/pad impedance mismatch; do not claim 90 dB for the complete board.
 
 ## 4. INSTRUMENT/LINE selector and CAB fanout
 
 J_MODE: 3-pin harness for external mechanical SPDT ON-ON switch:
 - pin 1 INST_OUT (instrument throw)
-- pin 2 CAB_INPUT (switch common, return from panel switch)
+- pin 2 MODE_SELECTED (switch common, return from panel switch)
 - pin 3 LINE_OUT (line throw)
 
 The mechanical switch selects already-conditioned outputs. Both front ends remain powered and active. Switch must be break-before-make if available; avoid shorting the two active outputs together. Use a 1P2T switch rated for low-level audio; signal wiring is shielded/twisted as appropriate.
 
-CAB_INPUT then fans out to both module input pads on each of four 805 slots (eight total). Rename former BUFFER_OUT net to CAB_INPUT. The 1P8T output selector and all eight distinct output nets remain unchanged.
+MODE_SELECTED feeds INA2134 channel B as a unity buffer: pin 5 +IN B = MODE_SELECTED; pin 6 -IN B = AGND; pin 8 REF B = AGND; pin 10 SENSE B tied to pin 9 OUT B. Channel B output pin 9 is CAB_INPUT. CAB_INPUT then fans out to both module input pads on each of four 805 slots (eight total). Rename former BUFFER_OUT net to CAB_INPUT. The 1P8T output selector and all eight distinct output nets remain unchanged.
 
 ## 5. MIC and power connectors retained/added
 - J_SEL pins 1–8: eight CAB output throws; pin 9 common renamed CAB_SELECTED.
@@ -125,10 +125,10 @@ CAB_INPUT then fans out to both module input pads on each of four 805 slots (eig
 
 ## 6. PCB area assessment
 
-Current MAINBOARD candidate remains 140 x 170 mm with four 805 sockets on a common line at y=137 mm. Current placement has only 21 component references; the existing input/buffer components occupy a small area around x=12–27 mm, y=32–91 mm, and the 1P8T selector is around x=88 mm, y=70 mm. The board therefore has a plausible open region for a dedicated line receiver block.
+Current MAINBOARD candidate remains 140 x 170 mm with four 805 sockets on a common line at y=137 mm. Current placement has only 21 component references; the existing input/buffer components occupy a small area around x=12–27 mm, y=32–91 mm, and the 1P8T selector is around x=88 mm, y=70 mm. The board therefore has a plausible open region for a dedicated line receiver and post-selector buffer block.
 
 Preliminary space reservation (not yet a verified KiCad placement):
-- Reserve approximately 45 x 40 mm for U7 INA134, two 4.7 uF film coupling capacitors, symmetrical pad resistors, SW_PAD, bias resistors and local bypass capacitors.
+- Reserve approximately 45 x 40 mm for U7 INA2134PA DIP-14, two 4.7 uF film coupling capacitors, symmetrical pad resistors, SW_PAD, bias resistors and local bypass capacitors.
 - Place the line connector and input filter near one board edge; keep the two line legs side-by-side and symmetric.
 - Keep U6 instrument buffer close to J_INST_IN and R1.
 - Place J_MODE near the existing selector/panel harness area; route only the selected CAB_INPUT onward to the eight slots.
@@ -138,10 +138,10 @@ Preliminary space reservation (not yet a verified KiCad placement):
 ## 7. Implementation work still required
 
 1. Create a new complete MAINBOARD pad-level manifest; preserve the old R0.1 netlist as historical.
-2. Update the KiCad generator for J_INST_IN, J_LINE_IN, J_MODE, U7 INA134PA, pad network, SW_PAD, J_MIC_IN, J_MIC_OUT and J_PWR_OUT.
+2. Update the KiCad generator for J_INST_IN, J_LINE_IN, J_MODE, U7 INA2134PA, pad network, SW_PAD, J_MIC_IN, J_MIC_OUT and J_PWR_OUT.
 3. Rename U6 input/output nets to INST_IN/INST_OUT and BUFFER_OUT to CAB_INPUT. Keep U6 TLE2071AIP for instrument input.
 4. Add phantom-blocking capacitors and symmetrical line pad. Confirm exact THT footprints for 4.7 uF/100 V film capacitors and DPDT pad switch before placement freeze.
-5. Update independent manifest validator to check both front ends, symmetrical resistor values, INA134 pin mapping, mode-switch pin mapping, all eight CAB_INPUT fanouts, 1P8T mapping, MIC connectors and power pass-through.
+5. Update independent manifest validator to check both front ends, symmetrical resistor values, INA2134 pin mapping, mode-switch pin mapping, INA2134 channel-B CAB_INPUT buffer and all eight CAB_INPUT fanouts, 1P8T mapping, MIC connectors and power pass-through.
 6. Run KiCad ERC/DRC and route all copper F.Cu only, no vias, no B.Cu tracks/zones. Generate same-run jumper schedule for any unavoidable insulated THT wire links.
 7. Simulate both line-standard modes and instrument buffer with actual downstream CAB input loads; verify clipping, noise, CMRR, low-frequency response, source impedance and power-off behavior.
 8. Verify mechanical front/rear selectors and all harness pinouts; verify XLR pin-1/chassis handling.
