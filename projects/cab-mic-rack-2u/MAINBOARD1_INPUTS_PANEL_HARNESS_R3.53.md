@@ -95,11 +95,13 @@ No front-panel switch, rotary selector or potentiometer is placed on Mainboard 1
 
 ### 5.1 CAB 1-of-8 selector
 
+**Unambiguous wiring topology:** Mainboard 1 J-CABSEL (8 pins) → eight selector throws. Selector common → shielded lead → Mainboard 2 J-CAB-IN. There is no common-output/return conductor in J-CABSEL and no selected-audio trace or connector on Mainboard 1.
+
 - One mechanical 1-pole, 8-position, break-before-make selector is the initial topology candidate for the unbalanced CAB hot path.
-- Eight CAB output hot conductors run from Mainboard 1 to the eight selector throws.
-- The selector common contact sends the selected hot signal on a separate lead directly to Mainboard 2. It does not return to Mainboard 1.
+- Eight CAB output hot conductors run from Mainboard 1 to the eight selector throws through a keyed, latching **8-way harness connector at Mainboard 1**.
+- The selector common contact sends the selected hot signal on a separate shielded lead **directly to a connector at Mainboard 2**. It does not return to Mainboard 1, does not enter a Mainboard 1 connector, and is not included in the Mainboard 1-to-selector harness.
 - The audio reference is the designated audio-ground conductor; do not switch or daisy-chain power 0 V as a substitute for the signal return.
-- The selector harness connector must be keyed and latching. Its pin count must accommodate eight throw signals plus the selector common return; additional pins may be reserved for a dedicated signal-reference/shield termination if the chosen harness construction requires it.
+- The Mainboard 1-to-selector harness connector carries the eight CAB hot outputs only (eight signal conductors). It does **not** carry the selector common output back to Mainboard 1. The selector common uses a separate shielded lead routed directly to a connector at Mainboard 2. The selector's signal reference is provided by the dedicated audio-ground conductor in the Mainboard 1 ↔ Mainboard 2 interconnect; the coax/shield termination is finalized with the grounding plan.
 - Selector contact resistance, break-before-make behavior, insulation and voltage/current ratings must be checked against the selected switch datasheet. The selector remains a mechanical panel component.
 
 ### 5.2 LINE / INSTRUMENT selector
@@ -131,12 +133,13 @@ Four-conductor board-to-board harness:
 4. audio ground / signal reference
 
 Selected CAB hot:
-- separate shielded or carefully routed signal conductor from the CAB selector common contact directly to the Mainboard 2 input;
+- separate shielded lead from the CAB selector common contact directly to a dedicated Mainboard 2 input connector;
 - this is a one-way signal path from the panel selector to Mainboard 2, not a return path to Mainboard 1;
+- the selector common output must not be routed through any Mainboard 1 connector or PCB pad;
 - referenced to the designated audio-ground conductor;
 - does not pass through any Mainboard 1 PCB input or output node after selection.
 
-A combined five-way connector may be used only if a keyed, latching connector with adequate contact rating and spacing is found. The four-wire power/reference harness plus separate selected-audio lead is the default arrangement. Keep the audio lead physically separated from switching supply/rectifier wiring and high-current returns.
+A combined five-way board-to-board connector is optional only for the four supply/reference conductors plus a separate signal conductor if the physical arrangement genuinely benefits from it. The selected CAB hot remains wired from the panel selector directly to Mainboard 2 and never returns to Mainboard 1. Keep the audio lead physically separated from switching supply/rectifier wiring and high-current returns.
 
 Do not assume that “audio ground” and chassis/PE are interchangeable. The signal-ground-to-chassis bond remains a single intentional system-level decision. The four-conductor interconnect must follow the approved grounding plan and must not create a second chassis bond through panel hardware.
 
