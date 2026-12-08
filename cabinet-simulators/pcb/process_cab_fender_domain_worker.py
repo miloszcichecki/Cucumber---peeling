@@ -7,7 +7,7 @@ P=os.path.join(R,"CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt")
 D=os.path.join(R,"CAB_FENDER_CARD_R07_FREEROUTING_INPUT_R0.1.dsn")
 S=os.path.join(R,"CAB_FENDER_FOOTPRINT_SIGNATURE_R0.1.json")
 BIN=os.environ.get("FREEROUTING_DIR","/opt/freerouting")
-DOM=("TWIN","BASSMAN","SHARED"); SHARED={"+12V","-12V","PWR_0V","AGND"}; LIMIT=600
+DOM=("SHARED","TWIN","BASSMAN"); SHARED={"+12V","-12V","PWR_0V","AGND"}; LIMIT=900
 def sig(b):
  o={}
  for f in b.GetFootprints():
@@ -124,7 +124,7 @@ def run(d):
  if not pcbnew.ExportSpecctraDSN(b,D):raise RuntimeError("DSN export failed "+d)
  shutil.copyfile(D,sd);front(sd);count,total=domain_dsn(sd,d)
  cmd=[router(),"-de",sd,"-do",se,"--gui.enabled=false","--router.allowed_via_types=false",
- "--router.autorouter.max_passes=40","--router.autorouter.stagnation_pass_limit=8",
+ "--router.autorouter.max_passes=80","--router.autorouter.stagnation_pass_limit=20",
  "--router.optimizer.enabled=false","--router.copperToEdgeClearanceUm=500",
  "--feature_flags.offline_mode=true","--usage_and_diagnostic_data.basic_telemetry=false"]
  t=time.monotonic()
