@@ -24,9 +24,9 @@ Functional sections, in order:
 2. central 3-position +12V/PWR_0V/-12V screw terminal and rail distribution;
 3. U6 TLE2071AIP input buffer and 1 MΩ input resistor;
 4. single-pole 8-throw output selector bus and keyed selector harness;
-5. OUTPUT jack connection and test points.
+5. one-way CAB_SELECTED connection to MAINBOARD 2 and test points.
 
-Four slots each expose eight active logical contacts; opposite-face contacts are NC. Each slot maps both Twin and Bassman inputs to the common BUFFER_OUT fanout bus; the eight independent Twin/Bassman outputs connect to the eight 1P8T throws. J_SEL.9 is the OUTPUT common. See the R0.2 selector net map.
+Four slots each expose eight active logical contacts; opposite-face contacts are NC. Each physical card contains two independent simulations, SIM_A and SIM_B. Four cards provide eight simulations. Both inputs on each card receive the common CAB_INPUT bus; eight distinct SLOTn_SIM_A_OUT/SLOTn_SIM_B_OUT nets feed the eight 1P8T throws. J_SEL.9 is CAB_SELECTED and goes directly to MAINBOARD 2. MAINBOARD 2 owns microphone processing and system output; no audio returns to MAINBOARD 1.
 
 ## Routing constraints
 
