@@ -127,41 +127,77 @@ shared_positions={"C37":(12,92),"C38":(12,108),"R68":(12,100),"C31":(40.5,92),"C
 for ref,(x,y) in shared_positions.items():
     fixed[ref]=place_center(load_fp(byref[ref]),x,y)
 
-zones={
- "TWIN":[(COMP_X0,TWIN_Y0,COMP_X1-COMP_X0,TWIN_Y1-TWIN_Y0)],
- "BASSMAN":[(COMP_X0,BASS_Y0,COMP_X1-COMP_X0,BASS_Y1-BASS_Y0)]
-}
-for ref in ("U1","U2"): zones["TWIN"]=reserve(zones["TWIN"],fixed[ref])
-for ref in ("U4","U5"): zones["BASSMAN"]=reserve(zones["BASSMAN"],fixed[ref])
+def make_lanes(y0,y1,ic_refs):
+    # Side lanes run the full module length. The centre lane is interrupted by
+    # the two DIP14 footprints, so it uses the measured free intervals between
+    # their body envelopes plus the end strips.
+    ic_boxes=[fixed[r] for r in ic_refs]
+    intervals=[(y0,y1)]
+    center_intervals=[]
+    cursor=y0
+    for x,y,w,h in sorted(ic_boxes,key=lambda q:q[1]):
+        gap_start=y0 if cursor<y0 else cursor
+        free_end=y-GAP/2
+        if free_end-gap_start>2.8:
+            center_intervals.append((gap_start,free_end))
+        cursor=y+h+GAP/2
+    if y1-cursor>2.8:
+        center_intervals.append((cursor,y1))
+    return [
+        {"x":13.0,"width":11.0,"intervals":intervals,"segment":0,"cursor":intervals[0][0],"used":0.0},
+        {"x":26.0,"width":11.5,"intervals":center_intervals,"segment":0,"cursor":center_intervals[0][0] if center_intervals else y1,"used":0.0},
+        {"x":39.0,"width":11.0,"intervals":intervals,"segment":0,"cursor":intervals[0][0],"used":0.0},
+    ]
+
+def available_segment(lane,height):
+    seg=lane["segment"]
+    cursor=lane["cursor"]
+    while seg<len(lane["intervals"]):
+        lo,hi=lane["intervals"][seg]
+        cursor=max(cursor,lo)
+        if cursor+height<=hi+EPS:
+            return seg,cursor
+        seg+=1
+        if seg<len(lane["intervals"]):
+            cursor=lane["intervals"][seg][0]
+    return None
 
 placed=[]
-for module in ("TWIN","BASSMAN"):
+for module,y0,y1,ic_refs in (
+    ("TWIN",TWIN_Y0,TWIN_Y1,("U1","U2")),
+    ("BASSMAN",BASS_Y0,BASS_Y1,("U4","U5")),
+):
+    lanes=make_lanes(y0,y1,ic_refs)
     items=[r for r in rows if modules[r["Ref"]]==module and r["Ref"] not in fixed]
-    loaded=[(r,load_fp(r)) for r in items]
-    loaded.sort(key=lambda q:(-(bbox(q[1])[2]*bbox(q[1])[3]),-max(bbox(q[1])[2:]),q[0]["Ref"]))
-    free=zones[module]
-    for row,fp in loaded:
-        _,_,w0,h0=bbox(fp)
+    for row in items:
+        fp=load_fp(row)
+        w0,h0=bbox(fp)[2:]
         orientations=[(w0,h0,0)]
-        if abs(w0-h0)>0.1: orientations.append((h0,w0,90))
-        best=None
-        for fx,fy,fw,fh in free:
+        if abs(w0-h0)>0.1:
+            orientations.append((h0,w0,90))
+        candidates=[]
+        for li,lane in enumerate(lanes):
             for w,h,angle in orientations:
-                pw,ph=w+GAP,h+GAP
-                if pw<=fw+EPS and ph<=fh+EPS:
-                    lw,lh=abs(fw-pw),abs(fh-ph)
-                    score=(min(lw,lh),max(lw,lh),fy,fx)
-                    if best is None or score<best[0]: best=(score,fx,fy,w,h,angle,pw,ph)
-        if best is None:
-            raise RuntimeError(f"{module} placement overflow at {row['Ref']} ({w0:.2f} x {h0:.2f} mm). No automatic dimension reduction or clearance relaxation permitted.")
-        _,fx,fy,w,h,angle,pw,ph=best
-        if angle: fp.SetOrientationDegrees(angle)
+                if w+GAP>lane["width"]+EPS:
+                    continue
+                slot=available_segment(lane,h+GAP)
+                if slot is not None:
+                    seg,cursor=slot
+                    candidates.append((lane["used"]/sum(hi-lo for lo,hi in lane["intervals"]),h,li,w,h,angle,seg,cursor))
+        if not candidates:
+            raise RuntimeError(f"{module} lane capacity exhausted at {row['Ref']} ({w0:.2f} x {h0:.2f} mm). No automatic dimension reduction or clearance relaxation permitted.")
+        _,_,li,w,h,angle,seg,cursor=min(candidates)
+        lane=lanes[li]
+        lane["segment"]=seg
+        lane["cursor"]=cursor
+        fp.SetOrientationDegrees(angle)
         bx,by,_,_=bbox(fp)
-        tx,ty=fx+GAP/2,fy+GAP/2
-        fp.SetPosition(v2(tx-bx,ty-by)); board.Add(fp)
-        placed.append((row["Ref"],module,tx+w/2,ty+h/2,w,h,angle))
-        free=split(free,(fx,fy,pw,ph))
-    zones[module]=free
+        cy=cursor+h/2
+        fp.SetPosition(v2(lane["x"]-w/2-bx,cy-h/2-by))
+        board.Add(fp)
+        placed.append((row["Ref"],module,lane["x"],cy,w,h,angle))
+        lane["cursor"]+=h+GAP
+        lane["used"]+=h+GAP
 
 # Check body envelopes, insertion/retainer bands and all pairwise gross overlaps.
 boxes=[]
