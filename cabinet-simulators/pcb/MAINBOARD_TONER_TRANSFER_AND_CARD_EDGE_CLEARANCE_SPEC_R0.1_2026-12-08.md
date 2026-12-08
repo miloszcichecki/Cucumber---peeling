@@ -45,6 +45,10 @@ Known high-profile conflicts from the vertical clearance recheck:
 - The previous trial locations/rotations are not accepted as a PCB solution until all four affected nets are rerouted and verified.
 - Existing report identifies the other currently known MAINBOARD components as below the 16 mm threshold; confirm exact selected parts and socket heights during final 3D assembly review.
 
+## 2A. C5/C6 low-profile placement candidate
+
+The preferred first placement trial is the lying-flat arrangement documented in `C5_C6_LOW_PROFILE_LYING_FLAT_RECHECK_R0.2_2026-12-08.md`: C5 at (35.6,64.0), C6 at (35.6,92.0), both 90°, with nominal body height 11.5 mm. This remains a mechanical candidate only. It has 1.0 mm bare-board clearance to the Slot 1 facing surface and 4.4 mm to Slot 2; CAB-card component/lead envelopes still need checking. All four affected nets remain to be rerouted under the 1.00/1.00 mm copper rules. Underside mounting is a separate, unassessed option pending enclosure-floor and solder-tail clearance.
+
 ## 3. Electrical architecture that must remain intact
 
 - There is one physical external 1P8T selector.
