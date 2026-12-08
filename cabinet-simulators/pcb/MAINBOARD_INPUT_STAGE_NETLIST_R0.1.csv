@@ -29,12 +29,12 @@ R6,1,LINE_COLD_AC,+4dBu series pad resistor 37.4k matched to R4,NEW_THT_0P1_PERC
 R6,2,LINE_COLD_PRO,+4dBu series pad resistor 37.4k matched to R4,NEW_THT_0P1_PERCENT
 R7,1,LINE_COLD_AC,-10dBV series pad resistor 6.19k matched to R5,NEW_THT_0P1_PERCENT
 R7,2,LINE_COLD_CONS,-10dBV series pad resistor 6.19k matched to R5,NEW_THT_0P1_PERCENT
-SW_PAD,1,LINE_HOT_PRO,DPDT pad-standard switch pole A +4dBu throw,NEW_THT_DPDT
-SW_PAD,2,LINE_HOT_PAD,DPDT pad-standard switch pole A common to INA2134 +IN path,NEW_THT_DPDT
-SW_PAD,3,LINE_HOT_CONS,DPDT pad-standard switch pole A -10dBV throw,NEW_THT_DPDT
-SW_PAD,4,LINE_COLD_PRO,DPDT pad-standard switch pole B +4dBu throw,NEW_THT_DPDT
-SW_PAD,5,LINE_COLD_PAD,DPDT pad-standard switch pole B common to INA2134 -IN path,NEW_THT_DPDT
-SW_PAD,6,LINE_COLD_CONS,DPDT pad-standard switch pole B -10dBV throw,NEW_THT_DPDT
+JP_PAD,1,LINE_HOT_PRO,2x3 THT header HOT row +4dBu pad,NEW_THT_2X3_HEADER
+JP_PAD,3,LINE_HOT_PAD,2x3 THT header HOT row common to INA2134 +IN,NEW_THT_2X3_HEADER
+JP_PAD,5,LINE_HOT_CONS,2x3 THT header HOT row -10dBV pad,NEW_THT_2X3_HEADER
+JP_PAD,2,LINE_COLD_PRO,2x3 THT header COLD row +4dBu pad,NEW_THT_2X3_HEADER
+JP_PAD,4,LINE_COLD_PAD,2x3 THT header COLD row common to INA2134 -IN,NEW_THT_2X3_HEADER
+JP_PAD,6,LINE_COLD_CONS,2x3 THT header COLD row -10dBV pad,NEW_THT_2X3_HEADER
 R8,1,LINE_HOT_PAD,Fixed 10k differential pad shunt,NEW_THT_0P1_PERCENT
 R8,2,LINE_COLD_PAD,Fixed 10k differential pad shunt,NEW_THT_0P1_PERCENT
 U7,1,NC,INA2134 pin 1 NC,NEW_DIP14_SOCKET
