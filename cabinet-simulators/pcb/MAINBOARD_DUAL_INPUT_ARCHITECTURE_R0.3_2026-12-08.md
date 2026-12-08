@@ -72,11 +72,11 @@ Because XLR can carry 48 V phantom from unsuitable upstream equipment, include o
 Use an external matched, symmetrical resistor pad before the INA2134. The fixed 10 kOhm shunt is across the differential input after the two selected series resistors. INA2134 differential input impedance is approximately 50 kOhm; therefore the effective shunt load is:
 `RLOAD = 10k || 50k = 8.333kOhm`.
 
-Provide an internal THT DPDT ON-ON pad-standard switch (SW_PAD) selecting one matched series-resistor pair:
+Provide one internal THT 2x3 pin header (JP_PAD) with two removable shunts. Each row selects one matched series-resistor pair, one row per balanced leg:
 - +4 dBu professional line mode: 37.4 kOhm per leg, 0.1% metal-film; select/match the pair to <=10 Ohm difference where practical.
 - -10 dBV consumer line mode: 6.19 kOhm per leg, 0.1% metal-film; select/match the pair to <=10 Ohm difference where practical.
 - R_SHUNT: 10.0 kOhm, 0.1% metal-film, across LINE_HOT_PAD and LINE_COLD_PAD.
-- SW_PAD changes both legs simultaneously. It is an internal calibration/configuration switch, not the front/rear source selector and not the INSTRUMENT/LINE operating selector.
+- JP_PAD pin map: 1=HOT_PRO, 3=HOT_PAD, 5=HOT_CONS on one row; 2=COLD_PRO, 4=COLD_PAD, 6=COLD_CONS on the other row. Fit both shunts in the same position: pins 1-3 and 2-4 for +4 dBu, or pins 3-5 and 4-6 for -10 dBV. It is an internal calibration/configuration jumper, not the front/rear source selector and not the INSTRUMENT/LINE operating selector. A mixed setting is invalid because it unbalances the pad.
 - Label positions clearly: +4 dBu and -10 dBV. Both positions are line-level modes; they do not change balanced/unbalanced wiring.
 
 Calculated using the INA2134's nominal 50 kOhm differential input:
@@ -128,7 +128,7 @@ MODE_SELECTED feeds INA2134 channel B as a unity buffer: pin 5 +IN B = MODE_SELE
 Current MAINBOARD candidate remains 140 x 170 mm with four 805 sockets on a common line at y=137 mm. Current placement has only 21 component references; the existing input/buffer components occupy a small area around x=12–27 mm, y=32–91 mm, and the 1P8T selector is around x=88 mm, y=70 mm. The board therefore has a plausible open region for a dedicated line receiver and post-selector buffer block. The two 4.7 uF film capacitors are the largest added parts, but their 20 mm pitch and approximately 22 mm body length can be accommodated in the reserved strip; this is a geometric estimate pending placement.
 
 Preliminary space reservation (not yet a verified KiCad placement):
-- Reserve approximately 55 x 40 mm for U7 INA2134PA DIP-14, two MPEM-4U7R20/100 film coupling capacitors (22 x 11.5 x 19.6 mm bodies), symmetrical pad resistors, SW_PAD, bias resistors and local bypass capacitors.
+- Reserve approximately 55 x 40 mm for U7 INA2134PA DIP-14, two MPEM-4U7R20/100 film coupling capacitors (22 x 11.5 x 19.6 mm bodies), symmetrical pad resistors, JP_PAD, bias resistors and local bypass capacitors.
 - Place the line connector and input filter near one board edge; keep the two line legs side-by-side and symmetric.
 - Keep U6 instrument buffer close to J_INST_IN and R1.
 - Place J_MODE near the existing selector/panel harness area; route only the selected CAB_INPUT onward to the eight slots.
@@ -138,7 +138,7 @@ Preliminary space reservation (not yet a verified KiCad placement):
 ## 7. Implementation work still required
 
 1. Create a new complete MAINBOARD pad-level manifest; preserve the old R0.1 netlist as historical.
-2. Update the KiCad generator for J_INST_IN, J_LINE_IN, J_MODE, U7 INA2134PA, pad network, SW_PAD, J_MIC_IN, J_MIC_OUT and J_PWR_OUT.
+2. Update the KiCad generator for J_INST_IN, J_LINE_IN, J_MODE, U7 INA2134PA, pad network, JP_PAD, J_MIC_IN, J_MIC_OUT and J_PWR_OUT.
 3. Rename U6 input/output nets to INST_IN/INST_OUT and BUFFER_OUT to CAB_INPUT. Keep U6 TLE2071AIP for instrument input.
 4. Add phantom-blocking capacitors and symmetrical line pad. Confirm exact THT footprints for 4.7 uF/100 V film capacitors and DPDT pad switch before placement freeze.
 5. Update independent manifest validator to check both front ends, symmetrical resistor values, INA2134 pin mapping, mode-switch pin mapping, INA2134 channel-B CAB_INPUT buffer and all eight CAB_INPUT fanouts, 1P8T mapping, MIC connectors and power pass-through.
