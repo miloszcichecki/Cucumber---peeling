@@ -172,7 +172,6 @@ def main():
     if not pcbnew.ExportSpecctraDSN(board, DSN_PATH):
         raise RuntimeError("KiCad Specctra DSN export failed")
     restrict_dsn_to_front_layer(DSN_PATH)
-    full_dsn = open(DSN_PATH, "r", encoding="utf-8").read()
 
     with open(LOG_PATH, "w", encoding="utf-8") as combined:
         combined.write("CAB-FENDER PARTITIONED F.CU-ONLY ROUTING R0.4\n")
@@ -231,12 +230,15 @@ def main():
             imported = False
             removed_zero = 0
             reason = ""
+            backup_path = BOARD_PATH + ".pre_" + domain
             if timed_out:
                 reason = "router timed out after %d s; SES not imported" % TIMEOUT_SECONDS
             elif not os.path.isfile(stage_ses) or os.path.getsize(stage_ses) < 100:
                 reason = "router produced no usable SES"
             else:
                 try:
+                    if not pcbnew.SaveBoard(backup_path, board):
+                        raise RuntimeError("Could not create pre-import board backup")
                     if not pcbnew.ImportSpecctraSES(board, stage_ses):
                         raise RuntimeError("KiCad rejected SES")
                     if before != footprint_signature(board):
@@ -249,6 +251,14 @@ def main():
                     imported = True
                 except Exception as exc:
                     reason = "SES import/validation failed: " + str(exc)
+                    if os.path.isfile(backup_path):
+                        board = pcbnew.LoadBoard(backup_path)
+                        if board is None:
+                            raise RuntimeError("Could not restore pre-import board after " + domain + " failure")
+                        shutil.copyfile(backup_path, BOARD_PATH)
+                finally:
+                    if os.path.exists(backup_path):
+                        os.remove(backup_path)
 
             if imported:
                 shutil.copyfile(stage_ses, SES_PATH)
