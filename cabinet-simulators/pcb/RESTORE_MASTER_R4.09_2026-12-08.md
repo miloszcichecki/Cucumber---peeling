@@ -344,3 +344,41 @@ Mechanical caveats:
 No PCB footprint, track, net assignment, outline or mounting hole was changed. No complete 1.00/1.00 mm route has been demonstrated. No KiCad DRC, 3D Viewer, connector mating-envelope check or physical toner-transfer test was run.
 
 Next: construct explicit eight-output pad fanouts for the two local sockets, then route +12V, -12V, PWR_0V, CAB_INPUT and AGND around the same corridors under the mandatory 1.00 mm track / 1.00 mm edge-gap rules. Preserve R0.4 unchanged as the electrical baseline.
+
+
+## 17. User-approved connector-count flexibility and four-local-pair option — 2026-12-08
+
+User clarified that the connector grouping is fully flexible. Acceptable candidates include:
+- one 8-signal connector group;
+- two 4-signal connector groups;
+- four 2-signal connector groups (one local pair per CAB card);
+- other practical connector counts/pin arrangements if they improve routing and assembly.
+
+There remains **exactly one external physical 1P8T selector**. Multiple MAINBOARD connectors are merely cable interfaces feeding that one selector; they are not multiple selector switches.
+
+The eight simulation output nets must remain isolated from one another. Each of the eight conductors reaches a separate selector throw. The selector common `CAB_SELECTED` is a separate ninth conductor to MAINBOARD 2.
+
+New connector grouping study:
+`cabinet-simulators/pcb/MAINBOARD_SELECTOR_HARNESS_CONNECTOR_OPTIONS_R0.1_2026-12-08.md`
+Latest report correction commit: `aabc3390563aa8562476fed3a4d8ef117256bf01`.
+
+Geometry-only candidate results:
+- Four 2-pin connector concept, one local A/B pair per slot, hypothetical centers X≈37.0, 63.8, 90.0, 117.0 mm and pad rows Y=162.73/165.27 mm: summed endpoint Manhattan lower bound ≈253.1 mm.
+- One hypothetical centered 2×4 connector at (75,175), pad columns X=71.19, 73.73, 76.27, 78.81 and rows Y=173.73/176.27, with slot pairs mapped in increasing X order: summed endpoint Manhattan lower bound ≈361.0 mm.
+- Two 4-output connectors remain a candidate, but need exact connector footprints/endpoints before a directly comparable lower-bound calculation.
+- The previous two-connector candidate at centers (39.82,175) and (93.02,175) belongs to the separately documented split-socket placement study; its 352.72 mm lower bound is retained as a distinct explicit geometry option.
+
+Interpretation:
+- Four local 2-pin connectors give the shortest endpoint geometry so far, but their inter-card locations may conflict with future CAB-card components, leads, solder joints, plug bodies or card extraction.
+- Two 4-signal connectors are a strong compromise: fewer physical plugs than four local connectors while avoiding one dense 8-signal convergence point.
+- One 8-signal connector is simplest as a single harness interface but has the highest local routing density.
+- The endpoint figures are Manhattan lower bounds only. They are not routed lengths, not proof of single-layer feasibility, and not a KiCad DRC result.
+
+Next:
+1. Compare exact THT 2-pin, 4-pin and 8-pin connector families, including pad pitch, body, mating plug and cable exit.
+2. Place the alternatives against the actual 3D card planes, component bodies, solder tails and insertion/removal envelope.
+3. Recalculate the two 4-signal connector arrangement using exact footprints.
+4. Construct lateral escapes from the 805 output pads, then route all eight outputs together with +12V, -12V, PWR_0V, CAB_INPUT and AGND at minimum 1.00 mm track width and 1.00 mm copper-edge clearance.
+5. Do not alter the production PCB, net map or selector harness pinout until an exact connector arrangement and complete legal route are demonstrated.
+
+No PCB geometry, nets, outline or pin assignments were changed. No connector family was selected. No complete 1.00/1.00 mm route was demonstrated. KiCad DRC, 3D Viewer and physical connector/etch tests remain unperformed.
