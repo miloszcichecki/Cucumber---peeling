@@ -53,13 +53,13 @@ x_left = min(pcbnew.ToMM(u6_minus.GetPosition().x),
              pcbnew.ToMM(u6_out.GetPosition().x)) - 3.0
 x_right = max(pcbnew.ToMM(u6_minus.GetPosition().x),
               pcbnew.ToMM(u6_out.GetPosition().x)) + 3.0
-y_bottom = max(pcbnew.ToMM(u6_minus.GetPosition().y),
-               pcbnew.ToMM(u6_out.GetPosition().y)) + 4.0
+y_top = min(pcbnew.ToMM(u6_minus.GetPosition().y),
+            pcbnew.ToMM(u6_out.GetPosition().y)) - 4.0
 route(u6_minus, u6_out, [
     u6_minus.GetPosition(),
     pcbnew.VECTOR2I(mm(x_left), u6_minus.GetPosition().y),
-    pcbnew.VECTOR2I(mm(x_left), mm(y_bottom)),
-    pcbnew.VECTOR2I(mm(x_right), mm(y_bottom)),
+    pcbnew.VECTOR2I(mm(x_left), mm(y_top)),
+    pcbnew.VECTOR2I(mm(x_right), mm(y_top)),
     pcbnew.VECTOR2I(mm(x_right), u6_out.GetPosition().y),
     u6_out.GetPosition(),
 ])
