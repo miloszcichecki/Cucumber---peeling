@@ -67,16 +67,15 @@ Use an external mechanical SPDT ON-ON selector. It selects one of the two condit
 
 U7 channel B receives MODE_SELECTED, with its negative input and reference tied to AGND, and buffers the selected source to CAB_INPUT. CAB_INPUT fans out in parallel to both inputs of each of the four physical 805 slots (eight CAB inputs total).
 
-## 3. CAB output selection and MIC interfaces
+## 3. CAB output selection and MAINBOARD 2 interface
 
-- Eight distinct outputs (SIM_A and SIM_B from each of four cards) go to throws 1–8 of the 1P8T output selector.
-- Selector common is CAB_SELECTED; it is routed directly to J_MIC_IN.
+- Four physical cards each provide two independent simulations, SIM_A and SIM_B: eight distinct outputs total.
+- The eight outputs go separately to throws 1–8 of the external 1P8T break-before-make selector.
+- Selector common is CAB_SELECTED; it routes directly to J_MIC_IN, the one-way audio input harness to MAINBOARD 2.
 - J_MIC_IN: pin 1 CAB_SELECTED, pin 2 AGND.
-- J_MIC_OUT: pin 1 OUTPUT/MIC_OUT, pin 2 AGND.
-- J_MIC_OUT signal routes directly to the system OUTPUT jack connector.
-- Do not feed MIC_OUT back into CAB selection or any CAB input.
-- Do not add a redundant MAINBOARD output buffer by default; the MIC card must provide a low-impedance output driver. Revisit only if measured cable/load requirements justify it.
-- AGND is common and unswitched.
+- MAINBOARD 2 owns all microphone modules, microphone selection/manipulation, final low-impedance output driver and system OUTPUT jack.
+- MAINBOARD 1 has no MIC_OUT return connector and no system OUTPUT jack connector. No audio signal returns from MAINBOARD 2 to MAINBOARD 1.
+- Do not feed any microphone/output signal back into CAB selection or any CAB input.
 
 ## 4. Power entry and onward distribution
 
