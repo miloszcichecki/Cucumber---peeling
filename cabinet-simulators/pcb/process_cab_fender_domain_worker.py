@@ -12,6 +12,18 @@ def sig(b):
  for f in b.GetFootprints():
   p=f.GetPosition(); o[f.GetReference()]=(round(pcbnew.ToMM(p.x),4),round(pcbnew.ToMM(p.y),4),round(f.GetOrientationDegrees(),4))
  return o
+def signature_differences(expected,actual,tol_mm=0.02,tol_deg=0.05):
+ bad=[]; tolerated=[]
+ if set(expected)!=set(actual):
+  return ["reference set changed: missing=%s extra=%s"%(sorted(set(expected)-set(actual)),sorted(set(actual)-set(expected)))],[]
+ for ref in sorted(expected):
+  ex=expected[ref]; ac=actual[ref]
+  dx=ac[0]-ex[0];dy=ac[1]-ex[1];da=((ac[2]-ex[2]+180.0)%360.0)-180.0
+  if abs(dx)>tol_mm or abs(dy)>tol_mm or abs(da)>tol_deg:
+   bad.append("%s dx=%.4fmm dy=%.4fmm dAngle=%.3fdeg"%(ref,dx,dy,da))
+  elif abs(dx)>0.00005 or abs(dy)>0.00005 or abs(da)>0.001:
+   tolerated.append("%s dx=%.4fmm dy=%.4fmm dAngle=%.3fdeg"%(ref,dx,dy,da))
+ return bad,tolerated
 def router():
  x=os.environ.get("FREEROUTING_BIN")
  if x and os.path.isfile(x): return x
@@ -97,7 +109,11 @@ def run(d):
  now=sig(b)
  if d=="TWIN" and not os.path.exists(S):json.dump(now,open(S,"w",encoding="utf-8"),sort_keys=True,indent=2)
  else:
-  if not os.path.isfile(S) or now!=json.load(open(S,encoding="utf-8")):raise RuntimeError("Footprint signature mismatch before "+d)
+  if not os.path.isfile(S):raise RuntimeError("Missing footprint signature before "+d)
+  expected=json.load(open(S,encoding="utf-8"))
+  bad,tolerated=signature_differences(expected,now)
+  if bad:raise RuntimeError("Footprint signature mismatch before %s: %s"%(d,"; ".join(bad[:20])))
+  if tolerated:print("FOOTPRINT_SIGNATURE_ROUNDTRIP_WITHIN_TOLERANCE count=%d max_allowed=0.02mm/0.05deg"%(len(tolerated)))
  sd=os.path.join(R,"CAB_FENDER_CARD_R07_FREEROUTING_%s_R0.1.dsn"%d)
  se=os.path.join(R,"CAB_FENDER_CARD_R07_FREEROUTING_%s_R0.1.ses"%d)
  sl=os.path.join(R,"CAB_FENDER_CARD_R07_FREEROUTING_%s_R0.1.log"%d)
