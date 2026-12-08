@@ -58,14 +58,5 @@ Each bus uses an offset F.Cu lane and left-side pad escapes; unused opposing spr
 Buses are fed from TP1/TP3/TP2/TP4 respectively via outer x=110/112/114/116 mm corridors.
 Current F.Cu track count: 117; vias: 0.
 
-MAINBOARD FREEROUTING SINGLE-LAYER PASS R0.1
-Freerouting CLI exit code: 0
-Imported F.Cu track count: 309; vias: 0; non-F.Cu tracks: 0.
-Footprint positions/orientations unchanged. Remaining unconnected items are reported by KiCad DRC.
-Router log: MAINBOARD_FREEROUTING_LOG_R0.1.txt
-
-MAINBOARD FREEROUTING SINGLE-LAYER PASS R0.1
-Freerouting CLI exit code: 0
-Imported F.Cu track count: 309; vias: 0; non-F.Cu tracks: 0.
-Footprint positions/orientations unchanged. Remaining unconnected items are reported by KiCad DRC.
-Router log: MAINBOARD_FREEROUTING_LOG_R0.1.txt
+MAINBOARD FREEROUTING F.CU-ONLY DSN PASS R0.3
+NO MAINBOARD ROUTE IMPORTED; original F.Cu board retained. Reason: Command '['/opt/freerouting/freerouting-cli', '-de', '/workspace/cabinet-simulators/pcb/MAINBOARD_FREEROUTING_INPUT_R0.1.dsn', '-do', '/workspace/cabinet-simulators/pcb/MAINBOARD_FREEROUTING_OUTPUT_R0.1.ses', '--gui.enabled=false', '--router.allowed_via_types=false', '--router.autorouter.max_passes=15', '--router.autorouter.stagnation_pass_limit=4', '--router.optimizer.enabled=false', '--router.copperToEdgeClearanceUm=500', '--feature_flags.offline_mode=true', '--usage_and_diagnostic_data.basic_telemetry=false']' timed out after 179.99998032000002 seconds
