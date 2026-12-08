@@ -29,7 +29,7 @@ This records the user's width/spacing priority, routing hierarchy, geometry rule
 ## Findings carried forward
 
 - The R4.15 Variant 2 board is still 38 footprints, 0 track segments, 0 vias.
-- The eight selector-feed nets exist in the inherited electrical baseline, but the currently documented legacy placement/netlist uses one 2x4 connector. The approved architecture is two separate 4-signal sockets feeding one external physical 1P8T selector. Correct the Variant 2 placement and pad-level netlist before treating selector wiring as complete.
+- The approved connector hierarchy is: preferred one 2×4 connector (two rows of four); fallback two separate 4-pin connectors; last-resort four separate 2-pin connectors. All eight signals remain independent and feed one external physical 1P8T selector. Variant 2 already contains a provisional single 2×4 footprint J_SEL at (120.0,86.5) mm; this is the preferred candidate and must be checked with its mating cable envelope before changing to a fallback.
 - Existing R0.3 routing scripts target a different older board, include sub-1.00 mm local tracks and are not directly reusable for Variant 2.
 - The next actual PCB work is architecture/netlist reconciliation, component block re-placement for broad copper corridors, and then new F.Cu routing.
 
