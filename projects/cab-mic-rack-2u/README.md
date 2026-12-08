@@ -1,6 +1,6 @@
 # Analog Cab Sim / Mic Sim — rack 2U
 
-**Status:** architecture proposal R0.1; not released for PCB fabrication or purchasing  
+**Status:** architecture proposal R0.1; not released for PCB fabrication or purchasing\n\n> **Binding architecture decisions:** see [CAB_MIC_RACK_CANONICAL_DECISIONS_R3.53.md](CAB_MIC_RACK_CANONICAL_DECISIONS_R3.53.md). Where this older R0.1 overview conflicts with R3.53, the canonical R3.53 decision record takes precedence.  
 **Target enclosure:** 19-inch rack, 2U, external depth 260–270 mm  
 **Base signal PCBs:** eight 60 × 90 mm cards  
 **Cab Sim:** two cards (CAB-FENDER and CAB-MARSHALL), each carrying two electrically independent Cab Sim circuits (four profiles total)  
