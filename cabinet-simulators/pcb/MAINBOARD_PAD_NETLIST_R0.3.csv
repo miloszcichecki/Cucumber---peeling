@@ -84,14 +84,6 @@ C4,2,-12V,10 uF bulk negative,PROVISIONAL
 J_PWR,1,+12V,3-position power terminal,PROVISIONAL
 J_PWR,2,PWR_0V,3-position power terminal,PROVISIONAL
 J_PWR,3,-12V,3-position power terminal,PROVISIONAL
-J_SEL,1,SLOT1_SIM_A_OUT,1P8T throw 1 <- Slot 1 simulation A output,PROVISIONAL
-J_SEL,2,SLOT1_SIM_B_OUT,1P8T throw 2 <- Slot 1 simulation B output,PROVISIONAL
-J_SEL,3,SLOT2_SIM_A_OUT,1P8T throw 3 <- Slot 2 simulation A output,PROVISIONAL
-J_SEL,4,SLOT2_SIM_B_OUT,1P8T throw 4 <- Slot 2 simulation B output,PROVISIONAL
-J_SEL,5,SLOT3_SIM_A_OUT,1P8T throw 5 <- Slot 3 simulation A output,PROVISIONAL
-J_SEL,6,SLOT3_SIM_B_OUT,1P8T throw 6 <- Slot 3 simulation B output,PROVISIONAL
-J_SEL,7,SLOT4_SIM_A_OUT,1P8T throw 7 <- Slot 4 simulation A output,PROVISIONAL
-J_SEL,8,SLOT4_SIM_B_OUT,1P8T throw 8 <- Slot 4 simulation B output,PROVISIONAL
 TP1,1,+12V,Positive rail test point,PROVISIONAL
 TP2,1,PWR_0V,Power return test point,PROVISIONAL
 TP3,1,-12V,Negative rail test point,PROVISIONAL
