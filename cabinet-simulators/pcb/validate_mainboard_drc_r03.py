@@ -16,6 +16,10 @@ with open(DRC, encoding="utf-8", errors="replace") as f:
 if "** Found 0 DRC violations **" not in drc:
     raise SystemExit("FAIL: MAINBOARD has KiCad DRC geometry/electrical violations")
 
+footprint_match = re.search(r"\*\* Found (\d+) Footprint errors \*\*", drc)
+if not footprint_match or int(footprint_match.group(1)) != 0:
+    raise SystemExit("FAIL: MAINBOARD has footprint errors or missing footprint-error summary")
+
 match = re.search(r"\*\* Found (\d+) unconnected pads \*\*", drc)
 if not match:
     raise SystemExit("FAIL: DRC report has no unconnected-pad summary")
