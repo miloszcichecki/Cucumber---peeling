@@ -1,7 +1,7 @@
 # MAINBOARD 1 — DUAL INPUT FRONT-END ARCHITECTURE R0.3
 Date: 2026-12-08
 Branch: `cab-fender-twin-bassman`
-Status: approved architectural correction from user's 2026-12-08 clarification; electrical implementation specification, not fabrication release.
+Status: approved dual-input front-end architecture; selector/inter-board boundary subsequently corrected by architecture R0.5. Electrical implementation specification, not fabrication release.
 Supersedes conflicting input-path portions of `MAINBOARD_SIGNAL_CHAIN_AND_CONNECTOR_DECISION_R0.2_2026-12-08.md`. R0.2 remains historical for CAB fanout, 1P8T selector, MIC interface and power distribution where not contradicted below.
 
 ## 1. User-confirmed system architecture
@@ -114,14 +114,17 @@ The mechanical switch selects already-conditioned outputs. Both front ends remai
 
 MODE_SELECTED feeds INA2134 channel B as a unity buffer: pin 5 +IN B = MODE_SELECTED; pin 6 -IN B = AGND; pin 8 REF B = AGND; pin 10 SENSE B tied to pin 9 OUT B. Channel B output pin 9 is CAB_INPUT. CAB_INPUT then fans out to both module input pads on each of four 805 slots (eight total). Rename former BUFFER_OUT net to CAB_INPUT. The 1P8T output selector and all eight distinct output nets remain unchanged.
 
-## 5. MIC and power connectors retained/added
-- J_SEL pins 1–8: eight CAB output throws; pin 9 common renamed CAB_SELECTED.
-- J_MIC_IN pin 1 CAB_SELECTED, pin 2 AGND.
-- J_MIC_OUT pin 1 OUTPUT (MIC card output return), pin 2 AGND. This is the same continuous net as J_OUTPUT pin 1; do not insert a second active stage.
-- J_OUTPUT pin 1 OUTPUT, pin 2 AGND; connect MIC_OUT to OUTPUT directly.
-- J_PWR input pins 1 +12V, 2 PWR_0V, 3 -12V.
-- J_PWR_OUT pins 1 +12V, 2 PWR_0V, 3 -12V, parallel distribution.
-- Existing 805 slots, active contact row, card filters and Twin/Bassman separation unchanged.
+## 5. Selector, inter-board power and MAINBOARD 2 boundary — corrected by R0.5
+
+This section supersedes the older R0.3 selector/MIC connector wording. The current binding architecture is documented in `MAINBOARD_SELECTOR_AND_INTERBOARD_ARCHITECTURE_R0.4_2026-12-08.md` (current contents: R0.5) and `MAINBOARD_SELECTOR_CONNECTOR_2X4_R0.5.md`.
+
+- J_SEL is one 8-contact 2×4 IDC connector. Pins 1,3,5,7 (physical row A) carry SIM_A outputs from Slots 1,2,3,4. Pins 2,4,6,8 (physical row B) carry SIM_B outputs from Slots 1,2,3,4.
+- The eight J_SEL contacts are eight independent outputs to the external mechanical 1P8T selector. There is no ninth contact.
+- The external selector common CAB_SELECTED goes directly to MAINBOARD 2; it does not enter MAINBOARD 1.
+- MAINBOARD 1 does not contain J_MIC_IN, J_MIC_OUT or J_OUTPUT. Microphone selection/position/axis processing and the final system output belong to MAINBOARD 2.
+- MAINBOARD 1 → MAINBOARD 2 carries exactly four conductors on J_PWR_OUT: pin 1 +12V, pin 2 PWR_0V, pin 3 -12V, pin 4 AGND. AGND is a separate audio reference conductor and must not be joined to PWR_0V on this harness.
+- J_PWR remains the local three-contact power input: +12V, PWR_0V, -12V.
+- No audio return, MIC_OUT or system OUTPUT is routed from MAINBOARD 2 back to MAINBOARD 1.
 
 ## 6. PCB area assessment
 
