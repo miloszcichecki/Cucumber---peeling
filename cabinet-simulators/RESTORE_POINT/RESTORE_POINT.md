@@ -647,3 +647,57 @@ The complete run #310 diagnostic ZIP (KiCad boards, DRC reports, Freerouting DSN
 - Original GitHub Actions artifact: run #310, artifact ID `16123236508`.
 
 This archive preserves the exact #310 router logs, DSN/SES and DRC evidence; do not rely on the temporary Actions artifact alone.
+
+
+## 14. 2026-12-08 CONTINUATION — verified #311/#313 results and partitioned reroute
+
+**This section supersedes the workflow queue and pending-result statements in section 13.** The frozen PROJECT_STATE_CURRENT folder remains a historical snapshot; this live restore point is the current engineering handoff.
+
+### 14.1 Branch and completed CI runs
+
+- Branch: cab-fender-twin-bassman.
+- Pre-reroute source HEAD: 04c5ea54628a19b547ae2e2ddf9cdab4c94367cd.
+- Run #311, ID 47960611650, source SHA 0406e4330a9505744c977875bce424e580d6d7fb: **completed / success**, artifact ID 16124124229.
+  - MAINBOARD DRC: 0 geometric violations, 6 unconnected pads/items.
+  - CAB-FENDER: no routed SES artifact in the ZIP; DRC remained at 8 intentional J1 edge-finger findings and 174 unconnected pads/items. The longer timeout alone did not complete routing in this run.
+- Run #313, ID 47962292204, source SHA a924886d62ba02f1570cd8f407edc7e8bea47ee6: **completed / success**, artifact ID 16126892067.
+  - Both artifacts are preserved in the active conversation runtime as run-16124124229.zip and run-16126892067.zip; the original #310 archive remains in the persistent Library folder recorded in section 13.6.
+  - CAB-FENDER Freerouting completed in 1,222.48 s (24 min 27.66 s), produced an SES and imported 708 F.Cu track segments. Zero vias and zero non-F.Cu tracks were imported. Routing remained incomplete: 71 unconnected pads/items. DRC reported 9 findings: 8 J1 edge-finger copper-to-edge findings (intentional but still require a narrowly scoped exception) plus one zero-length dangling B1_X track warning.
+  - MAINBOARD imported 330 F.Cu track segments, zero vias and zero non-F.Cu tracks. DRC reported five unconnected signal pairs and one dangling BUFFER_OUT track warning (55.59 mm); no footprint errors. Do not ignore that non-zero dangling track warning.
+  - #313 is a successful workflow execution, not a fabrication-ready PCB release.
+
+### 14.2 Current MAINBOARD jumper schedule — corrected against #313 DRC
+
+The live MAINBOARD_WIRE_JUMPER_SCHEDULE_R0.1.csv was corrected after comparing it with the actual #313 DRC pairs. It now contains exactly:
+
+1. S2_TWIN_IN: J_SLOT2.4 (48.080, 138.980) → J_SEL.4 (88.000, 56.030), 92.1 mm straight.
+2. S3_BASSMAN_OUT: J_SLOT3.7 (74.680, 127.100) → J_SEL.16 (88.000, 86.510), 42.7 mm straight.
+3. S3_TWIN_IN: J_SLOT3.4 (74.680, 138.980) → J_SEL.6 (88.000, 61.110), 79.0 mm straight.
+4. S3_TWIN_OUT: J_SLOT3.5 (74.680, 135.020) → J_SEL.15 (88.000, 83.970), 52.8 mm straight.
+5. S4_BASSMAN_OUT: J_SLOT4.7 (101.280, 127.100) → J_SEL.18 (88.000, 91.590), 37.9 mm straight.
+
+These are proposed 30-AWG PTFE insulated wire links with approximately 12–13 mm assembly allowance. They are not installed copper and must not be marked electrically closed until physical installation and continuity verification. The previous five-link schedule belonged to an older routing result and was stale against #313.
+
+The remaining DRC dangling-track warning is a separate 55.59 mm BUFFER_OUT segment ending at (78.0000, 48.4100) mm. It requires endpoint/intent inspection; do not classify it as one of the five jumper gaps or silently delete it.
+
+### 14.3 CAB-FENDER routing strategy change committed
+
+The 1,500-second single-board routing attempt did finish, but 71 open items remained. The live route_cab_fender_freerouting.py has therefore been changed to three sequential F.Cu-only passes:
+
+1. Twin signal domain.
+2. Bassman signal domain.
+3. Shared +12V, -12V, PWR_0V and AGND distribution.
+
+Each pass exports the current board, exposes only the selected domain's pad pins to Freerouting, and retains the other domains' existing copper as fixed physical obstacles. Successfully imported routes are saved before the next domain. Each pass has a 600-second limit. SES import is rollback-safe, footprints are checked for movement, vias/non-F.Cu tracks are rejected, and zero-length SES artifacts under 0.01 mm are removed. This is a new strategy and remains **UNVALIDATED until run #314's DRC and per-domain logs are inspected**.
+
+The workflow artifact list now captures each domain's DSN, SES and log alongside the combined log and board files.
+
+### 14.4 Current active validation
+
+- Run #314, ID 48012954812, source SHA 04c5ea54628a19b547ae2e2ddf9cdab4c94367cd: **in progress** at the time this section was written.
+- The build job had completed checkout and Freerouting download and was executing “Generate, route and DRC both boards in official KiCad container”.
+- Do not dispatch a duplicate run. Inspect #314's per-domain Twin/Bassman/Shared results, imported track counts, final DRC and MAINBOARD jumper schedule before deciding the next edit.
+
+### 14.5 Binding release state
+
+Both boards remain **IN PROGRESS / NOT FOR FABRICATION**. Preserve all frozen geometry, the 25.0 mm laminate-face clearance, HONGQIWEI 805 mating order, one-sided F.Cu-only construction, zero vias, and strict Twin/Bassman separation. A successful workflow status is not a substitute for electrical closure, fresh DRC, physical connector coupon/sample verification, harness review or chassis stack-up.
