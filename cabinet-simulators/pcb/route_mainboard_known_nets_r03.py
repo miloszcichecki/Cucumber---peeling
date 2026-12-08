@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Add only short, local MAINBOARD R0.3 feedback and bypass links.
+"""Add only the two local feedback networks needed by the MAINBOARD R0.3 analog stages.
 
-Long input, selector, ground and power paths are intentionally left to the
-F.Cu autorouter. Earlier hand-drawn long routes crossed other nets and created
-shorts; do not reintroduce them without a measured clearance check.
+All signal, supply and reference distribution beyond these local loops is left
+to the F.Cu-only autorouter. No hand-drawn long routes or jumper wires are used.
 """
 import os
 import pcbnew
@@ -28,12 +27,11 @@ def pad(ref, number):
                            (ref, number, len(found)))
     return found[0]
 
-def route(a, b, points=None, width=0.45):
+def route(a, b, points, width=0.45):
     if a.GetNetname() != b.GetNetname():
         raise RuntimeError("Net mismatch %s.%s=%s -> %s.%s=%s" % (
             a.GetParent().GetReference(), a.GetNumber(), a.GetNetname(),
             b.GetParent().GetReference(), b.GetNumber(), b.GetNetname()))
-    points = points or [a.GetPosition(), b.GetPosition()]
     for start, end in zip(points, points[1:]):
         if start == end:
             continue
@@ -45,85 +43,43 @@ def route(a, b, points=None, width=0.45):
         track.SetNet(a.GetNet())
         board.Add(track)
 
-# U6 TLE2071AIP unity-follower feedback loop, routed around its DIP body.
+# U6 TLE2071AIP unity-follower feedback loop. Route below the DIP body so
+# the +12V pin 7 approach and the J_MODE switch nets remain unobstructed.
 u6_minus = pad("U6", 2)
 u6_out = pad("U6", 6)
-if u6_minus.GetNetname() != "INST_OUT":
-    raise RuntimeError("U6 feedback net must be INST_OUT")
+if u6_minus.GetNetname() != "INST_OUT" or u6_out.GetNetname() != "INST_OUT":
+    raise RuntimeError("U6 feedback pads must both be INST_OUT")
 x_left = min(pcbnew.ToMM(u6_minus.GetPosition().x),
              pcbnew.ToMM(u6_out.GetPosition().x)) - 3.0
 x_right = max(pcbnew.ToMM(u6_minus.GetPosition().x),
               pcbnew.ToMM(u6_out.GetPosition().x)) + 3.0
-y_top = min(pcbnew.ToMM(u6_minus.GetPosition().y),
-            pcbnew.ToMM(u6_out.GetPosition().y)) - 4.0
+y_bottom = max(pcbnew.ToMM(u6_minus.GetPosition().y),
+               pcbnew.ToMM(u6_out.GetPosition().y)) + 4.0
 route(u6_minus, u6_out, [
     u6_minus.GetPosition(),
     pcbnew.VECTOR2I(mm(x_left), u6_minus.GetPosition().y),
-    pcbnew.VECTOR2I(mm(x_left), mm(y_top)),
-    pcbnew.VECTOR2I(mm(x_right), mm(y_top)),
+    pcbnew.VECTOR2I(mm(x_left), mm(y_bottom)),
+    pcbnew.VECTOR2I(mm(x_right), mm(y_bottom)),
     pcbnew.VECTOR2I(mm(x_right), u6_out.GetPosition().y),
     u6_out.GetPosition(),
 ])
 
 # INA2134 channel A/B SENSE pins tie locally to their respective outputs.
-route(pad("U7", 12), pad("U7", 13))
-route(pad("U7", 10), pad("U7", 9))
-
-# External switch and output-selector wire pads: short direct THT links.
-# J_MODE.1 exits U6.6 around the DIP-8 right edge, avoiding the adjacent +12V pad.
-route(pad("J_MODE", 1), pad("U6", 6), [
-    pad("J_MODE", 1).GetPosition(),
-    pcbnew.VECTOR2I(mm(43.00), mm(22.46)),
-    pcbnew.VECTOR2I(mm(43.00), mm(39.27)),
-    pcbnew.VECTOR2I(mm(37.00), mm(39.27)),
-    pad("U6", 6).GetPosition(),
+route(pad("U7", 12), pad("U7", 13), [
+    pad("U7", 12).GetPosition(), pad("U7", 13).GetPosition()
 ])
-# U7 negative-rail decoupler return bypasses the DIP body and nearby R8.
-a = pad("C8", 1)
-b = pad("C7", 2)
-if a.GetNetname() != "PWR_0V" or b.GetNetname() != "PWR_0V":
-    raise RuntimeError("U7 PWR_0V bypass pad map changed")
-route(a, b, [a.GetPosition(), pcbnew.VECTOR2I(mm(70), mm(105)),
-             pcbnew.VECTOR2I(mm(70), mm(102)), pcbnew.VECTOR2I(mm(80), mm(102)),
-             pcbnew.VECTOR2I(mm(80), mm(92)), pcbnew.VECTOR2I(mm(103.25), mm(92)),
-             b.GetPosition()])
-
-# Close the two supply/reference nets that Freerouting left open.
-# U6 positive rail: route around the upper side of the DIP, clear of J_MODE.
-route(pad("C3", 1), pad("U6", 7), [
-    pad("C3", 1).GetPosition(),
-    pcbnew.VECTOR2I(mm(11.045), mm(18.00)),
-    pcbnew.VECTOR2I(mm(36.00), mm(18.00)),
-    pcbnew.VECTOR2I(mm(36.00), mm(36.73)),
-    pad("U6", 7).GetPosition(),
+route(pad("U7", 10), pad("U7", 9), [
+    pad("U7", 10).GetPosition(), pad("U7", 9).GetPosition()
 ])
-# Complete MODE_SELECTED as copper, approaching U7.5 from the left on its row.
-route(pad("J_MODE", 2), pad("U7", 5), [
-    pad("J_MODE", 2).GetPosition(),
-    pcbnew.VECTOR2I(mm(44.00), mm(25.00)),
-    pcbnew.VECTOR2I(mm(44.00), mm(107.54)),
-    pcbnew.VECTOR2I(mm(84.195), mm(107.54)),
-    pad("U7", 5).GetPosition(),
-])
-# Extend the slot-3 PWR_0V branch to the U7 decoupler; the slot bus script
-# creates the matching branch endpoint at x=72.70, y=141.20.
-route(pad("C8", 1), pad("C8", 1), [
-    pad("C8", 1).GetPosition(), pcbnew.VECTOR2I(mm(72.70), mm(141.20))
-])
-
-# Local rail bypass connections only. Long rail feeds are left to the router.
-route(pad("U6", 4), pad("C2", 2))
-route(pad("U7", 11), pad("C7", 1))
-route(pad("U7", 4), pad("C8", 2))
 
 if not pcbnew.SaveBoard(BOARD, board):
-    raise RuntimeError("Could not save MAINBOARD R0.3 local routes")
+    raise RuntimeError("Could not save MAINBOARD R0.3 local feedback routes")
 tracks = [t for t in board.GetTracks() if t.GetClass() != "PCB_VIA"]
 vias = [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA"]
 if vias:
-    raise RuntimeError("Unexpected via in local routes")
+    raise RuntimeError("Unexpected via in local feedback routes")
 with open(REPORT, "a", encoding="utf-8") as report:
-    report.write("\\nMAINBOARD R0.3 safe local routes: U6 feedback; U7 channel A/B SENSE feedback; U6/U7 local rail bypasses.\\n")
-    report.write("Long line-input, selector, AGND and power routes are left to F.Cu Freerouting to prevent hand-drawn cross-net intersections.\\n")
-    report.write("No dummy anchor/testpoint parts added. Tracks=%d; vias=0.\\n" % len(tracks))
-print("MAINBOARD_R0.3_LOCAL_LINKS tracks=%d vias=0" % len(tracks))
+    report.write("\nMAINBOARD R0.3 local analog feedback links: U6 unity-follower feedback; U7 channel A/B SENSE feedback.\n")
+    report.write("All remaining signal, power and reference distribution is reserved for the F.Cu-only autorouter.\n")
+    report.write("No wire jumpers, dummy parts or route-anchor testpoints. Tracks=%d; vias=0.\n" % len(tracks))
+print("MAINBOARD_R0.3_LOCAL_FEEDBACK tracks=%d vias=0" % len(tracks))
