@@ -85,7 +85,7 @@ assert by["J_PWR"] == {1: "+12V", 2: "PWR_0V", 3: "-12V"}
 assert by["J_PWR_OUT"] == {1: "+12V", 2: "PWR_0V", 3: "-12V", 4: "AGND"}
 
 # Test points and distinct signal domains.
-assert [by[f"TP{i}"][1] for i in range(1, 7)] == [
+assert [by[f"TP{i}"][1] for i in range(1, 6)] == [
     "+12V", "PWR_0V", "-12V", "AGND", "CAB_INPUT"
 ]
 assert len(set(expected_outputs)) == 8
