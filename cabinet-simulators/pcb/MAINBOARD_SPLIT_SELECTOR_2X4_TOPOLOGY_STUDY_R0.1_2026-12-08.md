@@ -65,7 +65,7 @@ Approximate endpoint Manhattan lower bound, using connector centers X=37.3/90.5 
 - Horizontal sum for all eight output nets: 86.08 mm.
 - Direct vertical sum to the two pad rows (Y=235.46/240.54): 760.48 mm.
 - Raw sum: 846.56 mm.
-- Slot 2 and Slot 4 each need to cross their card plane around the rear edge. With a provisional crossover line at Y=239 mm, the two SIM_A routes in those slots add approximately 10.62 mm per affected slot, for an adjusted geometric lower bound of approximately **867.80 mm**.
+- Slot 2 and Slot 4 each need to cross their card plane around the rear edge. With a provisional crossover line at Y=239 mm, the two SIM_A routes in those slots add approximately 7.08 mm per affected slot, for an adjusted geometric lower bound of approximately **860.72 mm**.
 
 This remains a lower bound, not a completed route. It excludes pad fanout, bend geometry, track-to-pad clearance, neighboring nets, power/ground buses, connector body dimensions, card tolerances and cable access.
 
