@@ -1,10 +1,14 @@
 ** Drc report for MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb **
-** Created on 2026-12-08T11:00:08+0000 **
+** Created on 2026-12-08T11:08:08+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 0 DRC violations **
 
-** Found 0 unconnected pads **
+** Found 1 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(88.0000 mm, 75.0800 mm): PTH pad 7 [S4_TWIN_OUT] of J_SEL
+    @(101.2800 mm, 135.0200 mm): PTH pad 5 [S4_TWIN_OUT] of J_SLOT4
 
 ** Found 0 Footprint errors **
 

@@ -1,1 +1,2 @@
 Designator,Net,From_Ref,From_Pad,From_X_mm,From_Y_mm,To_Ref,To_Pad,To_X_mm,To_Y_mm,Straight_Length_mm,Cut_Length_mm,Wire_Color,Wire_Spec,Installation
+WJ1,S4_TWIN_OUT,J_SEL,7,88.000,75.080,J_SLOT4,5,101.280,135.020,61.4,74,Green,30AWG PTFE insulated wire,Proposed only; direct solder to existing THT pads; insulated above F.Cu; keep clear of card insertion areas; verify continuity after installation
