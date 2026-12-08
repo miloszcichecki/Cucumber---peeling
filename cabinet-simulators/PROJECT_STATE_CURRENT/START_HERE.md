@@ -60,13 +60,13 @@ Run #310's complete ZIP (KiCad boards, DRC, DSN/SES and router logs) is also sav
 
 ## Current continuation — 2026-12-08 (latest handoff)
 
-The latest authoritative design decision is restore point 14.12 in cabinet-simulators/RESTORE_POINT/RESTORE_POINT.md.
+The latest authoritative checkpoint is restore point 14.13 in cabinet-simulators/RESTORE_POINT/RESTORE_POINT.md.
 
-- User approved one 1P8T output-only selector. U6 BUFFER_OUT feeds all eight module inputs through J_SLOT1–4 pads 4 and 6.
-- J_SEL pads 1–8 are the eight independent output throws; pad 9 is OUTPUT common.
-- The physical card-edge pinout is unchanged. The two input pins on each MAINBOARD slot now share BUFFER_OUT; Twin/Bassman input and output networks remain distinct on the daughtercard.
-- Four-card first-order input-load estimate: ~4.03 kΩ at 1 kHz. Real TLE2071AIP loaded stability/noise/headroom check remains OPEN.
+- Approved topology: one U6 BUFFER_OUT fanout to all eight module inputs, eight independent outputs, one 1P8T output-only selector (J_SEL.1–8 throws, J_SEL.9 common). AGND is common and not switched; power remains direct through card-edge connectors.
+- Four-card first-order input load estimate is ~4.03 kΩ at 1 kHz; TLE2071AIP loaded stability/noise/headroom check remains OPEN.
+- Run #320 failed at a stale card-edge validator. That validator was corrected in commit 5f212e6 to expect BUFFER_OUT on MAINBOARD slot pins 4 and 6 while checking Twin/Bassman daughtercard nets remain distinct.
+- Run #321 (ID 48024446127) is checking the corrected mating validator and new MAINBOARD topology using the previous CAB-FENDER importer.
+- Commit a117e53 adds a fresh-process CAB-FENDER SES import worker to isolate KiCad SWIG state. Run #322 (ID 48025088620) is queued to test it after #321.
+- CAB-FENDER route import, MAINBOARD route/DRC and jumper review remain pending. Both PCBs are NOT FOR FABRICATION.
 
-Run #320 (ID 48023506302) confirmed the new MAINBOARD pad-netlist validator passes and generated the 20-footprint/15-net MAINBOARD placement. It stopped at the old card-edge mating validator, which still expected separate slot input nets. That validator has now been corrected to expect BUFFER_OUT on pins 4 and 6 while checking the daughtercard inputs remain distinct. CAB-FENDER also continues to have a separate SWIG board-reload failure before BASSMAN. No new MAINBOARD routing/DRC or jumper results were produced in #320.
-
-Immediate next action: rerun KiCad Actions with the corrected mating validator, then inspect MAINBOARD Freerouting, DRC and jumper outputs. Diagnose CAB-FENDER importer failure separately. Both boards remain NOT FOR FABRICATION.
+Immediate order: inspect #321 MAINBOARD route/DRC results; then #322 TWIN/BASSMAN/SHARED SES import results. Do not mark any board complete from a successful workflow status alone.

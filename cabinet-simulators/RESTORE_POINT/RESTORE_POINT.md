@@ -820,7 +820,7 @@ Both boards remain NOT FOR FABRICATION. MAINBOARD selector jumpers need an appro
 
 Date: 2026-12-08
 Branch: cab-fender-twin-bassman
-Parent HEAD before this change: b048db11a7955383fd865fab372632a9898305d2
+Parent HEAD before this change: d1c564ad623ee920c5f4f2094d78b27e57fc1f56
 
 ### User decision
 The user explicitly approved the simpler second topology:
@@ -896,3 +896,35 @@ validate_card_edge_mating.py now expects BUFFER_OUT on both MAINBOARD slot input
 2. Allow MAINBOARD Freerouting, DRC and same-run jumper generation to complete; inspect all remaining open nets.
 3. Diagnose CAB-FENDER SWIG reload failure separately, preferably isolating SES import in a fresh Python process per routing domain.
 4. Keep both PCBs NOT FOR FABRICATION until routes, DRC, single-sided validation, jumper checks and physical connector validation are complete.
+
+
+## 14.13 — CAB-FENDER SES importer process isolation candidate
+
+Date: 2026-12-08
+Branch: cab-fender-twin-bassman
+Parent HEAD: 5f212e688b16f0ee07cb79f634d0882e2dd92749
+Candidate commit: a117e5351655d4fb576bdc8d1ae46bf354bf35c5
+
+### Why this change was made
+Run #320 repeated the CAB-FENDER failure before BASSMAN: "Could not reload a valid KiCad board before BASSMAN". The previous hardening reloaded a fresh BOARD object in the same pcbnew Python process, but ImportSpecctraSES may leave SWIG-backed state invalid even after reloading.
+
+### Candidate fix
+- Added import_cab_fender_ses_worker.py. It loads the board, writes a correctly suffixed rollback backup, imports exactly one SES, saves the board and exits.
+- The parent routing process no longer calls ImportSpecctraSES. It launches a fresh Python process for each domain.
+- After the worker exits, the parent process reloads the saved board in its own unmodified pcbnew runtime, checks footprint geometry and single-sided copper, removes zero-length tracks, saves the verified board and then removes the backup.
+- If the worker or parent verification fails, the pre-import board backup is restored.
+
+This is designed to prevent one SES import from poisoning the SWIG wrapper state used by the next domain. It is a candidate fix, not yet validated.
+
+### Workflow status at checkpoint
+- Run #321: ID 48024446127, source SHA 5f212e688b16f0ee07cb79f634d0882e2dd92749, in progress when this checkpoint was written. It contains the corrected card-edge mating validator but the previous same-process CAB-FENDER importer.
+- Run #322: ID 48025088620, source SHA a117e5351655d4fb576bdc8d1ae46bf354bf35c5, queued behind #321. It will test the fresh-process importer.
+- MAINBOARD new 1P8T routing/DRC is not yet confirmed; inspect #321 first and #322 after it starts.
+- CAB-FENDER remains not routed/validated until all required domains import and fresh DRC is reviewed.
+- Both PCBs remain NOT FOR FABRICATION.
+
+### Next actions
+1. Inspect run #321 card-edge mating result, MAINBOARD Freerouting and DRC.
+2. Inspect run #322 worker import logs for TWIN, BASSMAN and SHARED; confirm each domain reloads and imports sequentially.
+3. Recheck final CAB-FENDER track count, residual unconnected pads, J1 edge-contact DRC exceptions and F.Cu-only/no-via contract.
+4. Review the same-run MAINBOARD jumper schedule and TLE2071AIP loaded fanout validation.
