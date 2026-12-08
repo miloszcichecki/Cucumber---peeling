@@ -5,7 +5,7 @@
 **Repository:** `miloszcichecki/Cucumber---peeling`  
 **Working branch:** `cab-fender-twin-bassman`  
 **Restore-point first commit:** `d0d1da200ef40e9fe3474cfa284ebc56ae64c251`  
-**Latest engineering fix committed after the first restore point:** `3efd0540445e46c2eb2605cbf5a9b806db800cad`  
+**Latest engineering fix committed after the first restore point:** `9a6acf244811a20f68b62b70dd40e27ba60fc38b` (CAB-FENDER single-layer router guard removed so Freerouting can be tested; strict F.Cu-only/no-via import rejection remains in place).  
 **Restore-point purpose:** single entry point for resuming MAINBOARD + CAB-FENDER PCB engineering without rediscovering decisions across the repository.
 
 > Start every continuation by reading this file first. Do not restart the design from scratch, do not overwrite frozen geometry, and do not claim fabrication readiness until the release gates below pass.
@@ -218,7 +218,7 @@ The latest successful CI run executed:
 - MAINBOARD netlist audit — PASS;
 - CAB-FENDER placement generation — completed;
 - 75 local F.Cu links — completed;
-- Freerouting wrapper — **NO ROUTE IMPORTED**; original F.Cu board retained. The wrapper stops at its own guard because CAB-FENDER is set to one copper layer; it does not yet test a real routing pass. This is a software gate, not evidence that Freerouting itself failed to find a route.
+- Freerouting wrapper — on run 290 it reported **NO ROUTE IMPORTED** because of its own premature one-copper-layer guard; no real routing pass had been attempted. That guard has now been removed in commit `9a6acf244811a20f68b62b70dd40e27ba60fc38b`. The new run 291 (`47951735796`) is currently executing to test actual single-layer DSN export/routing. Its result is not yet known. Strict post-import checks still reject any via or non-F.Cu track and preserve the original board on failure.
 - Single-sided validation — PASS for CAB-FENDER and MAINBOARD (no vias, no non-F.Cu tracks/zones);
 - MAINBOARD partial known-net routing — PASS: 67 F.Cu segments including one documented THT jumper.
 
@@ -274,6 +274,8 @@ The first validator repair then exposed a second false failure: `J_SLOT1.4` was 
 **Second repair committed:** `3efd0540445e46c2eb2605cbf5a9b806db800cad`. The validator now checks an explicit per-slot function map: pins 1/2/3/8 remain +12V/-12V/PWR_0V/AGND; pin 4 maps IN_TWIN to Sx_TWIN_IN; pin 5 maps TW_JACK to Sx_TWIN_OUT; pin 6 maps IN_BASS to Sx_BASSMAN_IN; pin 7 maps BASS_JACK to Sx_BASSMAN_OUT. It still checks 8 active positions, 3.96 mm pitch, 5.04 mm row spacing, and NC opposing row.  
 
 **Confirmed:** CI run `47951389922` passed the card-edge validator for all four slots. Log output explicitly reports J_SLOT1–J_SLOT4 each passed the eight active-position function map and opposite NC row check.
+
+**Current follow-up run:** `47951735796` (run 291), head commit `9a6acf244811a20f68b62b70dd40e27ba60fc38b`, tests the CAB-FENDER router after removing its premature single-layer abort. At the time this restore point was last updated, the KiCad build/routing step was still in progress; inspect this run before relying on its outcome.
 
 ## 9. Source file index — authoritative project files
 
