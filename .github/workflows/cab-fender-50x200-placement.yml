@@ -1,0 +1,52 @@
+name: CAB-FENDER 50x200 placement build
+on:
+  push:
+    branches: [cab-fender-twin-bassman]
+    paths:
+      - 'cabinet-simulators/pcb/CAB_CARD_50x200*'
+      - 'cabinet-simulators/pcb/CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.csv'
+      - 'cabinet-simulators/pcb/generate_cab_card_50x200.py'
+      - 'cabinet-simulators/pcb/validate_cab_card_50x200.py'
+      - '.github/workflows/cab-fender-50x200-placement.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  placement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate and validate native KiCad placement
+        run: |
+          docker pull ghcr.io/kicad/kicad:9.0.9
+          docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$GITHUB_WORKSPACE:/workspace" -w /workspace ghcr.io/kicad/kicad:9.0.9 bash -lc '
+            set -e
+            kicad-cli version
+            python3 -c "import pcbnew; print(\"pcbnew\", pcbnew.GetBuildVersion())"
+            python3 -m py_compile cabinet-simulators/pcb/generate_cab_card_50x200.py cabinet-simulators/pcb/validate_cab_card_50x200.py
+            python3 cabinet-simulators/pcb/generate_cab_card_50x200.py
+            python3 cabinet-simulators/pcb/validate_cab_card_50x200.py
+            kicad-cli pcb drc --severity-all --output cabinet-simulators/pcb/CAB_CARD_50x200_PLACEMENT_DRC_R0.1.txt cabinet-simulators/pcb/CAB_CARD_50x200_PLACEMENT_CANDIDATE_R0.1.kicad_pcb || true
+          '
+      - name: Upload placement and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: CAB-CARD-50x200-placement
+          if-no-files-found: ignore
+          path: |
+            cabinet-simulators/pcb/CAB_CARD_50x200_PLACEMENT_CANDIDATE_R0.1.kicad_pcb
+            cabinet-simulators/pcb/CAB_CARD_50x200_PLACEMENT_REPORT_R0.1.md
+            cabinet-simulators/pcb/CAB_CARD_50x200_PLACEMENT_DRC_R0.1.txt
+      - name: Commit generated placement
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cabinet-simulators/pcb/CAB_CARD_50x200_PLACEMENT_CANDIDATE_R0.1.kicad_pcb
+          git add cabinet-simulators/pcb/CAB_CARD_50x200_PLACEMENT_REPORT_R0.1.md
+          if [ -f cabinet-simulators/pcb/CAB_CARD_50x200_PLACEMENT_DRC_R0.1.txt ]; then git add cabinet-simulators/pcb/CAB_CARD_50x200_PLACEMENT_DRC_R0.1.txt; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "build: add 50x200 CAB-FENDER KiCad placement [skip ci]"
+          git push origin "HEAD:$GITHUB_REF_NAME"
