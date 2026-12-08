@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""F.Cu-only CAB-FENDER autoroute pass using a one-layer Specctra DSN."""
+"""F.Cu-only CAB-FENDER routing in isolated Twin, Bassman and shared-net passes."""
 import os
 import re
+import shutil
 import subprocess
+import time
 import pcbnew
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -12,10 +14,13 @@ DSN_PATH = os.path.join(ROOT, "CAB_FENDER_CARD_R07_FREEROUTING_INPUT_R0.1.dsn")
 SES_PATH = os.path.join(ROOT, "CAB_FENDER_CARD_R07_FREEROUTING_OUTPUT_R0.1.ses")
 LOG_PATH = os.path.join(ROOT, "CAB_FENDER_CARD_R07_FREEROUTING_LOG_R0.1.txt")
 BIN_ROOT = os.environ.get("FREEROUTING_DIR", "/opt/freerouting")
+TIMEOUT_SECONDS = 600
+DOMAINS = ("TWIN", "BASSMAN", "SHARED")
+SHARED_NETS = {"+12V", "-12V", "PWR_0V", "AGND"}
 
 def append_report(message):
     with open(REPORT_PATH, "a", encoding="utf-8") as f:
-        f.write("\nFREEROUTING F.CU-ONLY DSN PASS R0.3\n")
+        f.write("\nFREEROUTING PARTITIONED F.CU-ONLY DSN PASS R0.4\n")
         f.write(message.rstrip() + "\n")
 
 def find_router():
@@ -42,17 +47,10 @@ def footprint_signature(board):
         )
     return out
 
-def restrict_dsn_to_front_layer(path):
-    """Remove B.Cu and via declarations from KiCad's exported DSN."""
-    with open(path, "r", encoding="utf-8") as f:
-        data = f.read()
-    start = data.find("(layer B.Cu")
-    if start < 0:
-        raise RuntimeError("Exported DSN has no B.Cu layer block to remove")
+def balanced_end(data, start):
     depth = 0
     quoted = False
     escaped = False
-    end = None
     for i in range(start, len(data)):
         ch = data[i]
         if quoted:
@@ -70,10 +68,17 @@ def restrict_dsn_to_front_layer(path):
         elif ch == ")":
             depth -= 1
             if depth == 0:
-                end = i + 1
-                break
-    if end is None:
-        raise RuntimeError("Could not parse exported DSN B.Cu layer block")
+                return i + 1
+    raise RuntimeError("Unbalanced Specctra DSN expression at byte %d" % start)
+
+def restrict_dsn_to_front_layer(path):
+    """Remove B.Cu and via declarations from KiCad's exported DSN."""
+    with open(path, "r", encoding="utf-8") as f:
+        data = f.read()
+    start = data.find("(layer B.Cu")
+    if start < 0:
+        raise RuntimeError("Exported DSN has no B.Cu layer block to remove")
+    end = balanced_end(data, start)
     data = data[:start] + data[end:]
     data = "\n".join(line for line in data.splitlines() if not line.strip().startswith("(via ")) + "\n"
     if "(layer B.Cu" in data or "(via " in data or "(layer F.Cu" not in data:
@@ -81,66 +86,208 @@ def restrict_dsn_to_front_layer(path):
     with open(path, "w", encoding="utf-8") as f:
         f.write(data)
 
-def main():
-    board = pcbnew.LoadBoard(BOARD_PATH)
-    if board is None:
-        raise RuntimeError("Cannot load CAB-FENDER board: " + BOARD_PATH)
-    before = footprint_signature(board)
-    for path in (DSN_PATH, SES_PATH):
-        if os.path.exists(path):
-            os.remove(path)
-    if not pcbnew.ExportSpecctraDSN(board, DSN_PATH):
-        raise RuntimeError("KiCad Specctra DSN export failed")
-    restrict_dsn_to_front_layer(DSN_PATH)
-    command = [
-        find_router(), "-de", DSN_PATH, "-do", SES_PATH,
-        "--gui.enabled=false",
-        "--router.allowed_via_types=false",
-        "--router.autorouter.max_passes=40",
-        "--router.autorouter.stagnation_pass_limit=8",
-        "--router.optimizer.enabled=false",
-        "--router.copperToEdgeClearanceUm=500",
-        "--feature_flags.offline_mode=true",
-        "--usage_and_diagnostic_data.basic_telemetry=false",
-    ]
-    with open(LOG_PATH, "w", encoding="utf-8") as log:
-        log.write("COMMAND: " + " ".join(command) + "\n")
-        log.flush()
-        result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT,
-                                timeout=1500, check=False)
-    if not os.path.isfile(SES_PATH) or os.path.getsize(SES_PATH) < 100:
-        raise RuntimeError("Freerouting produced no usable SES file; see " + LOG_PATH)
-    if not pcbnew.ImportSpecctraSES(board, SES_PATH):
-        raise RuntimeError("KiCad rejected the F.Cu-only SES session")
-    if before != footprint_signature(board):
-        raise RuntimeError("Freerouting moved one or more footprints")
+def classify_net(name):
+    if name in SHARED_NETS:
+        return "SHARED"
+    if name in ("IN_TWIN", "TW_JACK") or name.startswith(("T", "TW_")):
+        return "TWIN"
+    if name in ("IN_BASS", "BASS_JACK") or name.startswith(("B", "BASS_")):
+        return "BASSMAN"
+    raise RuntimeError("Unclassified CAB-FENDER net; refusing to omit it: " + name)
+
+def restrict_dsn_to_domain(path, domain):
+    """Keep only the selected domain's pad pins; other copper stays as a fixed obstacle."""
+    with open(path, "r", encoding="utf-8") as f:
+        data = f.read()
+    network_start = data.find("(network")
+    if network_start < 0:
+        raise RuntimeError("Specctra DSN has no network section")
+    network_end = balanced_end(data, network_start)
+    network = data[network_start:network_end]
+    class_start = network.find("(class ")
+    if class_start < 0:
+        raise RuntimeError("Specctra network section has no net class")
+    net_matches = list(re.finditer(r"\(net\s+([^\s()]+)", network[:class_start]))
+    if not net_matches:
+        raise RuntimeError("No nets found in Specctra network section")
+    spans = []
+    selected = []
+    all_names = []
+    for match in net_matches:
+        name = match.group(1)
+        start = match.start()
+        end = balanced_end(network, start)
+        all_names.append(name)
+        if classify_net(name) == domain:
+            selected.append(name)
+        else:
+            block = network[start:end]
+            pins = re.search(r"\(pins\b", block)
+            if pins:
+                pins_start = pins.start()
+                pins_end = balanced_end(block, pins_start)
+                replacement = block[:pins_start] + "(pins)" + block[pins_end:]
+                spans.append((start, end, replacement))
+    if not selected:
+        raise RuntimeError("No nets selected for routing domain " + domain)
+    for start, end, replacement in reversed(spans):
+        network = network[:start] + replacement + network[end:]
+    data = data[:network_start] + network + data[network_end:]
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(data)
+    return selected, len(all_names)
+
+def remove_zero_length_tracks(board):
+    removed = []
+    min_len = pcbnew.FromMM(0.01)
+    for track in board.GetTracks():
+        if track.GetClass() == "PCB_VIA":
+            continue
+        dx = track.GetEnd().x - track.GetStart().x
+        dy = track.GetEnd().y - track.GetStart().y
+        if dx * dx + dy * dy <= min_len * min_len:
+            removed.append(track)
+    for track in removed:
+        board.Remove(track)
+    return len(removed)
+
+def validate_single_sided(board):
     vias = [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA"]
     non_front = [t for t in board.GetTracks()
                  if t.GetClass() != "PCB_VIA" and t.GetLayer() != pcbnew.F_Cu]
     if vias or non_front:
         raise RuntimeError("Single-sided contract violation: %d vias, %d non-F.Cu tracks" %
                            (len(vias), len(non_front)))
+
+def main():
+    board = pcbnew.LoadBoard(BOARD_PATH)
+    if board is None:
+        raise RuntimeError("Cannot load CAB-FENDER board: " + BOARD_PATH)
+    before = footprint_signature(board)
+    router = find_router()
+    stage_results = []
+    original_tracks = len([t for t in board.GetTracks() if t.GetClass() != "PCB_VIA"])
+
+    # Preserve the unfiltered, full-board DSN as the canonical input diagnostic.
+    if not pcbnew.ExportSpecctraDSN(board, DSN_PATH):
+        raise RuntimeError("KiCad Specctra DSN export failed")
+    restrict_dsn_to_front_layer(DSN_PATH)
+    full_dsn = open(DSN_PATH, "r", encoding="utf-8").read()
+
+    with open(LOG_PATH, "w", encoding="utf-8") as combined:
+        combined.write("CAB-FENDER PARTITIONED F.CU-ONLY ROUTING R0.4\n")
+        combined.write("Domains: Twin, Bassman, then shared rails/reference. Each pass sees previously imported copper as obstacles.\n")
+        combined.write("Only the selected domain's pad pins are exposed to the router; all other copper remains fixed.\n")
+        combined.write("No vias; F.Cu only; footprint locations locked. Per-domain timeout: %d s.\n" % TIMEOUT_SECONDS)
+        combined.flush()
+
+        for domain in DOMAINS:
+            stage_dsn = os.path.join(ROOT, "CAB_FENDER_CARD_R07_FREEROUTING_%s_R0.1.dsn" % domain)
+            stage_ses = os.path.join(ROOT, "CAB_FENDER_CARD_R07_FREEROUTING_%s_R0.1.ses" % domain)
+            stage_log = os.path.join(ROOT, "CAB_FENDER_CARD_R07_FREEROUTING_%s_R0.1.log" % domain)
+            for path in (stage_dsn, stage_ses, stage_log):
+                if os.path.exists(path):
+                    os.remove(path)
+            if not pcbnew.ExportSpecctraDSN(board, stage_dsn):
+                stage_results.append((domain, False, "DSN export failed", 0, 0))
+                combined.write("\n=== %s: DSN EXPORT FAILED ===\n" % domain)
+                combined.flush()
+                continue
+            restrict_dsn_to_front_layer(stage_dsn)
+            try:
+                selected, total = restrict_dsn_to_domain(stage_dsn, domain)
+            except Exception as exc:
+                stage_results.append((domain, False, str(exc), 0, 0))
+                combined.write("\n=== %s: FILTER FAILED: %s ===\n" % (domain, exc))
+                combined.flush()
+                continue
+
+            command = [
+                router, "-de", stage_dsn, "-do", stage_ses,
+                "--gui.enabled=false",
+                "--router.allowed_via_types=false",
+                "--router.autorouter.max_passes=40",
+                "--router.autorouter.stagnation_pass_limit=8",
+                "--router.optimizer.enabled=false",
+                "--router.copperToEdgeClearanceUm=500",
+                "--feature_flags.offline_mode=true",
+                "--usage_and_diagnostic_data.basic_telemetry=false",
+            ]
+            started = time.monotonic()
+            timed_out = False
+            try:
+                with open(stage_log, "w", encoding="utf-8") as log:
+                    log.write("DOMAIN=%s SELECTED_NETS=%d TOTAL_NETS=%d\nCOMMAND: %s\n" %
+                              (domain, len(selected), total, " ".join(command)))
+                    log.flush()
+                    result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT,
+                                             timeout=TIMEOUT_SECONDS, check=False)
+                exit_code = result.returncode
+            except subprocess.TimeoutExpired:
+                timed_out = True
+                exit_code = -1
+            elapsed = time.monotonic() - started
+
+            imported = False
+            removed_zero = 0
+            reason = ""
+            if timed_out:
+                reason = "router timed out after %d s; SES not imported" % TIMEOUT_SECONDS
+            elif not os.path.isfile(stage_ses) or os.path.getsize(stage_ses) < 100:
+                reason = "router produced no usable SES"
+            else:
+                try:
+                    if not pcbnew.ImportSpecctraSES(board, stage_ses):
+                        raise RuntimeError("KiCad rejected SES")
+                    if before != footprint_signature(board):
+                        raise RuntimeError("Freerouting moved one or more footprints")
+                    validate_single_sided(board)
+                    removed_zero = remove_zero_length_tracks(board)
+                    validate_single_sided(board)
+                    if not pcbnew.SaveBoard(BOARD_PATH, board):
+                        raise RuntimeError("Could not save board after " + domain + " pass")
+                    imported = True
+                except Exception as exc:
+                    reason = "SES import/validation failed: " + str(exc)
+
+            if imported:
+                shutil.copyfile(stage_ses, SES_PATH)
+            stage_results.append((domain, imported, reason or "exit=%d" % exit_code,
+                                  len(selected), removed_zero))
+            combined.write("\n=== %s ===\n" % domain)
+            combined.write("Selected nets: %d / %d\n" % (len(selected), total))
+            combined.write("Elapsed: %.1f s; CLI exit: %d; imported: %s; zero-length tracks removed: %d\n" %
+                           (elapsed, exit_code, imported, removed_zero))
+            if reason:
+                combined.write("Result: %s\n" % reason)
+            if os.path.isfile(stage_log):
+                with open(stage_log, "r", encoding="utf-8", errors="replace") as log:
+                    combined.write(log.read())
+            combined.flush()
+
+    if before != footprint_signature(board):
+        raise RuntimeError("Freerouting moved one or more footprints")
+    validate_single_sided(board)
     if not pcbnew.SaveBoard(BOARD_PATH, board):
-        raise RuntimeError("Could not save routed CAB-FENDER board")
-    tracks = len([t for t in board.GetTracks() if t.GetClass() != "PCB_VIA"])
-    with open(REPORT_PATH, "r", encoding="utf-8") as f:
-        report = f.read()
-    report = re.sub(r"F\.Cu tracks: \d+; vias: 0\.",
-                    "F.Cu tracks: %d; vias: 0." % tracks, report)
-    with open(REPORT_PATH, "w", encoding="utf-8") as f:
-        f.write(report)
-    append_report(
-        "Freerouting CLI exit code: %d\n"
-        "Imported F.Cu track count: %d; vias: 0; non-F.Cu tracks: 0.\n"
-        "Footprint positions/orientations unchanged. Remaining unconnected pads and DRC are in KiCad reports.\n"
-        "Router log: CAB_FENDER_CARD_R07_FREEROUTING_LOG_R0.1.txt" % (result.returncode, tracks)
-    )
-    print("FREEROUTING_IMPORTED tracks=%d vias=0 exit=%d" % (tracks, result.returncode))
+        raise RuntimeError("Could not save final routed CAB-FENDER board")
+    final_tracks = len([t for t in board.GetTracks() if t.GetClass() != "PCB_VIA"])
+    successes = sum(1 for r in stage_results if r[1])
+    summary = [
+        "Original F.Cu tracks: %d; final F.Cu tracks: %d; net domains imported: %d/3." %
+        (original_tracks, final_tracks, successes),
+        "F.Cu only; vias: 0; non-F.Cu tracks: 0; footprint positions/orientations unchanged.",
+    ]
+    for domain, imported, detail, selected_count, removed_zero in stage_results:
+        summary.append("%s: selected %d nets; imported=%s; %s; removed zero-length tracks=%d." %
+                       (domain, selected_count, imported, detail, removed_zero))
+    append_report("\n".join(summary))
+    print("CAB_FENDER_PARTITIONED_ROUTING tracks=%d imported_domains=%d/3" %
+          (final_tracks, successes))
 
 if __name__ == "__main__":
     try:
         main()
     except Exception as exc:
-        message = "NO ROUTE IMPORTED; original F.Cu board retained. Reason: %s" % exc
+        message = "NO PARTITIONED ROUTE IMPORTED; original F.Cu board retained. Reason: %s" % exc
         append_report(message)
         print(message)
