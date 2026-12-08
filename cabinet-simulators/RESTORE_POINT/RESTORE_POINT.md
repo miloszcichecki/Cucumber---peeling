@@ -407,3 +407,101 @@ Validation status after the correction:
 - Do not infer completion from GitHub Actions conclusion alone. Explicitly inspect both routing reports for `NO ROUTE IMPORTED`, both DRC reports, the native PCB layer count, and the final board files.
 
 **Current status remains IN PROGRESS — NOT FOR FABRICATION.**
+
+
+---
+
+## 13. 2026-12-08 END-OF-SESSION MASTER SNAPSHOT — SINGLE RESUME ENTRY
+
+**This is the one file to open first next session.** Do not search old checkpoint files, do not restart audits from zero, and do not infer current board status from old reports. Repository files listed below are the saved project data; this section is the navigation index and current-session handoff.
+
+### 13.1 Exact repository restore coordinates
+
+- Repository: `miloszcichecki/Cucumber---peeling`
+- Branch: `cab-fender-twin-bassman`
+- Branch HEAD at snapshot creation: `0406e4330a9505744c977875bce424e580d6d7fb`
+- Commit message: `fix: clean zero-length SES tracks and finish MAINBOARD jumper schedule`
+- Main restore file: `cabinet-simulators/RESTORE_POINT/RESTORE_POINT.md` (this file)
+- Branch URL: https://github.com/miloszcichecki/Cucumber---peeling/tree/cab-fender-twin-bassman
+- Restore URL: https://github.com/miloszcichecki/Cucumber---peeling/blob/cab-fender-twin-bassman/cabinet-simulators/RESTORE_POINT/RESTORE_POINT.md
+
+The whole engineering history, source files, netlists, CAD generators, validators, SPICE decks, reports, and prior checkpoints remain committed in this branch. Nothing needs to be reconstructed from chat.
+
+### 13.2 Exact CI state at pause — do not misread it
+
+- Workflow run **311**, ID `47960611650`, head SHA `0406e4330a9505744c977875bce424e580d6d7fb`: **IN PROGRESS** at pause. The active step is “Generate, route and DRC both boards in official KiCad container”. The subsequent artifact upload and generated-source commit steps have not yet completed.
+- Workflow run **310**, ID `47959266476`, head SHA `823ea508e2a45b5568b2ca4b40b055f5e9d76341`: completed successfully; artifact ID `16123236508`, name `cab-fender-kicad-placement`, archive `run310-kicad.zip`, SHA-256 `c3de932a91c2be8a2f073d68bcdb071f886c9c700fafb6480cf8e212f58febfb`. This is a previous-head artifact and **does not validate the current 0406e433 head**.
+- Run 311 must be checked first next session. If it has completed, inspect its artifact, reports, actual .kicad_pcb boards and generated commit before doing any new routing. If still running, do not start a duplicate run; inspect the current job state.
+- Workflow file: `.github/workflows/cab-fender-kicad.yml`. It runs on pushes under `cabinet-simulators/pcb/**` or workflow dispatch, uses official KiCad 9.0.9 and pinned Freerouting 2.6.0, has a 45-minute job timeout and `cancel-in-progress: false`. A successful workflow is not, by itself, proof that routing is complete: inspect both router reports and DRC outputs.
+
+### 13.3 Changes committed immediately before this pause
+
+The branch includes:
+- Native one-copper-layer board setup in both MAINBOARD and CAB-FENDER generation paths.
+- Explicit one-layer enforcement in both Freerouting wrappers.
+- Single-sided validator requiring exactly one copper layer and rejecting enabled B.Cu.
+- SES import cleanup removing sub-0.01 mm zero-length track artifacts from MAINBOARD.
+- `MAINBOARD_WIRE_JUMPER_SCHEDULE_R0.1.csv` with five proposed insulated THT links (WJ1–WJ5).
+
+Important qualification: WJ1–WJ5 are a **proposed routing/assembly schedule**, not yet a released or independently verified final jumper set. Reconcile them against the exact generated MAINBOARD netlist, pads and board file after run 311. Do not treat the CSV alone as proof that all MAINBOARD nets are connected.
+
+### 13.4 Active PCB engineering state and frozen decisions
+
+**Two matched deliverables remain the controlling scope:** (1) CAB-FENDER Twin 2×12 + Bassman 4×10 daughtercard and (2) cabinet MAINBOARD/backplane. They must be delivered together with editable KiCad sources, complete routing, BOM/footprints/netlist and manufacturing evidence. PSU PCB/converter selection is deferred; preserve provisional ±12 V interface. See `cabinet-simulators/ACTIVE_PROJECT_SCOPE_AND_RELEASE_ORDER_R3.36.md`.
+
+**MAINBOARD — preserve accepted geometry and mapping:**
+- Preferred envelope 140 × 170 mm maximum.
+- Four 2×8 HONGQIWEI 805 connector centers: J_SLOT1 (24.0,137.0), J_SLOT2 (50.6,137.0), J_SLOT3 (77.2,137.0), J_SLOT4 (103.8,137.0) mm.
+- Centerline pitch 26.6 mm; first-to-fourth span 79.8 mm; card thickness 1.6 mm; clear laminate-face gap 25.0 mm.
+- Each card J1.1–J1.8 active finger maps sequentially to active spring 1–8. Opposing spring row 9–16 bears on bare reverse laminate and is intentionally unused. No crossover or pin permutation. All four sockets have the same orientation.
+- Do not casually alter connector mapping or geometry. Physical verification against the actual delivered HONGQIWEI 805 part and a 1:1 coupon is still required before fabrication.
+- Mainboard source of truth: `MAINBOARD_PAD_NETLIST_R0.1.csv`, `MAINBOARD_4SLOT_CONNECTOR_FUNCTION_MAP_R0.1.csv`, `MAINBOARD_4SLOT_SELECTOR_NETMAP_R0.1.md`, `MAINBOARD_CARD_BANK_GEOMETRY_R0.2.md`, `MAINBOARD_SLOT_ESCAPE_PLAN_R0.1.md`, `generate_mainboard_placement.py`, `route_mainboard_known_nets.py`, `route_mainboard_slot_distribution.py`, `route_mainboard_freerouting.py`, `validate_mainboard_pad_netlist.py`, `validate_card_edge_mating.py`.
+- Old track/unconnected-pad counts in dated reports are historical baselines only. Use fresh run 311 outputs for current counts.
+- Remaining work: close shared power/ground distribution and selector/harness signal paths, or document every unavoidable insulated THT wire link. Verify no unapproved signal cross-connections and no shorts.
+
+**CAB-FENDER — preserve the two-column signal partition:**
+- Target outline 58 × 175 mm; Twin column left, Bassman column right; keep the two signal domains isolated.
+- Only shared rails/grounds explicitly specified by the controlled netlist may be common.
+- Keep J1 edge fingers unchanged; no vias, no B.Cu tracks, F.Cu only.
+- Main sources: `CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.csv`, `CAB_FENDER_CARD_R07_COMPONENT_NETLIST_R0.1.csv`, `CAB_FENDER_FUNCTIONAL_ZONE_MAP_R0.1.csv`, `generate_cab_fender_partitioned_candidate.py`, `route_cab_fender_local_links.py`, `route_cab_fender_freerouting.py`, `validate_cab_fender_module_partition.py`, `validate_cab_fender_physical_netlist.py`, `validate_single_sided_boards.py`, `validate_card_edge_mating.py`.
+- A previous two-layer SES import produced 573 non-F.Cu tracks and was correctly rejected; never count that as a route pass. Native one-layer fix is precisely what run 311 is intended to validate.
+
+**Single-sided manufacturing rule:** no B.Cu copper, no vias. Crossovers must be explicit insulated THT jumpers, with net/pad endpoints and physical wire schedule. No board is currently declared fabrication-ready.
+
+### 13.5 Repository map — all project data is already here
+
+- `README.md`: original Fender Twin Reverb AB763 full-reference reconstruction scope and engineering workflow.
+- `cabinet-simulators/RESTORE_POINT/RESTORE_POINT.md`: this canonical master restore/handoff; start here.
+- `cabinet-simulators/ACTIVE_PROJECT_SCOPE_AND_RELEASE_ORDER_R3.36.md`: controlling matched PCB pair scope and release order.
+- `cabinet-simulators/pcb/`: MAINBOARD + CAB-FENDER source netlists, placement, board files, scripts, validators, mechanical connector evidence, DRC and routing reports, single-sided policy, BOM/ground plans and dated engineering checkpoints.
+- `cabinet-simulators/microphone/`: microphone-card design data, including the SM57 workstream and related interface/electrical design material.
+- `cabinet-simulators/device-validation/`: component/device model and physical validation records.
+- `cabinet-simulators/*.cir`, `*.lib`, validation scripts and analytical reports: CAB-FENDER Twin/Bassman response networks, low-frequency/high-frequency response, TLE2074 model/pinout/load tests, op-amp audits and tolerance/sensitivity sweeps.
+- Root `circuits/`, `models/`, `sources/`, `tests/`, `reports/`, `docs/`, `scripts/`: original circuit models, evidence, test code, source references, engineering reports and tooling for the wider Fender Twin / Cabinet Simulator repository.
+- `cabinet-simulators/RESTORE_POINT_2026-12-07_MAINBOARD_CAB_SM57_R0.2.md` and `cabinet-simulators/pcb/RESTORE_CHECKPOINT_*.md`: historical snapshots only. Use them for provenance, not to override this master file or newer source files.
+
+### 13.6 Known stale/conflicting records — do not follow as current state
+
+- `cabinet-simulators/ACTIVE_PROJECT_STATE.md` still points to restore R3.64 and contains earlier MAINBOARD/CAB-FENDER status (including 58×120 mm and older counts). It is stale relative to later 58×175 mm two-column CAB-FENDER routing work and the current master restore.
+- `cabinet-simulators/pcb/PCB_PRE_ROUTE_ENGINEERING_AUDIT_R0.2_2026-12-07.md` and dated R3.x checkpoints are historical audit records; their earlier generic 2×8 header and old board geometry notes have been superseded by later connector decisions and current files.
+- Do not use any stale DRC/unconnected-pad counts as current.
+- Do not restart from the older PSU-first interpretation; current user-approved release order is the matched CAB-FENDER + MAINBOARD pair, with PSU work deferred.
+
+### 13.7 Other active/parked workstreams preserved in the same repository
+
+- **SM57 microphone card:** continue only after the MAINBOARD/CAB-FENDER priority is protected. The R0.2 restore file records the previous ngspice/XSPICE regression as passed, while stability, internal quad-package crosstalk, physical parasitics, full tolerance corners and hardware checks remain open. The 1 Ω shared-rail stress case was deferred, not passed. Do not begin MD421 as a parallel workstream unless the user changes priorities.
+- **Twin/Bassman response modelling:** preserve all analytical reports, .cir decks, .lib models, Monte Carlo/sensitivity scripts and source evidence in `cabinet-simulators/`; these are project data, not disposable drafts.
+- **Fender Twin Reverb AB763 full reference:** root README describes the separate complete factory-reference reconstruction. Do not confuse it with the CAB-FENDER cabinet-response card or claim it is the same circuit.
+
+### 13.8 Exact resume sequence for next session
+
+1. Read only this master restore file first.
+2. Check branch HEAD; expect `0406e4330a9505744c977875bce424e580d6d7fb` unless run 311 has published its generated-file commit.
+3. Inspect workflow run 311 (`47960611650`) and its job/artifact. If it completed, download and inspect the artifact; identify the exact head SHA and any bot commit.
+4. Read the fresh CAB-FENDER and MAINBOARD Freerouting logs, imported PCB files, reports and DRC. Confirm: exactly one copper layer, B.Cu disabled, zero vias, zero non-F.Cu tracks, no shorts, no unacceptable DRC, and net connectivity/jumpers accounted for.
+5. Audit the WJ1–WJ5 schedule against actual board pad coordinates and the final netlist. Extend/correct it as needed; do not assume five jumpers close every remaining net.
+6. Continue MAINBOARD first: finish all shared rails/grounds and selector/harness connections; then close CAB-FENDER signal routes without merging Twin and Bassman.
+7. Update this same file after meaningful work (target approximately every 15 minutes). Do not create another restore-point directory or scatter competing “current” summaries.
+8. Keep the release status **IN PROGRESS / NOT FOR FABRICATION** until both boards pass electrical, single-sided, DRC, mechanical connector and manufacturing checks.
+
+**Pause state:** no further routing edits were made after commit `0406e4330a9505744c977875bce424e580d6d7fb`. This snapshot preserves the state as observed; run 311 was still executing and its final results are intentionally not guessed.
