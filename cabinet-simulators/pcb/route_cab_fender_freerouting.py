@@ -4,6 +4,7 @@ import os
 import re
 import shutil
 import subprocess
+import traceback
 import time
 import pcbnew
 
@@ -236,32 +237,42 @@ def main():
             elif not os.path.isfile(stage_ses) or os.path.getsize(stage_ses) < 100:
                 reason = "router produced no usable SES"
             else:
+                phase = "save pre-import backup"
                 try:
                     if not pcbnew.SaveBoard(backup_path, board):
                         raise RuntimeError("Could not create pre-import board backup")
+                    phase = "ImportSpecctraSES"
                     if not pcbnew.ImportSpecctraSES(board, stage_ses):
                         raise RuntimeError("KiCad rejected SES")
+                    phase = "footprint position verification"
                     if before != footprint_signature(board):
                         raise RuntimeError("Freerouting moved one or more footprints")
+                    phase = "pre-cleanup single-sided verification"
                     validate_single_sided(board)
+                    phase = "remove zero-length tracks"
                     removed_zero = remove_zero_length_tracks(board)
+                    phase = "post-cleanup single-sided verification"
                     validate_single_sided(board)
+                    phase = "save imported board"
                     if not pcbnew.SaveBoard(BOARD_PATH, board):
-                        raise RuntimeError("Could not save board after " + domain + " pass")
+                        raise RuntimeError("pcbnew.SaveBoard returned false after " + domain + " pass")
                     imported = True
                 except Exception as exc:
-                    reason = "SES import/validation failed: " + repr(exc)
+                    reason = "SES import/validation failed during %s: %s\\n%s" % (
+                        phase, repr(exc), traceback.format_exc()
+                    )
                     if os.path.isfile(backup_path):
                         try:
-                            restored = pcbnew.LoadBoard(backup_path)
-                            if restored is None:
-                                raise RuntimeError("pcbnew.LoadBoard returned None for backup")
-                            board = restored
                             shutil.copyfile(backup_path, BOARD_PATH)
+                            phase = "reload restored board"
+                            restored = pcbnew.LoadBoard(BOARD_PATH)
+                            if restored is None or not hasattr(restored, "GetFootprints"):
+                                raise RuntimeError("Reloaded backup is not a usable pcbnew.BOARD")
+                            board = restored
                         except Exception as restore_exc:
-                            reason += "; rollback failed: " + repr(restore_exc)
+                            reason += "; rollback failed: " + repr(restore_exc) + "\\n" + traceback.format_exc()
                             with open(LOG_PATH, "a", encoding="utf-8") as diagnostic:
-                                diagnostic.write("\nROLLBACK ERROR %s: %s\n" % (domain, repr(restore_exc)))
+                                diagnostic.write("\\nROLLBACK ERROR %s: %s\\n" % (domain, repr(restore_exc)))
                             raise RuntimeError(reason)
                 finally:
                     if os.path.exists(backup_path):
