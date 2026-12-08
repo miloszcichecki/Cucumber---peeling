@@ -778,3 +778,39 @@ Run #316, ID 48015629997, source SHA d4b2054e01aa245241bfa8959d2c51df3ec5a79f, c
 - Run #317, ID 48018794976, source SHA acb16318e4f879d716682bc2a4913a35e186df3f, was in progress at the time of this update.
 - The CAB-FENDER router now records the exact Python traceback and failing phase for each SES transaction. Rollback copies the backup over the board file and reloads from the canonical board path, rejecting an object without a usable GetFootprints method. This should distinguish whether the failure is during SES import, footprint verification, zero-length cleanup, or board save.
 - Do not interpret #317 as a design release. Inspect its traceback before making another importer change.
+
+
+### 14.10 Run #316 inspected; selector-open classification confirmed; KiCad importer hardened
+
+Run #316, ID 48015629997, source SHA d4b2054e01aa245241bfa8959d2c51df3ec5a79f, completed successfully as a GitHub Actions job. Artifact ID 16147852320 is preserved in Library as /Cabinet Simulator Project Snapshots/run316-kicad(2).zip (Library file ID libfile_297b119c80b481919b89e8c50c32c8b3).
+
+**MAINBOARD #316**
+- KiCad DRC: 0 violations, 0 dangling tracks, 6 unconnected pad-to-pad pairs (12 pads).
+- All six are selector-throw wiring connections; no other category of open net appears:
+  1. S2_BASSMAN_IN — J_SLOT2.6 ↔ J_SEL.5
+  2. S2_BASSMAN_OUT — J_SLOT2.7 ↔ J_SEL.14
+  3. S2_TWIN_OUT — J_SLOT2.5 ↔ J_SEL.13
+  4. S3_BASSMAN_IN — J_SLOT3.6 ↔ J_SEL.7
+  5. S3_TWIN_OUT — J_SLOT3.5 ↔ J_SEL.15
+  6. S4_BASSMAN_OUT — J_SLOT4.7 ↔ J_SEL.18
+- These are not connections between the six nets. Each is a distinct slot signal that must reach its own selector throw. The 2P8T selector then chooses one input/output pair; no slot-to-slot signal short is allowed.
+- The DRC-derived schedule generator worked: six WJ proposals, all six pairs parsed, zero unresolved pad/coordinate/net mismatches. Proposed 30-AWG PTFE insulated jumper lengths/cut allowances are in the artifact CSV; they remain proposals and are not installed copper.
+
+**CAB-FENDER #316**
+- All three Freerouting domains ran and produced SES files: TWIN 246.9 s, BASSMAN 298.0 s, SHARED 116.2 s. Router CLI exit code was 0 for each.
+- None of the three SES files was imported into KiCad. TWIN import failed with TypeError: 'SwigPyObject' object is not iterable; later BASSMAN/SHARED attempts encountered a stale/invalid SWIG board wrapper (SwigPyObject had no GetFootprints). Therefore the original board was retained.
+- Router itself did not complete the nets: TWIN best result 18 unrouted connections, BASSMAN 16, SHARED 3. It also reported 67–70 pre-existing fixed trace/via clearance violations in the DSN. These are not KiCad DRC violations added by the router; they are pre-existing DSN geometry warnings that need separate investigation.
+- Final KiCad DRC is consequently still the un-routed baseline: 8 J1 edge-contact clearance findings and 174 unconnected pads. No autorouted CAB-FENDER copper can be claimed.
+
+**Importer correction committed**
+- Commit 80dfcc34a28cd94fe17dd714cbc6ed4e3eba4040 updates route_cab_fender_freerouting.py.
+- Each routing domain now starts from a freshly loaded board from disk, and a failed domain is rolled back by restoring the backup file only; it no longer reuses a possibly invalid SWIG BOARD wrapper in the next domain.
+- Removed the redundant second iterator-based single-sided validation immediately after zero-length F.Cu track cleanup; the full single-sided check still occurs before cleanup, and cleanup only deletes zero-length track items.
+- Phase-specific traceback diagnostics remain enabled. This is a hardening/fix candidate, not yet validated by a completed run.
+
+**CI queue**
+- Run #317 (ID 48018794976, source acb16318e4f879d716682bc2a4913a35e186df3f) was in progress at the time of this update; it does not include the per-domain fresh-board reload fix.
+- Run #318 (ID 48019437145, source 80dfcc34a28cd94fe17dd714cbc6ed4e3eba4040) is pending behind #317 and contains the importer hardening above.
+- Do not dispatch another run while #317/#318 are queued. Inspect #317 first, then #318 and its artifact.
+
+Both boards remain NOT FOR FABRICATION. MAINBOARD selector jumpers need an approved physical implementation and continuity check; CAB-FENDER still requires successful imports, routed-net closure, DRC cleanup, and connector/mechanical validation.
