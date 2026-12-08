@@ -30,25 +30,31 @@ R6,2,LINE_COLD_PRO,+4dBu series pad resistor 37.4k matched to R4,NEW_THT_0P1_PER
 R7,1,LINE_COLD_AC,-10dBV series pad resistor 6.19k matched to R5,NEW_THT_0P1_PERCENT
 R7,2,LINE_COLD_CONS,-10dBV series pad resistor 6.19k matched to R5,NEW_THT_0P1_PERCENT
 SW_PAD,1,LINE_HOT_PRO,DPDT pad-standard switch pole A +4dBu throw,NEW_THT_DPDT
-SW_PAD,2,LINE_HOT_PAD,DPDT pad-standard switch pole A common to INA134 +IN path,NEW_THT_DPDT
+SW_PAD,2,LINE_HOT_PAD,DPDT pad-standard switch pole A common to INA2134 +IN path,NEW_THT_DPDT
 SW_PAD,3,LINE_HOT_CONS,DPDT pad-standard switch pole A -10dBV throw,NEW_THT_DPDT
 SW_PAD,4,LINE_COLD_PRO,DPDT pad-standard switch pole B +4dBu throw,NEW_THT_DPDT
-SW_PAD,5,LINE_COLD_PAD,DPDT pad-standard switch pole B common to INA134 -IN path,NEW_THT_DPDT
+SW_PAD,5,LINE_COLD_PAD,DPDT pad-standard switch pole B common to INA2134 -IN path,NEW_THT_DPDT
 SW_PAD,6,LINE_COLD_CONS,DPDT pad-standard switch pole B -10dBV throw,NEW_THT_DPDT
 R8,1,LINE_HOT_PAD,Fixed 10k differential pad shunt,NEW_THT_0P1_PERCENT
 R8,2,LINE_COLD_PAD,Fixed 10k differential pad shunt,NEW_THT_0P1_PERCENT
-U7,1,AGND,INA134 REF,NEW_DIP8_SOCKET
-U7,2,LINE_COLD_PAD,INA134 negative differential input,NEW_DIP8_SOCKET
-U7,3,LINE_HOT_PAD,INA134 positive differential input,NEW_DIP8_SOCKET
-U7,4,-12V,INA134 negative supply,NEW_DIP8_SOCKET
-U7,5,LINE_OUT,INA134 SENSE tied to output,NEW_DIP8_SOCKET
-U7,6,LINE_OUT,INA134 single-ended output,NEW_DIP8_SOCKET
-U7,7,+12V,INA134 positive supply,NEW_DIP8_SOCKET
-U7,8,NC,Not connected,NEW_DIP8_SOCKET
-C7,1,+12V,Local INA134 positive rail bypass 100nF,NEW_THT
-C7,2,PWR_0V,Local INA134 positive rail bypass 100nF,NEW_THT
-C8,1,PWR_0V,Local INA134 negative rail bypass 100nF,NEW_THT
-C8,2,-12V,Local INA134 negative rail bypass 100nF,NEW_THT
+U7,1,NC,INA2134 pin 1 NC,NEW_DIP14_SOCKET
+U7,2,LINE_COLD_PAD,INA2134 channel A negative differential input,NEW_DIP14_SOCKET
+U7,3,LINE_HOT_PAD,INA2134 channel A positive differential input,NEW_DIP14_SOCKET
+U7,4,-12V,INA2134 shared negative supply,NEW_DIP14_SOCKET
+U7,5,MODE_SELECTED,INA2134 channel B positive input for post-selector buffer,NEW_DIP14_SOCKET
+U7,6,AGND,INA2134 channel B negative input,NEW_DIP14_SOCKET
+U7,7,NC,INA2134 pin 7 NC,NEW_DIP14_SOCKET
+U7,8,AGND,INA2134 channel B reference,NEW_DIP14_SOCKET
+U7,9,CAB_INPUT,INA2134 channel B output drives eight CAB inputs,NEW_DIP14_SOCKET
+U7,10,CAB_INPUT,INA2134 channel B sense tied to output,NEW_DIP14_SOCKET
+U7,11,+12V,INA2134 shared positive supply,NEW_DIP14_SOCKET
+U7,12,LINE_OUT,INA2134 channel A sense tied to output,NEW_DIP14_SOCKET
+U7,13,LINE_OUT,INA2134 channel A single-ended output,NEW_DIP14_SOCKET
+U7,14,AGND,INA2134 channel A reference,NEW_DIP14_SOCKET
+C7,1,+12V,Local INA2134 positive rail bypass 100nF,NEW_THT
+C7,2,PWR_0V,Local INA2134 positive rail bypass 100nF,NEW_THT
+C8,1,PWR_0V,Local INA2134 negative rail bypass 100nF,NEW_THT
+C8,2,-12V,Local INA2134 negative rail bypass 100nF,NEW_THT
 J_MODE,1,INST_OUT,External mechanical INSTRUMENT/LINE switch instrument throw,NEW_THT_HARNESS
-J_MODE,2,CAB_INPUT,External mechanical INSTRUMENT/LINE switch common return,NEW_THT_HARNESS
+J_MODE,2,MODE_SELECTED,External mechanical INSTRUMENT/LINE switch common return to INA2134 channel B buffer,NEW_THT_HARNESS
 J_MODE,3,LINE_OUT,External mechanical INSTRUMENT/LINE switch line throw,NEW_THT_HARNESS
