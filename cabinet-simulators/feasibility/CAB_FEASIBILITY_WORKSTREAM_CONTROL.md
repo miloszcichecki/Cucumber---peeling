@@ -1,0 +1,73 @@
+# CAB feasibility audit — workstream control
+
+Status: ACTIVE — setup / source reconciliation
+Working branch: `work/cab-feasibility-audit`
+Repository: `miloszcichecki/Cucumber---peeling`
+Read-only source branch: `cab-fender-twin-bassman`
+
+## Branch isolation rules
+
+1. All writes for this workstream MUST target `work/cab-feasibility-audit`.
+2. `cab-fender-twin-bassman` and every other pre-existing branch are read-only sources. Read files or inspect history there only when needed; never commit, update, delete, or repair files there.
+3. Do not merge, cherry-pick, or copy changes back to any source branch without the user's explicit approval.
+4. Before each write, verify the current working branch and the target file state. Never assume a remembered commit SHA is current.
+5. Keep one canonical status/control document for this workstream. Do not create competing RESTORE MASTER files.
+6. Every completed task must have inspectable artifacts and a reproducible validation result. If not run, mark NOT RUN; if blocked, mark BLOCKED. Never claim a pass without evidence.
+7. Do not change accepted electrical functionality or silently substitute parts to make placement fit.
+
+## Trial objective
+
+Establish whether the complete Fender CAB card electronics (Twin 2x12 Jensen reference + Bassman-style 4x10 reference) can be physically placed and routed within the user's current exploratory card envelope, before committing to a production PCB.
+
+The trial is a feasibility audit, not a production PCB release. First reconcile the electrical source of truth, component manifest, footprints, board outline, connector interface, and mechanical arrangement. Then perform a measured placement/clearance study and report whether the target outline is feasible, infeasible, or still blocked by missing evidence.
+
+## Current user-level mechanical assumptions (exploratory, not yet frozen)
+
+- Candidate card outline: 60 x 190 mm.
+- Rack internal depth used for planning: approximately 250 mm.
+- Front and rear reservations: provisionally 30 mm each, leaving approximately 190 mm for cards.
+- Two-card vertical stack envelope: approximately 70 mm internal height.
+- Allow approximately 5 mm clearance at the bottom, 5 mm between the lower card's tallest components and the upper laminate, and 5 mm at the top; laminate thickness assumed 2 mm each. This gives a conservative total mechanical allowance of about 20 mm outside the two component-height zones.
+- Component height target: approximately 23–24 mm maximum per card, subject to actual stack cross-section and orientation.
+- Front-panel manipulators (switches, selectors, potentiometers, jacks) are not mounted on the cards. Cards carry only electronics and their interconnects. Actual connector bodies, cable bend radii, and keep-out zones must still be modelled.
+- These are planning assumptions, not a frozen mechanical specification. Do not silently replace them with legacy board dimensions.
+
+## Legacy CAB source material found on the read-only source branch
+
+The following files were fetched successfully from `cab-fender-twin-bassman` and are reference inputs only:
+
+- `cabinet-simulators/CAB_FENDER_CURRENT_BASELINE.md`
+  - Identifies the R0.7 electrical design as the CAB-FENDER baseline.
+  - Contains older mechanical/interface statements that conflict with later documents; treat it as an electrical index, not unquestioned mechanical authority.
+- `cabinet-simulators/pcb/CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.csv`
+  - Physical component/netlist manifest; file currently contains 112 component records according to the placement generator's guard.
+- `cabinet-simulators/pcb/generate_cab_card_50x200.py`
+  - Legacy placement generator; explicitly targets 50 x 200 mm.
+- `cabinet-simulators/pcb/CAB_FENDER_50x200_PLACEMENT_PLAN_R0.1.md`
+  - Legacy 50 x 200 mm placement plan.
+- `cabinet-simulators/pcb/CAB_CARD_MECHANICAL_ENVELOPE_R0.1_2026-12-08.md`
+  - States 50 x 200 mm as its active envelope for that historical branch revision, with connector datum and placement still pending.
+- `cabinet-simulators/pcb/MAINBOARD_VARIANT_2_TOPSIDE_CAP_CANDIDATE_R0.3_2026-12-08.kicad_pcb`
+  - Legacy MAINBOARD candidate; not presumed compatible with the new stack-and-wiring architecture.
+
+## Known conflicts and open questions
+
+1. The legacy CAB index includes a provisional 120 x 58 mm statement, while the later mechanical envelope and placement plan specify 50 x 200 mm. The generator also targets 50 x 200 mm. These are historical design states and must be reconciled, not blended.
+2. The current exploratory target of 60 x 190 mm belongs to the newer mechanical discussion and has not yet been proven against the full component set.
+3. The user's earlier concern is specifically area feasibility: even if many cards fit, a dense card may be physically impossible to place and route at the available area. This must be tested before detailed PCB routing.
+4. A footprint-area sum is not sufficient. Placement must include actual component body outlines, pad access, THT drill/pad clearances, one-sided routing constraints where applicable, connector bodies, cable exits, copper clearances, and manufacturable track widths/spacings.
+5. Horizontal mounting of tall capacitors or right-angle connectors may be considered only where the actual part, lead geometry, assembly, soldering access, and electrical behaviour permit it.
+6. Do not assume the previous 58 x 175 mm attempt's failure mode or the later 200 mm extension without inspecting the actual legacy artifacts and evidence.
+
+## Required outputs for the trial
+
+- Reconciled source-of-truth note for the CAB card electrical design and mechanical interface.
+- Audited component manifest with source, package dimensions, footprint, height, mounting orientation, and confidence/status.
+- Placement feasibility drawing/report for the candidate outline.
+- Collision, keep-out, copper/routing-density and THT assembly checks.
+- Explicit result: PASS / FAIL / BLOCKED / NOT RUN for each gate.
+- Final recommendation: retain 60 x 190 mm, change the outline, split/reassign functions only with user approval, or identify the exact blocking items.
+
+## Immediate next task
+
+Inspect the complete legacy CAB manifest, generator, placement plan, mechanical envelope, relevant KiCad board files, and available validation workflows. Identify which artifacts are electrically authoritative, which are historical, and which claims about the 58 x 175 / 50 x 200 geometry are actually supported. Do not create or modify a production PCB during this source-reconciliation step.
