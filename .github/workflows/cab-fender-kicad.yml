@@ -50,6 +50,7 @@ jobs:
             python3 cabinet-simulators/pcb/validate_single_sided_boards.py "${boards[@]}"
             kicad-cli pcb drc --severity-all --output cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_DRC_R0.1.txt cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb || true
             kicad-cli pcb drc --severity-all --output cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_DRC_R0.1.txt cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb || true
+            python3 cabinet-simulators/pcb/generate_mainboard_wire_jumper_schedule.py
             if [ -f cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_R0.1.kicad_pcb ]; then
               kicad-cli pcb drc --severity-all --output cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_DRC_R0.1.txt cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_R0.1.kicad_pcb || true
             fi
@@ -85,6 +86,7 @@ jobs:
             cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt
             cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_DRC_R0.1.txt
             cabinet-simulators/pcb/MAINBOARD_WIRE_JUMPER_SCHEDULE_R0.1.csv
+            cabinet-simulators/pcb/MAINBOARD_WIRE_JUMPER_SCHEDULE_REPORT_R0.1.txt
       - name: Commit generated KiCad placement sources to the project branch
         if: success()
         run: |
@@ -100,6 +102,7 @@ jobs:
             git add cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt
             git add cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_DRC_R0.1.txt
             git add cabinet-simulators/pcb/MAINBOARD_WIRE_JUMPER_SCHEDULE_R0.1.csv
+            git add cabinet-simulators/pcb/MAINBOARD_WIRE_JUMPER_SCHEDULE_REPORT_R0.1.txt
             for f in cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_R0.1.kicad_pcb cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_REPORT_R0.1.txt cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_DRC_R0.1.txt; do
               if [ -f "$f" ]; then git add "$f"; fi
             done
