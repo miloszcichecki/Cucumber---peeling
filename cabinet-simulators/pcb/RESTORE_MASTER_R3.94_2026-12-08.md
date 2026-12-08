@@ -1,41 +1,36 @@
-# RESTORE MASTER R3.94 — 2026-12-08 — mechanical audit and dimensional conflict isolated
+# RESTORE MASTER R3.94 — 2026-12-08 — mechanical audit (corrected)
 
 Repository: `miloszcichecki/Cucumber---peeling`
 Branch: `cab-fender-twin-bassman`
-Checkpoint commit before this file: `e4a56fd6c05d99a48b8c271ad1a4d5f100bdae69`
+Correction commit: `5d928dced665bbc07c91c34e479f901dcba1d043`
 Previous electrical checkpoint: `RESTORE_MASTER_R3.93_2026-12-08.md`
 
-## Scope of R3.94
+## Authoritative mechanical dimensions and arrangement
 
-Mechanical review only. The R3.93 electrical candidate is preserved unchanged. No PCB copper, footprint placement, electrical topology, component values or manufacturing exports were modified.
+- **CAB card outline: 58 x 175 mm — APPROVED.**
+- The 120 x 58 mm value mentioned in the initial R3.94 audit was stale and erroneous. It is withdrawn and must not be used.
+- Four cards are vertical and insert/remove from above.
+- Four slot axes at MAINBOARD coordinates (24.0,137.0), (50.6,137.0), (77.2,137.0), (103.8,137.0) mm.
+- Slot pitch: 26.6 mm.
+- CAB card laminate: 1.6 mm; nominal adjacent-card free gap: 25.0 mm.
+- MAINBOARD R0.3 candidate outline: 140 x 170 mm.
+- One active F.Cu 1x8 finger row; opposite 805 spring row unused.
+- Preserve single-sided F.Cu and R3.93 electrical topology.
 
-New report:
-- `MECHANICAL_AUDIT_R3.94_2026-12-08.md`
+## R3.94 scope
 
-## Recovered approved mechanical constraints
+Mechanical audit only. R3.93 electrical PCB candidate and export files remain unchanged. The corrected detailed report is:
+`MECHANICAL_AUDIT_R3.94_2026-12-08.md`
 
-- Four cards vertical, planes parallel to enclosure side walls and perpendicular to enclosure bottom/front panel.
-- Cards insert/remove from above.
-- Slot-axis pitch 26.6 mm; 25.0 mm clear between adjacent 1.6 mm card laminates.
-- MAINBOARD candidate outline 140 x 170 mm.
-- Slot centers: (24.0,137.0), (50.6,137.0), (77.2,137.0), (103.8,137.0) mm.
-- CAB card hard envelope previously approved as 120 x 58 mm, with 5 mm mounting zone.
-- One active F.Cu 1x8 card-finger row; opposite 805 spring row unused.
+## Mechanical work still open
 
-## Critical discrepancy found
+1. Add MAINBOARD chassis mounting holes using the actual rack mounting datum and verified clearances.
+2. Verify delivered HONGQIWEI 805 dimensions and define card seating datum, contact engagement and exposed finger height. Existing copper pad length is 5.5 mm; it is not proof of actual engagement depth.
+3. Check full swept insertion/removal path of the entire 58 x 175 mm card in all four slots against all MAINBOARD components, connector bodies, solder tails, plugs and wires.
+4. Dimension the upper retaining bar/guide and its groove for 1.6 mm laminate plus sliding clearance and positive retention.
+5. Verify the 2U enclosure stack-up and card top-edge clearance.
+6. Re-run mechanical validation and KiCad DRC after changes.
 
-The current branch file `CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb` has a 58 x 175 mm outline and populated placement extending to approximately Y=151 mm. This conflicts with the recovered 120 x 58 mm hard envelope. It cannot be fixed by changing Edge.Cuts alone.
+## Release status
 
-Current J1 pads are 2.8 x 5.5 mm on 3.96 mm pitch, reaching the existing board edge. The 5.5 mm value is contact-pad length in the current PCB, not verified connector engagement depth.
-
-MAINBOARD R0.3 has no chassis NPTH mounting-hole pattern. The exact 805 connector mounting pattern/height is not yet manufacturer-drawing verified. Full insertion-path clearance against all components, connector bodies, solder tails and cables remains OPEN.
-
-## Status / release gate
-
-- MAINBOARD electrical DRC: 0 violations, 0 unconnected pads, 0 footprint errors (R3.93).
-- Mechanical release: OPEN.
-- No guessed chassis-hole coordinates, tongue height, upper-guide height or final 805 footprint has been adopted.
-- Do not use the R3.93 export package as final mechanical production release.
-- Preserve the R3.93 electrical files until the card-envelope discrepancy is reconciled and mechanical checks are complete.
-
-See `MECHANICAL_AUDIT_R3.94_2026-12-08.md` for the detailed audit and remaining checks.
+CAB card envelope 58 x 175 mm is approved and is not a discrepancy. Mechanical production release remains open only for mounting, connector engagement, insertion clearance, upper retention and enclosure stack-up. No PCB card-outline shortening is authorized or required.
