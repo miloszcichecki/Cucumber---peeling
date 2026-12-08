@@ -4,7 +4,8 @@
 **Last consolidated:** 2026-12-08  
 **Repository:** `miloszcichecki/Cucumber---peeling`  
 **Working branch:** `cab-fender-twin-bassman`  
-**Current known branch head before this restore-point commit:** `7ab157019bf8dcbc5184ec57bd6ad049f614ab29`  
+**Restore-point first commit:** `d0d1da200ef40e9fe3474cfa284ebc56ae64c251`  
+**Latest engineering fix committed after the first restore point:** `3efd0540445e46c2eb2605cbf5a9b806db800cad`  
 **Restore-point purpose:** single entry point for resuming MAINBOARD + CAB-FENDER PCB engineering without rediscovering decisions across the repository.
 
 > Start every continuation by reading this file first. Do not restart the design from scratch, do not overwrite frozen geometry, and do not claim fabrication readiness until the release gates below pass.
@@ -246,17 +247,27 @@ The mechanical standards are binding, but the complete dimensioned chassis fit h
 **Head commit tested:** `f2c3b53b36a6fe8327ecdad8447abf7b29c5c71a`  
 **Result:** failure in `validate_card_edge_mating.py`, before MAINBOARD known-net routing, DRC, artifact upload and generated-source commit.
 
-Exact failure:
+Exact first failure:
 `RuntimeError: J_SLOT1 row spacing: -5.040 != 5.040 mm`
 
-The script assumed a positive X sign for the row separation. KiCad's actual footprint orientation produced the same correct 5.04 mm magnitude with negative sign. This is a validator sign bug, not evidence that the connector row spacing is wrong.
+The script assumed a positive X sign for the row separation. KiCad's actual footprint orientation produced the same correct 5.04 mm magnitude with negative sign. This was a validator sign bug, not evidence that the connector row spacing was wrong.
 
-**Repair already committed immediately before this restore-point update:**
-- file: `cabinet-simulators/pcb/validate_card_edge_mating.py`
-- change: compare `abs(x1-x2)` with 5.04 mm, leaving electrical pad-number/net mapping and unused-row checks intact;
-- commit: `6bb4123ca46ceecf95db5e19bf6e850698ff8d85`.
+Exact second failure after correcting the sign:
+`RuntimeError: J_SLOT1.4 net does not match CAB J1.4`
 
-The new run triggered by the repair must be checked. Do not assume it passed merely because the validator was edited.
+This was also a validator bug: it incorrectly expected identical net labels across two separate PCBs. The daughtercard net names intentionally differ from the slot-specific MAINBOARD names. The explicit functional mapping is recorded above.
+
+Validator repair history:
+- `6bb4123ca46ceecf95db5e19bf6e850698ff8d85`: compare row-spacing magnitude using `abs(x1-x2)`.
+- `3efd0540445e46c2eb2605cbf5a9b806db800cad`: validate explicit card-to-slot functional net mapping instead of literal cross-board net-name equality.
+
+Both changes preserve the exact one-row-of-eight card fingers and unused opposite spring row.
+
+The first validator repair then exposed a second false failure: `J_SLOT1.4` was compared by literal net-name equality with CAB `J1.4`. These names are intentionally different across the daughtercard/backplane boundary: CAB uses card-level names (`IN_TWIN`, `TW_JACK`, `IN_BASS`, `BASS_JACK`), while MAINBOARD uses slot-specific names (`S1_TWIN_IN`, `S1_TWIN_OUT`, `S1_BASSMAN_IN`, `S1_BASSMAN_OUT`, etc.). This is a functional mapping, not a short or missing contact.  
+
+**Second repair already committed:** `3efd0540445e46c2eb2605cbf5a9b806db800cad`. The validator now checks an explicit per-slot function map: pins 1/2/3/8 remain +12V/-12V/PWR_0V/AGND; pin 4 maps IN_TWIN to Sx_TWIN_IN; pin 5 maps TW_JACK to Sx_TWIN_OUT; pin 6 maps IN_BASS to Sx_BASSMAN_IN; pin 7 maps BASS_JACK to Sx_BASSMAN_OUT. It still checks 8 active positions, 3.96 mm pitch, 5.04 mm row spacing, and NC opposing row.  
+
+The CI run triggered by `3efd0540445e46c2eb2605cbf5a9b806db800cad` must now be checked. Do not assume it passed merely because the validator was edited.
 
 ## 9. Source file index — authoritative project files
 
