@@ -1,0 +1,159 @@
+Ref,Pad,Net,Function,Status
+J_SLOT1,1,+12V,Face A position 1,PROVISIONAL_805_PIN_NUMBER
+J_SLOT1,2,-12V,Face A position 2,PROVISIONAL_805_PIN_NUMBER
+J_SLOT1,3,PWR_0V,Face A position 3,PROVISIONAL_805_PIN_NUMBER
+J_SLOT1,4,CAB_INPUT,Shared buffered input bus -> Slot 1 TWIN input,SHARED_INPUT_BUS
+J_SLOT1,5,S1_TWIN_OUT,Face A position 5,PROVISIONAL_805_PIN_NUMBER
+J_SLOT1,6,CAB_INPUT,Shared buffered input bus -> Slot 1 BASSMAN input,SHARED_INPUT_BUS
+J_SLOT1,7,S1_BASSMAN_OUT,Face A position 7,PROVISIONAL_805_PIN_NUMBER
+J_SLOT1,8,AGND,Face A position 8,PROVISIONAL_805_PIN_NUMBER
+J_SLOT1,9,NC,Face B position 1,NC
+J_SLOT1,10,NC,Face B position 2,NC
+J_SLOT1,11,NC,Face B position 3,NC
+J_SLOT1,12,NC,Face B position 4,NC
+J_SLOT1,13,NC,Face B position 5,NC
+J_SLOT1,14,NC,Face B position 6,NC
+J_SLOT1,15,NC,Face B position 7,NC
+J_SLOT1,16,NC,Face B position 8,NC
+J_SLOT2,1,+12V,Face A position 1,PROVISIONAL_805_PIN_NUMBER
+J_SLOT2,2,-12V,Face A position 2,PROVISIONAL_805_PIN_NUMBER
+J_SLOT2,3,PWR_0V,Face A position 3,PROVISIONAL_805_PIN_NUMBER
+J_SLOT2,4,CAB_INPUT,Shared buffered input bus -> Slot 2 TWIN input,SHARED_INPUT_BUS
+J_SLOT2,5,S2_TWIN_OUT,Face A position 5,PROVISIONAL_805_PIN_NUMBER
+J_SLOT2,6,CAB_INPUT,Shared buffered input bus -> Slot 2 BASSMAN input,SHARED_INPUT_BUS
+J_SLOT2,7,S2_BASSMAN_OUT,Face A position 7,PROVISIONAL_805_PIN_NUMBER
+J_SLOT2,8,AGND,Face A position 8,PROVISIONAL_805_PIN_NUMBER
+J_SLOT2,9,NC,Face B position 1,NC
+J_SLOT2,10,NC,Face B position 2,NC
+J_SLOT2,11,NC,Face B position 3,NC
+J_SLOT2,12,NC,Face B position 4,NC
+J_SLOT2,13,NC,Face B position 5,NC
+J_SLOT2,14,NC,Face B position 6,NC
+J_SLOT2,15,NC,Face B position 7,NC
+J_SLOT2,16,NC,Face B position 8,NC
+J_SLOT3,1,+12V,Face A position 1,PROVISIONAL_805_PIN_NUMBER
+J_SLOT3,2,-12V,Face A position 2,PROVISIONAL_805_PIN_NUMBER
+J_SLOT3,3,PWR_0V,Face A position 3,PROVISIONAL_805_PIN_NUMBER
+J_SLOT3,4,CAB_INPUT,Shared buffered input bus -> Slot 3 TWIN input,SHARED_INPUT_BUS
+J_SLOT3,5,S3_TWIN_OUT,Face A position 5,PROVISIONAL_805_PIN_NUMBER
+J_SLOT3,6,CAB_INPUT,Shared buffered input bus -> Slot 3 BASSMAN input,SHARED_INPUT_BUS
+J_SLOT3,7,S3_BASSMAN_OUT,Face A position 7,PROVISIONAL_805_PIN_NUMBER
+J_SLOT3,8,AGND,Face A position 8,PROVISIONAL_805_PIN_NUMBER
+J_SLOT3,9,NC,Face B position 1,NC
+J_SLOT3,10,NC,Face B position 2,NC
+J_SLOT3,11,NC,Face B position 3,NC
+J_SLOT3,12,NC,Face B position 4,NC
+J_SLOT3,13,NC,Face B position 5,NC
+J_SLOT3,14,NC,Face B position 6,NC
+J_SLOT3,15,NC,Face B position 7,NC
+J_SLOT3,16,NC,Face B position 8,NC
+J_SLOT4,1,+12V,Face A position 1,PROVISIONAL_805_PIN_NUMBER
+J_SLOT4,2,-12V,Face A position 2,PROVISIONAL_805_PIN_NUMBER
+J_SLOT4,3,PWR_0V,Face A position 3,PROVISIONAL_805_PIN_NUMBER
+J_SLOT4,4,CAB_INPUT,Shared buffered input bus -> Slot 4 TWIN input,SHARED_INPUT_BUS
+J_SLOT4,5,S4_TWIN_OUT,Face A position 5,PROVISIONAL_805_PIN_NUMBER
+J_SLOT4,6,CAB_INPUT,Shared buffered input bus -> Slot 4 BASSMAN input,SHARED_INPUT_BUS
+J_SLOT4,7,S4_BASSMAN_OUT,Face A position 7,PROVISIONAL_805_PIN_NUMBER
+J_SLOT4,8,AGND,Face A position 8,PROVISIONAL_805_PIN_NUMBER
+J_SLOT4,9,NC,Face B position 1,NC
+J_SLOT4,10,NC,Face B position 2,NC
+J_SLOT4,11,NC,Face B position 3,NC
+J_SLOT4,12,NC,Face B position 4,NC
+J_SLOT4,13,NC,Face B position 5,NC
+J_SLOT4,14,NC,Face B position 6,NC
+J_SLOT4,15,NC,Face B position 7,NC
+J_SLOT4,16,NC,Face B position 8,NC
+U6,1,NC,TLE2071AIP pin 1,PROVISIONAL
+U6,2,INST_OUT,TLE2071AIP pin 2,PROVISIONAL
+U6,3,INST_IN,TLE2071AIP pin 3,PROVISIONAL
+U6,4,-12V,TLE2071AIP pin 4,PROVISIONAL
+U6,5,NC,TLE2071AIP pin 5,PROVISIONAL
+U6,6,INST_OUT,TLE2071AIP pin 6,PROVISIONAL
+U6,7,+12V,TLE2071AIP pin 7,PROVISIONAL
+U6,8,NC,TLE2071AIP pin 8,PROVISIONAL
+R1,1,INST_IN,1 MOhm input bias resistor,PROVISIONAL
+R1,2,AGND,1 MOhm input bias resistor,PROVISIONAL
+C1,1,+12V,100 nF rail bypass,PROVISIONAL
+C1,2,PWR_0V,100 nF rail bypass,PROVISIONAL
+C2,1,PWR_0V,100 nF rail bypass,PROVISIONAL
+C2,2,-12V,100 nF rail bypass,PROVISIONAL
+C3,1,+12V,10 uF bulk positive,PROVISIONAL
+C3,2,PWR_0V,10 uF bulk negative,PROVISIONAL
+C4,1,PWR_0V,10 uF bulk positive,PROVISIONAL
+C4,2,-12V,10 uF bulk negative,PROVISIONAL
+J_PWR,1,+12V,3-position power terminal,PROVISIONAL
+J_PWR,2,PWR_0V,3-position power terminal,PROVISIONAL
+J_PWR,3,-12V,3-position power terminal,PROVISIONAL
+J_OUTPUT,1,OUTPUT,Panel output jack signal,PROVISIONAL
+J_OUTPUT,2,AGND,Panel output jack sleeve/reference,PROVISIONAL
+J_SEL,1,S1_TWIN_OUT,1P8T output throw 1 <- Slot 1 TWIN output,PROVISIONAL
+J_SEL,2,S1_BASSMAN_OUT,1P8T output throw 2 <- Slot 1 BASSMAN output,PROVISIONAL
+J_SEL,3,S2_TWIN_OUT,1P8T output throw 3 <- Slot 2 TWIN output,PROVISIONAL
+J_SEL,4,S2_BASSMAN_OUT,1P8T output throw 4 <- Slot 2 BASSMAN output,PROVISIONAL
+J_SEL,5,S3_TWIN_OUT,1P8T output throw 5 <- Slot 3 TWIN output,PROVISIONAL
+J_SEL,6,S3_BASSMAN_OUT,1P8T output throw 6 <- Slot 3 BASSMAN output,PROVISIONAL
+J_SEL,7,S4_TWIN_OUT,1P8T output throw 7 <- Slot 4 TWIN output,PROVISIONAL
+J_SEL,8,S4_BASSMAN_OUT,1P8T output throw 8 <- Slot 4 BASSMAN output,PROVISIONAL
+J_SEL,9,CAB_SELECTED,1P8T common -> panel output jack,PROVISIONAL
+TP1,1,+12V,Positive rail test point,PROVISIONAL
+TP2,1,PWR_0V,Power return test point,PROVISIONAL
+TP3,1,-12V,Negative rail test point,PROVISIONAL
+TP4,1,AGND,Analogue ground test point,PROVISIONAL
+TP5,1,CAB_INPUT,Input buffer output test point,PROVISIONAL
+TP6,1,CAB_SELECTED,Selected output test point,PROVISIONAL
+J_INST_IN,1,INST_IN,Selected instrument signal from external front/rear mechanical jack selector,NEW_THT_HARNESS
+J_INST_IN,2,AGND,Instrument signal return,NEW_THT_HARNESS
+J_LINE_IN,1,LINE_HOT,Selected balanced/unbalanced line hot from external mechanical front/rear selector,NEW_THT_HARNESS
+J_LINE_IN,2,LINE_COLD,Selected balanced/unbalanced line cold from external mechanical front/rear selector,NEW_THT_HARNESS
+C5,1,LINE_HOT,Coupling capacitor source side; phantom/DC blocking,NEW_THT_FILM_4U7_100V
+C5,2,LINE_HOT_AC,Line hot after DC blocking capacitor,NEW_THT_FILM_4U7_100V
+C6,1,LINE_COLD,Coupling capacitor source side; phantom/DC blocking,NEW_THT_FILM_4U7_100V
+C6,2,LINE_COLD_AC,Line cold after DC blocking capacitor,NEW_THT_FILM_4U7_100V
+R2,1,LINE_HOT_AC,Matched common-mode bias resistor 1M,NEW_THT_MATCHED
+R2,2,AGND,Matched common-mode bias resistor 1M,NEW_THT_MATCHED
+R3,1,LINE_COLD_AC,Matched common-mode bias resistor 1M,NEW_THT_MATCHED
+R3,2,AGND,Matched common-mode bias resistor 1M,NEW_THT_MATCHED
+R4,1,LINE_HOT_AC,+4dBu series pad resistor 37.4k,NEW_THT_0P1_PERCENT
+R4,2,LINE_HOT_PRO,+4dBu series pad resistor 37.4k,NEW_THT_0P1_PERCENT
+R5,1,LINE_HOT_AC,-10dBV series pad resistor 6.19k,NEW_THT_0P1_PERCENT
+R5,2,LINE_HOT_CONS,-10dBV series pad resistor 6.19k,NEW_THT_0P1_PERCENT
+R6,1,LINE_COLD_AC,+4dBu series pad resistor 37.4k matched to R4,NEW_THT_0P1_PERCENT
+R6,2,LINE_COLD_PRO,+4dBu series pad resistor 37.4k matched to R4,NEW_THT_0P1_PERCENT
+R7,1,LINE_COLD_AC,-10dBV series pad resistor 6.19k matched to R5,NEW_THT_0P1_PERCENT
+R7,2,LINE_COLD_CONS,-10dBV series pad resistor 6.19k matched to R5,NEW_THT_0P1_PERCENT
+JP_PAD,1,LINE_HOT_PRO,2x3 THT header HOT row +4dBu pad,NEW_THT_2X3_HEADER
+JP_PAD,3,LINE_HOT_PAD,2x3 THT header HOT row common to INA2134 +IN,NEW_THT_2X3_HEADER
+JP_PAD,5,LINE_HOT_CONS,2x3 THT header HOT row -10dBV pad,NEW_THT_2X3_HEADER
+JP_PAD,2,LINE_COLD_PRO,2x3 THT header COLD row +4dBu pad,NEW_THT_2X3_HEADER
+JP_PAD,4,LINE_COLD_PAD,2x3 THT header COLD row common to INA2134 -IN,NEW_THT_2X3_HEADER
+JP_PAD,6,LINE_COLD_CONS,2x3 THT header COLD row -10dBV pad,NEW_THT_2X3_HEADER
+R8,1,LINE_HOT_PAD,Fixed 10k differential pad shunt,NEW_THT_0P1_PERCENT
+R8,2,LINE_COLD_PAD,Fixed 10k differential pad shunt,NEW_THT_0P1_PERCENT
+U7,1,NC,INA2134 pin 1 NC,NEW_DIP14_SOCKET
+U7,2,LINE_COLD_PAD,INA2134 channel A negative differential input,NEW_DIP14_SOCKET
+U7,3,LINE_HOT_PAD,INA2134 channel A positive differential input,NEW_DIP14_SOCKET
+U7,4,-12V,INA2134 shared negative supply,NEW_DIP14_SOCKET
+U7,5,MODE_SELECTED,INA2134 channel B positive input for post-selector buffer,NEW_DIP14_SOCKET
+U7,6,AGND,INA2134 channel B negative input,NEW_DIP14_SOCKET
+U7,7,NC,INA2134 pin 7 NC,NEW_DIP14_SOCKET
+U7,8,AGND,INA2134 channel B reference,NEW_DIP14_SOCKET
+U7,9,CAB_INPUT,INA2134 channel B output drives eight CAB inputs,NEW_DIP14_SOCKET
+U7,10,CAB_INPUT,INA2134 channel B sense tied to output,NEW_DIP14_SOCKET
+U7,11,+12V,INA2134 shared positive supply,NEW_DIP14_SOCKET
+U7,12,LINE_OUT,INA2134 channel A sense tied to output,NEW_DIP14_SOCKET
+U7,13,LINE_OUT,INA2134 channel A single-ended output,NEW_DIP14_SOCKET
+U7,14,AGND,INA2134 channel A reference,NEW_DIP14_SOCKET
+C7,1,+12V,Local INA2134 positive rail bypass 100nF,NEW_THT
+C7,2,PWR_0V,Local INA2134 positive rail bypass 100nF,NEW_THT
+C8,1,PWR_0V,Local INA2134 negative rail bypass 100nF,NEW_THT
+C8,2,-12V,Local INA2134 negative rail bypass 100nF,NEW_THT
+J_MODE,1,INST_OUT,External mechanical INSTRUMENT/LINE switch instrument throw,NEW_THT_HARNESS
+J_MODE,2,MODE_SELECTED,External mechanical INSTRUMENT/LINE switch common return to INA2134 channel B buffer,NEW_THT_HARNESS
+J_MODE,3,LINE_OUT,External mechanical INSTRUMENT/LINE switch line throw,NEW_THT_HARNESS
+J_MIC_IN,1,CAB_SELECTED,1P8T selector common to MIC card input,NEW_THT_HARNESS
+J_MIC_IN,2,AGND,MIC card input reference,NEW_THT_HARNESS
+J_MIC_OUT,1,MIC_OUT,MIC card output return,NEW_THT_HARNESS
+J_MIC_OUT,2,AGND,MIC card output reference,NEW_THT_HARNESS
+J_PWR_OUT,1,+12V,Parallel onward power distribution,NEW_THT_TERMINAL
+J_PWR_OUT,2,PWR_0V,Parallel onward power distribution,NEW_THT_TERMINAL
+J_PWR_OUT,3,-12V,Parallel onward power distribution,NEW_THT_TERMINAL
