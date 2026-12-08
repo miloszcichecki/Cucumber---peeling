@@ -123,48 +123,6 @@ agnd_detour=[
 ]
 add_route(input_gnd,output_gnd,agnd_detour)
 
-# Verified selector common connections to the panel output and accessible test points.
-# Route outside the J_SEL footprint on the left-hand side (x=80 mm); no slot throw is fanned out.
-sel_buffer=find_pad("J_SEL","1")
-tp_buffer=find_pad("TP5","1")
-buffer_spur=[
-    sel_buffer.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(78.00),pcbnew.FromMM(48.41)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(78.00),pcbnew.FromMM(104.00)),
-    tp_buffer.GetPosition(),
-]
-add_route(sel_buffer,tp_buffer,buffer_spur)
-
-# Join the existing U6.2/U6.6 BUFFER_OUT feedback loop to selector pole-1 common.
-# The branch runs below J_SLOT2's provisional body, then joins the feedback track
-# at its existing x=6.20, y=62.50 endpoint. No slot throw is fanned out.
-buffer_feedback_branch=[
-    pcbnew.VECTOR2I(pcbnew.FromMM(78.00),pcbnew.FromMM(48.41)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(82.00),pcbnew.FromMM(48.41)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(82.00),pcbnew.FromMM(74.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(17.80),pcbnew.FromMM(74.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(17.80),pcbnew.FromMM(71.27)),
-]
-add_route(sel_buffer,tp_buffer,buffer_feedback_branch)
-
-sel_output=find_pad("J_SEL","10")
-panel_output=find_pad("J_OUTPUT","1")
-tp_output=find_pad("TP6","1")
-output_junction=pcbnew.VECTOR2I(pcbnew.FromMM(94.00),pcbnew.FromMM(71.27))
-add_route(sel_output,panel_output,[sel_output.GetPosition(),output_junction])
-add_route(sel_output,panel_output,[
-    output_junction,
-    pcbnew.VECTOR2I(pcbnew.FromMM(94.00),pcbnew.FromMM(36.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(20.00),pcbnew.FromMM(36.00)),
-    pcbnew.VECTOR2I(pcbnew.FromMM(20.00),pcbnew.FromMM(40.73)),
-    panel_output.GetPosition(),
-])
-add_route(sel_output,tp_output,[
-    output_junction,
-    pcbnew.VECTOR2I(pcbnew.FromMM(94.00),pcbnew.FromMM(114.00)),
-    tp_output.GetPosition(),
-])
-
 # Verified input-buffer signal path. Route J_INPUT.1 to U6.3 in the x=3.50 mm
 # left corridor, clear of the BUFFER_OUT feedback loop and both local rail
 # bypasses. R1.1 joins this trunk through one explicit insulated THT wire link:
@@ -266,9 +224,6 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("U6.7-C1.1: +12V local buffer bypass, seven F.Cu segments routed below feedback-loop endpoint and around unused U6.5 pad.\n")
     f.write("U6.4-C2.2: -12V local buffer bypass, four F.Cu segments routed around feedback loop.\n")
     f.write("C1.2-C2.1: local PWR_0V bypass return link, one F.Cu segment.\n")
-    f.write("J_SEL.1-TP5.1: BUFFER_OUT selector-common test-point spur, three F.Cu segments routed at x=80 mm, left of J_SEL and clear of OUTPUT trunk at x=94 mm.\n")
-    f.write("J_SEL.10-J_OUTPUT.1: OUTPUT selector common to panel output jack, five F.Cu segments including shared trunk.\n")
-    f.write("J_SEL.10-TP6.1: OUTPUT selector-common test-point spur, two F.Cu segments.\n")
     f.write("J_INPUT.1-JP1.1-U6.3: input trunk, four F.Cu segments in the x=3.50 mm left corridor.\n")
     f.write("R1.1-JP1.1: intentional 25 mm insulated THT wire jumper (18.42 mm straight pad spacing) (INPUT); crosses BUFFER_OUT feedback and local rail-bypass copper without a PCB short.\n")
     f.write("JP1 is a single-pad THT wire-link anchor at (3.50,70.00) mm; this one open jumper is documented and expected in copper DRC.\n")
@@ -278,6 +233,6 @@ with open(report,"a",encoding="utf-8") as f:
     f.write("J_PWR.2-TP2.1: PWR_0V test-point trunk via y=25.00 mm corridor above J_INPUT.1 and x=70 mm drop, clear of the -12V x=96 mm outer branch.\n")
     f.write("TP4.1 joins the existing AGND trunk at (9.50,43.27) mm via x=9.50 mm direct branch.\n")
     f.write("R1.2 exits rightward past its own pad/body, then uses y=70.00 mm to x=76 mm, returns at y=44.00 mm and joins the AGND trunk; clear of BUFFER_OUT and OUTPUT trunks.\n")
-    f.write("All 805 slot contacts and selector harness throws remain intentionally isolated; TP1-TP4 are connected.\n")
+    f.write("BUFFER_OUT fanout and eight separate module outputs to the 1P8T selector remain for the Freerouting pass; TP1-TP4 are connected.\n")
     f.write("F.Cu only, 0.50 mm track, no vias, no footprint movement. NOT a fabrication release.\n")
 print(f"ROUTED {track_count} F.Cu segments including input trunk, four test points and one documented THT jumper; 0 vias")

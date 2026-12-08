@@ -814,3 +814,50 @@ Run #316, ID 48015629997, source SHA d4b2054e01aa245241bfa8959d2c51df3ec5a79f, c
 - Do not dispatch another run while #317/#318 are queued. Inspect #317 first, then #318 and its artifact.
 
 Both boards remain NOT FOR FABRICATION. MAINBOARD selector jumpers need an approved physical implementation and continuity check; CAB-FENDER still requires successful imports, routed-net closure, DRC cleanup, and connector/mechanical validation.
+
+
+## 14.11 — User-approved MAINBOARD output-only selector architecture and implementation candidate
+
+Date: 2026-12-08
+Branch: cab-fender-twin-bassman
+Parent HEAD before this change: b048db11a7955383fd865fab372632a9898305d2
+
+### User decision
+The user explicitly approved the simpler second topology:
+- U6 BUFFER_OUT feeds all eight logical module inputs simultaneously (four Twin + four Bassman across four card slots).
+- The eight module outputs remain independent and return to MAINBOARD separately.
+- A single 1P8T break-before-make/non-shorting selector chooses only one output.
+- Selector common goes directly to OUTPUT; no shared post-selector buffer.
+- AGND remains common and is not switched.
+- ±12 V and power/reference conductors continue directly through card-edge connectors, not through the selector.
+
+This supersedes the earlier 2P8T input/output selector architecture. Do not combine old 2P8T pin maps with the new design.
+
+### Electrical load check
+The R0.7 input branches are approximated as 47 nF series + 31.0 kΩ (Twin) and 47 nF series + 33.2 kΩ (Bassman). Four of each in parallel produce an estimated 4.03 kΩ at 1 kHz, rising to about 21.5 kΩ at 20 Hz. One populated card is about 16.1 kΩ at 1 kHz. At 1 Vrms, the four-card 1 kHz estimate draws about 0.25 mArms from U6.
+
+This is an analytical estimate only. TLE2071AIP real-device stability, output swing, distortion/noise, transient response and tolerance checks remain OPEN. The guitar input retains the 1 MΩ input resistance at U6's input; the approximately 4 kΩ load is downstream of the buffer.
+
+### Source changes in this candidate commit
+- MAINBOARD pad netlist: all J_SLOTx pads 4 and 6 now use common net BUFFER_OUT; eight output nets remain distinct.
+- J_SEL changed from 18 contacts to 9: pads 1–8 are the eight output throws; pad 9 is OUTPUT common.
+- Added a 1×9 THT selector-harness placeholder footprint.
+- MAINBOARD placement generator now uses the 1×9 harness footprint.
+- Known-route script removes the old U6-to-selector-common branch. Freerouting must close the shared input fanout and eight independent output routes.
+- Updated manifest validator, selector net map, backplane design definition and active project scope.
+- Added MAINBOARD_INPUT_FANOUT_LOAD_CHECK_R0.1.md.
+- Marked the former BUFFER_OUT-to-selector-common route note as superseded.
+
+### Validation status at checkpoint
+- Source-level changes are an implementation candidate and have NOT yet passed the new KiCad workflow.
+- Existing MAINBOARD #318 evidence belongs to the old 2P8T topology: 304 F.Cu tracks, zero geometric DRC violations, five unconnected items and zero vias. It does not validate this new netlist.
+- CAB-FENDER #318 workflow completed, but partitioned Freerouting failed before the BASSMAN domain with "Could not reload a valid KiCad board before BASSMAN"; do not call the CAB-FENDER routing complete. CAB-FENDER DRC reported eight violations and 128 unconnected items.
+- Both boards remain NOT FOR FABRICATION.
+
+### Next actions
+1. Run the updated manifest validator against the new netlist.
+2. Run KiCad 9.0.9 placement generation, F.Cu routing, DRC and jumper generation.
+3. Inspect the eight-input BUFFER_OUT fanout and all eight separate output routes; confirm J_SEL.9 is the sole OUTPUT common.
+4. Review the same-run DRC-derived jumper list; do not use old six/five-pair schedules.
+5. Resolve CAB-FENDER importer failure separately; do not conflate it with this MAINBOARD topology change.
+6. Run real TLE2071AIP loaded fanout validation before fabrication.

@@ -47,17 +47,21 @@ The opposing eight contact positions are NC. Do not assume opposing spring conta
 
 The cabinet card retains its own configurable R68 0 Ω link between PWR_0V and AGND as documented in the card placement/ground plan. MAINBOARD must not add another automatic AGND↔PWR_0V bond. The final system bond location must be resolved from the PSU, MAINBOARD, card, jack-sleeve, shield and chassis paths before harness assembly.
 
-## 4. Selector and audio path
+## 4. Selector and audio path — R0.2 approved topology
 
-Preserve the agreed 2-pole, 8-throw, break-before-make selector:
-- Pole 1 selects one of eight cabinet inputs from the central TLE2071AIP unity-gain input buffer.
-- Pole 2 selects one of eight cabinet outputs and routes the selected output directly to OUTPUT.
-- The first cabinet card occupies positions 1 (Twin) and 2 (Bassman).
-- Positions 3–8 are reserved for future logical cabinet simulations.
-- Retain the 680 Ω output isolator on each cabinet circuit at its validated R0.7 location.
-- Do not add a shared output buffer after the selector.
+Use one front-panel 1-pole, 8-throw (1P8T), break-before-make/non-shorting rotary selector. It selects only among the eight cabinet-module outputs.
 
-The rotary switch is front-panel mounted and connected by a keyed, strain-relieved harness. The PCB must not be mechanically supported by the switch terminals or harness.
+- U6 BUFFER_OUT is distributed in parallel to both inputs on all four cabinet-card slots: TWIN_IN and BASSMAN_IN. All eight logical cabinet modules receive the same buffered audio signal simultaneously.
+- The four card-edge interfaces remain unchanged: pin 4 TWIN_IN, pin 5 TWIN_OUT, pin 6 BASSMAN_IN, pin 7 BASSMAN_OUT.
+- Each of the eight module outputs remains a distinct net and connects to one selector throw.
+- The 1P8T common connects directly to OUTPUT. No shared output buffer is added after the selector.
+- Keep the validated 680 Ω series output isolator on each cabinet circuit exactly where it is in R0.7.
+- The switch must be non-shorting/break-before-make so two module outputs are never momentarily paralleled.
+- AGND is a common signal reference and is not switched. +12V, PWR_0V and -12V go directly to every slot through the card-edge connectors, not through the selector.
+- J_SEL is a nine-contact harness: pads 1–8 are throws in slot order (Twin then Bassman for each slot); pad 9 is the OUTPUT common. Confirm the physical switch-lug numbering from the manufacturer's drawing before harness wiring.
+- The existing card input networks present an estimated four-card parallel load of approximately 4.03 kΩ at 1 kHz. This is a first-order estimate; TLE2071AIP loaded stability, output swing, noise and distortion checks remain open. See MAINBOARD_4SLOT_SELECTOR_NETMAP_R0.1.md.
+
+This R0.2 section supersedes the earlier R0.1 2P8T arrangement that switched both input and output. Do not use the historical two-pole selector map for wiring or fabrication.
 
 ## 5. Input buffer
 

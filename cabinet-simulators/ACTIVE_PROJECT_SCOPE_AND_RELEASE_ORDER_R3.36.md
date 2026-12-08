@@ -47,10 +47,10 @@ No board may be called complete merely because a placement CSV, netlist, SPICE d
 
 - MAINBOARD is the cabinet-card backplane and selector/interface board, not a PSU PCB.
 - Reserve four physical dual-simulation cabinet-card positions.
-- One 2P8T break-before-make selector selects among eight logical cabinet simulations.
+- One 1P8T break-before-make selector selects among the eight cabinet-module outputs only.
 - First card provides selector positions 1 (Twin) and 2 (Bassman); positions 3–8 remain reserved/open.
 - Keep the central high-impedance input buffer and 1 MΩ input impedance as previously specified, subject to real-device validation.
-- Route selected cabinet output directly to OUTPUT; do not add a shared post-selector buffer.
+- Distribute U6 BUFFER_OUT to all eight module inputs in parallel; select only one of the eight independent outputs with the 1P8T switch and route it directly to OUTPUT. Do not add a shared post-selector buffer.
 - Preserve the cabinet card 2×8 logical interface and separate AGND/PWR_0V treatment.
 - MAINBOARD receives provisional +12V / PWR_0V / -12V through a three-position THT screw terminal from a future/externally selected supply. Pin order 1=+12V, 2=PWR_0V, 3=-12V. This is a board interface requirement, not an instruction to design the PSU PCB now.
 - Exact connector and mechanical dimensions must be checked against a real datasheet before final copper artwork.

@@ -58,15 +58,16 @@ Run #310's complete ZIP (KiCad boards, DRC, DSN/SES and router logs) is also sav
 **Do not restart from old R3.x checkpoints. This folder and the canonical restore point are the handoff.**
 
 
-## Current continuation — 2026-12-08
+## Current continuation — 2026-12-08 (latest handoff)
 
-For resumed work, section 14.10 of the live canonical restore point is the latest handoff and supersedes older workflow summaries in this historical snapshot.
+The latest authoritative design decision is restore point 14.11 in cabinet-simulators/RESTORE_POINT/RESTORE_POINT.md.
 
-- Run #316 (ID 48015629997) completed; its ZIP is archived in Library as run316-kicad(2).zip.
-- MAINBOARD #316 DRC: 0 violations, 0 dangling tracks, exactly six open pad pairs. All six are distinct slot-to-selector-throw connections: S2_BASSMAN_IN, S2_BASSMAN_OUT, S2_TWIN_OUT, S3_BASSMAN_IN, S3_TWIN_OUT, S4_BASSMAN_OUT. These six signals must not be joined to each other; each slot signal must connect only to its own J_SEL throw. DRC-derived jumper generator verified all six pairs against the actual board.
-- CAB-FENDER #316: TWIN/BASSMAN/SHARED Freerouting runs all completed and wrote SES files, but none imported. KiCad's SWIG board wrapper failed during/after SES import. Router also left 18 TWIN, 16 BASSMAN and 3 SHARED connections open; the imported board therefore remained unchanged at 8 intentional J1 edge-clearance findings and 174 unconnected pads.
-- Importer hardening commit 80dfcc34a28cd94fe17dd714cbc6ed4e3eba4040 makes each routing domain load a fresh BOARD from disk and avoids reusing a possibly invalid wrapper after failed import. This fix is not yet validated.
-- Run #317 (ID 48018794976) was in progress and does not include that final hardening. Run #318 (ID 48019437145, source 80dfcc34a28cd94fe17dd714cbc6ed4e3eba4040) is pending behind it.
-- Run #316 archive is saved in Library under Cabinet Simulator Project Snapshots.
+- User approved replacing the earlier 2P8T input/output selector with one 1P8T output-only selector.
+- U6 BUFFER_OUT is specified to fan out to all eight module inputs: J_SLOT1–4 pads 4 and 6.
+- Eight outputs remain separate; J_SEL pads 1–8 are output throws and J_SEL.9 is OUTPUT common.
+- Power rails and AGND remain direct card-edge distribution; AGND is not switched.
+- First-order full four-card load estimate is ~4.03 kΩ at 1 kHz; real TLE2071AIP stability/noise/headroom validation is still OPEN.
+- The source changes for the new topology are an implementation candidate; do not treat them as routed or validated until the next KiCad Actions run completes.
+- Run #318 (ID 48019437145) validated only the OLD 2P8T version: MAINBOARD had 0 geometric DRC violations, 5 unconnected items, 304 F.Cu tracks and 0 vias. CAB-FENDER partitioned routing failed before BASSMAN with a KiCad board reload error; its DRC had 8 violations and 128 unconnected items. Neither board is fabrication-ready.
 
-**Immediate order:** inspect #317, then #318 and its artifact; verify actual SES import, final CAB-FENDER DRC and current MAINBOARD jumper schedule. Do not start duplicate runs while the queue is active. Both boards remain NOT FOR FABRICATION. Preserve F.Cu-only construction, zero vias, fixed connector geometry and Twin/Bassman separation.
+Immediate order: validate the new MAINBOARD manifest, run the KiCad 9.0.9 workflow, inspect the regenerated PCB/DRC/jumper schedule and confirm all eight input branches plus eight output throws. Then resume CAB-FENDER importer diagnosis and the real-device loaded-buffer test. Do not use any historical 2P8T selector pin map.

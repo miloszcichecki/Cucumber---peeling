@@ -94,8 +94,8 @@ placed.append(add_component("J_INPUT","INPUT JACK HARNESS PLACEHOLDER",
     "Cabinet_Simulator_Placeholders:HEADER_1X02_2.54_PLACEHOLDER",12.0,32.0))
 placed.append(add_component("J_OUTPUT","OUTPUT JACK HARNESS PLACEHOLDER",
     "Cabinet_Simulator_Placeholders:HEADER_1X02_2.54_PLACEHOLDER",12.0,42.0))
-placed.append(add_component("J_SEL","2P8T SELECTOR HARNESS PLACEHOLDER",
-    "Cabinet_Simulator_Placeholders:HEADER_1X18_2.54_PLACEHOLDER",88.0,70.0))
+placed.append(add_component("J_SEL","1P8T OUTPUT SELECTOR HARNESS PLACEHOLDER",
+    "Cabinet_Simulator_Placeholders:HEADER_1X09_2.54_PLACEHOLDER",88.0,70.0))
 
 # Central input buffer and local bias/rail components.
 placed.append(add_component("U6","TLE2071AIP",
@@ -135,7 +135,7 @@ with open(report,"w",encoding="utf-8") as f:
     f.write("All four card-edge sockets lie on one straight line with identical orientation and mating datum. This is a compact placement candidate, not a chassis-frozen or fabrication-ready board. Verify the actual socket dimensions, contact numbering, board thickness, insertion depth, edge clearances and chassis mounting geometry against the delivered parts before fabrication. Connector-facing copper remains intentionally unrouted.\n")
     f.write("J_PWR, J_INPUT, J_OUTPUT and J_SEL are generic THT harness/terminal placeholders, not selected order codes.\n")
     f.write("U6 is TLE2071AIP; Pole 1 common is BUFFER_OUT; Pole 2 common is OUTPUT.\n")
-    f.write("Slot-specific input/output nets are isolated by the 2P8T selector map.\n")
+    f.write("BUFFER_OUT fans to all eight module inputs; J_SEL is a 1P8T output-only selector (throws 1-8, common 9).\n")
     f.write("F.Cu-only copper routing intent; B.Cu contains no tracks/zones and no vias are allowed. Not a fabrication release.\n\n")
     for ref,x,y,w,h,a in placed:
         f.write("%s centre=(%.2f,%.2f) bbox=(%.2f,%.2f) rot=%d\n"%(ref,x,y,w,h,a))
