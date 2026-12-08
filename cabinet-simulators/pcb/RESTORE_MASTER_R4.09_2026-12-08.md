@@ -1,4 +1,4 @@
-# RESTORE MASTER R4.08 — 2026-12-08 — rear selector placement study
+# RESTORE MASTER R4.09 — 2026-12-08 — rear selector placement study
 
 Repository: `miloszcichecki/Cucumber---peeling`
 Branch: `cab-fender-twin-bassman`
@@ -403,3 +403,45 @@ Preferred geometry model for continued study:
 A 5.08 mm-pitch locking connector may also be compared if its body and mating plug fit. The 2.54 mm-pitch 1.7 mm pad model is retained as a historical comparison but is no longer the preferred geometry.
 
 No PCB footprint, track, net, outline or harness assignment was changed. No complete 1.00/1.00 mm route, KiCad DRC, 3D Viewer or physical fit test was run.
+
+
+## 19. Confirmed toner-transfer and CAB-card edge-height constraints — 2026-12-08
+
+### 19.1 Home etching geometry — mandatory
+
+- Minimum F.Cu track width: **1.00 mm**.
+- Minimum edge-to-edge clearance between separate tracks: **1.00 mm**.
+- Prefer wider copper and larger spacing wherever practical, especially for supply/return trunks.
+- The board will be made by toner transfer and chemical etching. Account for toner-transfer defects, lateral undercut during etching, and the risk of residual copper bridges if the etch is stopped too early.
+- Do not compensate for difficult etching by simply extending etch time without regard to undercut: longer etching can also reduce the remaining width of narrow traces. The 1.00/1.00 mm geometry is the minimum design baseline, not a guarantee of any particular home process.
+- Avoid narrow neck-downs, acute copper slivers, tiny isolated copper islands and closely spaced parallel runs. Prefer rounded/45-degree transitions and visible, inspectable gaps.
+- Apply at least 1.00 mm copper separation to track-to-track geometry. Apply the same target to track-to-pad and pad-to-pad wherever fixed component geometry permits; where fixed THT pads cannot satisfy it, keep tracks out of the pad-to-pad gap and fan out laterally.
+- No B.Cu routing, vias, wire jumpers, topology changes or unapproved component substitutions. Maintain the single-sided construction constraint unless the user explicitly changes it.
+- A toner-transfer test coupon is recommended before fabricating the full board. It should include 1.00 mm tracks, 1.00 mm gaps, wider variants, and representative THT pad escapes.
+
+### 19.2 Card-edge vertical keep-out — mandatory
+
+- The vertical CAB cards enter 805 connectors from the front-to-back direction. Their PCB edges sweep through a vertical plane over the MAINBOARD during insertion/removal.
+- Under each card-edge plane, MAINBOARD components must not exceed **16.0 mm height above the MAINBOARD surface**.
+- Any component taller than 16.0 mm is prohibited where its physical body, pins, connector housing or other protrusions intersect the card-edge/insertion envelope.
+- The criterion applies to the actual body envelope, not merely footprint centerlines. Check the full component body width, leads, solder tails, connector body, cable plug and assembly tolerance.
+- This is a local keep-out along each card's actual front-to-back edge path, not a blanket 16 mm limit across the entire MAINBOARD.
+- Current card slot center planes remain X=24.0, 50.6, 77.2 and 103.8 mm, with card depth envelope provisionally Y=37…237 mm. Confirm exact board-edge thickness and installed position against the delivered 805 connector before final mechanical release.
+- The current vertical-clearance recheck identifies C5 and C6 (19.6 mm nominal body height) as the only known mandatory high-profile relocation candidates. Their previous trial relocation is not accepted until all four affected nets are rerouted under the 1.00/1.00 mm rules.
+- Do not move low-profile components solely because their XY footprint overlaps a card plane. Retain the <=16 mm components unless another real mechanical/electrical conflict is demonstrated.
+
+### 19.3 Consequences for the existing R0.4 MAINBOARD
+
+- Source MAINBOARD_4SLOT_MOUNTING_CANDIDATE_R0.4.kicad_pcb remains unchanged at blob SHA f2acf7c9f24e9c5b7cb70f62663bc2e36cede2e5.
+- Its 763 F.Cu segments are predominantly 0.20 mm wide (755 segments); this geometry is not suitable for the mandatory 1.00/1.00 mm home-etch baseline.
+- Do not globally widen the existing tracks in place. The complete single-sided route graph must be redesigned around the fixed THT pads, card insertion keep-outs, split selector sockets and separate power/analogue grounds.
+- The two separate four-signal sockets remain the current selector interface, feeding one external physical 1P8T selector. Eight output nets remain independent until that selector.
+- Existing split-socket 3.96 mm pitch / 2.20 mm pad geometry remains a study model only until an exact THT connector and mating plug are selected.
+- MAINBOARD outline depth candidates 170/185/200 mm remain exploratory; no outline change is approved by this section.
+
+### 19.4 Work status and release gate
+
+- This section records design constraints; it does not claim that a PCB has been rerouted.
+- No track widening, footprint relocation, outline edit, net reassignment or PCB fabrication file was made in this checkpoint.
+- A new PCB candidate may be released only after: complete connectivity-preserving single-sided routing; 1.00 mm minimum track width; 1.00 mm track-to-track copper gap; documented unavoidable fixed-pad exceptions; card-edge component-height audit; and actual KiCad DRC.
+- If the full topology cannot satisfy these rules, stop and report the exact congested nets/regions rather than quietly reducing clearances or introducing jumpers/vias.
