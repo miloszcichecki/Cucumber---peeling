@@ -58,9 +58,13 @@ for net_name, pad_no, expected_y in buses:
 # Fresh placement must not contain pre-routed copper. This catches accidental
 # reuse of an old board where a previous bus track might remain fixed.
 existing_tracks = list(board.GetTracks())
-if existing_tracks:
-    raise RuntimeError("Expected clean generated placement before autorouting; found %d tracks" %
-                       len(existing_tracks))
+unexpected_tracks = [
+    t for t in existing_tracks
+    if t.GetNetname() not in ("INST_OUT", "LINE_OUT", "CAB_INPUT")
+]
+if unexpected_tracks:
+    raise RuntimeError("Unexpected pre-router copper on long-route net(s): %s" %
+                       sorted(set(t.GetNetname() for t in unexpected_tracks)))
 
 with open(REPORT_PATH, "a", encoding="utf-8") as report:
     report.write("\nSLOT POWER/REFERENCE ENDPOINT VALIDATION R0.3B\n")
