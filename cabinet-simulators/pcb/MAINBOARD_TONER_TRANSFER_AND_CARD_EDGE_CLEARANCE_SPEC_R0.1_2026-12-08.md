@@ -54,7 +54,7 @@ Known high-profile conflicts from the vertical clearance recheck:
 - All eight output nets remain independent until the external selector.
 - CAB_SELECTED is the separate common-return signal from the selector to MAINBOARD 2, as documented in the project architecture.
 - PWR_0V and AGND remain separate nets.
-- The 3.96 mm pitch / 2.20 mm pad split-socket model is a geometry study only. Exact THT connector and mating cable are not yet selected.
+- The current real connector candidate is Amphenol FCI 75869-130LF (2×2, 2.54 mm pitch, THT) with mating receptacle 71600-104LF. It is not yet approved or placed in the PCB; its mated plug/cable envelope and strain relief still need review. The earlier 3.96 mm / 2.20 mm geometry is only a provisional alternate study.
 
 ## 4. Why the current R0.4 PCB cannot simply be widened
 
