@@ -2,6 +2,7 @@
 """F.Cu-only CAB-FENDER routing in isolated Twin, Bassman and shared-net passes."""
 import os
 import re
+import gc
 import shutil
 import sys
 import subprocess
@@ -15,6 +16,7 @@ REPORT_PATH = os.path.join(ROOT, "CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt"
 DSN_PATH = os.path.join(ROOT, "CAB_FENDER_CARD_R07_FREEROUTING_INPUT_R0.1.dsn")
 SES_PATH = os.path.join(ROOT, "CAB_FENDER_CARD_R07_FREEROUTING_OUTPUT_R0.1.ses")
 LOG_PATH = os.path.join(ROOT, "CAB_FENDER_CARD_R07_FREEROUTING_LOG_R0.1.txt")
+MASTER_BACKUP_PATH = os.path.join(ROOT, "CAB_FENDER_CARD_R07_PLACEMENT_PRE_PARTITIONED.kicad_pcb")
 BIN_ROOT = os.environ.get("FREEROUTING_DIR", "/opt/freerouting")
 TIMEOUT_SECONDS = 600
 DOMAINS = ("TWIN", "BASSMAN", "SHARED")
@@ -166,6 +168,11 @@ def main():
     if board is None:
         raise RuntimeError("Cannot load CAB-FENDER board: " + BOARD_PATH)
     before = footprint_signature(board)
+    if os.path.exists(MASTER_BACKUP_PATH):
+        # Recover an interrupted previous run before taking a fresh snapshot.
+        shutil.copyfile(MASTER_BACKUP_PATH, BOARD_PATH)
+        os.remove(MASTER_BACKUP_PATH)
+    shutil.copyfile(BOARD_PATH, MASTER_BACKUP_PATH)
     router = find_router()
     stage_results = []
     original_tracks = len([t for t in board.GetTracks() if t.GetClass() != "PCB_VIA"])
@@ -183,12 +190,11 @@ def main():
         combined.flush()
 
         for domain in DOMAINS:
-            # Always start each pass from a freshly loaded, on-disk KiCad board.
-            # ImportSpecctraSES can invalidate SWIG-backed wrappers after an exception;
-            # never carry a mutated/failed BOARD object into the next domain.
-            board = pcbnew.LoadBoard(BOARD_PATH)
+            # Use only the board object freshly reloaded and verified after the
+            # preceding import. Do not repeatedly LoadBoard while a stale SWIG
+            # BOARD wrapper remains alive.
             if board is None or not hasattr(board, "GetFootprints"):
-                raise RuntimeError("Could not reload a valid KiCad board before " + domain)
+                raise RuntimeError("No verified current KiCad board before " + domain)
             if before != footprint_signature(board):
                 raise RuntimeError("Footprint geometry changed before " + domain)
             stage_dsn = os.path.join(ROOT, "CAB_FENDER_CARD_R07_FREEROUTING_%s_R0.1.dsn" % domain)
@@ -258,7 +264,9 @@ def main():
                         combined.write(result.stdout.rstrip() + "\n")
                     if result.returncode != 0:
                         raise RuntimeError("SES worker exited %d" % result.returncode)
-                    phase = "parent-process board reload and verification"
+                    phase = "release stale SWIG board and reload for verification"
+                    del board
+                    gc.collect()
                     verify_board = pcbnew.LoadBoard(BOARD_PATH)
                     if verify_board is None or not hasattr(verify_board, "GetFootprints"):
                         raise RuntimeError("Could not reload imported board in parent process")
@@ -271,6 +279,8 @@ def main():
                     phase = "save verified board"
                     if not pcbnew.SaveBoard(BOARD_PATH, verify_board):
                         raise RuntimeError("Could not save verified board after " + domain)
+                    board = verify_board
+                    del verify_board
                     imported = True
                 except Exception as exc:
                     reason = "SES import/validation failed during %s: %s\n%s" % (
@@ -303,9 +313,12 @@ def main():
                     combined.write(log.read())
             combined.flush()
 
-    board = pcbnew.LoadBoard(BOARD_PATH)
+    successes = sum(1 for r in stage_results if r[1])
+    if successes != len(DOMAINS):
+        raise RuntimeError("Only %d/%d CAB domains imported; restoring original board and failing CI" %
+                           (successes, len(DOMAINS)))
     if board is None or not hasattr(board, "GetFootprints"):
-        raise RuntimeError("Could not reload final CAB-FENDER KiCad board")
+        raise RuntimeError("No verified final CAB-FENDER KiCad board")
     if before != footprint_signature(board):
         raise RuntimeError("Freerouting moved one or more footprints")
     validate_single_sided(board)
@@ -318,7 +331,6 @@ def main():
                     "F.Cu tracks: %d; vias: 0." % final_tracks, report)
     with open(REPORT_PATH, "w", encoding="utf-8") as f:
         f.write(report)
-    successes = sum(1 for r in stage_results if r[1])
     summary = [
         "Original F.Cu tracks: %d; final F.Cu tracks: %d; net domains imported: %d/3." %
         (original_tracks, final_tracks, successes),
@@ -328,6 +340,8 @@ def main():
         summary.append("%s: selected %d nets; imported=%s; %s; removed zero-length tracks=%d." %
                        (domain, selected_count, imported, detail, removed_zero))
     append_report("\n".join(summary))
+    if os.path.exists(MASTER_BACKUP_PATH):
+        os.remove(MASTER_BACKUP_PATH)
     print("CAB_FENDER_PARTITIONED_ROUTING tracks=%d imported_domains=%d/3" %
           (final_tracks, successes))
 
@@ -335,6 +349,14 @@ if __name__ == "__main__":
     try:
         main()
     except Exception as exc:
-        message = "NO PARTITIONED ROUTE IMPORTED; original F.Cu board retained. Reason: %s" % exc
+        message = "PARTITIONED ROUTING FAILED; restoring original F.Cu board. Reason: %s" % exc
+        try:
+            if os.path.isfile(MASTER_BACKUP_PATH):
+                shutil.copyfile(MASTER_BACKUP_PATH, BOARD_PATH)
+                os.remove(MASTER_BACKUP_PATH)
+                message += "\nOriginal pre-routing board restored."
+        except Exception as restore_exc:
+            message += "\nFATAL: original-board rollback failed: %r" % restore_exc
         append_report(message)
-        print(message)
+        print(message, file=sys.stderr)
+        sys.exit(1)
