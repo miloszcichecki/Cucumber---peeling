@@ -1,0 +1,77 @@
+# RESTORE MASTER R4.04 — 2026-12-08 — C5/C6 relocation trial pending
+
+Repository: `miloszcichecki/Cucumber---peeling`
+Branch: `cab-fender-twin-bassman`
+Previous restore master: R4.03
+Source electrical/mechanical PCB candidate: `cabinet-simulators/pcb/MAINBOARD_4SLOT_MOUNTING_CANDIDATE_R0.4.kicad_pcb`
+Source PCB blob SHA at restore point: `f2acf7c9f24e9c5b7cb70f62663bc2e36cede2e5`
+
+## 1. User-confirmed mechanical envelope
+
+- CAB card: **50 mm vertical height × 200 mm front-to-back depth**.
+- MAINBOARD outline candidate: **140 × 170 mm**, PCB thickness 1.6 mm.
+- CAB cards are vertical, inserted into 805 sockets on the horizontal MAINBOARD.
+- Four slot center X positions: J_SLOT1=24.0 mm, J_SLOT2=50.6 mm, J_SLOT3=77.2 mm, J_SLOT4=103.8 mm; pitch 26.6 mm.
+- Card depth datum is centered on slot Y=137 mm, giving card extent Y=37…237 mm.
+- Working connector insertion height: 16 mm; card tongue includes 2 mm overtravel. Therefore card lower edge is provisionally **18 mm above MAINBOARD**.
+- MAINBOARD components up to 16 mm high are acceptable in the card plane under the current 2 mm nominal clearance allowance. Verify unusual real component heights when exact parts are selected.
+- Connector 805 physical sample is not yet available; 16 mm is a working assumption to be verified against the delivered connector.
+
+## 2. Mechanical conclusion — only C5 and C6 are mandatory candidates
+
+The vertical-clearance recheck R0.2 establishes:
+- C5 and C6 have body dimensions approximately 22 × 11.5 × 19.6 mm. At the current card lower edge of 18 mm they protrude into the card envelope by about 1.6 mm.
+- R4/R5, R1/R2/R3/R8, C1/C2/C7/C8, U6/U7, JP_PAD and other low-profile parts are not to be moved merely because their XY footprints overlap the card projection. Their actual/typical heights are below the 16 mm limit.
+- Do not relocate components unnecessarily.
+- Preferred first attempt: relocate and rotate only C5/C6. Proposed trial centers/orientations:
+  - C5 center (35.5, 63.0), rotated 90°.
+  - C6 center (35.5, 91.0), rotated 90°.
+  - Approximate body extents after rotation: C5 X=29.75…41.25, Y=52…74; C6 X=29.75…41.25, Y=80…102.
+  - This clears the four card planes at X=24.0, 50.6, 77.2, 103.8 mm in the static XY estimate.
+- If electrically safe single-layer rerouting cannot be achieved without compromising clearances/topology, do not force the relocation. Revisit card notches as a mechanical fallback, with user approval.
+
+## 3. Electrical nets and pad mapping for trial placement
+
+Source footprint centers/orientation:
+- C5 currently (30,68), rotation 90°.
+- C6 currently (30,89), rotation 90°.
+
+At proposed center/orientation after a further +90° rotation (verify KiCad angle convention from source file before editing):
+- C5 pad1 LINE_HOT (net 12) -> approximately (35.5,53); pad2 LINE_HOT_AC (net 13) -> (35.5,73).
+- C6 pad1 LINE_COLD (net 7) -> approximately (35.5,81); pad2 LINE_COLD_AC (net 8) -> (35.5,101).
+
+Existing nearby F.Cu routing and obstacles from prior static inspection:
+- Net12 old C5 pad route via (10.9017,77.0983), (10.095,77.0983), (10.095,78.5).
+- Net13 old C5 pad route links toward R4 (46.92,68), R5 (46.92,89), R2 (52.92,106).
+- Net7 old C6 pad route via (13.905,82.905), (13.905,78.5).
+- Net8 old C6 pad route via (40,98.994), onward toward R3 (52.92,116).
+- Nearby vertical F.Cu rails: net2 (-12V) at X=26.195, Y≈50…107.7379; net19 (PWR_0V) at X=21.6505, Y≈54.9005…89.733 and X=38.4983, Y≈50.5754…103.1717.
+- Simple direct reroutes from proposed new pads cross/violate these rails. Route around them or revise trial placement; never leave old tracks attached to obsolete pad coordinates and never create shorts/clearance violations.
+
+## 4. Required next actions
+
+1. Re-fetch the source PCB on this branch and verify its current blob SHA before editing.
+2. Parse exact C5/C6 footprint blocks, pad coordinates, rotations, track segments, vias, zones, and net assignments. Confirm KiCad rotation/pad mapping from actual file rather than relying solely on the approximate mapping above.
+3. Trial-place only C5/C6. Do not move any other component.
+4. Re-route all four affected nets (12,13,7,8) on F.Cu, preserving the existing single-sided routing constraint and checking clearance against -12V and PWR_0V rails plus all pads/tracks.
+5. Check the entire edited PCB text structurally; verify no orphaned old track endpoints, no wrong net assignments, no duplicated/shorted segments, and no unintended footprint changes.
+6. If a valid route cannot be constructed, preserve the unmodified source PCB and report the exact obstruction. Do not commit an electrically broken board.
+7. If routing is valid by static inspection, save a new candidate PCB under a new filename (never overwrite R0.4 baseline), and create a report clearly stating that this is not a KiCad DRC/3D Viewer pass unless those tools were actually run.
+8. Keep the notch-in-card concept as fallback only; dimensions and notch positions require separate mechanical review and user approval.
+
+## 5. Explicitly not yet verified
+
+- Actual usable contact depth/height of the delivered 805 connector.
+- Full 3D component-to-card collision check.
+- KiCad DRC and 3D Viewer collision check.
+- Physical card insertion, retainer fit, solder access and enclosure lid clearance.
+- No PCB modifications are implied by this restore document; this file records the exact next work and safety constraints.
+
+## 6. Related records
+
+- `MAINBOARD_VERTICAL_CLEARANCE_RECHECK_R0.2_2026-12-08.md`
+- `MAINBOARD_CARD_INSERTION_RELOCATION_STUDY_R0.1_2026-12-08.md`
+- `CAB_CARD_805_TONGUE_LIFT_CALC_R0.1_2026-12-08.md`
+- Previous restore: `RESTORE_MASTER_R4.03_2026-12-08.md`
+
+Restore intent: resume by attempting a careful C5/C6-only rotation/relocation and electrical reroute. If infeasible, stop and evaluate card notches instead of forcing an unsafe PCB edit.
