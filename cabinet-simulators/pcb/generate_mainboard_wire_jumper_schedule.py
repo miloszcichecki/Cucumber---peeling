@@ -77,19 +77,22 @@ def main():
         if anet != bnet:
             unresolved.append("Net mismatch in DRC pair %d: %s / %s" % (block_index, anet, bnet))
             continue
+        pair_error = False
         for ref, number, x, y, net in (
             (aref, ap, ax, ay, anet), (bref, bp, bx, by, bnet)
         ):
             actual = pads.get((ref, number))
             if actual is None:
                 unresolved.append("Pad missing from board: %s.%s" % (ref, number))
+                pair_error = True
                 continue
             if abs(actual[0] - x) > 0.02 or abs(actual[1] - y) > 0.02 or actual[2] != net:
                 unresolved.append(
                     "Pad/DRC mismatch %s.%s: DRC=(%.4f,%.4f,%s), board=(%.4f,%.4f,%s)" %
                     (ref, number, x, y, net, actual[0], actual[1], actual[2])
                 )
-        if unresolved and any(ref in item for item in unresolved for ref in (aref, bref)):
+                pair_error = True
+        if pair_error:
             continue
         distance = math.hypot(bx - ax, by - ay)
         rows.append({
