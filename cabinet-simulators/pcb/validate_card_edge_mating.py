@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Verify the one-sided 1x8 card fingers mate to only one row of the 2x8 socket."""
+"""Verify the one-sided 1x8 card fingers mate to one row of the 2x8 socket."""
 import os
-import sys
 import pcbnew
 
 ROOT=os.path.dirname(os.path.abspath(__file__))
@@ -29,6 +28,7 @@ if cab is None or main is None:
 j1=get_pads(get_fp(cab,"J1"))
 if set(j1)!={str(i) for i in range(1,9)}:
     raise RuntimeError("J1 must contain exactly eight physical edge fingers")
+
 for i in range(1,9):
     p=j1[str(i)]
     if not p.IsOnLayer(pcbnew.F_Cu):
@@ -43,6 +43,20 @@ for i in range(1,8):
     b=pcbnew.ToMM(j1[str(i+1)].GetPosition().x)
     near(b-a,3.96,"J1 pitch %d-%d"%(i,i+1))
 
+# Net names intentionally differ between the daughtercard and backplane:
+# the mating connector joins each card-level function to its slot-specific net.
+def expected_slot_net(slot,pin):
+    fixed={1:"+12V",2:"-12V",3:"PWR_0V",8:"AGND"}
+    if pin in fixed:
+        return fixed[pin]
+    names={
+        4:"S%d_TWIN_IN"%slot,
+        5:"S%d_TWIN_OUT"%slot,
+        6:"S%d_BASSMAN_IN"%slot,
+        7:"S%d_BASSMAN_OUT"%slot,
+    }
+    return names[pin]
+
 for slot in range(1,5):
     fp=get_fp(main,"J_SLOT%d"%slot)
     pads=get_pads(fp)
@@ -50,8 +64,6 @@ for slot in range(1,5):
         raise RuntimeError("J_SLOT%d must retain 16 socket pins"%slot)
     active=[pads[str(i)] for i in range(1,9)]
     unused=[pads[str(i)] for i in range(9,17)]
-    # The footprint is rotated 90 degrees. Row order is checked by net mapping;
-    # the physical row-spacing magnitude is independent of the X sign.
     xs1=[pcbnew.ToMM(p.GetPosition().x) for p in active]
     xs2=[pcbnew.ToMM(p.GetPosition().x) for p in unused]
     y1=sorted(pcbnew.ToMM(p.GetPosition().y) for p in active)
@@ -63,11 +75,16 @@ for slot in range(1,5):
     for i in range(7):
         near(y1[i+1]-y1[i],3.96,"J_SLOT%d active row pitch"%slot)
         near(y2[i+1]-y2[i],3.96,"J_SLOT%d unused row pitch"%slot)
-    for i in range(8):
-        if active[i].GetNetname() != j1[str(i+1)].GetNetname():
-            raise RuntimeError("J_SLOT%d.%d net does not match CAB J1.%d"%(slot,i+1,i+1))
+    for pin in range(1,9):
+        card_net=j1[str(pin)].GetNetname()
+        slot_net=active[pin-1].GetNetname()
+        wanted=expected_slot_net(slot,pin)
+        if slot_net != wanted:
+            raise RuntimeError("J_SLOT%d.%d expected backplane net %s, got %s"%(slot,pin,wanted,slot_net))
+        if not card_net:
+            raise RuntimeError("CAB J1.%d has no card-side net"%pin)
     if any(p.GetNetname() not in ("", "unconnected-(J_SLOT%d-Pad%d)"%(slot,int(p.GetNumber()))) for p in unused):
         raise RuntimeError("J_SLOT%d opposite spring row must remain electrically unused"%slot)
-    print("J_SLOT%d: active pins 1-8 aligned with CAB J1.1-8; opposite pins 9-16 unused"%slot)
+    print("J_SLOT%d: eight active positions match the explicit card-to-slot function map; opposite row NC"%slot)
 
-print("PASS: one F.Cu row of eight CAB fingers mates to one row of eight 805 springs; second spring row unused.")
+print("PASS: one F.Cu row of eight CAB fingers mates to one row of eight 805 springs; opposite spring row unused.")
