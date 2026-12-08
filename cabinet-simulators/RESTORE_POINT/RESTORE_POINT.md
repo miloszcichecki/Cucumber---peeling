@@ -346,3 +346,32 @@ A board is not “finished” or fabrication-ready until all of these are true:
 - KiCad DRC reports and manufacturing outputs correspond to the same committed revision.
 
 **Current status: IN PROGRESS — NOT FOR FABRICATION.**
+
+
+## 12. Active work checkpoint — 2026-12-08, CAB-FENDER + MAINBOARD routing
+
+### Connector mapping — clarified in plain terms
+The intended physical arrangement is **not crossed between spring rows**:
+- CAB-FENDER J1 has exactly one row of eight exposed F.Cu fingers (J1.1–J1.8).
+- In each MAINBOARD 2×8 HONGQIWEI 805 socket, physical spring row 1–8 is the active row and mates to those eight fingers in order: J1.1 ↔ socket spring 1, J1.2 ↔ spring 2, …, J1.8 ↔ spring 8.
+- The opposite physical spring row 9–16 bears against the bare reverse-side laminate and is intentionally unused.
+- All four sockets J_SLOT1–J_SLOT4 use the same orientation and mapping. No intended row-to-row crossover and no pin permutation.
+- The KiCad validator passed this functional map for all four sockets. This proves internal CAD pad numbering and net/function mapping. It does not by itself prove a purchased connector manufacturer's physical numbering convention if the part's datasheet drawing uses a different view/origin; the active physical spring row is still the row explicitly assigned pads 1–8 in the footprint. A 1:1 test coupon or sample check is a final mechanical/assembly check, not a reason to expect electrical pins to randomly change rows.
+
+### Current routing experiment
+- CAB-FENDER Freerouting previously found a route for 175 connections, but imported copper used B.Cu as well as F.Cu. This is rejected because the PCB is required to be single-sided.
+- CAB-FENDER router now requests only the first Specctra copper layer (F.Cu) as routable, disables vias, and retains post-import hard checks rejecting any via or non-F.Cu track. Do not relax those checks.
+- Added route_mainboard_freerouting.py to attempt the same F.Cu-only/no-via autorouting on MAINBOARD after its deterministic local-net routing.
+- Updated .github/workflows/cab-fender-kicad.yml to run the new MAINBOARD pass and upload its DSN/SES/log diagnostics.
+- The combined run 47952650088 (run 292; head d34bf5ff1727c8a815063ac8f9855ccbfd1dc92c) was still in progress at last inspection. Its build job is 147094478970. Inspect this run before treating either autorouter result as successful.
+- A later run 47952681802 (head 2816c56415d3383ac3a4f687caf9d93f41af5ba8) was pending at last inspection; it may supersede run 292. Always compare tested head SHA with current branch head before trusting outputs.
+
+### Work remaining — priority
+1. Inspect latest run(s), logs, generated reports, DRC and artifacts; identify whether the F.Cu-only autorouter arguments are accepted and whether SES import preserves one-sided construction.
+2. Finish all MAINBOARD unconnected connections (baseline 36) using F.Cu-only routing and deterministic tracks; record any unavoidable insulated THT jumper with endpoints and net.
+3. Finish all CAB-FENDER unconnected connections (baseline 174) the same way. Keep J1 edge fingers unchanged and apply only a narrowly scoped edge-finger DRC exception.
+4. Re-run both-board KiCad DRC; confirm zero shorts, zero vias, zero non-F.Cu copper and zero unexplained unconnected pads.
+5. Update this restore point after each meaningful routing/DRC milestone and at least once per ~15 minutes while actively working. Each checkpoint must include branch/head SHA, workflow run ID, counts, changed file paths, exact remaining blockers and next action.
+
+### Save/continuity rule
+This file is the canonical engineering journal and restore point. Keep all current decisions, test results, logs/artifact references, and next actions summarized here, with source reports linked by repository path. Do not create a new restore folder or scatter new checkpoint documents elsewhere.
