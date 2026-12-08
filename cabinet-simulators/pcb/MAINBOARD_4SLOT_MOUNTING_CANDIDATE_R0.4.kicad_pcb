@@ -7543,7 +7543,7 @@
 	(footprint "MountingHole_3.2mm_M3_SUPPORT_CANDIDATE"
 		(layer "F.Cu")
 		(uuid "a1000000-0000-4000-8000-000000000010")
-		(at 133 145)
+		(at 117 145)
 		(property "Reference" "H4"
 			(at 0 -3 0)
 			(layer "Cmts.User")
