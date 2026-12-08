@@ -122,7 +122,7 @@ for ref,net,x,y in [
 
 
 setup=board.GetDesignSettings()
-setup.SetCopperLayerCount(2)  # KiCad internal stack minimum; use F.Cu only for single-sided fabrication.
+setup.SetCopperLayerCount(1)  # Native one-copper-layer board: F.Cu only, no B.Cu routing surface.
 setup.SetBoardThickness(mm(1.6))
 pcbnew.SaveBoard(OUT,board)
 
