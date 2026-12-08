@@ -1,7 +1,7 @@
 name: MAINBOARD KiCad dual-input R0.2 build
 concurrency:
   group: mainboard-r02-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 permissions:
   contents: write
 on:
