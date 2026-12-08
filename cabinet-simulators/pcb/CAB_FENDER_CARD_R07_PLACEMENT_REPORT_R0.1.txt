@@ -121,26 +121,4 @@ C35 [BASSMAN] center=(41.41,54.91) bbox=(7.15,3.05) rot=0
 C36 [BASSMAN] center=(39.36,60.46) bbox=(3.05,7.15) rot=90
 \nLOCAL ROUTING R0.1O — 38 direct links plus eleven local escapes\nU1.1-U1.2 TW_BUF: direct 0.50 mm F.Cu link.\nU3.8-U3.9 BASS_LF_BUF: direct 0.50 mm F.Cu link.\nU4.1-U4.2 BASS_OUT: direct 0.50 mm F.Cu link.\nR28.1-R29.1 TW_SUM_OUT: direct 0.50 mm F.Cu link.\nR28.2-R25.2 TW_SUM_N: direct 0.50 mm F.Cu link.\nR33.1-R32.1 TW_FINAL: direct 0.50 mm F.Cu link.\nR7.1-R8.1 TW_OUT: direct 0.50 mm F.Cu link.\nR7.2-R8.2 AGND: direct 0.50 mm F.Cu link.\nC8.1-C9.1 T3_X: direct 0.50 mm F.Cu link.\nR25.2-R24.2 TW_SUM_N: direct 0.50 mm F.Cu link.\nR23.2-R24.2 TW_SUM_N: direct 0.50 mm F.Cu link.\nR28.2-R26.2 TW_SUM_N: direct 0.50 mm F.Cu link.\nU2.3-R3.2 AGND: direct 0.50 mm F.Cu link.\nR43.1-R42.1 BASS_OUT: direct 0.50 mm F.Cu link.\nR59.2-R58.2 B_SUM_N: direct 0.50 mm F.Cu link.\nR40.1-R41.1 BASS_LF_OUT: direct 0.50 mm F.Cu link.\nR40.2-R41.2 AGND: direct 0.50 mm F.Cu link.\nR61.2-R60.2 B_SUM_N: direct 0.50 mm F.Cu link.\nR58.2-R57.2 B_SUM_N: direct 0.50 mm F.Cu link.\nR49.1-C19.1 B2_X: direct 0.50 mm F.Cu link.\nR62.2-R59.2 B_SUM_N: direct 0.50 mm F.Cu link.\nC23.1-R55.1 B4_X: direct 0.50 mm F.Cu link.\nR62.1-R63.1 B_SUM_OUT: direct 0.50 mm F.Cu link.\nU1.8-U1.9 TW_SPLIT: direct 0.50 mm F.Cu link.\nC28.1-C29.2 PWR_0V: direct 0.50 mm F.Cu link.\nR10.2-R9.2 TW_INV_N: direct 0.50 mm F.Cu link.\nR53.1-C21.2 B3_BP_OUT: direct 0.50 mm F.Cu link.\nU1.12-R1.2 AGND: direct 0.50 mm F.Cu link.\nU4.5-R34.2 AGND: direct 0.50 mm F.Cu link.\nR46.1-C18.1 B1_X: direct 0.50 mm F.Cu link.\nR52.1-C21.1 B3_X: direct 0.50 mm F.Cu link.\nR21.1-C10.1 T4_X: direct 0.50 mm F.Cu link.\nC34.1-C33.2 PWR_0V: direct 0.50 mm F.Cu link.\nC34.1-C35.2 PWR_0V: direct 0.50 mm F.Cu link.\nC25.2-R66.1 BASS_FINAL: direct 0.50 mm F.Cu link.\nC27.2-C30.1 PWR_0V: direct 0.50 mm F.Cu link.\nR56.1-C23.2 B4_BP_OUT: direct 0.50 mm F.Cu link.\nC7.2-U2.6 T2_N: direct 0.50 mm F.Cu link.\nThe 38 direct links are local same-net pad connections; eleven detours/escapes route C33.1-C35.1 (+12V) around C34.1; R5.2-R7.2 (AGND) around R6.2; R38.2-R40.2 (AGND) around R39.2; U2.12-U2.10, U5.5-U5.3 and U4.10-U4.12 (AGND) around their intervening -12V pins; R47.2-C18.2 (B1_BP_N) around C18.1. Longer signal runs, power distribution and AGND trunks remain open.\nF.Cu only, 0.50 mm width, no vias. Eight J1 edge-finger clearances remain intentional placeholder DRC findings.\n
 FREEROUTING PARTITIONED F.CU-ONLY DSN PASS R0.4
-Original F.Cu tracks: 75; final F.Cu tracks: 75; net domains imported: 0/3.
-F.Cu only; vias: 0; non-F.Cu tracks: 0; footprint positions/orientations unchanged.
-TWIN: selected 30 nets; imported=False; SES import/validation failed during fresh-process SES import: NameError("name 'sys' is not defined")
-Traceback (most recent call last):
-  File "/workspace/cabinet-simulators/pcb/route_cab_fender_freerouting.py", line 252, in main
-    [sys.executable, worker, domain, stage_ses],
-     ^^^
-NameError: name 'sys' is not defined
-; removed zero-length tracks=0.
-BASSMAN: selected 30 nets; imported=False; SES import/validation failed during fresh-process SES import: NameError("name 'sys' is not defined")
-Traceback (most recent call last):
-  File "/workspace/cabinet-simulators/pcb/route_cab_fender_freerouting.py", line 252, in main
-    [sys.executable, worker, domain, stage_ses],
-     ^^^
-NameError: name 'sys' is not defined
-; removed zero-length tracks=0.
-SHARED: selected 4 nets; imported=False; SES import/validation failed during fresh-process SES import: NameError("name 'sys' is not defined")
-Traceback (most recent call last):
-  File "/workspace/cabinet-simulators/pcb/route_cab_fender_freerouting.py", line 252, in main
-    [sys.executable, worker, domain, stage_ses],
-     ^^^
-NameError: name 'sys' is not defined
-; removed zero-length tracks=0.
+NO PARTITIONED ROUTE IMPORTED; original F.Cu board retained. Reason: Could not reload a valid KiCad board before BASSMAN
