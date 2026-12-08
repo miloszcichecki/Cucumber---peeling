@@ -1,3 +1,3 @@
 Designator,Net,From_Ref,From_Pad,From_X_mm,From_Y_mm,To_Ref,To_Pad,To_X_mm,To_Y_mm,Straight_Length_mm,Cut_Length_mm,Wire_Color,Wire_Spec,Installation
-WJ1,S3_TWIN_OUT,J_SLOT3,5,74.680,135.020,J_SEL,5,88.000,70.000,66.4,79,Green,30AWG PTFE insulated wire,Proposed only; direct solder to existing THT pads; insulated above F.Cu; keep clear of card insertion areas; verify continuity after installation
-WJ2,S4_TWIN_OUT,J_SEL,7,88.000,75.080,J_SLOT4,5,101.280,135.020,61.4,74,Blue,30AWG PTFE insulated wire,Proposed only; direct solder to existing THT pads; insulated above F.Cu; keep clear of card insertion areas; verify continuity after installation
+WJ1,S3_BASSMAN_OUT,J_SLOT3,7,74.680,127.100,J_SEL,6,88.000,72.540,56.2,69,Green,30AWG PTFE insulated wire,Proposed only; direct solder to existing THT pads; insulated above F.Cu; keep clear of card insertion areas; verify continuity after installation
+WJ2,S3_TWIN_OUT,J_SLOT3,5,74.680,135.020,J_SEL,5,88.000,70.000,66.4,79,Blue,30AWG PTFE insulated wire,Proposed only; direct solder to existing THT pads; insulated above F.Cu; keep clear of card insertion areas; verify continuity after installation
