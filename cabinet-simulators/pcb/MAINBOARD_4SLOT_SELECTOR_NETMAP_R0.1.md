@@ -79,3 +79,21 @@ The first cabinet card occupies positions 1 and 2. Slots 2–4 remain empty unti
 - Screw-terminal exact pitch/order code is not frozen; nominal 5.08 mm remains a CAD datum.
 - Connector manufacturer's physical pin numbering, active face, exact socket body/holes/tails, card thickness and edge-pad dimensions remain OPEN.
 - This is not a routed PCB or fabrication package.
+
+
+## Important interpretation — complete selector wiring vs. DRC-open pairs
+
+The complete audio interface is **16 distinct slot-to-selector throw connections**, not six:
+- Four card slots × two modules per card = eight selectable cabinet modules.
+- Each module has one dedicated input and one dedicated output.
+- Therefore each slot exposes four separate audio nets on card contacts 4–7: TWIN_IN, TWIN_OUT, BASSMAN_IN, BASSMAN_OUT.
+- Across four slots this is 16 distinct audio nets, each connecting only to its matching selector throw.
+- The selector harness has 18 signal conductors total: two pole commons plus those 16 throws.
+
+The DRC unconnected-item report and generated wire-jumper schedule list **only the connections still open on that particular generated PCB revision**. They are not a complete selector pinout and are not a count of the eight modules. The open list changes as routing improves: for example, run #316 reported six open pad pairs, while the subsequent run #317 DRC reported five. A missing item in that list may already be connected by F.Cu copper; it must not be interpreted as a missing functional signal.
+
+The four power/reference conductors (+12V, -12V, PWR_0V and AGND) go directly to every card slot through the edge connectors. They do not pass through the audio selector. The opposite eight spring contacts remain NC.
+
+**Signal operation in the current approved topology:** the two poles of one mechanically ganged 2P8T break-before-make switch move together. Pole 1 routes BUFFER_OUT to the input of the selected module; Pole 2 simultaneously routes that same module's output to OUTPUT. Thus only one module receives the audio signal at a time. All installed cards receive their supply/reference rails, but the unselected modules are not processing the input signal.
+
+A different topology in which BUFFER_OUT is distributed to all eight module inputs continuously and only outputs are selected is possible in principle, but it is **not** the current netlist. It would change the loading and isolation conditions and requires an explicit design review and approval before any netlist or PCB changes. Do not silently convert the current design to that topology.
