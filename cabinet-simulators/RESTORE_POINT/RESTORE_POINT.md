@@ -603,11 +603,13 @@ Run #310: `47959266476`, source SHA `823ea508e2a45b5568b2ca4b40b055f5e9d76341`, 
 - CAB-FENDER DRC: 8 edge-clearance errors exactly at J1.1–J1.8 edge fingers (intentional edge-contact exception requiring a narrowly scoped rule); 174 unconnected pads/items remain. No fabrication release.
 - CAB-FENDER router timeout was increased from 300 to 1,500 seconds. Run #311 is testing that change. If it still stalls/times out, next step is partitioned routing by Twin/Bassman/supply signal domains, not blindly increasing timeout again.
 
-### 13.3 Workflow queue at pause
 
-- Run #311 `47960611650`, source SHA `0406e4330a9505744c977875bce424e580d6d7fb`, job `147121730068`: `in_progress`; main KiCad/container step was still running at last check. This run includes the 1,500-second CAB-FENDER timeout and MAINBOARD zero-length SES cleanup.
-- Run #312 `47961800487`, source SHA `09fb55396924a35f864ca7a27d3e9d2bd31ec8e0`: `pending` behind #311 in the workflow concurrency group. Do not start a duplicate build before inspecting these.
-- The latest branch head at snapshot start was `09fb55396924a35f864ca7a27d3e9d2bd31ec8e0`. Re-check branch head after workflow completion because the workflow commits generated board/report files back to this branch.
+### 13.3 Workflow queue at pause — refreshed after snapshot commit
+
+- Run #311 `47960611650`, source SHA `0406e4330a9505744c977875bce424e580d6d7fb`, job `147121730068`: still `in_progress` at last inspection. It includes the 1,500-second CAB-FENDER timeout and MAINBOARD zero-length SES cleanup.
+- Run #312 `47961800487`, source SHA `09fb55396924a35f864ca7a27d3e9d2bd31ec8e0`: `cancelled`; do not treat as validation.
+- Run #313 `47962292204`, source SHA `a924886d62ba02f1570cd8f407edc7e8bea47ee6`: `pending` at last inspection. This run includes the corrected MAINBOARD jumper schedule and frozen snapshot commit.
+- Current branch head at last inspection: `a924886d62ba02f1570cd8f407edc7e8bea47ee6`. The current branch may advance when #311/#313 publish generated files; re-check HEAD first thing on resume.
 
 ### 13.4 Exact files and authoritative inputs
 
@@ -633,3 +635,15 @@ Resume in this exact order:
 4. Continue F.Cu-only routing, preserve signal separation, re-run DRC and validators; update this file and the canonical restore point before any fabrication claim.
 
 **Pause verdict:** all design sources and historical project files are preserved in the frozen snapshot. Both boards remain provisional and NOT FOR FABRICATION. The next session starts at CI #311/#312 and the exact DRC-open MAINBOARD nets above — not at an old R3.x checkpoint.
+
+
+### 13.6 Preserved CI artifact archive
+
+The complete run #310 diagnostic ZIP (KiCad boards, DRC reports, Freerouting DSN/SES files and router logs) was downloaded and separately preserved in the user's Library:
+- Library path: `/Cabinet Simulator Project Snapshots/run310-kicad.zip`
+- Library file ID: `file_000000004778821080374d0ccf4cbcfc`
+- Stable Library record ID: `libfile_40df1258a12c8191bde434a3802376b5`
+- Folder: https://chatgpt.com/library/d/6b175c5312648191a219e62124befdc0
+- Original GitHub Actions artifact: run #310, artifact ID `16123236508`.
+
+This archive preserves the exact #310 router logs, DSN/SES and DRC evidence; do not rely on the temporary Actions artifact alone.

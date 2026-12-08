@@ -2,7 +2,7 @@
 
 **Repository:** `miloszcichecki/Cucumber---peeling`  
 **Branch:** `cab-fender-twin-bassman`  
-**Snapshot source revision:** `09fb55396924a35f864ca7a27d3e9d2bd31ec8e0`  
+**Snapshot source revision:** `09fb55396924a35f864ca7a27d3e9d2bd31ec8e0` (snapshot commit `a924886d62ba02f1570cd8f407edc7e8bea47ee6`)  
 **Snapshot folder:** `cabinet-simulators/PROJECT_STATE_CURRENT/`  
 **Canonical restore history:** `cabinet-simulators/RESTORE_POINT/RESTORE_POINT.md`
 
@@ -31,7 +31,8 @@ The current state and detailed handoff are in this file's companion section 13 o
 ### Live workflow queue at snapshot
 
 - #311 — run ID `47960611650`, source SHA `0406e4330a9505744c977875bce424e580d6d7fb`, job `147121730068`: in progress at last inspection.
-- #312 — run ID `47961800487`, source SHA `09fb55396924a35f864ca7a27d3e9d2bd31ec8e0`: pending behind #311.
+- #312 — run ID `47961800487`, source SHA `09fb55396924a35f864ca7a27d3e9d2bd31ec8e0`: cancelled.
+- #313 — run ID `47962292204`, source SHA `a924886d62ba02f1570cd8f407edc7e8bea47ee6`: pending behind #311 at last inspection.
 - Do not launch another duplicate workflow before checking these runs and the current branch head.
 
 ## Non-negotiable design decisions
@@ -42,6 +43,10 @@ The current state and detailed handoff are in this file's companion section 13 o
 - MAINBOARD centers: (24.0,137.0), (50.6,137.0), (77.2,137.0), (103.8,137.0) mm; 26.6 mm pitch; card thickness 1.6 mm; 25.0 mm clear face gap.
 - J1.1–J1.8 mate in order to active spring row 1–8. Reverse spring row 9–16 is intentionally unused.
 - Not fabrication-ready until route closure, fresh DRC, connector sample/coupon check, mounting and harness review.
+
+## Preserved diagnostic archive
+
+Run #310's complete ZIP (KiCad boards, DRC, DSN/SES and router logs) is also saved in the persistent Library folder [`Cabinet Simulator Project Snapshots`](https://chatgpt.com/library/d/6b175c5312648191a219e62124befdc0), file `run310-kicad.zip` (Library file ID `file_000000004778821080374d0ccf4cbcfc`; record ID `libfile_40df1258a12c8191bde434a3802376b5`). Original Actions artifact ID: `16123236508`.
 
 ## Start work tomorrow
 
