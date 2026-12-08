@@ -115,12 +115,12 @@ def run(d):
  try:
   if not pcbnew.ImportSpecctraSES(b,se):raise RuntimeError("SES import rejected "+d)
   single(b);removed=zero(b)
+  tracks=len([x for x in b.GetTracks() if x.GetClass()!="PCB_VIA"])
   if not pcbnew.SaveBoard(B,b):raise RuntimeError("Save failed "+d)
   os.remove(backup)
  except Exception:
   if os.path.isfile(backup):shutil.copyfile(backup,B);os.remove(backup)
   raise
- tracks=len([x for x in b.GetTracks() if x.GetClass()!="PCB_VIA"])
  line="DOMAIN_PASS domain=%s selected=%d/%d exit=%d elapsed=%.1fs F.Cu_tracks=%d removed_zero=%d vias=0"%(d,count,total,r.returncode,elapsed,tracks,removed)
  print(line)
  with open(P,"a",encoding="utf-8") as f:f.write("\n"+line+"\n")

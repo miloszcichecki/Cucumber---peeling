@@ -11,6 +11,7 @@ on:
       - 'cabinet-simulators/pcb/generate_cab_fender_*'
       - 'cabinet-simulators/pcb/route_cab_fender_*'
       - 'cabinet-simulators/pcb/import_cab_fender_*'
+      - 'cabinet-simulators/pcb/process_cab_fender_domain_worker.py'
       - 'cabinet-simulators/pcb/validate_cab_fender_*'
       - 'cabinet-simulators/pcb/validate_single_sided_boards.py'
       - 'cabinet-simulators/pcb/validate_card_edge_mating.py'
