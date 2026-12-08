@@ -40,7 +40,7 @@ The candidate's unchanged footprint placements are only a starting point. The fu
 - Minimum track width 1.00 mm.
 - Minimum track-to-track copper edge gap 1.00 mm.
 - No B.Cu, vias or wire jumpers.
-- Exactly one external physical 1P8T selector, fed by two separate four-signal MAINBOARD sockets.
+- Exactly one external physical 1P8T selector. Preferred feed connector: one 2×4 connector (two rows of four pins). Fallback 1: two separate four-pin connectors. Fallback 2: four separate two-pin connectors. Keep eight signals independent.
 - Eight selector feeds remain electrically independent.
 - PWR_0V and AGND remain separate.
 - CAB-card local insertion path height limit remains 16.0 mm, checked against complete physical envelopes.
@@ -49,9 +49,9 @@ The candidate's unchanged footprint placements are only a starting point. The fu
 
 1. Confirm the direct-solder lead bend/landing geometry against the actual MPEM capacitor lead diameter.
 2. Check C5/C6 body and solder-land clearances against all nearby copper, footprints and the Slot 1/2 CAB-card insertion envelopes.
-3. Re-plan the board blocks, especially power entry/distribution, balanced line conditioning, CAB_INPUT fanout and selector harness sockets.
+3. Re-plan the board blocks, especially power entry/distribution, balanced line conditioning, CAB_INPUT fanout and the preferred single 2×4 selector connector.
 4. Route +12V, -12V, PWR_0V, AGND and CAB_INPUT with widths based on verified current/voltage-drop needs.
-5. Route all eight independent selector feeds to the two four-signal sockets.
+5. Route all eight independent selector feeds to the preferred single 2×4 connector; only move to two 4-pin or four 2-pin connectors if mechanical/electrical checks prove the preferred connector unsuitable.
 6. Route LINE_HOT, LINE_HOT_AC, LINE_COLD and LINE_COLD_AC to/from the C5/C6 lands, maintaining hot/cold symmetry.
 7. Complete all remaining nets on F.Cu.
 8. Run static copper-edge checks, KiCad DRC, 3D assembly review and card-edge clearance checks.
