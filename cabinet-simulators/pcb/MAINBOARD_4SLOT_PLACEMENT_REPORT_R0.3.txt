@@ -1,0 +1,61 @@
+MAINBOARD dual-input four-slot placement R0.3
+Outline: 140 x 170 mm candidate; chassis holes and final connector order codes open.
+Manifest rows: 151; placed footprints: 34; initial tracks: 0; vias: 0.
+Instrument: J_INST_IN -> 1M load -> U6 TLE2071AIP -> INST_OUT.
+Line: J_LINE_IN HOT/COLD -> matched 4u7/100V film DC blocks -> symmetric pad -> U7 INA2134PA channel A -> LINE_OUT.
+JP_PAD: 2x3 THT header; both rows must select the same +4dBu or -10dBV mode.
+J_MODE selects the conditioned paths; U7 channel B buffers MODE_SELECTED to CAB_INPUT.
+CAB_INPUT fans to SIM_A and SIM_B inputs on all four cards (eight independent simulations); 1P8T output-only selector common goes directly to MAINBOARD 2.
+Eight CAB throws leave MAINBOARD 1 on J_SEL (one 2x4 plug; odd pins 1/3/5/7 are SIM_A, even pins 2/4/6/8 are SIM_B); the external selector common goes directly to MAINBOARD 2. MAINBOARD 1 to 2 carries only +12V, PWR_0V, -12V and AGND on J_PWR_OUT.\nTHT-only. F.SilkS deliberately blank; assembly identifiers are on F.Fab. F.Cu-only routing intent. Not fabrication release.
+J_SLOT1 value=805 16P PLACEHOLDER centre=(24.00,137.00) bbox=(8.82,53.12) rot=90
+J_SLOT2 value=805 16P PLACEHOLDER centre=(50.60,137.00) bbox=(8.82,53.12) rot=90
+J_SLOT3 value=805 16P PLACEHOLDER centre=(77.20,137.00) bbox=(8.82,53.12) rot=90
+J_SLOT4 value=805 16P PLACEHOLDER centre=(103.80,137.00) bbox=(8.82,53.12) rot=90
+J_PWR value=3P 5.08 TERMINAL PLACEHOLDER centre=(12.00,12.00) bbox=(16.12,8.12) rot=0
+J_PWR_OUT value=MC 1,5 4P PLUG HEADER — CANDIDATE centre=(34.00,12.00) bbox=(17.08,11.25) rot=0
+J_INST_IN value=INSTRUMENT INPUT HARNESS centre=(12.00,32.00) bbox=(9.46,11.25) rot=0
+J_LINE_IN value=BALANCED LINE INPUT HARNESS centre=(12.00,78.50) bbox=(9.46,11.25) rot=0
+J_MODE value=MC 1,5 3P PLUG HEADER — CANDIDATE centre=(40.00,25.00) bbox=(13.27,11.25) rot=0
+J_SEL value=8-WAY CAB SELECTOR — ROW A: SIM_A / ROW B: SIM_B centre=(120.00,86.50) bbox=(18.45,10.25) rot=0
+JP_PAD value=LINE PAD +4dBu / -10dBV centre=(78.00,78.50) bbox=(9.85,5.45) rot=0
+U6 value=TLE2071AIP centre=(30.00,38.00) bbox=(9.78,10.71) rot=0
+U7 value=INA2134PA centre=(88.00,105.00) bbox=(9.78,18.35) rot=0
+R1 value=1M centre=(18.00,40.00) bbox=(12.31,3.05) rot=0
+R2 value=1M centre=(58.00,106.00) bbox=(12.31,3.05) rot=0
+R3 value=1M centre=(58.00,116.00) bbox=(12.31,3.05) rot=0
+R4 value=37.4k 0.1% centre=(52.00,68.00) bbox=(12.31,3.05) rot=0
+R5 value=6.19k 0.1% centre=(52.00,89.00) bbox=(12.31,3.05) rot=0
+R6 value=37.4k 0.1% centre=(65.00,68.00) bbox=(12.31,3.05) rot=0
+R7 value=6.19k 0.1% centre=(65.00,89.00) bbox=(12.31,3.05) rot=0
+R8 value=10k 0.1% centre=(72.00,96.00) bbox=(12.31,3.05) rot=0
+C5 value=MPEM-4U7R20/100 HOT centre=(30.00,68.00) bbox=(24.45,13.95) rot=0
+C6 value=MPEM-4U7R20/100 COLD centre=(30.00,89.00) bbox=(24.45,13.95) rot=0
+C1 value=100n U6 +12V centre=(40.00,48.00) bbox=(4.65,2.15) rot=0
+C2 value=100n U6 -12V centre=(18.00,50.00) bbox=(4.65,2.15) rot=0
+C7 value=100n U7 +12V centre=(102.00,105.00) bbox=(4.65,2.15) rot=0
+C8 value=100n U7 -12V centre=(74.00,105.00) bbox=(4.65,2.15) rot=0
+C3 value=10u/25V centre=(12.00,23.00) bbox=(5.64,5.55) rot=0
+C4 value=10u/25V centre=(20.00,23.00) bbox=(5.64,5.55) rot=0
+TP1 value=+12V centre=(88.00,10.00) bbox=(2.20,2.20) rot=0
+TP2 value=PWR_0V centre=(88.00,18.00) bbox=(2.20,2.20) rot=0
+TP3 value=-12V centre=(88.00,26.00) bbox=(2.20,2.20) rot=0
+TP4 value=AGND centre=(88.00,34.00) bbox=(2.20,2.20) rot=0
+TP5 value=CAB_INPUT centre=(125.00,110.00) bbox=(2.20,2.20) rot=0
+
+MAINBOARD R0.3 local analog feedback links: U6 unity-follower feedback; U7 channel A/B SENSE feedback.
+All remaining signal, power and reference distribution is reserved for the F.Cu-only autorouter.
+No wire jumpers, dummy parts or route-anchor testpoints. Tracks=7; vias=0.
+
+SLOT POWER/REFERENCE ENDPOINT VALIDATION R0.3B
+Verified +12V, -12V, PWR_0V and AGND at all four active slot connectors and their test points.
+No manual bus copper emitted; complete F.Cu distribution is assigned to Freerouting to avoid fixed-track crossings.
+AGND remains a distinct net from PWR_0V.
+
+MAINBOARD FREEROUTING F.CU-ONLY DSN PASS R0.3
+Removed 13 zero-length and 0 known sub-0.50 mm AGND stub artifacts.
+
+MAINBOARD FREEROUTING F.CU-ONLY DSN PASS R0.3
+Freerouting CLI exit code: 0
+Imported F.Cu track count: 763; vias: 0; non-F.Cu tracks: 0.
+Footprint positions/orientations unchanged. Remaining unconnected items are reported by KiCad DRC.
+Router log: MAINBOARD_FREEROUTING_LOG_R0.3.txt
