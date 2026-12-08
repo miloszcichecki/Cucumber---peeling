@@ -109,6 +109,21 @@ def main():
         raise RuntimeError("Freerouting produced no usable MAINBOARD SES; see " + LOG_PATH)
     if not pcbnew.ImportSpecctraSES(board, SES_PATH):
         raise RuntimeError("KiCad rejected MAINBOARD F.Cu-only SES")
+    # Freerouting SES import can emit sub-0.01 mm zero-length artifacts.
+    # They are not copper routes and trigger dangling-track DRC warnings.
+    zero_tracks = []
+    min_len = pcbnew.FromMM(0.01)
+    for track in board.GetTracks():
+        if track.GetClass() == "PCB_VIA":
+            continue
+        dx = track.GetEnd().x - track.GetStart().x
+        dy = track.GetEnd().y - track.GetStart().y
+        if dx * dx + dy * dy <= min_len * min_len:
+            zero_tracks.append(track)
+    for track in zero_tracks:
+        board.Remove(track)
+    if zero_tracks:
+        append_report("Removed %d zero-length SES track artifacts (<0.01 mm)."%len(zero_tracks))
     if before != signature(board):
         raise RuntimeError("Freerouting moved MAINBOARD footprints")
     vias = [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA"]

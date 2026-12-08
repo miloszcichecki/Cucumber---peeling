@@ -107,7 +107,7 @@ def main():
         log.write("COMMAND: " + " ".join(command) + "\n")
         log.flush()
         result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT,
-                                timeout=300, check=False)
+                                timeout=1500, check=False)
     if not os.path.isfile(SES_PATH) or os.path.getsize(SES_PATH) < 100:
         raise RuntimeError("Freerouting produced no usable SES file; see " + LOG_PATH)
     if not pcbnew.ImportSpecctraSES(board, SES_PATH):
