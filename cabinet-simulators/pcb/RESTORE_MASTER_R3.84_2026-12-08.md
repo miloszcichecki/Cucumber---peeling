@@ -36,3 +36,14 @@ When reporting CAB-FENDER geometry, say: "Keep the constrained card height fixed
 ## 4. Current release gates remain
 
 MAINBOARD still has three unconnected selector nets and unverified mechanical details, so it remains NOT production-ready. CAB-FENDER R0.7 still has routing congestion and 97 unconnected items in workflow #356, so it remains NOT production-ready. No provisional PCB/PDF/BOM is to be sent as a production package.
+
+
+## 5. Authoritative user correction — supersedes obsolete procurement count
+
+Recorded after the user reviewed the R3.84 text:
+- The user has ordered **four** HONGQIWEI 805 16P sockets. The older statement that six were purchased (four plus two spares) is incorrect and is superseded. Do not repeat or design around a six-piece purchase.
+- MAINBOARD is designed for exactly **four** speaker-card slots, one socket per card. No additional sockets are part of this design.
+- Retain the already-set connector geometry: 3.96 mm contact pitch and 5.04 mm opposing-row spacing model. These are settled project inputs, not questions to reopen. The production mating footprint still needs dimensional verification against the actual delivered sockets, but that is verification of the selected part, not a request to choose a different connector or rediscover the spacing.
+- Neither the LINE/INSTRUMENT selector nor the CAB selector is mounted on MAINBOARD. Both are external mechanical switches. MAINBOARD contains only clearly identified through-hole wire-solder pads for their contacts/signals; do not place switch footprints or plug-in headers as if the switches were mounted on the PCB.
+- No physical controls/manipulators are to load or occupy MAINBOARD. The board carries the four daughtercard sockets and its required electronics only.
+- These constraints are binding for generator scripts, KiCad PCB, netlist, mechanical drawing, BOM and validation. Any stale file saying six purchased, or showing on-board switch/header mounting, must be corrected rather than treated as current authority.
