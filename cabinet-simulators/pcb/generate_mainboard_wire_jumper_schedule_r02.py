@@ -48,7 +48,7 @@ def main():
  pads=pads_for(b);drc=open(DRC,encoding="utf-8",errors="replace").read();blocks=list(BLOCK.finditer(drc))
  rows=[];bad=[]
  for i,m in enumerate(blocks,1):
-  lines=[x.strip() for x in m.group(1).splitlines() if x.strip()]
+  lines=[x.strip() for x in m.group(1).splitlines() if x.strip() and "@(" in x]
   if len(lines)!=2:bad.append("Pair %d does not contain two items"%i);continue
   try:a=item(lines[0],pads);z=item(lines[1],pads)
   except Exception as e:bad.append("Pair %d: %s"%(i,e));continue
