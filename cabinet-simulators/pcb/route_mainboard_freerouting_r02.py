@@ -112,9 +112,12 @@ def main():
         raise RuntimeError("KiCad rejected MAINBOARD F.Cu-only SES")
     # Freerouting SES import can emit sub-0.01 mm zero-length artifacts.
     # They are not copper routes and trigger dangling-track DRC warnings.
+    # Snapshot the post-import SWIG collection exactly once. Re-querying
+    # GetTracks after Remove() can yield an invalid SwigPyObject in KiCad 9.
+    imported_tracks = list(board.GetTracks())
     zero_tracks = []
     min_len = pcbnew.FromMM(0.01)
-    for track in board.GetTracks():
+    for track in imported_tracks:
         if track.GetClass() == "PCB_VIA":
             continue
         dx = track.GetEnd().x - track.GetStart().x
@@ -123,19 +126,20 @@ def main():
             zero_tracks.append(track)
     for track in zero_tracks:
         board.Remove(track)
+    remaining_tracks = [t for t in imported_tracks if t not in zero_tracks]
     if zero_tracks:
         append_report("Removed %d zero-length SES track artifacts (<0.01 mm)."%len(zero_tracks))
     if before != signature(board):
         raise RuntimeError("Freerouting moved MAINBOARD footprints")
-    vias = [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA"]
-    non_front = [t for t in board.GetTracks()
+    vias = [t for t in remaining_tracks if t.GetClass() == "PCB_VIA"]
+    non_front = [t for t in remaining_tracks
                  if t.GetClass() != "PCB_VIA" and t.GetLayer() != pcbnew.F_Cu]
     if vias or non_front:
         raise RuntimeError("Single-sided contract violation: %d vias, %d non-F.Cu tracks" %
                            (len(vias), len(non_front)))
+    tracks = len([t for t in remaining_tracks if t.GetClass() != "PCB_VIA"])
     if not pcbnew.SaveBoard(BOARD_PATH, board):
         raise RuntimeError("Could not save routed MAINBOARD")
-    tracks = len([t for t in board.GetTracks() if t.GetClass() != "PCB_VIA"])
     append_report(
         "Freerouting CLI exit code: %d\n"
         "Imported F.Cu track count: %d; vias: 0; non-F.Cu tracks: 0.\n"
