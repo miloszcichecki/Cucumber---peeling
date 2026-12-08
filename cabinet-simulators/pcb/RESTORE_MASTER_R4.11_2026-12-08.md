@@ -1,4 +1,4 @@
-# RESTORE MASTER R4.08 — 2026-12-08 — rear selector placement study
+# RESTORE MASTER R4.11 — 2026-12-08 — rear selector placement study
 
 Repository: `miloszcichecki/Cucumber---peeling`
 Branch: `cab-fender-twin-bassman`
@@ -473,3 +473,37 @@ Comparison:
 No PCB footprint, track, net assignment, outline or mounting hole changed. No complete 1.00/1.00 mm route has been demonstrated. No KiCad DRC, 3D Viewer, connector mating-envelope test or physical toner-transfer test was run.
 
 Next: construct explicit non-crossing rear-bypass routes for Slot 2 and Slot 4, then check all five shared nets (+12V, -12V, PWR_0V, CAB_INPUT, AGND) against the same geometry. Preserve 1.00 mm minimum track width and 1.00 mm track-to-track edge gap.
+
+
+## 19. Latest user-confirmed toner-transfer and card-edge height requirements — 2026-12-08
+
+The user's latest instruction confirms the existing conservative toner-transfer baseline and makes the card-edge height criterion explicit for the MAINBOARD redesign.
+
+### 19.1 Copper geometry
+- F.Cu track width must be at least **1.00 mm**.
+- Edge-to-edge spacing between separate tracks must be at least **1.00 mm**.
+- Prefer wider tracks and larger gaps where space allows. Avoid narrow neck-downs, slivers, acute corners and marginally separated long runs.
+- Design for toner-transfer imperfections and lateral undercut. Longer etching may clear residual copper bridges but also erodes exposed trace edges; do not rely on etch duration to rescue narrow geometry.
+- Apply 1.00 mm copper separation to track-to-track geometry. Apply it to track-to-pad/pad-to-pad wherever fixed THT geometry permits. Do not thread tracks between close 805 pads; escape laterally and respect every physical pad, including unconnected opposite-row pads.
+- Keep F.Cu-only construction. No B.Cu, vias, wire jumpers, topology changes or unapproved substitutions.
+
+### 19.2 Card-edge component height
+- Under each vertical CAB-card edge/insertion path, MAINBOARD components must be **no higher than 16.0 mm** above the MAINBOARD surface.
+- The limit applies to the complete physical envelope: body, leads, solder tails, connector housing, mating plug and assembly tolerance.
+- This is a local keep-out along the four front-to-back card paths, not a blanket 16 mm limit over the whole MAINBOARD.
+- A component at or below 16 mm may remain only if its body and protrusions do not enter the actual card insertion/removal sweep.
+- The known 19.6 mm C5/C6 film capacitors remain relocation candidates where their bodies intersect the card path. Do not accept the previous C5/C6 trial positions until the four affected nets are rerouted under the 1.00/1.00 mm rules.
+- Do not move low-profile components just because their 2D footprints overlap the card-plane projection.
+
+### 19.3 Current selector connector study remains the more recent reference
+- Exactly one physical external 1P8T selector is used.
+- MAINBOARD has two separate four-signal sockets, each carrying a pair of adjacent slots, and both harnesses go to that one selector.
+- The current real-part candidate is Amphenol FCI 75869-130LF (2×2, 2.54 mm pitch, THT) with 71600-104LF mating receptacle. It is not yet placed or approved; cable exit, restraint and full 3D mating envelope remain open.
+- The rotated inter-slot socket candidate at centers (37.82,145.00) and (91.02,145.00) mm gives promising direct Slot 1/3 fanout, but Slot 2/4 must bypass the rear ends of the 805 bodies. That bypass and all shared rails remain unrouted.
+- Do not revert to the older 3.96 mm / 2.20 mm connector geometry as if it were the selected real connector.
+
+### 19.4 PCB release gate
+- Source R0.4 remains unchanged at blob SHA f2acf7c9f24e9c5b7cb70f62663bc2e36cede2e5.
+- Existing R0.4 routing is unsuitable: 755 of 763 F.Cu segments are 0.20 mm wide. A global width inflation is not acceptable; the complete route graph needs redesign.
+- No new fabrication PCB is released by this restore update. A candidate must include complete single-sided connectivity, 1.00 mm minimum width, 1.00 mm track-to-track gap, documented fixed-pad exceptions, the 16 mm card-edge height audit, and actual KiCad DRC/3D checks.
+- If these conditions cannot be met, report the exact obstructed nets/regions. Do not reduce the rules or add jumpers/vias silently.
