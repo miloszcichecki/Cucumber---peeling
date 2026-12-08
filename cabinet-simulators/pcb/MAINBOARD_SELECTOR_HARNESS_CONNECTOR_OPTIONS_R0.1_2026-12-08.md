@@ -29,7 +29,7 @@ Source A/B separation: 7.92 mm. All eight pads are fixed THT connector pads; the
 ### A. One 2×4 eight-output connector group
 
 - All eight output nets converge on one connector region.
-- Existing rear-placement study gives endpoint Manhattan lower bound around 449.0 mm for the candidate central rear arrangement (the earlier 685.1 mm value belongs to a different rear-header placement/pin mapping study and is not the same optimized endpoint comparison).
+- For a directly comparable hypothetical centered header at center (75.00,175.00) mm, orientation 0°, with pad centers x=71.19, 73.73, 76.27, 78.81 mm and rows y=173.73/176.27 mm, mapping Slot 1 to the leftmost pair through Slot 4 to the rightmost pair, the endpoint Manhattan lower bound is approximately **361.0 mm**. This is a geometry calculation for that explicit hypothetical endpoint, not the existing J_SEL placement. The separate earlier rear-header study used a different header position at x≈120 mm and gave 685.1 mm; those numbers must not be conflated.
 - Advantages: one physical cable/connector group; simple harness grouping.
 - Disadvantages: highest convergence density; requires eight tracks and eight pad escapes to be brought into one compact region. With the home-fabrication rule, eight parallel tracks alone need 15 mm ideal corridor width (8 mm copper + 7 mm gaps), before margins and fanout.
 
@@ -48,7 +48,7 @@ A geometry-only placement trial was calculated to test the benefit of local coll
 - Hypothetical connector pair centers: x=37.0, 63.8, 90.0, 117.0 mm.
 - Hypothetical target pad rows: y=162.73 and 165.27 mm (2.54 mm pair spacing), preserving A/B order.
 - Manhattan lower-bound sum for the eight source-to-connector nets: approximately **253.1 mm**.
-- This is about 108 mm less than the explicit centered 2×4 hypothetical endpoint estimate above. A two-group 4-output arrangement remains unquantified on a directly comparable basis.
+- This is about 108 mm less than the explicit centered 2×4 hypothetical endpoint estimate above. The two 4-output connector arrangement at centers (39.82,175) and (93.02,175) is documented separately with a 352.72 mm lower bound.
 
 The four 2-pin connectors are only a geometric concept. Their footprints, body dimensions, cable exit directions, THT pad geometry, voltage/audio suitability, strain relief and real mating plugs have not been selected. Their proposed positions lie in/near inter-card regions; the future CAB-card component and solder envelopes may make some positions unusable. The candidate at x≈117 is outside the slot-4 plane but still needs mounting/edge clearance.
 
