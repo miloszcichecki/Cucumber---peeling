@@ -4,7 +4,7 @@ Repository: `miloszcichecki/Cucumber---peeling`
 Branch: `cab-fender-twin-bassman`
 
 ## Previous checkpoint
-- R4.28: `8f7b0a45705341b6860b5e3a543abbea9efe3bd6` (see R4.28 record and its PCB/report commits).
+- R4.28: `RESTORE_MASTER_R4.28_2026-12-08.md` (use the commit recorded in Git history for this file; the earlier R4.24 SHA is not the R4.28 commit).
 
 ## Immutable PCB baselines
 - Pad baseline: `MAINBOARD_VARIANT_2_PAD_CANDIDATE_R0.2_2026-12-08.kicad_pcb`, blob `115b539b527b44b581537253bba720f32e80fbde`.
