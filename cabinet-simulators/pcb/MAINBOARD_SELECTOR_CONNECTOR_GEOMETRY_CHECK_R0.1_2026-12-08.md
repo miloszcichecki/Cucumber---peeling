@@ -22,7 +22,8 @@ All three options carry the same eight independent selector throws to one extern
 - Header manufacturer-listed housing height: 9.57 mm.
 - Header manufacturer-listed tail length: 3.05 mm.
 - Header contact current rating: 3 A; the IDC receptacle 71600 series is listed at 1 A continuous, so treat the mated cable assembly as a 1 A-rated connection unless the exact specification says otherwise.
-- IDC receptacle drawing: low-profile strain relief maximum profile height 14.8 mm; standard strain relief 16.8 mm. These are receptacle profile dimensions, not a verified total mated height above the PCB.
+- IDC receptacle drawing: low-profile strain relief maximum profile height 14.8 mm; standard strain relief 16.8 mm. For N=4 positions per row, the low-profile cover's nominal width is (4×2.54+4.47)−0.08 = 14.55 mm. The drawing also shows cable entry can be oriented to either side. These are receptacle profile dimensions, not a verified total mated height above the PCB.
+- The 71600 drawing identifies 71600-2YYLF as the central-key / low-profile-strain-relief family. For the 8-position version, the candidate part number is 71600-208LF. The standard 71600-008LF uses standard strain relief.
 - 71600-008LF / 71600-208LF are IDC ribbon-cable receptacles for 28–30 AWG conductors.
 - The manufacturer's recommended PCB hole pattern specifies Ø1.02 ±0.08 mm holes and 2.54 ±0.08 mm row/column pitch.
 
@@ -75,7 +76,7 @@ Using the current 140 mm board width and the current J_SEL courtyard:
 - J_SEL courtyard left edge: X=110.8 mm.
 - Nominal planar distance from Slot 4 facing surface to J_SEL courtyard: **6.2 mm**.
 
-These are 2D placement distances only. They do not prove the mating IDC receptacle, cable bend, extraction tool, strain relief or cable bundle clears the rack and CAB-card insertion/removal envelope.
+These are 2D placement distances only. They do not prove the mating IDC receptacle, cable bend, extraction tool, strain relief or cable bundle clears the rack and CAB-card insertion/removal envelope. The 71600-208LF drawing gives a 14.8 mm maximum low-profile strain-relief profile and 14.55 mm cover width for 2×4; this profile dimension must not be treated as the complete mated height without the 3D model.
 
 ## 6. Pin assignment for the preferred 2×4 connector
 
@@ -116,4 +117,4 @@ The two-four-pin and four-two-pin alternatives are not dimensioned in this check
 
 **Keep the single J_SEL 2×4 connector as the preferred Variant 2 solution.** Its nominal PCB footprint is compact and already present in the placement base. The fixed pad-to-pad gap is 0.84 mm; avoid routing between pads and escape laterally.
 
-Do not declare the connector mechanically released until the 71600-208LF low-profile mating receptacle and its cable/strain-relief envelope are checked against the real rack geometry. Do not declare the PCB fabrication-ready: Variant 2 still has zero routed track segments and zero vias, and no KiCad DRC or 3D assembly validation has been run.
+Do not declare the connector mechanically released until the 71600-208LF low-profile mating receptacle, cable-entry direction, ribbon-cable bend and strain-relief envelope are checked against the real rack geometry. Do not declare the PCB fabrication-ready: Variant 2 still has zero routed track segments and zero vias, and no KiCad DRC or 3D assembly validation has been run.
