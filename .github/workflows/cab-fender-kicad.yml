@@ -2,7 +2,7 @@ name: CAB-FENDER KiCad placement build
 # Re-run after the KiCad 9 SWIG track-snapshot fix in process_cab_fender_domain_worker.py.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}-placement-v12
-  cancel-in-progress: false
+  cancel-in-progress: true
 permissions:
   contents: write
 on:
