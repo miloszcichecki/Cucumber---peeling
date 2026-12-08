@@ -281,6 +281,12 @@ def main():
     if not pcbnew.SaveBoard(BOARD_PATH, board):
         raise RuntimeError("Could not save final routed CAB-FENDER board")
     final_tracks = len([t for t in board.GetTracks() if t.GetClass() != "PCB_VIA"])
+    with open(REPORT_PATH, "r", encoding="utf-8") as f:
+        report = f.read()
+    report = re.sub(r"F\\.Cu tracks: \\d+; vias: 0\\.",
+                    "F.Cu tracks: %d; vias: 0." % final_tracks, report)
+    with open(REPORT_PATH, "w", encoding="utf-8") as f:
+        f.write(report)
     successes = sum(1 for r in stage_results if r[1])
     summary = [
         "Original F.Cu tracks: %d; final F.Cu tracks: %d; net domains imported: %d/3." %
