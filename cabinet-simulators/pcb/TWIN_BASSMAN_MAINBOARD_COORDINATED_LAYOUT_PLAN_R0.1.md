@@ -23,10 +23,10 @@ Functional sections, in order:
 1. four 805 16P sockets along the card bank, identical active-face orientation;
 2. central 3-position +12V/PWR_0V/-12V screw terminal and rail distribution;
 3. U6 TLE2071AIP input buffer and 1 MΩ input resistor;
-4. two-pole 8-throw selector bus and keyed selector harness;
+4. single-pole 8-throw output selector bus and keyed selector harness;
 5. OUTPUT jack connection and test points.
 
-Four slots each expose eight active logical contacts; opposite-face contacts are NC. Each slot maps Twin and Bassman inputs to the buffered-input bus and both outputs to selector Pole 2 throws as listed in `MAINBOARD_4SLOT_SELECTOR_NETMAP_R0.1.md`.
+Four slots each expose eight active logical contacts; opposite-face contacts are NC. Each slot maps both Twin and Bassman inputs to the common BUFFER_OUT fanout bus; the eight independent Twin/Bassman outputs connect to the eight 1P8T throws. J_SEL.9 is the OUTPUT common. See the R0.2 selector net map.
 
 ## Routing constraints
 
@@ -63,3 +63,7 @@ Four slots each expose eight active logical contacts; opposite-face contacts are
 - exact 805 mechanical drawing / physical sample dimensions and pin numbering;
 - no KiCad CLI/pcbnew available in current execution environment;
 - full route/copper and DRC still to be completed.
+
+
+## Selector architecture revision — R0.2 (2026-12-08)
+The user approved replacing the earlier 2P8T input/output selector with a single 1P8T output-only selector. All eight module inputs receive U6 BUFFER_OUT in parallel. Only the eight independent outputs are switched. The 1P8T common connects directly to OUTPUT. The earlier 2P8T description in historical layout planning is superseded and must not be used for wiring.

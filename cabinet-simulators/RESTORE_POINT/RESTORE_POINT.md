@@ -861,3 +861,38 @@ This is an analytical estimate only. TLE2071AIP real-device stability, output sw
 4. Review the same-run DRC-derived jumper list; do not use old six/five-pair schedules.
 5. Resolve CAB-FENDER importer failure separately; do not conflate it with this MAINBOARD topology change.
 6. Run real TLE2071AIP loaded fanout validation before fabrication.
+
+
+## 14.12 — First KiCad validation after 1P8T/shared-input change
+
+Date: 2026-12-08
+Branch: cab-fender-twin-bassman
+Candidate architecture commit: e41e3f1b731907a5468df77913a1acf98c860e7d
+Validation run: #320, ID 48023506302, failed at the card-edge mating validator.
+
+### Confirmed in run #320
+- CAB-FENDER electrical manifest validator PASS: 112 unique references, five TLE2074AIN DIP14 allocations mapped correctly, separate Twin/Bassman inputs and outputs.
+- CAB-FENDER module partition validator PASS: no audio signal net shared between Twin and Bassman modules.
+- Updated MAINBOARD pad-netlist validator PASS:
+  - all four 16-pad card-slot maps valid;
+  - all eight module input contacts share BUFFER_OUT;
+  - eight module output nets remain separate;
+  - J_SEL pads 1–8 are the 1P8T throws and pad 9 is OUTPUT common.
+- CAB-FENDER placement generation and 75 local F.Cu links completed.
+- MAINBOARD placement generation completed: 20 footprints, 15 nets.
+
+### Failure and root cause
+The workflow stopped in validate_card_edge_mating.py because that validator still expected J_SLOT1.4 to be S1_TWIN_IN. The approved architecture intentionally changed both slot input contacts (pads 4 and 6) to BUFFER_OUT. This is a stale validation rule, not evidence of a wrong connector pinout. The physical card-edge interface itself remains unchanged.
+
+The same run again reported CAB-FENDER partitioned route import failure before BASSMAN: "Could not reload a valid KiCad board before BASSMAN". This is a separate SWIG/KiCad board reload issue and remains open.
+
+No MAINBOARD Freerouting, final DRC or new jumper schedule was reached in #320. Do not reuse the previous 2P8T board/DRC results as validation of the new topology. No generated-board artifact was uploaded because the workflow stopped before the artifact step.
+
+### Corrective source change
+validate_card_edge_mating.py now expects BUFFER_OUT on both MAINBOARD slot input contacts while asserting that the Twin/Bassman input and output nets remain distinct on the daughtercard. It continues to verify the eight active spring positions, pitch, row spacing, F.Cu edge-finger geometry and unused opposite row.
+
+### Next actions
+1. Run the corrected card-edge mating validator in the next KiCad workflow.
+2. Allow MAINBOARD Freerouting, DRC and same-run jumper generation to complete; inspect all remaining open nets.
+3. Diagnose CAB-FENDER SWIG reload failure separately, preferably isolating SES import in a fresh Python process per routing domain.
+4. Keep both PCBs NOT FOR FABRICATION until routes, DRC, single-sided validation, jumper checks and physical connector validation are complete.

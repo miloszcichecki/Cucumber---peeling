@@ -41,7 +41,7 @@ Required action: replace the generator's IC mapping with an explicit TI TLE2074A
 - Verify +12V, -12V, PWR_0V and AGND pin numbering at both ends.
 - The R68 0 Ω link is included in the CSV; do not omit it or create another unintended PWR_0V↔AGND bond on MAINBOARD.
 - MAINBOARD must use the matching 3-position THT screw terminal for future ±12 V input: pin 1 +12V, pin 2 PWR_0V, pin 3 -12V. This is only an interface; PSU PCB design remains deferred.
-- Confirm selector pole 1 input and pole 2 output mapping against the actual 2P8T switch datasheet and physical terminal numbers before footprint/harness pinout freeze.
+- Confirm the 1P8T output-only selector throw/common mapping against the actual switch datasheet and physical terminal numbers before footprint/harness pinout freeze.
 
 ## 4. Board-level electrical checks before artwork
 
@@ -55,7 +55,7 @@ Cabinet card:
 MAINBOARD:
 - Explicitly map the TLE2071AIP DIP8 physical pinout and socket.
 - Build the four-slot backplane connector pin table from the same card pin assignment, not from connector pin-order assumptions.
-- Map all 2P8T switch poles/throws to logical Twin/Bassman and future positions.
+- Map the eight module outputs to the eight 1P8T throws; U6 BUFFER_OUT is distributed to all eight inputs and is not connected to the selector.
 - Verify no shared output buffer has been introduced and the 680 Ω isolators remain on the cabinet card.
 - Verify screw-terminal pin order and adequate copper/contact ratings after the load budget is available.
 
@@ -70,3 +70,7 @@ Do not produce final toner-transfer PDFs, drill files or claim fabrication readi
 - artwork is exported at true 1:1 scale and mirror orientation is explicitly checked.
 
 This audit intentionally blocks premature artwork release. It is not a rejection of the project; it is a correction to the current prototype so the first physical boards are not etched from an invalid pad mapping.
+
+
+## Selector architecture revision — R0.2 (2026-12-08)
+The user approved the output-only 1P8T architecture. U6 BUFFER_OUT is fanned out to all eight module input contacts; eight separate module outputs return to the 1P8T throws; the switch common feeds OUTPUT. Earlier 2P8T references in this audit are historical and superseded.

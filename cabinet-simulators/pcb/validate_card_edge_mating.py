@@ -29,6 +29,11 @@ j1=get_pads(get_fp(cab,"J1"))
 if set(j1)!={str(i) for i in range(1,9)}:
     raise RuntimeError("J1 must contain exactly eight physical edge fingers")
 
+if j1["4"].GetNetname()==j1["6"].GetNetname():
+    raise RuntimeError("Twin and Bassman input nets must remain separate on the cabinet card")
+if j1["5"].GetNetname()==j1["7"].GetNetname():
+    raise RuntimeError("Twin and Bassman output nets must remain separate on the cabinet card")
+
 for i in range(1,9):
     p=j1[str(i)]
     if not p.IsOnLayer(pcbnew.F_Cu):
@@ -43,16 +48,16 @@ for i in range(1,8):
     b=pcbnew.ToMM(j1[str(i+1)].GetPosition().x)
     near(b-a,3.96,"J1 pitch %d-%d"%(i,i+1))
 
-# Net names intentionally differ between the daughtercard and backplane:
-# the mating connector joins each card-level function to its slot-specific net.
+# Daughtercard input nets remain distinct. The MAINBOARD intentionally joins
+# both card input contacts to the shared U6 BUFFER_OUT fanout bus.
 def expected_slot_net(slot,pin):
     fixed={1:"+12V",2:"-12V",3:"PWR_0V",8:"AGND"}
     if pin in fixed:
         return fixed[pin]
     names={
-        4:"S%d_TWIN_IN"%slot,
+        4:"BUFFER_OUT",
         5:"S%d_TWIN_OUT"%slot,
-        6:"S%d_BASSMAN_IN"%slot,
+        6:"BUFFER_OUT",
         7:"S%d_BASSMAN_OUT"%slot,
     }
     return names[pin]
@@ -85,6 +90,8 @@ for slot in range(1,5):
             raise RuntimeError("CAB J1.%d has no card-side net"%pin)
     if any(p.GetNetname() not in ("", "unconnected-(J_SLOT%d-Pad%d)"%(slot,int(p.GetNumber()))) for p in unused):
         raise RuntimeError("J_SLOT%d opposite spring row must remain electrically unused"%slot)
-    print("J_SLOT%d: eight active positions match the explicit card-to-slot function map; opposite row NC"%slot)
+    print("J_SLOT%d: eight active positions match the shared-input/output-only selector map; opposite row NC"%slot)
 
+print("PASS: card-side Twin/Bassman inputs and outputs remain independent.")
+print("PASS: both input contacts on every MAINBOARD slot share BUFFER_OUT; outputs remain slot-specific.")
 print("PASS: one F.Cu row of eight CAB fingers mates to one row of eight 805 springs; opposite spring row unused.")
