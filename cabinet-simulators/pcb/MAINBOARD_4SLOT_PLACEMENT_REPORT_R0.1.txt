@@ -59,10 +59,7 @@ Buses are fed from TP1/TP3/TP2/TP4 respectively via non-crossing outer x=116/112
 Current F.Cu track count: 117; vias: 0.
 
 MAINBOARD FREEROUTING F.CU-ONLY DSN PASS R0.3
-Removed 1 zero-length SES track artifacts (<0.01 mm).
-
-MAINBOARD FREEROUTING F.CU-ONLY DSN PASS R0.3
 Freerouting CLI exit code: 0
-Imported F.Cu track count: 382; vias: 0; non-F.Cu tracks: 0.
+Imported F.Cu track count: 299; vias: 0; non-F.Cu tracks: 0.
 Footprint positions/orientations unchanged. Remaining unconnected items are reported by KiCad DRC.
 Router log: MAINBOARD_FREEROUTING_LOG_R0.1.txt
