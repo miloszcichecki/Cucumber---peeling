@@ -149,7 +149,7 @@ Run #325 ID `48045899910`, source `f3a972c29500869127a036c8c74c717dd0e18c6d`, co
 Measured result in run #325:
 - 112/112 component references placed.
 - CAB-FENDER DRC: 8 copper-to-board-edge violations at the eight J1 edge fingers, because the current pads terminate at y=172.25 mm with 0.000 mm clearance to Edge.Cuts while board rule requires 0.5 mm.
-- CAB-FENDER DRC: 130 unconnected pads/items (KiCad report says 130 unconnected pads; do not translate this into a number of independent nets).
+- CAB-FENDER DRC: 133 unconnected pads/items (KiCad report says 133 unconnected pads; do not translate this into a number of independent nets).
 - No vias; F.Cu-only validation passes.
 - The eight edge errors are not waived. Exact edge finger length/width, mask opening, board datum, bevel, plating, insertion depth and spring engagement must be checked against the purchased 805 socket/sample.
 - Board is NOT routed to completion and NOT fabrication-ready.
@@ -211,7 +211,7 @@ Separate mainboard branch:
 # 7. Explicit non-claims at R3.74
 
 - MAINBOARD 1 is NOT fabrication-ready. Input-section R0.2 hardware/netlist/generator update is not yet implemented; its current run #325 has one unconnected item and provisional connector footprints.
-- CAB-FENDER is NOT fabrication-ready. Run #325: 130 unconnected DRC items, 8 edge-clearance errors, TWIN domain import attempted but final original board retained, BASSMAN/SHARED not reached.
+- CAB-FENDER is NOT fabrication-ready. Latest report: 133 unconnected DRC items, 8 edge-clearance errors, TWIN domain import attempted but final original board retained, BASSMAN/SHARED not reached.
 - No Gerber/Excellon manufacturing package is approved.
 - No physical 805 edge-contact fit test is complete.
 - No final GUITAR/LINE attenuation values are approved.
