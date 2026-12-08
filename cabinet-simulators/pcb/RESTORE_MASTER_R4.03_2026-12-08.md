@@ -143,3 +143,17 @@ Using the user's working assumptions:
 This is conditional on 16 mm being usable insertion depth, not merely the outside housing height. The delivered HONGQIWEI 805 connector must be checked before fabrication. Do not change the connector footprint based on this estimate alone.
 
 No PCB geometry changed in this calculation. R0.4 remains the unchanged rollback candidate. No KiCad DRC, 3D collision simulation or physical test was run.
+
+
+## 11. Corrected vertical card-clearance recheck (added 2026-12-08)
+
+Report:
+`cabinet-simulators/pcb/MAINBOARD_VERTICAL_CLEARANCE_RECHECK_R0.2_2026-12-08.md`
+
+The card lower edge is now treated as 18.0 mm above MAINBOARD (16.0 mm connector insertion datum + 2.0 mm existing tongue overtravel). Components up to 16.0 mm high therefore have about 2.0 mm nominal vertical clearance and do not need to be moved just because their footprint crosses the card's XY projection.
+
+**Only C5 and C6 are confirmed mandatory relocation candidates** under this height criterion: both MPEM film capacitors have 19.6 mm bodies and currently cross the J_SLOT1 card plane. R4/R5, JP_PAD, C7, R1/U6/R2/R3/R8/C8 and other low-profile items should remain in place unless a separate PCB-to-PCB placement or solder-access issue is demonstrated.
+
+Trial placement for C5/C6 only: rotate 90° and move to C5 (35.5,63.0), C6 (35.5,91.0). Their resulting XY body envelopes clear the four card planes. These trial moves have **not** been applied to the PCB because their four affected F.Cu nets need rerouting; direct straight-line routes cross existing vertical -12V / PWR_0V tracks. No tracks were modified. R0.4 remains the unchanged rollback candidate.
+
+No KiCad DRC, 3D collision simulation or physical test was run.
