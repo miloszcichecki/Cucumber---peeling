@@ -740,3 +740,12 @@ Run #315, ID 48013668939, completed/success with artifact ID 16147680388; source
 - Current live branch HEAD at this update: 7bc0fb7d2d7875b69f3e417dd6a6ed17a02fc23d.
 
 The corrected CAB-FENDER backup filename now ends in .kicad_pcb and the original SES import exception is retained. The next integrated run is required to determine whether the filtered TWIN SES imports cleanly; if it does, continue through Bassman and Shared. The DRC-derived jumper generator must also be exercised in that run. Both boards remain NOT FOR FABRICATION.
+
+
+### 14.9 Integrated run #316
+
+- Run #316, ID 48015629997, source SHA d4b2054e01aa245241bfa8959d2c51df3ec5a79f, was **in progress** at this update. Checkout and Freerouting download had succeeded; the combined KiCad generation/routing/DRC step was still running.
+- #316 includes the corrected .kicad_pcb backup filename and the DRC-derived MAINBOARD jumper generator plus workflow call. It is the first run that can validate those two fixes together.
+- A small follow-up commit be2c0ea4ed9fe58e9507c9e66defb67f596c9bc2 corrected the Python regex used to update the CAB-FENDER report's final F.Cu track count and fixed rollback diagnostic line breaks. It is after #316's pinned source SHA and does not change board geometry or routing. The next integrated run after #316 should include this reporting-only correction.
+- Current live branch HEAD at this update: be2c0ea4ed9fe58e9507c9e66defb67f596c9bc2.
+- Do not launch another run while #316 is active. Inspect its actual TWIN import reason, whether Bassman/Shared ran, final DRC counts, and generated MAINBOARD jumper report first.
