@@ -78,10 +78,12 @@ route(pad("J_MODE", 1), pad("U6", 6), [
     pcbnew.VECTOR2I(mm(37.00), mm(39.27)),
     pad("U6", 6).GetPosition(),
 ])
+# J_SEL common pad 9 is on the right of the four paired throw columns.
+# Take the common output above the throw fanout, then return to TP6.
 route(pad("J_SEL", 9), pad("TP6", 1), [
     pad("J_SEL", 9).GetPosition(),
-    pcbnew.VECTOR2I(mm(132.16), mm(70.00)),
-    pcbnew.VECTOR2I(mm(108.00), mm(70.00)),
+    pcbnew.VECTOR2I(mm(132.00), mm(90.00)),
+    pcbnew.VECTOR2I(mm(132.00), mm(80.00)),
     pad("TP6", 1).GetPosition(),
 ])
 # J_SEL was deliberately relocated to the approved (122, 90) harness-pad
