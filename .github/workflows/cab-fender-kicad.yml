@@ -1,6 +1,6 @@
 name: CAB-FENDER KiCad placement build
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}-placement-v10
+  group: ${{ github.workflow }}-${{ github.ref }}-placement-v11
   cancel-in-progress: false
 permissions:
   contents: write
@@ -75,6 +75,7 @@ jobs:
             cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb
             cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt
             cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_DRC_R0.1.txt
+            cabinet-simulators/pcb/MAINBOARD_WIRE_JUMPER_SCHEDULE_R0.1.csv
       - name: Commit generated KiCad placement sources to the project branch
         if: success()
         run: |
@@ -89,6 +90,7 @@ jobs:
             git add cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb
             git add cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt
             git add cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_DRC_R0.1.txt
+            git add cabinet-simulators/pcb/MAINBOARD_WIRE_JUMPER_SCHEDULE_R0.1.csv
             for f in cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_R0.1.kicad_pcb cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_REPORT_R0.1.txt cabinet-simulators/pcb/CAB_FENDER_CARD_R07_ZONED_CANDIDATE_DRC_R0.1.txt; do
               if [ -f "$f" ]; then git add "$f"; fi
             done
