@@ -34,7 +34,7 @@ No MIC return is routed back into the CAB input or CAB selector.
 
 - Connector J_INST_IN: 2-pin THT harness; pin 1 INST_IN, pin 2 AGND.
 - The front/rear jack selector is upstream of J_INST_IN and is mechanical.
-- U6 remains TLE2071AIP in DIP-14 socket, configured as a unity-gain voltage follower.
+- U6 remains TLE2071AIP in DIP-8 socket, configured as a unity-gain voltage follower.
   - U6 pin 3 = INST_IN.
   - U6 pin 2 tied to U6 pin 6 (feedback).
   - U6 pin 6 = INST_OUT.
@@ -101,7 +101,7 @@ Use INA2134PA, THT DIP-14 in a socket. TI lists the PDIP-14 version as active; I
 - Local 100 nF THT bypass from +12V to PWR_0V and -12V to PWR_0V close to U7. Keep analog reference AGND distinct from PWR_0V except at the established single star-link arrangement.
 - INA2134 channel A is a unity-gain differential line receiver/desymmetrizer. Its output is single-ended relative to AGND and feeds the INSTRUMENT/LINE selector. Channel B is configured as a unity-gain buffer after that selector and drives the eight CAB inputs. This uses both channels of the DIP-14 device and isolates the mechanical selector from the parallel CAB load.
 - Keep both input legs symmetric in copper geometry and component placement. Do not route one input near a power rail while the other takes a long detour.
-- Datasheet: INA2134/INA2134, TI/Burr-Brown, 14-pin DIP INA2134PA; ±4 V to ±18 V supply, fixed gain 1, typical CMRR 90 dB, nominal differential input impedance 50 kOhm, 7 uVrms output noise over 20 Hz–20 kHz. Actual system CMRR is limited by external source/pad impedance mismatch; do not claim 90 dB for the complete board.
+- Datasheet: INA134/INA2134, TI/Burr-Brown, 14-pin DIP INA2134PA; ±4 V to ±18 V supply, fixed gain 1, typical CMRR 90 dB, nominal differential input impedance 50 kOhm, 7 uVrms output noise over 20 Hz–20 kHz. Actual system CMRR is limited by external source/pad impedance mismatch; do not claim 90 dB for the complete board.
 
 ## 4. INSTRUMENT/LINE selector and CAB fanout
 
