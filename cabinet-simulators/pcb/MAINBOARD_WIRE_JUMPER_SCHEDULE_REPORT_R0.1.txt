@@ -1,14 +1,13 @@
 MAINBOARD DRC-DERIVED INSULATED JUMPER SCHEDULE
 Source DRC: MAINBOARD_4SLOT_PLACEMENT_DRC_R0.1.txt
-Generated pad-to-pad jumper proposals: 6
-Total unconnected DRC pairs parsed: 6
+Generated pad-to-pad jumper proposals: 5
+Total unconnected DRC pairs parsed: 5
 Unresolved/non-pad pairs requiring separate review: 0
 
-WJ1 S2_BASSMAN_IN: J_SLOT2.6 (48.080,131.060) -> J_SEL.5 (88.000,58.570), 82.8 mm straight, 95 mm cut length
-WJ2 S2_BASSMAN_OUT: J_SLOT2.7 (48.080,127.100) -> J_SEL.14 (88.000,81.430), 60.7 mm straight, 73 mm cut length
-WJ3 S2_TWIN_OUT: J_SLOT2.5 (48.080,135.020) -> J_SEL.13 (88.000,78.890), 68.9 mm straight, 81 mm cut length
-WJ4 S3_BASSMAN_IN: J_SLOT3.6 (74.680,131.060) -> J_SEL.7 (88.000,63.650), 68.7 mm straight, 81 mm cut length
-WJ5 S3_TWIN_OUT: J_SLOT3.5 (74.680,135.020) -> J_SEL.15 (88.000,83.970), 52.8 mm straight, 65 mm cut length
-WJ6 S4_BASSMAN_OUT: J_SEL.18 (88.000,91.590) -> J_SLOT4.7 (101.280,127.100), 37.9 mm straight, 50 mm cut length
+WJ1 S3_BASSMAN_OUT: J_SLOT3.7 (74.680,127.100) -> J_SEL.16 (88.000,86.510), 42.7 mm straight, 55 mm cut length
+WJ2 S4_BASSMAN_IN: J_SEL.9 (88.000,68.730) -> J_SLOT4.6 (101.280,131.060), 63.7 mm straight, 76 mm cut length
+WJ3 S4_BASSMAN_OUT: J_SEL.18 (88.000,91.590) -> J_SLOT4.7 (101.280,127.100), 37.9 mm straight, 50 mm cut length
+WJ4 S4_TWIN_IN: J_SEL.8 (88.000,66.190) -> J_SLOT4.4 (101.280,138.980), 74.0 mm straight, 86 mm cut length
+WJ5 S4_TWIN_OUT: J_SEL.17 (88.000,89.050) -> J_SLOT4.5 (101.280,135.020), 47.8 mm straight, 60 mm cut length
 
 All WJ entries are proposals for insulated 30-AWG PTFE wires. They are not installed copper and must not be marked electrically closed until physical installation and continuity verification.
