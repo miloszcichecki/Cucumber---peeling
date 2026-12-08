@@ -87,3 +87,27 @@ These are static geometry checks, not a KiCad DRC or physical assembly pass. The
 - Electrical design: unchanged from R0.3.
 - Mechanical support pattern: four-point candidate in R0.4.
 - Fabrication release: **NOT AUTHORIZED** pending DRC, hardware and chassis verification.
+
+
+## 8. Full-depth CAB card insertion clearance audit (added 2026-12-08)
+
+Audit file:
+`cabinet-simulators/pcb/MAINBOARD_CARD_INSERTION_CLEARANCE_AUDIT_R0.1_2026-12-08.md`
+
+Source candidate PCB:
+`cabinet-simulators/pcb/MAINBOARD_4SLOT_MOUNTING_CANDIDATE_R0.4.kicad_pcb`
+SHA: `f2acf7c9f24e9c5b7cb70f62663bc2e36cede2e5`
+
+Assumed card plane: 200 mm long edge centred at slot datum Y=137 mm, giving Y=37…237 mm. The part overlapping the 170 mm MAINBOARD is Y=37…170 mm.
+
+**Result: mechanical insertion clearance FAIL.** Current component placement intersects several upright card planes:
+- J_SLOT1: C5 and C6 body outlines cross X=24.0 mm.
+- J_SLOT2: R4 and R5 body outlines cross X=50.6 mm.
+- J_SLOT3: JP_PAD body outline crosses X=77.2 mm.
+- J_SLOT4: C7 body outline ends at X=103.5 mm, only 0.3 mm from X=103.8 mm card plane; its pad lies on the nominal plane coordinate.
+
+Additional near-clearance items: J_SLOT1 R1/U6/C2; J_SLOT2 R2/R3 pads; J_SLOT3 R8/C8; J_SLOT4 C7 pad.
+
+No PCB geometry, routing, component placement, connector placement or mounting-hole position was changed by the audit. The board cannot be considered mechanically compatible with four fully inserted cards until these conflicts are resolved. No KiCad DRC or 3D collision simulation was run.
+
+The audit assumes the 200 mm card edge is centred on Y=137 mm. All definite conflicts are within Y=62…106 mm, so a modest longitudinal datum shift does not remove them.
