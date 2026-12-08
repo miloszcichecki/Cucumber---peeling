@@ -1,343 +1,279 @@
-# RESTORE MASTER R3.76 — 2026-12-08 13:52 CET
-## Complete canonical resumption record — MAINBOARD 1 dual input + CAB-FENDER
+# RESTORE MASTER R3.76 — 2026-12-08 13:20 CET
+## Canonical complete resumption record — MAINBOARD 1 + CAB-FENDER
 
 **Repository:** `miloszcichecki/Cucumber---peeling`
-**Active engineering branch:** `cab-fender-twin-bassman`
-**Source commit for this snapshot:** `46842f9eadc5f99b0c3d0fb94df13534e7a4a06b`
-**Earlier canonical baseline:** R3.74, commit `9e1e687a9fdafc31c0a2d3692546c2b6f671e34f`
-**Separate historic MAINBOARD branch:** `work/cab-mainboard1-inputs-panel-harness-r3.53`, HEAD at last inspection `d5c5fb6ae6d5a5f4914f413638d7b9b8003c2f0e`.
-**Capture:** 2026-12-08 13:52 CET.
-**Status:** engineering continuation record, not a fabrication release.
+**Active CAB/PCB branch:** `cab-fender-twin-bassman`
+**CAB branch HEAD verified at capture:** `99684c96590b910065f65169845b1fd1b782c3f4`
+**Parent of generated-placement commit:** `f3a972c29500869127a036c8c74c717dd0e18c6d`
+**Latest inspected workflow:** CAB-FENDER KiCad placement build #325, run ID `48045899910`, conclusion SUCCESS, artifact ID `16159249948`.
+**Separate Mainboard project branch:** `work/cab-mainboard1-inputs-panel-harness-r3.53`, HEAD `d5c5fb6ae6d5a5f4914f413638d7b9b8003c2f0e`.
+**Capture date/time:** 2026-12-08 14:21 CET.
+**Status:** engineering continuation record; neither PCB is released for fabrication.
 
-This document is intended to be sufficient to resume after a long break. It records exact source branches, implementation files, actual validation evidence, unresolved defects, and the next actions. Do not treat a green workflow as proof of fabrication readiness. Do not delete earlier restore points yet.
+This record is the first-stop state for resumption. It supersedes earlier status claims where the same measured item is newer. Do not treat a successful CI job as proof that either board is fabrication-ready. Do not delete earlier restore points yet: this record has not yet been followed by a fully validated successor.
 
 ---
 
-# 1. User's latest confirmed architecture — binding
+# 1. User's active priorities and binding manufacturing constraints
 
-The user clarified the signal architecture on 8 December:
+1. Finish the CAB-FENDER speaker-response card: two separate speaker/cabinet circuits on one PCB:
+   - Fender Twin Reverb 2×12 Jensen C12N.
+   - Tweed Bassman 5F6-A 4×10 Jensen P10R.
+2. Redesign MAINBOARD 1 input section to the latest approved topology below, then finish the board and its interfaces.
+3. SM57/MIC work is deferred until MAINBOARD 1 and CAB-FENDER are genuinely complete.
+4. Save a new, complete canonical restore document every 15 minutes of active work. A point must identify actual current source files, exact commits/branches, all design decisions, completed/uncompleted work, measured DRC/unconnected counts, CI run IDs, known defects, and next actions. Do not create a short summary in place of a complete state record.
+5. Keep all source and generated artifacts in the repository. Never claim background work is continuing after the conversation ends.
 
-- MAINBOARD 1 receives **two separate signal paths simultaneously**:
-  1. instrument input;
-  2. line input, balanced or unbalanced depending on the external jack/source wiring.
-- Each path is conditioned independently before selection.
-- An external mechanical switch selects instrument or line only after both front ends have processed their signals.
-- Front/rear panel jack selection is done by external mechanical switches before the corresponding signal reaches MAINBOARD 1. No front/rear electronic switching is added to MAINBOARD 1.
-- The selected signal is buffered and distributed in parallel to all eight CAB module inputs.
-- The mechanical 1P8T CAB selector is after the eight speaker-simulator outputs. It selects one CAB output.
-- The selected CAB signal goes directly from MAINBOARD 1 to the MIC card. It does not return to MAINBOARD 1 for another selection stage.
-- MIC_OUT returns from the MIC card to MAINBOARD 1 and then directly to the system OUTPUT jack.
+Manufacturing constraints:
+- THT parts and socketed DIP ICs or suitable THT adapters; user does not solder SMD.
+- Single-sided home thermotransfer copper: F.Cu only; no vias, no B.Cu tracks or zones.
+- F.SilkS is deliberately blank; assembly information belongs on F.Fab.
+- Use real commercially obtainable parts and practical footprints. No dummy test components or undocumented electrical substitutions.
+- Rails: +12 V / PWR_0V / −12 V; AGND remains a separate audio reference conductor.
+- HONGQIWEI 805 16P socket candidate, 3.96 mm pitch, accepted for development, but exact contact numbering, spring-row mapping, PCB thickness, edge pad geometry, insertion depth, and retainer fit still require sample/drawing verification.
+- CAB-FENDER active outline: 58 × 175 mm. Keep Twin and Bassman electrically independent. Shared nets only: +12V, −12V, PWR_0V, AGND.
+- Maintain common daughtercard insertion datum and top-retainer/front-panel clearance rules documented in the PCB folder.
 
-This supersedes the earlier one-jack GUITAR/LINE input concept in MAINBOARD signal-chain decision R0.2. Do not revert to that topology. The newer two-independent-front-ends architecture is documented in `MAINBOARD_DUAL_INPUT_ARCHITECTURE_R0.3_2026-12-08.md`.
+# 2. Latest MAINBOARD 1 signal-path decision
 
-## 1.1 Signal flow
+Decision source: `cabinet-simulators/pcb/MAINBOARD_SIGNAL_CHAIN_AND_CONNECTOR_DECISION_R0.2_2026-12-08.md` on `cab-fender-twin-bassman`.
 
-```text
-INSTRUMENT INPUT (front/rear selected mechanically)
-  -> 1 MΩ input load
-  -> U6 TLE2071AIP buffer
-  -> INST_OUT --------------------------.
-                                          \
-                                           external SPDT INSTRUMENT/LINE
-                                          /
-LINE INPUT (front/rear selected mechanically; HOT/COLD)
-  -> 4.7 µF DC-blocking capacitors
-  -> symmetrical passive level pad (+4 dBu / -10 dBV)
-  -> U7 INA2134 channel A balanced receiver
-  -> LINE_OUT --------------------------'
+This is the latest dated MAINBOARD signal-chain decision located during this restore. Where it conflicts with the older R3.53 architecture document's dual LINE/INSTRUMENT conditioning paths, use R0.2 for the next implementation unless the user explicitly changes it again. Do not silently combine both architectures.
 
-external SPDT common -> MODE_SELECTED
-  -> U7 INA2134 channel B unity buffer
-  -> CAB_INPUT fanout to all eight CAB module inputs
+## 2.1 Input
+- One shared panel input jack.
+- One front-panel SPDT ON-ON GUITAR/LINE switch.
+- Jack signal feeds two alternative paths:
+  - GUITAR: direct to high-impedance buffer input.
+  - LINE: passive resistive attenuation pad, then the same buffer input.
+- Existing 1 MΩ input bias/reference resistor remains at buffer input.
+- TLE2071AIP U6 is the current buffer device in the existing MAINBOARD pad netlist.
+- The LINE pad component values are OPEN. The R0.2 decision uses professional +4 dBu as an initial calculation target but explicitly requires headroom/noise verification. Do not invent final resistor values or claim the pad is approved.
+- Jack connector currently called J_INPUT in the old netlist is only a two-pin placeholder (INPUT, AGND). It must be retained or revised consistently with the new input harness pin map.
+- Add a separate 3-contact panel switch harness: common BUFFER_IN, GUITAR throw direct path, LINE throw attenuated path. Confirm physical SPDT switch contact table/order code before pinout release.
 
-8 CAB outputs -> mechanical 1P8T selector
-  -> CAB_SELECTED -> MIC card input
+## 2.2 CAB fanout and output selection
+- U6 buffer output BUFFER_OUT feeds both module inputs on each of four physical 805 slots: eight CAB module inputs total.
+- Both inputs on each slot are the shared BUFFER_OUT net; Twin and Bassman filter networks remain separate on the daughtercard.
+- Eight CAB outputs remain distinct.
+- Mechanical 1P8T output-only selector: eight throws, one common. It selects one CAB output only; do not switch the inputs.
+- Selector common is CAB_SELECTED and leaves MAINBOARD 1 through J_MIC_IN directly to the MIC card.
+- CAB_SELECTED does NOT return to MAINBOARD 1 and is not routed through a second MAINBOARD selector or extra post-selector buffer.
 
-MIC card output -> MIC_OUT -> system OUTPUT jack
-```
+## 2.3 MIC return and system output
+- J_MIC_IN: two-pin THT harness connector, pin 1 CAB_SELECTED, pin 2 AGND.
+- J_MIC_OUT: separate two-pin THT harness connector, pin 1 MIC_OUT, pin 2 AGND.
+- MIC_OUT goes directly to the system OUTPUT jack connector. Do not feed it back into CAB selection or CAB inputs.
+- Do not add a redundant MAINBOARD output buffer by default; MIC card is expected to provide a low-impedance output driver. Revisit only if measured cable/load requirements justify it.
+- Rename old J_SEL common net OUTPUT to CAB_SELECTED.
+- The system OUTPUT net begins at J_MIC_OUT and ends at the panel OUTPUT jack.
 
-# 2. MAINBOARD 1 — detailed approved circuit concept
+## 2.4 Power onward
+- Retain J_PWR 3-position THT screw terminal: +12V, PWR_0V, −12V.
+- Add a second mechanically equivalent 3-position power output connector in parallel for the next module/card bank, same pin order.
+- Check terminal current rating, wire gauge, and combined downstream current.
+- AGND is not a substitute for PWR_0V.
 
-## 2.1 Instrument front end
-- Connector/harness: `J_INST_IN`, two THT pins: INST_IN and AGND.
-- Input impedance: 1 MΩ via R1.
-- U6: TLE2071AIP, socketable DIP-8 THT.
-- U6 configured as unity-gain buffer.
-- U6 output net: INST_OUT.
-- U6 pin 7 is +12 V, pin 4 is −12 V.
-- C2 is the local −12 V bypass capacitor; C1 is the +12 V bypass capacitor.
-- Current single-sided candidate deliberately leaves U6 pin 7 to C1.1 as a short direct THT wire link to avoid crossing the U6 feedback loop. This is a real bypass capacitor connection, not a dummy component.
+## 2.5 Older conflicting document
+`projects/cab-mic-rack-2u/CAB_MIC_RACK_CANONICAL_DECISIONS_R3.53.md` on branch `work/cab-mainboard1-inputs-panel-harness-r3.53` describes separate LINE and INSTRUMENT conditioning stages and selection after those stages. This conflicts with the newer one-jack GUITAR/LINE R0.2 decision. Preserve it as historical branch baseline; do not apply the dual-stage architecture to the R0.2 implementation. The R3.53 branch has not been merged into the CAB/PCB branch.
 
-## 2.2 Line front end — balanced and unbalanced
-- Connector/harness: `J_LINE_IN`, two signal pins HOT and COLD. Shield is bonded to chassis at the panel connector, not carried as a third PCB audio-ground pin.
-- Balanced XLR/TRS source: HOT and COLD are driven differentially. XLR pin 1 goes to chassis at the connector; pin 2 HOT; pin 3 COLD.
-- Unbalanced TS/XLR source: COLD is tied to sleeve/chassis at the jack wiring. The same differential receiver is used; no separate board desymmetrizer switch is required.
-- The line front end is not a microphone preamp and does not provide phantom power.
-- C5/C6: 4.7 µF, 100 V, THT MKT film capacitors, one in each leg, DC blocking. The selected candidate is MPEM-4U7R20/100, 20 mm lead pitch.
-- R2/R3: 1 MΩ bias/reference resistors, one per leg, to AGND after the coupling capacitors.
-- Symmetrical THT attenuation pad:
-  - professional +4 dBu mode: R4/R6 = 37.4 kΩ each;
-  - consumer −10 dBV mode: R5/R7 = 6.19 kΩ each;
-  - R8 = 10 kΩ differential shunt at the pad output;
-  - matched 0.1% THT resistors are intended.
-- JP_PAD is a 2×3 THT header with two removable shunts. It selects the two resistor legs together: left pair = +4 dBu; right pair = −10 dBV. This is an internal calibration jumper, not the balanced/unbalanced selection.
-- U7: INA2134PA DIP-14 THT.
-  - Channel A is the balanced differential receiver/desymmetrizer, gain 1.
-  - Channel B is configured as a unity single-ended buffer for the selected signal.
-  - U7 channel A output net: LINE_OUT.
-- Estimated differential input impedance:
-  - about 83 kΩ in +4 dBu mode;
-  - about 20.7 kΩ in −10 dBV mode.
-- Both modes are nominally padded to approximately −16 dBu at the receiver input. This is a design target, not a final measured calibration.
-- The INA2134 internal resistor network has relatively broad absolute input-impedance tolerance; calculated pad-level change is under about 0.7 dB across that range. External matched resistor ratios remain 0.1%.
-- The two 4.7 µF capacitors and the pad give low-frequency corners below the normal guitar/audio band; exact source/load and phantom hot-plug behavior still require bench verification.
-- No final resistor values are declared fabrication-approved until headroom, noise, actual source levels and input impedance are validated.
+# 3. MAINBOARD 1 implementation state at capture
 
-## 2.3 Mechanical selectors and fanout
-- Front/rear instrument selection: external mechanical switch before J_INST_IN.
-- Front/rear balanced line selection: external DPDT mechanical switch before J_LINE_IN, switching HOT and COLD together. Shield remains chassis-bonded.
-- Instrument/line selection: external SPDT switch after both front ends. J_MODE pin 1 = INST_OUT, pin 2 = MODE_SELECTED common, pin 3 = LINE_OUT.
-- U7 channel B buffers MODE_SELECTED to CAB_INPUT.
-- CAB_INPUT is fanned out in parallel to both inputs of each of four physical 805 slots, eight total module inputs.
-- All eight speaker modules receive the selected input simultaneously.
+Native/source files on `cab-fender-twin-bassman`:
+- `cabinet-simulators/pcb/MAINBOARD_PAD_NETLIST_R0.1.csv`
+- `cabinet-simulators/pcb/generate_mainboard_placement.py`
+- `cabinet-simulators/pcb/validate_mainboard_pad_netlist.py`
+- `cabinet-simulators/pcb/route_mainboard_known_nets.py`
+- `cabinet-simulators/pcb/route_mainboard_slot_distribution.py`
+- `cabinet-simulators/pcb/route_mainboard_freerouting.py`
+- `cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_R0.1.kicad_pcb`
+- `cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_REPORT_R0.1.txt`
+- `cabinet-simulators/pcb/MAINBOARD_4SLOT_PLACEMENT_DRC_R0.1.txt`
+- `cabinet-simulators/pcb/MAINBOARD_WIRE_JUMPER_SCHEDULE_R0.1.csv`
+- `cabinet-simulators/pcb/MAINBOARD_WIRE_JUMPER_SCHEDULE_REPORT_R0.1.txt`
+- Architecture decision: `MAINBOARD_SIGNAL_CHAIN_AND_CONNECTOR_DECISION_R0.2_2026-12-08.md`.
 
-## 2.4 CAB selection and MIC return
-- J_SEL is a 1×9 THT harness header: pins 1–8 are the eight distinct CAB outputs; pin 9 is CAB_SELECTED, the mechanical selector common.
-- J_MIC_IN: pin 1 CAB_SELECTED, pin 2 AGND.
-- CAB_SELECTED goes directly to the MIC card. It does not return through another MAINBOARD selector or post-selector buffer.
-- J_MIC_OUT: pin 1 MIC_OUT, pin 2 AGND.
-- J_OUTPUT panel jack: pin 1 OUTPUT, pin 2 AGND. J_MIC_OUT pin 1 and J_OUTPUT pin 1 are the same OUTPUT net.
-- MIC card provides the low-impedance output driver. No redundant MAINBOARD output buffer is added without measured load/cable evidence.
+Important: the existing MAINBOARD generator/netlist are still the earlier 1P8T/shared-buffer implementation and do NOT yet implement the R0.2 GUITAR/LINE pad/switch, MIC input and return connectors, nor onward power output connector. Existing generic J_INPUT/J_OUTPUT/J_SEL footprints are placeholders, not selected part numbers. Do not call this board complete.
 
-## 2.5 Power
-- J_PWR input terminal: +12 V, PWR_0V, −12 V.
-- J_PWR_OUT is a second 3-position THT terminal in parallel, same pin order, for onward card-bank power.
-- AGND remains separate from PWR_0V on the backplane.
-- The mainboard has separate +12 V, PWR_0V, −12 V and AGND distribution.
-- The new local route script connects J_PWR_OUT.2 into the PWR_0V distribution trunk.
+Run #325 MAINBOARD measured result:
+- KiCad DRC: 0 geometric violations.
+- KiCad DRC: 1 unconnected item.
+- 607 F.Cu tracks imported by Freerouting; 0 vias; no B.Cu tracks/zones.
+- Jumper schedule: 1 row; parser found 1 DRC open pair; 0 unresolved coordinate/net mismatches.
+- Four slot connector centres: J_SLOT1 (24.00,137.00), J_SLOT2 (50.60,137.00), J_SLOT3 (77.20,137.00), J_SLOT4 (103.80,137.00) mm; same orientation 90°, 26.60 mm centreline pitch. This is the later verified collinear geometry, superseding R3.72's stale vertical socket arrangement.
+- MAINBOARD placement report still describes provisional 140 × 170 mm outline, provisional 805 footprints and generic harness/terminal placeholders. Mechanical verification remains open.
+- Do not reuse the previous 0-unconnected status from run #324; run #325 has 1 unconnected item.
 
-# 3. MAINBOARD R0.2 — implementation and run evidence
+Next MAINBOARD tasks:
+1. Update pad netlist for GUITAR/LINE SPDT harness and passive pad resistor footprints. Leave final pad values OPEN pending line-level/headroom calculation.
+2. Add J_MIC_IN, J_MIC_OUT, and parallel power-out terminal to manifest, generator and validator.
+3. Rename J_SEL.9 common from OUTPUT to CAB_SELECTED; ensure J_MIC_IN receives it directly.
+4. Ensure J_MIC_OUT drives system OUTPUT jack directly.
+5. Re-run independent manifest validation, generate placement, route F.Cu, KiCad DRC, and current-run jumper schedule.
+6. Review actual one unconnected item and identify exact pads/net from the same-run DRC before any release claim.
+7. Verify physical 805 connector geometry/contact numbering and chassis/retainer stack-up.
 
-## 3.1 Current source files
-All on `cab-fender-twin-bassman`, commit `46842f9eadc5f99b0c3d0fb94df13534e7a4a06b`:
-- `MAINBOARD_PAD_NETLIST_R0.2.csv`
-- `MAINBOARD_INPUT_STAGE_NETLIST_R0.1.csv`
-- `MAINBOARD_DUAL_INPUT_ARCHITECTURE_R0.3_2026-12-08.md`
-- `generate_mainboard_placement_r02.py`
-- `route_mainboard_known_nets_r02.py`
-- `route_mainboard_slot_distribution_r02.py`
-- `route_mainboard_freerouting_r02.py`
-- `generate_mainboard_wire_jumper_schedule_r02.py`
-- `validate_mainboard_pad_netlist_r02.py`
-- `validate_mainboard_drc_r02.py`
-- `validate_card_edge_mating_r02.py`
-- `.github/workflows/mainboard-kicad.yml`
-- Custom THT footprints in `footprints/Cabinet_Simulator_Placeholders.pretty/`:
-  - `HEADER_1X03_2.54_PLACEHOLDER.kicad_mod`
-  - `HEADER_2X03_2.54_PLACEHOLDER.kicad_mod`
-  - `C_MPEM_4U7_100V_P20.kicad_mod`
+# 4. CAB-FENDER speaker-response card — exact state
 
-Board outline remains 140 × 170 mm. The dual-input/interface area spans approximately X=12–118 mm and Y=32–123 mm in the current placement candidate; it fits on paper without enlarging the outline. The current R0.2 placement changes in commit 46842 include:
-- U6 at (30,38) mm;
-- C1 at (40,48) mm;
-- R2/R3 at x=58 mm;
-- R6/R7 at x=65 mm;
-- R8 at (72,96) mm;
-- J_SEL at (100,70) mm;
-- J_MODE at (100,90) mm;
-- TP6 CAB_SELECTED at (108,80) mm.
-
-## 3.2 Run #1 — actual failure evidence
-- Workflow: MAINBOARD KiCad dual-input R0.2 build, run #1.
-- Run ID: `48060180942`.
-- Source commit: `d7790195f9c5219caa43eb90d22f35e39333e419`.
-- Artifact ID: `16168097263`.
-- The board generator and routing completed; Freerouting imported 687 F.Cu tracks, 0 vias.
-- DRC: 13 geometry/short/clearance/courtyard/solder-mask violations.
-- DRC: 10 unconnected item pairs.
-- Jumper schedule: 5 proposals from 10 DRC pairs; 5 unresolved.
-- Therefore MAINBOARD R0.2 run #1 was not fabrication-ready.
-
-Specific run #1 failures:
-1. +12 V bus crossed J_MODE/MODE_SELECTED at the then-current J_MODE x=116 mm.
-2. LINE_COLD_PAD trace crossed U7 pin 1 (NC) and shorted/cleared poorly at the receiver input.
-3. U6 INST_OUT feedback track crossed the +12 V bypass route to C1.
-4. Courtyard overlaps: R4/R6, R5/R7 and R8/U7.
-5. Solder-mask bridge/clearance findings around J_MODE and U7/R8.
-6. Unconnected pairs not resolved by the original jumper parser: CAB_SELECTED vs J_SEL.9, INST_OUT vs J_MODE.1, LINE_COLD_PAD track-to-track, LINE_OUT vs J_MODE.3, PWR_0V track-to-track.
-7. Five direct jumper proposals were already recognized: four CAB output selector links and MODE_SELECTED U7.5 to J_MODE.2.
-
-Artifact DRC and schedule are the authoritative evidence for run #1; do not reuse earlier R0.1/old-run counts.
-
-## 3.3 R0.2 layout/routing corrections committed in 46842
-- Move J_MODE left of the +12 V trunk to x=100 mm.
-- Move J_SEL to x=100 mm and TP6 to x=108 mm to make the CAB_SELECTED common/testpoint connection local.
-- Move R8 left to x=72 mm so it no longer crowds U7.
-- Move R6/R7 to x=65 mm to clear the hot-side resistor courtyards.
-- Move C1 to (40,48) mm; leave U6 pin 7 to C1.1 as a deliberate short THT wire link rather than crossing the feedback loop.
-- Add manual F.Cu routes:
-  - R8.2 to U7.2 entering from the left around U7 pin 1;
-  - R8.1 to U7.3 entering from the left;
-  - U7.13 LINE_OUT to J_MODE.3;
-  - J_SEL.9 CAB_SELECTED to TP6.1;
-  - J_PWR_OUT.2 to the PWR_0V trunk.
-- Preserve U6 feedback, U7 SENSE feedback, U6 −12 V bypass, U7 +12/−12 V bypass.
-- No dummy anchors or dummy test components are added.
-- The jumper generator now maps DRC track endpoints to the nearest same-net THT pad, allowing an actual wire proposal for J_MODE.1 INST_OUT to U6.6. It records endpoint mapping provenance in From_Source/To_Source.
-
-Expected remaining direct wire links after the new run:
-- four CAB selector output wires;
-- J_MODE.2 to U7.5 MODE_SELECTED;
-- J_MODE.1 to U6.6 INST_OUT;
-- U6.7 to C1.1 +12 V bypass.
-This is an expected candidate schedule, not a verified final count. The new run must confirm it and must show zero unresolved DRC pairs.
-
-## 3.4 Current active validation
-Workflow MAINBOARD run #2:
-- Run ID: `48062761311`.
-- Source commit: `46842f9eadc5f99b0c3d0fb94df13534e7a4a06b`.
-- Status at capture: in progress.
-- It must be inspected for exact placement, DRC, unconnected pairs and jumper schedule. Do not claim it passed until its completed run and artifact are checked.
-
-# 4. CAB-FENDER speaker card — exact state
-
-## 4.1 Design
-One PCB contains two independent speaker/cabinet response modules:
-- Fender Twin Reverb 2×12 Jensen C12N.
-- Tweed Bassman 5F6-A 4×10 Jensen P10R.
-- No microphone or axis/position processing inside CAB card; microphone processing remains on the MIC card.
-- 112 component references in the physical manifest.
-- Five TLE2074AIN DIP-14 THT socketed packages.
-- Twin and Bassman audio paths are independent. Shared nets only: +12 V, −12 V, PWR_0V, AGND.
-- U3 is one physical DIP14 package containing separate Twin/Bassman amplifier sections, not a shared signal stage.
-- R68 is the single 0 Ω THT star link between PWR_0V and AGND on this card.
+Electrical source and design:
+- 112 component references in `CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.csv`.
+- Five TLE2074AIN DIP14 packages, socketed THT.
+- Twin and Bassman independent audio signal networks.
+- Shared nets only +12V, −12V, PWR_0V, AGND.
+- U3 is one physical DIP14 package containing separate Twin/Bassman amplifier sections; it is a package boundary, not a shared signal stage.
+- R68 is the single 0 Ω THT star link between PWR_0V and AGND.
 - 10 local 100 nF rail bypass capacitors and two 10 µF bulk capacitors.
-- Board outline 58 × 175 mm.
-- Common daughtercard insertion datum and top retainer clearance rules apply.
-- F.Cu only, no vias, no B.Cu tracks/zones. F.SilkS intentionally blank; assembly data on F.Fab.
+- Current card outline 58 × 175 mm, two-column Twin/Bassman placement, common edge datum, 5 mm top-retainer clearance standard.
+- CAB filtering includes speaker + cabinet only. Microphone/axis/position shaping stays on MIC card.
 
-## 4.2 Current CAB source files
+Current native files:
 - `CAB_FENDER_CARD_R07_COMPONENT_NETLIST_R0.1.csv`
 - `CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.csv`
 - `CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb`
+- `CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt`
+- `CAB_FENDER_CARD_R07_PLACEMENT_DRC_R0.1.txt`
 - `generate_cab_fender_partitioned_candidate.py`
 - `route_cab_fender_local_links.py`
 - `route_cab_fender_freerouting.py`
-- `process_cab_fender_domain_worker.py` (new isolated worker)
-- `import_cab_fender_ses_worker.py` (historic import-only worker; no longer used by the new orchestration)
-- `validate_cab_fender_drc_r01.py`
-- `validate_cab_fender_physical_netlist.py`
+- `import_cab_fender_ses_worker.py`
+- `CAB_FENDER_PARTITIONED_ROUTING_PLAN_R0.1.md`
+- `CAB_FENDER_CARD_PCB_PLACEMENT_AND_GROUND_PLAN_R0.1.md`
 - `validate_cab_fender_module_partition.py`
+- `validate_cab_fender_physical_netlist.py`
 - `validate_single_sided_boards.py`
-- `validate_card_edge_mating.py`
-- `.github/workflows/cab-fender-kicad.yml`
+- `validate_card_edge_mating.py`.
 
-## 4.3 Previous measured CAB result — run #325
-- Workflow run #325, ID `48045899910`, source commit `f3a972c29500869127a036c8c74c717dd0e18c6d`.
-- Generated placement commit `99684c96590b910065f65169845b1fd1b782c3f4`.
-- Artifact ID `16159249948`.
-- 112/112 components placed.
-- DRC: 8 copper-to-board-edge violations at J1 pads 1–8, all at y=172.25 mm with 0.000 mm clearance to Edge.Cuts y=175 mm while board rule is 0.5 mm.
-- DRC: 130 unconnected pads/items.
-- F.Cu only; 0 vias.
-- TWIN routing domain selected 30/64 nets; Freerouting ran about 216.8 s, CLI exit 0, but left 16 unrouted items and 71 pre-existing fixed trace/via clearance conflicts in DSN.
-- TWIN SES was imported by the old worker, but the parent process failed on reload before BASSMAN. BASSMAN and SHARED were not imported. Final board reverted to the original F.Cu placement.
-- Overall CI SUCCESS was a false-positive release signal; this is corrected by strict workflow gates.
+## 4.1 Run #325 evidence
+Run #325 ID `48045899910`, source `f3a972c29500869127a036c8c74c717dd0e18c6d`, completed SUCCESS. Generated placement commit is `99684c96590b910065f65169845b1fd1b782c3f4`. Artifact ID `16159249948`; archive digest `sha256:b86c740739fc2f74aeb3579b8a2ae3e3d5a2e21ba2f93e26a1cb6fa0c6cf6221`.
 
-## 4.4 Previous measured CAB result — run #341
-- CAB-FENDER workflow run #341, ID `48060180671`.
-- Source commit `d7790195f9c5219caa43eb90d22f35e39333e419`.
-- Artifact ID `16167352709`.
-- The first parent/worker separation attempt removed the invalid-board reload path but still failed in the parent with `SwigPyObject object has no attribute GetPosition` after the TWIN SES import.
-- TWIN domain SES import was reached; BASSMAN and SHARED were not completed.
-- The workflow correctly failed rather than claiming success.
-- The actual failure was a SWIG object lifetime/reload problem in the parent process. The latest commit replaces this with a fresh pcbnew process per entire domain transaction.
+Measured result in run #325:
+- 112/112 component references placed.
+- CAB-FENDER DRC: 8 copper-to-board-edge violations at the eight J1 edge fingers, because the current pads terminate at y=172.25 mm with 0.000 mm clearance to Edge.Cuts while board rule requires 0.5 mm.
+- CAB-FENDER DRC: 133 unconnected pads/items (KiCad report says 133 unconnected pads; do not translate this into a number of independent nets).
+- No vias; F.Cu-only validation passes.
+- The eight edge errors are not waived. Exact edge finger length/width, mask opening, board datum, bevel, plating, insertion depth and spring engagement must be checked against the purchased 805 socket/sample.
+- Board is NOT routed to completion and NOT fabrication-ready.
 
-## 4.5 New CAB routing architecture committed in 46842
-- Parent `route_cab_fender_freerouting.py` is now an all-or-nothing orchestrator and does not import pcbnew or retain any SWIG board objects.
-- New `process_cab_fender_domain_worker.py` owns one complete domain transaction in a fresh process:
-  1. Load board.
-  2. Capture/compare footprint signature.
-  3. Export current DSN.
-  4. Filter to F.Cu and the selected domain.
-  5. Run Freerouting with a 600 s limit.
-  6. Import SES in the same process.
-  7. Validate F.Cu-only/no-via.
-  8. Remove zero-length tracks.
-  9. Save board.
-- Parent runs TWIN → BASSMAN → SHARED in separate subprocesses, then runs final verification in another fresh subprocess.
-- A full-board backup is restored if any domain or final verification fails.
-- Requires all 3/3 domains to pass; a green CI job can no longer hide a skipped domain.
-- CAB workflow py-compiles the parent and worker, uploads full diagnostics, and commits the same-run routing log on success.
+## 4.2 Exact Freerouting/SES failure in #325
+The artifact's `CAB_FENDER_CARD_R07_FREEROUTING_LOG_R0.1.txt` and placement report establish:
+- TWIN domain selected 30 of 64 nets.
+- Freerouting ran 216.8 s, CLI exit 0.
+- Router started with 53 unrouted items; after many retries it still had 16 unrouted items and 71 pre-existing fixed trace/via clearance violations in the DSN.
+- The TWIN SES was imported by the fresh-process worker; worker logged `SES_IMPORT_PASS domain=TWIN; saved board; rollback backup retained for parent verification`.
+- The parent router then failed before BASSMAN: `Could not reload a valid KiCad board before BASSMAN`.
+- Placement report explicitly says: `NO PARTITIONED ROUTE IMPORTED; original F.Cu board retained. Reason: Could not reload a valid KiCad board before BASSMAN`.
+- Thus BASSMAN and SHARED domains did not run/import. TWIN import was not preserved in the final board because the workflow rollback/final board retained the original F.Cu source after the failure.
+- This is not a generic Freerouting timeout and not merely an unconnected-pad problem. The immediate orchestration defect is the parent-process KiCad board reload after the TWIN worker save. The route script must isolate board loading/import/verification for each domain in a separate fresh process or otherwise remove the failing parent SWIG reload step, while retaining strict verification and rollback.
+- Freerouting DSN also reports 71 pre-existing fixed trace/via clearance conflicts in the loaded design. These must be traced to source local copper/placement geometry; do not suppress them or treat them as new DRC violations.
+- Run #325's overall green CI status is only a successful workflow job; it is NOT a successful complete CAB route.
 
-## 4.6 CAB-FENDER outstanding electrical/mechanical gates
-1. The J1 edge-finger geometry still has eight zero-clearance-to-edge DRC findings. Do not waive these silently. The exact 805 socket contact row, spring engagement, board thickness, bevel, pad length/width, mask opening and insertion depth must be verified against the actual purchased connector/sample.
-2. If the mechanical design requires fingers to reach the board edge, a narrowly scoped DRC exception for J1.1–J1.8 may be appropriate, but requires explicit approval and must not hide other edge errors.
-3. The 71 DSN fixed-clearance conflicts from run #325 must be rechecked after the new route worker. They are source geometry/clearance conflicts, not to be suppressed.
-4. DRC must show zero unintended shorts, zero geometry violations (apart from an explicitly approved and narrowly scoped edge-finger rule), and zero unconnected pads.
-5. All three routing domains must be imported and verified; no partial route can be released.
-6. Mechanical edge-contact sample fit and 1:1 fabrication plot review remain open.
+The exact DRC edge errors are J1 pads 1–8 (+12V, −12V, PWR_0V, IN_TWIN, TW_JACK, IN_BASS, BASS_JACK, AGND) at y=172.25 mm adjacent to Edge.Cuts y=175 mm.
 
-## 4.7 Current active CAB validation
-Workflow CAB-FENDER run #342:
-- Run ID: `48062761293`.
-- Source commit: `46842f9eadc5f99b0c3d0fb94df13534e7a4a06b`.
-- Status at capture: in progress.
-- Inspect the worker log, all three domain SES files, final DRC and final board before making any claim.
+## 4.3 Immediate CAB-FENDER next steps
+1. Inspect and repair the route orchestration. Best candidate: a fresh subprocess owns the whole domain transaction (load board from disk, export domain DSN, route, import SES, verify, save, report); parent process must not retain/use a SWIG BOARD object across worker imports. Alternatively, each domain worker should reload/verify in its own new process and parent should validate via a separate subprocess. Preserve backup/rollback and footprint signature checks.
+2. Make the workflow fail (non-zero) if fewer than 3/3 domains were imported or if any selected domain was skipped. Current #325 green run concealed the failed route.
+3. Do not treat 71 DSN fixed-clearance conflicts as acceptable; inspect the 38 direct links plus eleven local escapes created by `route_cab_fender_local_links.py`. The eleven detours and long rails/AGND trunks remain open per the report.
+4. Only then route TWIN, BASSMAN and SHARED sequentially with F.Cu only and no vias.
+5. Run KiCad DRC; close all unconnected pads or explicitly justify truly unused pads in writing. Resolve eight J1 edge findings only after mechanical connector verification.
+6. Produce 1:1 fabrication plots/drills only after electrical, DRC, mechanical, single-sided and assembly checks pass.
 
-# 5. Manufacturing and implementation constraints
+# 5. Workflow and reproducibility
 
-- THT parts and socketed DIP ICs or suitable THT adapters only; user does not solder SMD.
-- One-sided home thermotransfer copper: F.Cu only, no vias, no B.Cu tracks/zones.
-- No dummy test components, dummy anchors, or undocumented substitutions.
-- Real, obtainable parts; prefer TME/Poland and practical individual-purchase availability.
-- Rails +12 V / PWR_0V / −12 V; AGND separate.
-- HONGQIWEI 805 series 16P (2×8), 3.96 mm pitch, accepted for development. Exact mechanical pin numbering/contact mapping and sample fit are not yet signed off.
-- CAB card format 58 × 175 mm. MAINBOARD R0.2 outline 140 × 170 mm.
-- F.SilkS is intentionally blank; assembly labels may be placed on F.Fab.
-- Do not create Gerber/Excellon release files until all electrical, DRC, single-sided, connector, mechanical and jumper checks pass.
+Workflow: `.github/workflows/cab-fender-kicad.yml`.
+Pinned environment in run #325: official KiCad 9.0.9 and Freerouting CLI 2.6.0.
+The workflow:
+- validates physical CAB manifest and Twin/Bassman partition;
+- generates CAB and MAINBOARD placement;
+- routes known/local copper and Freerouting;
+- runs single-sided checks and KiCad DRC;
+- generates same-run MAINBOARD jumper schedule;
+- uploads KiCad placement and diagnostics artifact;
+- commits generated placement sources.
 
-# 6. Workflow evidence and release criteria
+Critical workflow defect: it did not fail when CAB partitioned routing imported fewer than all three domains. Correct this release gate so a green workflow cannot mask incomplete routing. A successful placement/CI job is not a board release.
 
-## 6.1 CAB workflow
-`.github/workflows/cab-fender-kicad.yml`
-- Official KiCad container 9.0.9.
-- Freerouting CLI 2.6.0 pinned by checksum.
-- Validates physical manifest and Twin/Bassman partition.
-- Generates placement, local links, isolated domain routing, card-edge mating, single-sided checks and DRC.
-- Workflow must fail on any missing domain, unconnected pad, unintended DRC violation, via or non-F.Cu copper.
-- Artifacts include board, report, DRC, main route log, per-domain DSN/SES/log.
-- Generated board/report/DRC/main route log are committed only after all release checks succeed.
+# 6. Files and evidence map
 
-## 6.2 MAINBOARD workflow
-`.github/workflows/mainboard-kicad.yml`
-- Official KiCad 9.0.9 and Freerouting CLI 2.6.0 pinned.
-- Validates R0.2 pad manifest, generates placement, applies known routes, slot distribution, Freerouting, jumper schedule, single-sided validation, card-edge mating and DRC.
-- DRC validator requires zero geometry violations and every unconnected pair represented by a verified direct THT wire link; unresolved pairs fail.
-- Artifacts include native board, report, DRC, jumper CSV/report and Freerouting log.
-- Board/report/DRC/jumper schedule/log are committed only on successful validation.
+CAB/PCB branch: `cab-fender-twin-bassman`
+- Current branch head: `99684c96590b910065f65169845b1fd1b782c3f4`
+- Latest architecture decision: `cabinet-simulators/pcb/MAINBOARD_SIGNAL_CHAIN_AND_CONNECTOR_DECISION_R0.2_2026-12-08.md`
+- Latest restore baseline before this capture: `cabinet-simulators/pcb/RESTORE_MASTER_R3.73_2026-12-08.md` (stale run metrics; use this R3.74 record for current run #325 metrics).
+- Current full history ledger: `cabinet-simulators/RESTORE_POINT/RESTORE_POINT.md`
+- CAB source/manifest and scripts: `cabinet-simulators/pcb/`
+- CAB electrical source/validation: `cabinet-simulators/` and `device-validation/`
+- Connector and mechanics evidence: `cabinet-simulators/pcb/HONGQIWEI_805_*`, `COMMON_DAUGHTERCARD_EDGE_DATUM_AND_RETENTION_STANDARD_R0.1.md`, `DAUGHTERCARD_FRONT_PANEL_CLEARANCE_AND_ENVELOPE_R0.1.md`.
 
-# 7. Explicit non-claims at R3.76
+Separate mainboard branch:
+- `work/cab-mainboard1-inputs-panel-harness-r3.53`
+- HEAD `d5c5fb6ae6d5a5f4914f413638d7b9b8003c2f0e`
+- Canonical architecture file `projects/cab-mic-rack-2u/CAB_MIC_RACK_CANONICAL_DECISIONS_R3.53.md` (older/conflicting input topology; do not override newer R0.2).
 
-- MAINBOARD R0.2 is NOT fabrication-ready. Run #1 failed with 13 DRC violations, 10 open pairs and 5 unresolved jumper pairs. Run #2 is still in progress at capture.
-- CAB-FENDER is NOT fabrication-ready. Run #325 and #341 failed; run #342 is still in progress at capture.
-- No Gerber/Excellon package is approved.
-- No physical 805 connector sample fit is complete.
-- No final balanced/unbalanced line-level/headroom/noise bench test is complete.
-- The +4 dBu/−10 dBV pad is a calculated candidate, not final calibrated hardware.
-- The proposed wire jumper list is not installed copper until built and continuity-tested.
+# 7. Explicit non-claims at R3.74
+
+- MAINBOARD 1 is NOT fabrication-ready. Input-section R0.2 hardware/netlist/generator update is not yet implemented; its current run #325 has one unconnected item and provisional connector footprints.
+- CAB-FENDER is NOT fabrication-ready. Latest report: 133 unconnected DRC items, 8 edge-clearance errors, TWIN domain import attempted but final original board retained, BASSMAN/SHARED not reached.
+- No Gerber/Excellon manufacturing package is approved.
+- No physical 805 edge-contact fit test is complete.
+- No final GUITAR/LINE attenuation values are approved.
 - No hardware measurements or system grounding sign-off are complete.
-- SM57/MIC card work remains deferred until MAINBOARD and CAB-FENDER are closed.
+- SM57/MIC work remains deferred.
+- Do not delete historical restore points until a later full snapshot is committed and independently checked.
 
 # 8. Resume sequence
 
-1. Read this R3.76 document first. Source commit: `46842f9eadc5f99b0c3d0fb94df13534e7a4a06b`.
-2. Inspect MAINBOARD run #2 (`48062761311`) and CAB-FENDER run #342 (`48062761293`) and download their artifacts. Record exact DRC, open-pair and routing results.
-3. If MAINBOARD run #2 still has violations, use the same-run DRC coordinates to adjust the generator/local routes; do not add dummy pads. Keep the jumper schedule grounded in actual DRC and THT pads.
-4. If CAB run #342 still fails, inspect the first worker domain log and the saved board at the failure point. Do not revert to parent-process pcbnew reload. Keep all-or-nothing rollback.
-5. Resolve J1 edge contact clearance with actual connector geometry and explicit user approval for any narrow rule exception.
-6. Repeat full same-revision validation on both boards. Only release after zero unintended DRC errors, zero unconnected pairs beyond explicitly installed/continuity-tested THT jumpers, no vias, F.Cu-only and mechanical sign-off.
-7. Keep writing a new complete canonical restore document every 15 minutes of active work, including exact commits, run IDs, source files, actual results, unresolved items and next steps.
+1. Start from this document and exact CAB branch head `99684c96590b910065f65169845b1fd1b782c3f4`.
+2. Fix CAB routing process isolation and CI success criteria first; validate 3/3 domains with same-run logs.
+3. Correct CAB local geometry/71 DSN conflicts; route Twin, Bassman, shared rails and reference.
+4. Update MAINBOARD netlist/generator/validator to R0.2 input, MIC I/O and power distribution architecture; calculate but do not guess LINE pad values.
+5. Run complete same-revision validation on both boards; inspect exact open pads and physical footprint mappings.
+6. Produce fabrication plots only after all release gates are satisfied.
+7. Write a new complete restore document every 15 minutes of active work, recording the exact new commits and run results.
+
+---
+End of R3.74 canonical restore record.
+
+
+# 9. R3.76 work performed after R3.75 (2026-12-08 14:21 CET)
+
+## 9.1 Mainboard implementation files prepared (not yet executed in CI)
+New source files staged for commit:
+- `generate_mainboard_placement_r02.py`: new KiCad placement generator reads the full 158-row `MAINBOARD_PAD_NETLIST_R0.2.csv`; uses 140 x 170 mm outline, four 805 slots, two independent inputs, instrument buffer U6, line receiver/buffer U7, line pad/coupling components, selector and MIC/power harnesses.
+- `route_mainboard_known_nets_r02.py`: only direct functional feedback and local rail-bypass links; no dummy anchors.
+- `route_mainboard_slot_distribution_r02.py`: adapted copy of previous slot power bus script, requires geometry review before execution.
+- `route_mainboard_freerouting_r02.py`: adapted copy of the previous F.Cu-only autorouter script; requires geometry review and successful placement before execution.
+- `generate_mainboard_wire_jumper_schedule_r02.py`: adapted same-run jumper report generator.
+- `validate_mainboard_drc_r02.py`: proposed DRC/jumper gate; its parser has not yet been exercised against a new KiCad 9 report.
+- New THT footprint files: 1x3 selector header, 2x3 pad-selection header, 20 mm-pitch 4.7uF/100V film capacitor.
+- New independent workflow `.github/workflows/mainboard-r02.yml` to validate and generate MAINBOARD R0.2 placement only; does not invoke CAB-FENDER routing.
+
+## 9.2 Critical status — do not mistake source preparation for a completed PCB
+These files have not yet been run in GitHub Actions at the time of this record. No R0.2 KiCad board, DRC, routed board, or fabrication files are verified yet. The workflow currently runs manifest validation, generation, KiCad DRC and single-sided validation only. The first run must be treated as a placement/footprint integration test.
+
+Specific checks still required before trusting the generator:
+- Validate all footprint IDs against the KiCad 9 container libraries and local custom library.
+- Check every manifest reference and pad count against the actual placed footprint pad count; the current generator can otherwise leave unmapped pads if a footprint's numbering differs.
+- Verify rotated 805 pad coordinates against the existing insertion datum. Do not reuse the R0.1 bus route coordinates unless all four socket pad positions are confirmed from the generated board.
+- Verify U6/U7 pin mapping against manufacturer datasheets and the manifest, including INA2134PA DIP-14 numbering and TLE2071AIP DIP-8 numbering.
+- Confirm component body clearances and line-input symmetry; current coordinate layout is a candidate placement only.
+- Check whether C5/C6 are positioned to maintain matched balanced paths and adequate mechanical clearance.
+- No mainboard autorouting has been executed.
+
+## 9.3 CAB-FENDER remains the top completion blocker
+Latest R3.75 measured state remains unchanged until a new successful CAB route run exists:
+- 112 component references placed.
+- 8 edge-clearance violations at J1 contact pads.
+- 130 unconnected pads/items.
+- Freerouting partition orchestration previously failed before BASSMAN/SHARED; no completed 3/3 route.
+- 71 pre-existing DSN clearance conflicts.
+- Do not claim completion or issue Gerbers.
+
+## 9.4 Work discipline for next session
+1. Commit the prepared source and footprint files atomically, then run only the independent MAINBOARD placement workflow.
+2. Inspect its actual KiCad DRC and artifact before changing routes.
+3. Correct placement and all pad-map/footprint mismatches before autorouting.
+4. In parallel, fix CAB-FENDER route isolation and routing gates without rerunning MAINBOARD workflow.
+5. Produce a new complete canonical restore record every 15 minutes of active work, containing full project state, source file inventory, exact branch head, run IDs/conclusions, DRC metrics and next actions.
+6. No manufacturing outputs until board-specific electrical, mechanical, DRC and single-sided gates pass.
 
 ---
 End of R3.76 canonical restore record.
