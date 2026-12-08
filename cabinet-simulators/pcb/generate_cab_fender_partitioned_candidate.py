@@ -233,7 +233,7 @@ with open(REPORT,"w",encoding="utf-8") as f:
     f.write("Twin column: x=2.5..25.0 mm, y=7..140 mm. Bassman column: x=33.0..55.5 mm, y=7..140 mm.\n")
     f.write("Central 8 mm nominal seam; U3 DIP14 is 9.78 mm wide with a 0.45 mm local clearance moat into both columns; C31/C32 sit on their respective sides.\n")
     f.write("Shared supply parts C37/C38/R68 occupy the lower common power strip.\n")
-    f.write("J1 remains an unverified 2x8 edge-contact placeholder; final card-edge copper geometry is not released.\n")
+    f.write("J1 is one row of eight F.Cu edge fingers. It mates to pins 1-8 of ONE spring row in the 2x8 MAINBOARD socket; the opposite spring row (pins 9-16) is intentionally unused because the daughtercard has no copper on its reverse face. Verify actual spring-row numbering and edge-contact mechanics against the purchased connector before fabrication.\n")
     f.write("Shared nets only: +12V, -12V, PWR_0V, AGND. Twin and Bassman signal paths remain disjoint.\n")
     f.write("Placed references: %d / %d; F.Cu tracks: 0; vias: 0.\n"%(len(placed)+1,len(rows)))
     f.write("Single-sided F.Cu only, no B.Cu tracks/zones, no vias. Placement is not routed and is not a fabrication release.\n\n")
