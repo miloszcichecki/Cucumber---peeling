@@ -127,19 +127,23 @@ add_route(input_gnd,output_gnd,agnd_detour)
 # Route outside the J_SEL footprint on the left-hand side (x=80 mm); no slot throw is fanned out.
 sel_buffer=find_pad("J_SEL","1")
 tp_buffer=find_pad("TP5","1")
+# The selector-common spur and feedback branch form one connected F.Cu tree.
+# The TP5 branch leaves the feedback trunk at (82,74), then drops at x=78.
+# This avoids the S4_BASSMAN_IN escape near (78,48.4) and avoids duplicate
+# overlapping segments that previously left a 55.59 mm dangling BUFFER_OUT track.
 buffer_spur=[
-    sel_buffer.GetPosition(),
-    pcbnew.VECTOR2I(pcbnew.FromMM(78.00),pcbnew.FromMM(48.41)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(82.00),pcbnew.FromMM(74.00)),
+    pcbnew.VECTOR2I(pcbnew.FromMM(78.00),pcbnew.FromMM(74.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(78.00),pcbnew.FromMM(104.00)),
     tp_buffer.GetPosition(),
 ]
 add_route(sel_buffer,tp_buffer,buffer_spur)
 
-# Join the existing U6.2/U6.6 BUFFER_OUT feedback loop to selector pole-1 common.
-# The branch runs below J_SLOT2's provisional body, then joins the feedback track
-# at its existing x=6.20, y=62.50 endpoint. No slot throw is fanned out.
+# Join the U6.2/U6.6 BUFFER_OUT feedback loop to selector pole-1 common.
+# This route is continuous from J_SEL.1, through the x=82 corridor, to the
+# existing feedback track endpoint. No slot throw is fanned out.
 buffer_feedback_branch=[
-    pcbnew.VECTOR2I(pcbnew.FromMM(78.00),pcbnew.FromMM(48.41)),
+    sel_buffer.GetPosition(),
     pcbnew.VECTOR2I(pcbnew.FromMM(82.00),pcbnew.FromMM(48.41)),
     pcbnew.VECTOR2I(pcbnew.FromMM(82.00),pcbnew.FromMM(74.00)),
     pcbnew.VECTOR2I(pcbnew.FromMM(17.80),pcbnew.FromMM(74.00)),
