@@ -230,7 +230,7 @@ def main():
             imported = False
             removed_zero = 0
             reason = ""
-            backup_path = BOARD_PATH + ".pre_" + domain
+            backup_path = os.path.join(ROOT, "CAB_FENDER_CARD_R07_PLACEMENT_PRE_%s.kicad_pcb" % domain)
             if timed_out:
                 reason = "router timed out after %d s; SES not imported" % TIMEOUT_SECONDS
             elif not os.path.isfile(stage_ses) or os.path.getsize(stage_ses) < 100:
@@ -250,12 +250,19 @@ def main():
                         raise RuntimeError("Could not save board after " + domain + " pass")
                     imported = True
                 except Exception as exc:
-                    reason = "SES import/validation failed: " + str(exc)
+                    reason = "SES import/validation failed: " + repr(exc)
                     if os.path.isfile(backup_path):
-                        board = pcbnew.LoadBoard(backup_path)
-                        if board is None:
-                            raise RuntimeError("Could not restore pre-import board after " + domain + " failure")
-                        shutil.copyfile(backup_path, BOARD_PATH)
+                        try:
+                            restored = pcbnew.LoadBoard(backup_path)
+                            if restored is None:
+                                raise RuntimeError("pcbnew.LoadBoard returned None for backup")
+                            board = restored
+                            shutil.copyfile(backup_path, BOARD_PATH)
+                        except Exception as restore_exc:
+                            reason += "; rollback failed: " + repr(restore_exc)
+                            with open(LOG_PATH, "a", encoding="utf-8") as diagnostic:
+                                diagnostic.write("\\nROLLBACK ERROR %s: %s\\n" % (domain, repr(restore_exc)))
+                            raise RuntimeError(reason)
                 finally:
                     if os.path.exists(backup_path):
                         os.remove(backup_path)
