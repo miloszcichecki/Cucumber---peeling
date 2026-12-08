@@ -47,3 +47,8 @@ Recorded after the user reviewed the R3.84 text:
 - Neither the LINE/INSTRUMENT selector nor the CAB selector is mounted on MAINBOARD. Both are external mechanical switches. MAINBOARD contains only clearly identified through-hole wire-solder pads for their contacts/signals; do not place switch footprints or plug-in headers as if the switches were mounted on the PCB.
 - No physical controls/manipulators are to load or occupy MAINBOARD. The board carries the four daughtercard sockets and its required electronics only.
 - These constraints are binding for generator scripts, KiCad PCB, netlist, mechanical drawing, BOM and validation. Any stale file saying six purchased, or showing on-board switch/header mounting, must be corrected rather than treated as current authority.
+
+
+## 6. Explicit axis clarification — correction to assistant status wording
+
+The approved CAB-FENDER outline is **58 mm high × 175 mm long** (58 × 175 mm). In the rack/card orientation, 58 mm is the constrained vertical height and 175 mm is the card length/depth dimension. The instruction to investigate lengthening applies only to the 175 mm dimension while retaining 58 mm height. Never describe 175 mm as card height. Do not treat 58 mm as approximate: it is the recorded target dimension in this restore checkpoint.
