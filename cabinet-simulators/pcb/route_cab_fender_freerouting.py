@@ -46,10 +46,13 @@ def main():
     board = pcbnew.LoadBoard(BOARD_PATH)
     if board is None:
         raise RuntimeError("Cannot load CAB-FENDER board: " + BOARD_PATH)
-    # Export the one-copper-layer board as-is and let Freerouting report whether
-    # its Specctra engine can route this single-layer design. The import checks
-    # below are the hard safety gate: any via or non-F.Cu track is rejected and
-    # the original board is retained. Do not silently add a copper layer.
+    # Force the native KiCad stack to one copper layer before DSN export.
+    # Merely asking Freerouting to mark one of two DSN layers non-routable is
+    # insufficient: its SES importer may still materialize the second layer.
+    settings = board.GetDesignSettings()
+    settings.SetCopperLayerCount(1)
+    if settings.GetCopperLayerCount() != 1 or settings.IsLayerEnabled(pcbnew.B_Cu):
+        raise RuntimeError("Could not establish a native F.Cu-only KiCad stack")
     before = footprint_signature(board)
 
     for path in (DSN_PATH, SES_PATH):
