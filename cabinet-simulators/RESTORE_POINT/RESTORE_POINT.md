@@ -2,6 +2,7 @@
 
 **Restore key:** CABINET-PCB-RP-2026-12-08-R1  
 **Last consolidated:** 2026-12-08  
+**Latest routing-stack correction:** `8b961b9634ad69ec306120c7756090114ab37839` (native one-copper-layer KiCad stack enforced in both generators, both Freerouting wrappers and the single-sided validator).
 **Repository:** `miloszcichecki/Cucumber---peeling`  
 **Working branch:** `cab-fender-twin-bassman`  
 **Restore-point first commit:** `d0d1da200ef40e9fe3474cfa284ebc56ae64c251`  
@@ -375,3 +376,34 @@ The intended physical arrangement is **not crossed between spring rows**:
 
 ### Save/continuity rule
 This file is the canonical engineering journal and restore point. Keep all current decisions, test results, logs/artifact references, and next actions summarized here, with source reports linked by repository path. Do not create a new restore folder or scatter new checkpoint documents elsewhere.
+
+
+## 12. 2026-12-08 routing failure analysis and corrective change
+
+The completed CAB-FENDER routing workflow run 291 (`47951735796`, head `9a6acf244811a20f68b62b70dd40e27ba60fc38b`) must **not** be interpreted as a routing pass. Its generated report records:
+
+`NO ROUTE IMPORTED; original F.Cu board retained. Reason: Single-sided contract violation: 0 vias, 573 non-F.Cu tracks`
+
+This proves the earlier strategy of exporting a two-copper-layer KiCad board and passing `--router.layers.routable=true,false` did not enforce the required single-sided output. The wrapper correctly rejected the imported SES and retained the pre-route board. The workflow's overall success only means generation and validation scripts completed; it does not mean Freerouting completed the routing.
+
+Root cause found in both generators:
+- MAINBOARD explicitly called `setup.SetCopperLayerCount(2)`.
+- CAB-FENDER relied on KiCad's default two-layer board stack.
+- Both boards therefore exported a two-layer DSN; the SES importer could materialize tracks on the second copper layer despite the routing-layer argument.
+
+Corrective commits on `cab-fender-twin-bassman`:
+- `c6f75184dea885c1a0d36495171849566d128edf`: MAINBOARD generator now creates a native one-copper-layer board.
+- `bfdcfcd4e27e162fdee9fe32bee2de5a36634347`: CAB-FENDER generator now creates a native one-copper-layer board.
+- `12cee902b57ba835b9d13bf2efb3217ac18a1e78`: single-sided validator now requires exactly one copper layer and rejects enabled B.Cu.
+- `d9b8707be098c0683709edaa92a3c0a9b799f908`: CAB-FENDER router explicitly enforces one copper layer before DSN export.
+- `8b961b9634ad69ec306120c7756090114ab37839`: MAINBOARD router explicitly enforces one copper layer before DSN export.
+
+The board geometry, footprint positions, card spacing, connector mapping and no-via requirement are unchanged. This is a routing-stack correction only.
+
+Validation status after the correction:
+- **Not yet verified by a completed CI run.** Runs triggered by intermediate commits were cancelled while the older run 292 remained active. Do not mark the correction as passed until a workflow tests the exact branch head `8b961b9634ad69ec306120c7756090114ab37839`.
+- Run 292 (`47952650088`, head `d34bf5ff1727c8a815063ac8f9855ccbfd1dc92c`) was still in progress at the time of this update. It predates the native one-layer correction and cannot validate it.
+- Re-run the workflow against the current branch head after the active run releases the concurrency group. Confirm the exported DSN has only F.Cu, SES import yields zero vias and zero non-F.Cu tracks, then inspect DRC and remaining unconnected counts.
+- Do not infer completion from GitHub Actions conclusion alone. Explicitly inspect both routing reports for `NO ROUTE IMPORTED`, both DRC reports, the native PCB layer count, and the final board files.
+
+**Current status remains IN PROGRESS — NOT FOR FABRICATION.**
