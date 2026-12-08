@@ -125,3 +125,39 @@ Status:
 - No PCB footprint or track was changed in this review.
 - Next: construct an explicit coordinate-level route sketch for each of nets 12, 13, 7 and 8, including track width and clearance envelopes, and check whether the end-bypass corridors remain open. If the route needs a jumper, via, second copper layer, or unrelated component movement, stop and ask before introducing it.
 - DRC, 3D Viewer and physical verification remain unperformed.
+
+
+## 9. Cross-board mechanical envelope requirement — MAINBOARD routes vs CAB-card components
+
+User explicitly flagged that the free gap between adjacent CAB cards cannot be treated as empty by default: the vertical CAB cards will themselves carry components, leads, solder joints and possibly connectors. Any proposed MAINBOARD routes must eventually be checked against the installed card assembly, not only against the nominal card PCB planes.
+
+Mandatory design rules:
+1. Model each CAB card as a 3D occupied envelope: 1.6 mm PCB substrate, component bodies on both faces, lead protrusions, solder fillets, connectors, and assembly tolerance.
+2. Distinguish component height normal to the CAB PCB (projects into the inter-card gap), footprint placement along card depth/height, through-hole lead and solder protrusion on the opposite face, and card insertion/removal sweep.
+3. Do not assume the nominal 25 mm between bare card faces is all available for MAINBOARD components or wiring.
+4. Where needed, reserve a no-component zone or a documented low-profile-only zone on the relevant CAB-card face. Do not impose a blanket keep-out until actual CAB-card layouts are developed.
+5. The immediate C5/C6 relocation study is allowed to proceed using bare card planes as the first geometric envelope; its clearance figures must be labelled provisional until the CAB-card layouts exist.
+6. Before finalizing MAINBOARD placement/routing, cross-check both facing CAB-card sides and their lead/solder protrusions.
+
+## 10. C5/C6 bare-card-plane relocation envelope study — 2026-12-08
+
+Source PCB re-fetched and confirmed at blob SHA `f2acf7c9f24e9c5b7cb70f62663bc2e36cede2e5`. No PCB edits made.
+
+Geometry-only result:
+- Slot-1 and slot-2 card planes are X=24.0 and X=50.6 mm; with 1.6 mm cards, facing surfaces are X=24.8 and X=49.8 mm. Bare-surface gap = 25.0 mm.
+- Current C5/C6 are at X=30, 0°; their 22 mm body width projects X≈19…41 mm, overlapping the slot-1 card plane by 5.0 mm (5.8 mm relative to its facing surface).
+- Trial C5 center (36.8,63), C6 center (36.8,91), both rotated 90°, projects body width X≈31.05…42.55 mm.
+- This gives 6.25 mm clearance to slot-1 facing surface and 7.25 mm to slot-2 facing surface. Nominal residual gap around the 11.5 mm body width is 13.5 mm total.
+- Relative to the existing slot-1 surface overlap of 5.8 mm, the candidate yields 6.25 mm positive clearance: approximately 12.05 mm net clearance improvement.
+- X=36.8 is chosen instead of exact gap center X=37.3 because the PWR_0V track at X=38.4983 lies close to the rotated pad centerline. With 2.4 mm pads, 0.2 mm track width and assumed 0.2 mm clearance, pad-to-track edge clearance is approximately 0.398 mm at X=36.8; at X=37.0 it is approximately 0.198 mm and therefore marginally below that assumed rule.
+- Candidate pad centers under the existing rotation convention: C5 net12 (36.8,53), net13 (36.8,73); C6 net7 (36.8,81), net8 (36.8,101).
+- The PWR_0V copper rail passes beneath the projected body envelope in XY; this is not automatically a mechanical collision, but real underside/lead/solder access must be checked.
+
+Report: `cabinet-simulators/pcb/C5_C6_RELOCATION_ENVELOPE_STUDY_R0.1_2026-12-08.md`
+
+Important limitation:
+- This clears the **bare card planes only**. CAB-card component layouts are unfinished, so the final assembly clearance is not known.
+- The four affected nets (12,13,7,8) have not yet been rerouted. The PWR_0V connected rail/diagonals and -12V rail remain routing obstacles.
+- No footprint or track was modified. No KiCad DRC, 3D Viewer, or physical check was run.
+
+Next action: use this X=36.8 placement as a geometry candidate and test explicit single-layer F.Cu escape routes for all four nets. If the route cannot be completed without violating clearance/topology, stop and report the exact obstruction; do not force a PCB edit.
