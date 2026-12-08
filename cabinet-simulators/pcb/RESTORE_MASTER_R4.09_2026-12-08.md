@@ -382,3 +382,24 @@ Next:
 5. Do not alter the production PCB, net map or selector harness pinout until an exact connector arrangement and complete legal route are demonstrated.
 
 No PCB geometry, nets, outline or pin assignments were changed. No connector family was selected. No complete 1.00/1.00 mm route was demonstrated. KiCad DRC, 3D Viewer and physical connector/etch tests remain unperformed.
+
+
+## 18. Wider-pitch split-socket refinement — 2026-12-08
+
+The previous two-socket placement study used a provisional 2.54 mm pitch / 1.7 mm pad model. Its adjacent pad copper gap is only 0.84 mm, so it is not the preferred model where connector choice is still flexible.
+
+New addendum in:
+`MAINBOARD_SPLIT_SELECTOR_SOCKET_PLACEMENT_STUDY_R0.2_2026-12-08.md`
+Commit: `e9109811f0ba9aeff4a13dc4b3bf020cd547de2c`.
+
+Preferred geometry model for continued study:
+- Two 2×2 connectors, one serving Slots 1+2 and the other Slots 3+4.
+- 3.96 mm pitch in both axes.
+- Assumed 2.20 mm THT pad size gives 1.76 mm pad-to-pad copper edge gap.
+- Socket centers remain (39.82,175.00) and (93.02,175.00) mm.
+- Resulting summed output endpoint Manhattan lower bound: **347.04 mm**.
+- This remains a lower bound only; not a routed-length prediction or proof of track-to-pad clearance.
+
+A 5.08 mm-pitch locking connector may also be compared if its body and mating plug fit. The 2.54 mm-pitch 1.7 mm pad model is retained as a historical comparison but is no longer the preferred geometry.
+
+No PCB footprint, track, net, outline or harness assignment was changed. No complete 1.00/1.00 mm route, KiCad DRC, 3D Viewer or physical fit test was run.
