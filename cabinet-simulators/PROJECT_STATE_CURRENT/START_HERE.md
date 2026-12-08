@@ -60,14 +60,12 @@ Run #310's complete ZIP (KiCad boards, DRC, DSN/SES and router logs) is also sav
 
 ## Current continuation — 2026-12-08
 
-For work resumed after this frozen snapshot, use section 14 of the live canonical restore point. The status below supersedes the older queue and engineering summaries in this historical snapshot.
+For work resumed after this frozen snapshot, use section 14 of the live canonical restore point. The status below supersedes older workflow queue and engineering summaries.
 
-- Runs #311, #313, #314 and #315 completed successfully as GitHub Actions jobs; artifacts were inspected.
-- #314 and #315 both produced a TWIN-only Freerouting SES, but the Python import/rollback failed because the backup filename ended with the wrong extension. No CAB-FENDER autoroute was imported; DRC stayed at 8 J1 edge findings and 174 unconnected pads.
-- MAINBOARD in #315 had 0 DRC violations, 0 dangling tracks and 5 unconnected pad pairs. The open pairs change between router runs, so the static jumper CSV cannot be treated as current.
-- Run #316 (ID 48015629997, source d4b2054e01aa245241bfa8959d2c51df3ec5a79f) is in progress. It includes the corrected SES backup filename and the new DRC-derived jumper generator.
-- A reporting-only correction to the CAB-FENDER track-count regex is committed after #316's fixed source SHA. It does not change board geometry or routing; include it in the next run after #316 completes.
-- Runs #314 and #315 ZIPs are saved in Library under Cabinet Simulator Project Snapshots.
-- A proposed MAINBOARD BUFFER_OUT route edit was reverted after #314/#315 showed no dangling-track warning. Do not treat the old warning as a current open issue unless a fresh DRC reproduces it.
+- #316 (ID 48015629997) completed successfully. CAB-FENDER generated TWIN, BASSMAN and SHARED SES files, but none imported: the first stage failed with a SWIG iterable error, and later stages inherited an invalid SWIG proxy. Final CAB-FENDER remained unchanged at 75 F.Cu tracks, 8 J1 edge findings, 174 unconnected pads, 0 footprint errors.
+- MAINBOARD #316: 299 F.Cu tracks, 0 vias, 0 non-F.Cu tracks; DRC 0 violations, 6 unconnected pad pairs, 0 footprint errors. DRC-derived jumper generator parsed and verified all 6 pairs, with 0 unresolved. Proposed links are recorded in section 14.10; they are not installed.
+- #316 artifact (16147852320) is preserved in Library as run316-kicad(1).zip.
+- #317 (ID 48018794976, source acb16318e4f879d716682bc2a4913a35e186df3f) is running a diagnostic build. It records exact traceback and transaction phase and improves rollback reload validation. Inspect that before changing the SES importer again.
+- Both boards remain NOT FOR FABRICATION. Preserve F.Cu-only construction, zero vias, frozen connector geometry and Twin/Bassman signal separation.
 
-**Immediate order:** inspect #316's true SES import result, the Bassman/Shared pass status, final DRC and generated jumper report. Do not launch a duplicate while #316 is active. Keep both boards NOT FOR FABRICATION until routes, DRC, connector sample/coupon and mechanical checks pass. Preserve F.Cu-only construction, zero vias, frozen connector geometry and Twin/Bassman separation.
+**Immediate order:** inspect #317 traceback and artifact; identify the precise SES transaction failure phase; then fix importer and rerun. Do not treat router SES files as imported copper until the KiCad board file and DRC prove it.
