@@ -1,0 +1,329 @@
+# CABINET SIMULATOR — MASTER RESTORE POINT
+
+**Restore key:** CABINET-PCB-RP-2026-12-08-R1  
+**Last consolidated:** 2026-12-08  
+**Repository:** `miloszcichecki/Cucumber---peeling`  
+**Working branch:** `cab-fender-twin-bassman`  
+**Current known branch head before this restore-point commit:** `7ab157019bf8dcbc5184ec57bd6ad049f614ab29`  
+**Restore-point purpose:** single entry point for resuming MAINBOARD + CAB-FENDER PCB engineering without rediscovering decisions across the repository.
+
+> Start every continuation by reading this file first. Do not restart the design from scratch, do not overwrite frozen geometry, and do not claim fabrication readiness until the release gates below pass.
+
+---
+
+## 1. Project scope and immediate priorities
+
+This workstream is the Cabinet Simulator hardware: one MAINBOARD/backplane and plug-in daughtercards, currently CAB-FENDER (Twin + Bassman speaker-response simulation). The immediate priorities are:
+
+1. Finish MAINBOARD geometry, routing, electrical checks and mechanical stack-up.
+2. Finish CAB-FENDER routing on a strictly single-sided board.
+3. Verify the common 805 card-edge interface against the actual purchased connector.
+4. Consolidate all manufacturing evidence and only then prepare fabrication outputs.
+
+Do not confuse this workstream with the separate Fender Twin Reverb AB763 analog amplifier-simulator project. That amplifier project has its own SPICE/netlist archive and is not the PCB task being resumed here.
+
+No board in the current state is approved for fabrication.
+
+## 2. Binding system-wide mechanical rules
+
+### 2.1 Daughtercard orientation
+
+All daughtercards stand vertically and are inserted downward from above. Their PCB planes are:
+- perpendicular to the enclosure floor;
+- perpendicular to the front panel;
+- parallel to the enclosure side walls.
+
+Viewed from the front, only the narrow card edges are visible. Cards are removed upward with the front panel installed. They are not hot-swappable.
+
+MAINBOARD lies flat on the enclosure floor. Its edge sockets accept the lower edges of the vertical daughtercards.
+
+### 2.2 Common connector datum and retaining bar
+
+All card sockets must lie on one common straight line and share the same:
+- connector orientation and mating datum;
+- insertion depth and card-edge contact datum;
+- card-plane alignment.
+
+All cards must be parallel to one another and to the enclosure side walls.
+
+A continuous removable top retaining bar/flat spans the card bank and acts as a withdrawal stop, not as a clamp. Use broad, smooth or compliant contact lands and enough clearance that the retainer cannot bend or crush the PCB laminates.
+
+The seated card envelope — components, hardware, leads and solder joints included — must remain behind the front panel inner plane F0 with positive clearance. Apply the same standard to CAB-FENDER, microphone cards, mic selector, output/interface and power cards if they are plug-ins, plus future cards.
+
+### 2.3 Card spacing — corrected calculation
+
+The user's required **free clearance between the facing laminate surfaces** of adjacent daughtercards is 25.0 mm. Card thickness is 1.6 mm.
+
+Therefore the socket/card centreline pitch is:
+
+`25.0 + 0.8 + 0.8 = 26.6 mm`
+
+For four cards, the first-to-fourth centreline span is:
+
+`3 × 26.6 = 79.8 mm`
+
+Do not add the 53 mm connector length to this pitch. Connector body width is relevant only to local footprint, pad and routing keepouts. Do not repeat the earlier incorrect calculation that added connector width to the card-bank pitch.
+
+### 2.4 Single-sided manufacturing constraint
+
+For both boards:
+- F.Cu copper only;
+- no B.Cu tracks or zones;
+- no plated vias;
+- any unavoidable crossover must be an insulated THT wire jumper, with reference, endpoints, length and assembly note recorded.
+
+Do not silently relax this rule to make an autorouter succeed.
+
+## 3. MAINBOARD — frozen candidate geometry
+
+**Candidate outline:** 140.0 × 170.0 mm. This is within the user's preferred 140 × 170 mm envelope; it is not proven to be the absolute minimum.
+
+Four 805 socket centres, all at Y=137.0 mm and rotated 90°:
+| Slot | X (mm) | Y (mm) | Rotation |
+|---|---:|---:|---:|
+| J_SLOT1 | 24.0 | 137.0 | 90° |
+| J_SLOT2 | 50.6 | 137.0 | 90° |
+| J_SLOT3 | 77.2 | 137.0 | 90° |
+| J_SLOT4 | 103.8 | 137.0 | 90° |
+
+Adjacent socket-axis pitch = 26.6 mm. First-to-fourth span = 79.8 mm. The 805 53 mm long axis follows the lower card edge along MAINBOARD Y.
+
+Do not enlarge or split MAINBOARD without first reporting the exact constraint, proposed dimensions and alternatives for the user to decide. Optimize the whole component and routing envelope; connectors do not have to be centred on the board.
+
+**Current generator:** `cabinet-simulators/pcb/generate_mainboard_placement.py`  
+**Controlling geometry record:** `cabinet-simulators/pcb/MAINBOARD_CARD_BANK_GEOMETRY_R0.2.md`
+
+The latest CI attempt generated a MAINBOARD placement with 20 footprints and 23 nets, but stopped at the card-edge mating validator before running MAINBOARD known-net routing, DRC, artifact upload or generated-file commit. Therefore the latest 140 × 170 geometry has not yet been fully verified by that run.
+
+Previous, older MAINBOARD validation reported 36 unconnected pad pairs, largely around selector and card-slot connectivity. Treat that count as historical, not as the verified count for the latest geometry. Re-run the complete pipeline and use its new report.
+
+### MAINBOARD netlist baseline
+
+File: `cabinet-simulators/pcb/MAINBOARD_PAD_NETLIST_R0.1.csv`
+
+Each of four slots has 16 socket contacts:
+- pins 1–8: +12V, -12V, PWR_0V, slot-specific TWIN input, slot-specific TWIN output, slot-specific BASSMAN input, slot-specific BASSMAN output, AGND;
+- pins 9–16: NC / electrically unused opposite spring row.
+
+Other defined items include U6 input buffer, J_PWR three-way power input, J_INPUT, J_OUTPUT, J_SEL 2P8T selector harness, TP1–TP6 and local bypass capacitors. Connector pin numbering remains provisional until checked against the actual 805 part.
+
+MAINBOARD has not yet passed full route completion, KiCad DRC, selector harness verification, or chassis mechanical fit.
+
+## 4. CAB-FENDER — frozen card architecture
+
+**Board outline:** 58 × 175 mm. Do not revert to 58 × 120, 120 × 58, or 160 × 78 proposals.
+
+Two independent signal columns:
+- Twin: X=2.5…25.0 mm, Y=7…140 mm;
+- Bassman: X=33.0…55.5 mm, Y=7…140 mm;
+- central seam nominally 8 mm;
+- U3 is one shared physical DIP14 at the boundary, with its Twin and Bassman pins assigned to their respective channels;
+- shared supply region contains C37/C38/R68.
+
+Electrical baseline:
+- five TLE2074AIN PDIP-14 packages;
+- 112 unique references in the physical manifest (68 R, 38 C, 5 IC, 1 connector);
+- Twin and Bassman signal paths must remain independent;
+- only +12V, -12V, PWR_0V and AGND are shared where the controlled netlist specifies;
+- separate input/output signals for Twin and Bassman;
+- do not change the five DIP14 package mapping or merge signal paths.
+
+Controlling manifest:
+`cabinet-simulators/pcb/CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.csv`
+
+The physical manifest audit and module-partition audit passed in CI:
+- 112 unique references assigned exactly once;
+- five TLE2074AIN DIP14 packages map pins 1–14 exactly once;
+- Twin/Bassman paths remain independent;
+- only supply rails and ground/reference are shared;
+- U3 remains one physical DIP14;
+- separate IN_TWIN/TW_JACK and IN_BASS/BASS_JACK contacts are retained.
+
+These are manifest/partition checks, not proof of completed PCB routing or fabrication readiness.
+
+## 5. J1 and HONGQIWEI 805 mating interface — critical frozen decision
+
+### 5.1 CAB-FENDER J1 is exactly one row of eight fingers
+
+J1 has exactly eight physical edge fingers on the daughtercard F.Cu face. The eight nets, in order, are:
+
+| J1 pad | Net |
+|---:|---|
+| 1 | +12V |
+| 2 | -12V |
+| 3 | PWR_0V |
+| 4 | IN_TWIN |
+| 5 | TW_JACK |
+| 6 | IN_BASS |
+| 7 | BASS_JACK |
+| 8 | AGND |
+
+No second copper row is to be added to the daughtercard. Do not invent J1.9–16 or eight extra signals.
+
+The MAINBOARD socket has 16 spring contacts in two rows of eight. One spring row contacts the eight F.Cu fingers; the opposing spring row presses against the bare reverse-side laminate and remains electrically unused. This is intentional and correct. Eight card fingers mating to a 2×8 socket is not a missing-contact error.
+
+### 5.2 Provisional dimensions
+
+- CAB-FENDER width: 58 mm.
+- J1 centre X: 29.00 mm.
+- Eight finger centres: 15.14, 19.10, 23.06, 27.02, 30.98, 34.94, 38.90, 42.86 mm.
+- Finger pitch: 3.96 mm.
+- First-to-last centre span: 27.72 mm.
+- Finger pad size: provisionally 2.80 × 5.50 mm.
+- Fingers reach the card edge at Y=175.00 mm.
+- MAINBOARD 805 placeholder: 2×8 contacts, 3.96 mm pitch within each row, 5.04 mm row spacing (nominal mechanical value around 5.08 mm).
+- CAB-FENDER F.Cu face is intended to face the active socket spring row; exact installed row and pin numbering must be confirmed on the physical part.
+
+### 5.3 Selected connector procurement
+
+Use the Chinese **HONGQIWEI 805 16P** socket. Do not design around EDAC as a purchasable substitute; user cannot source EDAC physically in Poland. EDAC 306-008-521-102 is retained only as a dimensional reference, not a procurement candidate.
+
+Seller listing recorded in the project:
+`https://www.harfington.com/en-gb/products/p-1311300`
+
+Seller-listed values (provisional, not a controlled manufacturer drawing): 16P, nominal 3.96 mm pitch, body approximately 53 × 8.7 × 16.3 mm, mounting-hole centres approximately 46 mm.
+
+Before fabrication, measure the delivered 805 sample:
+1. Contact-tail centre coordinates and row/face arrangement.
+2. Contact numbering from mating side and board side.
+3. Tail cross-section and required plated-hole diameter.
+4. Mounting-hole diameter and exact coordinates relative to contact datum.
+5. Card slot width and accepted 1.6 mm card thickness.
+6. Spring position, engagement length and insertion depth.
+7. Body envelope and screw clearance.
+8. Required finger width/length, copper thickness, plating, mask opening, bevel/chamfer and edge tolerances.
+
+Then make a 1:1 mechanical coupon and verify insertion/retention. The generic placeholder dimensions alone do not release the connector for production.
+
+### 5.4 DRC treatment
+
+Eight copper-to-edge findings at J1 are expected because the exposed fingers intentionally terminate at the card edge. Handle only J1 with a narrowly scoped edge-finger exception/rule. Do not globally relax board-edge clearance. All other edge-clearance findings remain errors.
+
+## 6. CAB-FENDER current routing state
+
+Last placement report recorded:
+- 112/112 references placed;
+- 75 F.Cu tracks;
+- 0 vias;
+- 38 direct same-net local links;
+- 11 local escapes/detours;
+- longer signal runs, power distribution and AGND trunks still open.
+
+The local routing script covers short pad-to-pad links only. It is not complete routing.
+
+The latest CI attempt executed:
+- physical manifest audit — PASS;
+- Twin/Bassman partition audit — PASS;
+- MAINBOARD netlist audit — PASS;
+- CAB-FENDER placement generation — completed;
+- 75 local F.Cu links — completed;
+- Freerouting wrapper — **NO ROUTE IMPORTED**; original F.Cu board retained. Its current reason string is: `CAB-FENDER must remain a one-copper-layer board before autorouting`.
+
+This means the current autorouter wrapper refuses to import a result under the single-layer rule. Do not report the CAB-FENDER as routed. Next engineering task is to inspect/fix the wrapper and/or use a routing method that genuinely preserves F.Cu-only/no-via construction, with insulated THT jumpers for any unavoidable crossovers. Any imported result must be checked for track layer, vias, shorts, clearances and remaining unconnected nets.
+
+## 7. Mechanical front-panel envelope and retention
+
+The card-front envelope must remain behind front-panel inner plane F0 with positive clearance when seated. Include component bodies, connector body, hardware, component leads and solder joints in the envelope — not just the bare PCB outline.
+
+All card sockets share one datum; card lower edges must seat to a common depth. The continuous top retainer prevents upward withdrawal but does not clamp the cards. Retainer contact must be broad/smooth/compliant and not bend the laminate.
+
+Open mechanical work:
+- dimensioned F0-to-socket stack-up;
+- card front datum C0;
+- exact insertion depth;
+- chassis mounting-hole coordinates;
+- retainer position, clearance and contact-land geometry;
+- actual connector body/fastener clearance;
+- verification that all seated component envelopes clear F0.
+
+The mechanical standards are binding, but the complete dimensioned chassis fit has not been demonstrated.
+
+## 8. CI failure record and immediate repair
+
+**Workflow:** CAB-FENDER KiCad placement build  
+**Run ID:** `47950424706` (run 288)  
+**Job ID:** `147086833868`  
+**Head commit tested:** `f2c3b53b36a6fe8327ecdad8447abf7b29c5c71a`  
+**Result:** failure in `validate_card_edge_mating.py`, before MAINBOARD known-net routing, DRC, artifact upload and generated-source commit.
+
+Exact failure:
+`RuntimeError: J_SLOT1 row spacing: -5.040 != 5.040 mm`
+
+The script assumed a positive X sign for the row separation. KiCad's actual footprint orientation produced the same correct 5.04 mm magnitude with negative sign. This is a validator sign bug, not evidence that the connector row spacing is wrong.
+
+**Repair already committed immediately before this restore-point update:**
+- file: `cabinet-simulators/pcb/validate_card_edge_mating.py`
+- change: compare `abs(x1-x2)` with 5.04 mm, leaving electrical pad-number/net mapping and unused-row checks intact;
+- commit: `6bb4123ca46ceecf95db5e19bf6e850698ff8d85`.
+
+The new run triggered by the repair must be checked. Do not assume it passed merely because the validator was edited.
+
+## 9. Source file index — authoritative project files
+
+All source paths below are relative to the repository root.
+
+### Restore point and mechanical standards
+- This file: `cabinet-simulators/RESTORE_POINT/RESTORE_POINT.md`
+- MAINBOARD card-bank geometry: `cabinet-simulators/pcb/MAINBOARD_CARD_BANK_GEOMETRY_R0.2.md`
+- Common daughtercard edge datum and retainer: `cabinet-simulators/pcb/COMMON_DAUGHTERCARD_EDGE_DATUM_AND_RETENTION_STANDARD_R0.1.md`
+- Front-panel clearance/envelope: `cabinet-simulators/pcb/DAUGHTERCARD_FRONT_PANEL_CLEARANCE_AND_ENVELOPE_R0.1.md`
+- HONGQIWEI 805 procurement decision: `cabinet-simulators/pcb/EDAC_805_SUBSTITUTION_COMPATIBILITY_DECISION_R0.1.md`
+
+### CAB-FENDER electrical and physical definition
+- Physical component/net manifest: `cabinet-simulators/pcb/CAB_FENDER_CARD_R07_COMPONENT_NETLIST_PHYSICAL_R0.1.csv`
+- Logical component/net manifest: `cabinet-simulators/pcb/CAB_FENDER_CARD_R07_COMPONENT_NETLIST_R0.1.csv`
+- Functional zone map: `cabinet-simulators/pcb/CAB_FENDER_FUNCTIONAL_ZONE_MAP_R0.1.csv`
+- Twin/Bassman partition audit source: `cabinet-simulators/pcb/validate_cab_fender_module_partition.py`
+- Physical netlist audit source: `cabinet-simulators/pcb/validate_cab_fender_physical_netlist.py`
+- J1 single-row mating decision: `cabinet-simulators/pcb/CAB_FENDER_J1_EDGE_CONTACT_DECISION_R0.2.md`
+- TLE2074AIN pin map: `cabinet-simulators/pcb/CAB_FENDER_TLE2074AIN_PHYSICAL_PINMAP_R0.1.md`
+
+### MAINBOARD electrical definition
+- MAINBOARD pad/net manifest: `cabinet-simulators/pcb/MAINBOARD_PAD_NETLIST_R0.1.csv`
+- MAINBOARD netlist audit: `cabinet-simulators/pcb/validate_mainboard_pad_netlist.py`
+- MAINBOARD generator: `cabinet-simulators/pcb/generate_mainboard_placement.py`
+- MAINBOARD known-net routing: `cabinet-simulators/pcb/route_mainboard_known_nets.py`
+
+### PCB generation, routing and verification
+- CAB-FENDER generator: `cabinet-simulators/pcb/generate_cab_fender_partitioned_candidate.py`
+- CAB-FENDER local routing: `cabinet-simulators/pcb/route_cab_fender_local_links.py`
+- CAB-FENDER Freerouting wrapper: `cabinet-simulators/pcb/route_cab_fender_freerouting.py`
+- Card-edge mating validator: `cabinet-simulators/pcb/validate_card_edge_mating.py`
+- Single-sided board validator: `cabinet-simulators/pcb/validate_single_sided_boards.py`
+- KiCad workflow: `.github/workflows/cab-fender-kicad.yml`
+- CAB-FENDER routing readiness audit (older context; apply later J1 R0.2 decision where it differs): `cabinet-simulators/pcb/CAB_FENDER_ROUTING_READINESS_AUDIT_R0.1_2026-12-07.md`
+- CAB-FENDER placement report (older text has a stale J1 description; later J1 R0.2 decision supersedes it): `cabinet-simulators/pcb/CAB_FENDER_CARD_R07_PLACEMENT_REPORT_R0.1.txt`
+
+Generated native KiCad files are in `cabinet-simulators/pcb/` and are build outputs, not authoritative design intent. Always regenerate from the current source scripts/manifests and verify the reports against the exact branch head.
+
+## 10. Exact resume checklist — do these in order
+
+1. Read this restore point fully; use the branch `cab-fender-twin-bassman`.
+2. Check the latest GitHub Actions run triggered by commit `6bb4123ca46ceecf95db5e19bf6e850698ff8d85`. Record run ID, head SHA, each step result, artifacts and generated reports.
+3. If mating validation still fails, inspect the actual KiCad pad coordinates and net mapping. Do not change the eight-finger J1 design to silence a validator.
+4. Fix the CAB-FENDER autorouting method so the output is genuinely F.Cu-only and via-free. Current wrapper refusal is an unresolved blocker, not a pass.
+5. Run MAINBOARD known-net routing on the corrected 140 × 170 mm geometry. Record each routed net and every remaining unconnected pad pair.
+6. Run KiCad 9 DRC on both boards. Separate geometric errors, shorts, edge-finger exceptions and unconnected nets. No masking with broad rule relaxations.
+7. Verify no B.Cu copper and no vias on either board. Document every THT jumper if needed.
+8. Complete selector/harness routing and verify selector switch pin mapping against the actual chosen switch/harness.
+9. Verify HONGQIWEI 805 pin numbering and mechanics from the delivered physical sample. Make a 1:1 coupon.
+10. Complete chassis stack-up: F0, C0, insertion depth, mounting holes and top retaining bar.
+11. Only after all gates pass, create fabrication outputs (Gerbers, drills, BOM, placement/assembly data) and a release report.
+
+## 11. Fabrication release gate — all required
+
+A board is not “finished” or fabrication-ready until all of these are true:
+- correct current KiCad source and generated board committed;
+- all intended nets connected, or explicitly documented THT jumpers installed;
+- zero shorts;
+- zero unexplained clearance/edge violations;
+- J1 edge-finger exceptions are narrowly scoped and correct;
+- no B.Cu copper and no vias;
+- connector footprint verified against the actual HONGQIWEI 805 part;
+- card insertion and contact geometry validated by a physical coupon;
+- all four daughtercards align on the common datum and 26.6 mm pitch;
+- front-panel F0 clearance is positive for the complete seated card envelope;
+- retainer bar geometry is dimensioned and cannot clamp/bend the cards;
+- KiCad DRC reports and manufacturing outputs correspond to the same committed revision.
+
+**Current status: IN PROGRESS — NOT FOR FABRICATION.**
