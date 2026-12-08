@@ -67,10 +67,11 @@ for net_name, pad_no, pad_y, bus_y, outer_x, source_y, feed_path in buses:
         raise RuntimeError("Slot pad map mismatch for %s" % net_name)
     lane_x = [cx - 4.50 for _, cx, _ in slots]
     # Pad-to-lane escapes and dedicated bus branches.
-    for pad, lx in zip(pads, lane_x):
+    for idx, (pad, lx) in enumerate(zip(pads, lane_x)):
         px = pcbnew.ToMM(pad.GetPosition().x)
         py = pcbnew.ToMM(pad.GetPosition().y)
-        if abs(px - (slots[pads.index(pad)][2])) > 0.02 or abs(py - pad_y) > 0.02:
+        expected_x = slots[idx][2]
+        if abs(px - expected_x) > 0.02 or abs(py - pad_y) > 0.02:
             raise RuntimeError("Unexpected %s pad geometry at %s" % (net_name, pad.GetPosition().Format()))
         route(pad, [pad.GetPosition(), point(lx, py), point(lx, bus_y)])
     # One continuous horizontal F.Cu bus through the four branch lanes.
