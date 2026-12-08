@@ -35,38 +35,15 @@ The R0.4 PCB remains unchanged at blob SHA `f2acf7c9f24e9c5b7cb70f62663bc2e36ced
 - Current real connector candidate remains Amphenol FCI 75869-130LF with 71600-104LF mating receptacle, not yet approved/placed.
 - Rotated inter-slot connector placements remain geometry studies only; Slot 2/4 rear-bypass routes and all shared rails remain to be demonstrated.
 
-## 5. C5/C6 copper-face underside direct-solder method — user clarification
+## 5. C5/C6 underside option
 
-The user clarified the intended mounting method:
-- C5/C6 bodies lie flat underneath MAINBOARD.
-- Their leads are bent flat and soldered directly to F.Cu surface copper lands/tracks.
-- No B.Cu copper.
-- No plated through-hole capacitor pads and no capacitor leads threaded through plated holes.
-- No drilled lead holes are required; the intended interface is direct soldering to exposed F.Cu lands.
+No underside mounting is accepted until the bottom Z-stack is measured: enclosure floor, standoffs, mounting hardware, capacitor body, lead/solder protrusion, wiring and service access. Bottom-side component mounting does not authorize B.Cu copper.
 
-New reusable KiCad footprint:
-`cabinet-simulators/pcb/footprints/CabinetSim_Custom.pretty/C_MPEM_4U7R20_100_UNDERBOARD_SOLDER_LANDS.kicad_mod`
+## 6. Status at R4.13
 
-Footprint has two F.Cu-only SMD lands, 2.4 × 3.0 mm, 20.0 mm pitch, with no drill definitions. Provisional placement study:
-- C5 center (35.6,64.0), pads at (35.6,54.0) LINE_HOT and (35.6,74.0) LINE_HOT_AC.
-- C6 center (35.6,92.0), pads at (35.6,82.0) LINE_COLD and (35.6,102.0) LINE_COLD_AC.
-- Nominal body envelope X=25.8…45.4 mm; C5 Y=53…75 mm; C6 Y=81…103 mm.
-- Slot 1 bare card-face datum leaves 1.0 mm nominal body clearance; CAB card facing-side parts/leads and insertion sweep still need verification.
-
-Detailed record:
-`C5_C6_COPPER_FACE_UNDERSIDE_SOLDER_MOUNT_STUDY_R0.1_2026-12-08.md`
-
-The footprint is a library item only; it has not yet been placed on Variant 2. Existing R0.4 tracks for nets LINE_HOT, LINE_HOT_AC, LINE_COLD and LINE_COLD_AC are 0.20 mm and terminate at the original THT pads. They must be fully rerouted in Variant 2 to the new surface lands at >=1.00 mm width and with >=1.00 mm track-to-track edge clearance. Do not retain orphaned original segments or globally widen them.
-
-The underside Z-stack remains a mechanical check: capacitor body, bent leads/solder fillets, chassis/floor, standoffs, wiring and service access. This check does not imply B.Cu or plated holes.
-
-## 6. Status at R4.14
-
-- Variant 1 R0.4 remains preserved unchanged.
-- Variant 2 redesign direction is user-authorized.
-- C5/C6 direct-solder copper-face mounting is now the selected method to evaluate; exact final placement and route are not yet accepted.
-- New standalone no-drill footprint and mounting study are committed.
-- No completed Variant 2 PCB routing is claimed.
+- Variant 1 preserved.
+- Variant 2 redesign direction documented and user-authorized.
+- No new routed PCB candidate has yet been created.
 - No KiCad DRC, 3D Viewer or physical fit/etch test is claimed.
 - Do not use R0.4 for toner-transfer fabrication under the 1.00/1.00 mm requirements.
-- Next: integrate the surface-land footprint into the Variant 2 placement, route the four affected nets and the remaining board connectivity, then complete geometry, DRC and assembly checks.
+- Next: build the Variant 2 block/placement candidate, then route from the preserved netlist under the locked fabrication rules. Record any impossible corridors rather than relaxing the rules.
