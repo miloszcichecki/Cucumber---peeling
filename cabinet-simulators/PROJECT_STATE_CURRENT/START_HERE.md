@@ -10,7 +10,7 @@
 
 This is a frozen, self-contained copy of the Cabinet Simulator project at the source revision above. The `FILES/` directory contains every file that was under `cabinet-simulators/` at capture time (360 files), preserving the original relative paths. The `WORKFLOWS/` directory contains all 9 `cab-fender-*.yml` workflows. These are duplicate Git-tree references to the exact original Git blobs, not hand-copied or reconstructed files. The snapshot manifest lists every captured source path and Git blob SHA.
 
-The current state and detailed handoff are in this file's companion section 13 of the canonical restore point. For immediate work, read the status below first.
+The original pause handoff is in section 13 of the canonical restore point. The live continuation and newer CI results are in section 14; section 14 supersedes the older workflow statuses below.
 
 ## Verified engineering state at pause
 
@@ -56,3 +56,17 @@ Run #310's complete ZIP (KiCad boards, DRC, DSN/SES and router logs) is also sav
 4. Continue routing, DRC and validation. Update the canonical restore point and this snapshot entry point after each meaningful milestone.
 
 **Do not restart from old R3.x checkpoints. This folder and the canonical restore point are the handoff.**
+
+
+## Current continuation — 2026-12-08
+
+For work resumed after this frozen snapshot, use section 14 of the live canonical restore point rather than treating the workflow queue above as current.
+
+- Runs #311 and #313 have completed successfully; their artifacts were inspected.
+- Run #314 (ID 48012954812, source 04c5ea54628a19b547ae2e2ddf9cdab4c94367cd) is the first three-domain CAB-FENDER routing validation and was in progress at the last update.
+- Run #315 (ID 48013668939, source f7aa793bb8180c580cef65446137920cb1ea1b11) is queued behind #314 and includes the final track-count report correction.
+- The live MAINBOARD jumper schedule was corrected against the #313 DRC. Do not use the older schedule copied under FILES as the current wiring list.
+- A MAINBOARD BUFFER_OUT/TP5 branch correction is committed but not yet validated. It requires a later integrated CI run after #315.
+- Both boards remain NOT FOR FABRICATION. Keep F.Cu-only, no vias, frozen connector geometry and Twin/Bassman separation.
+
+**Immediate order:** inspect #314, then #315; after those complete, validate the MAINBOARD BUFFER_OUT repair and the integrated final board outputs. Do not launch duplicate workflows while the queue is active.
