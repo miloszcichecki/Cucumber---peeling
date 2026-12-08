@@ -40,8 +40,30 @@ route(pad("U7",10),pad("U7",9))
 # left, avoiding the unused pin 1 and keeping the cold trace off the pad.
 route(pad("R8",2),pad("U7",2),[
     pad("R8",2).GetPosition(),pt(80,96),pt(80,99.92),pad("U7",2).GetPosition()])
+# Keep LINE_HOT_PAD clear of the adjacent J_SEL output throws. Escape left of
+# the selector header, then approach INA2134 pin 3 from below.
 route(pad("R8",1),pad("U7",3),[
-    pad("R8",1).GetPosition(),pt(68,96),pt(68,102.46),pad("U7",3).GetPosition()])
+    pad("R8",1).GetPosition(),pt(64,96),pt(64,102.46),pad("U7",3).GetPosition()])
+# Route CAB_SELECTED out from the common selector pad on its right-hand side.
+# The former direct diagonal crossed J_SEL.8 and the balanced-input pad area.
+route(pad("J_SEL",9),pad("TP6",1),[
+    pad("J_SEL",9).GetPosition(),pt(73,100),pt(95,93),pad("TP6",1).GetPosition()])
+# Balanced input THT pad links; both routes leave their 2x3 header pads through
+# the free outer side, avoiding adjacent +4dBu/-10dBV pads.
+route(pad("JP_PAD",3),pad("R8",1),[
+    pad("JP_PAD",3).GetPosition(),pt(78,74),pt(72,74),pt(72,94),pad("R8",1).GetPosition()])
+route(pad("JP_PAD",4),pad("R8",2),[
+    pad("JP_PAD",4).GetPosition(),pt(78,83),pt(82,83),pt(82,96),pad("R8",2).GetPosition()])
+# Matched line-input DC-block / pad legs; short local links that were left to
+# Freerouting in the previous candidate.
+route(pad("C5",2),pad("R4",1))
+route(pad("C6",2),pad("R7",1))
+# Close the nearby AGND return between slot-1 and MIC output harness.
+route(pad("J_SLOT1",8),pad("J_MIC_OUT",2))
+# Positive rail from the U7 bypass rail to the slot-4 bus entry. Route along
+# the right-hand service corridor rather than across the input circuitry.
+route(pad("U7",11),pad("J_SLOT4",1),[
+    pad("U7",11).GetPosition(),pt(95,105),pt(95,150.86),pad("J_SLOT4",1).GetPosition()])
 # LINE_OUT from receiver channel A to the external instrument/line selector.
 route(pad("U7",13),pad("J_MODE",3))
 # CAB_SELECTED selector common to MIC-card input test point.
@@ -58,7 +80,7 @@ if not pcbnew.SaveBoard(BOARD,b): raise RuntimeError("Could not save MAINBOARD R
 tracks=len([t for t in b.GetTracks() if t.GetClass()!="PCB_VIA"])
 if any(t.GetClass()=="PCB_VIA" for t in b.GetTracks()): raise RuntimeError("Unexpected via in local routes")
 with open(REPORT,"a",encoding="utf-8") as f:
-    f.write("\nMAINBOARD R0.2 local routes: U6 feedback; U7 SENSE feedback; symmetric LINE_COLD/HOT into U7; LINE_OUT to J_MODE.3; J_SEL.9 to TP6.1; U7.8 AGND reference directly to the AGND bus lane.\n")
+    f.write("\nMAINBOARD R0.2 local routes: U6 feedback; U7 SENSE feedback; balanced input pad and INA2134 connections with selector clearance; LINE_OUT to J_MODE.3; CAB_SELECTED routed around J_SEL throws; C5/C6 to matched pad resistors; slot-1/MIC AGND return; U7 +12V to slot-4 rail.\n")
     f.write("U6 pin7 to C1.1 remains a deliberate direct THT wire-link proposal; PWR_0V returns routed by Freerouting.\n")
     f.write("No dummy anchor/testpoint parts added. Tracks=%d; vias=0.\n"%tracks)
 print("MAINBOARD_R0.2_LOCAL_LINKS tracks=%d vias=0"%tracks)
