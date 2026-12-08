@@ -75,3 +75,28 @@ Existing nearby F.Cu routing and obstacles from prior static inspection:
 - Previous restore: `RESTORE_MASTER_R4.03_2026-12-08.md`
 
 Restore intent: resume by attempting a careful C5/C6-only rotation/relocation and electrical reroute. If infeasible, stop and evaluate card notches instead of forcing an unsafe PCB edit.
+
+
+## 7. First C5/C6 rotation/routing feasibility attempt — 2026-12-08
+
+The source PCB was re-fetched and confirmed unchanged at blob SHA `f2acf7c9f24e9c5b7cb70f62663bc2e36cede2e5`.
+
+Verified from the actual KiCad file:
+- C5 is currently centered at (30,68), with no explicit rotation angle (0°); pad 1 is at (20,68), net 12 LINE_HOT; pad 2 is at (40,68), net 13 LINE_HOT_AC.
+- C6 is currently centered at (30,89), with no explicit rotation angle (0°); pad 1 is at (20,89), net 7 LINE_COLD; pad 2 is at (40,89), net 8 LINE_COLD_AC.
+- Thus the proposed 90° orientation is a real 0° -> 90° rotation, not an additional 90° turn from an existing 90° placement.
+- Proposed centers (35.5,63) and (35.5,91) yield the intended vertical pad pairs (35.5,53)/(35.5,73) and (35.5,81)/(35.5,101), subject to KiCad's positive-angle convention already assumed in the relocation study.
+
+Static routing obstruction confirmed in F.Cu:
+- Net 19 PWR_0V has a continuous rail at X=38.4983 from Y=50.5754 to 103.1717, connected at its upper end to a diagonal segment from (28.5833,40.6604) and at its lower end to a diagonal segment ending at (52.4583,117.1317).
+- The proposed C5/C6 pads for nets 13 and 8 lie left of X=38.4983, while their existing downstream circuitry (R4/R3) lies right of it. Both nets therefore need to go around an end of this connected PWR_0V barrier; a direct route would cross PWR_0V.
+- The other two nets also have tight escape constraints around the -12V rail at X=26.195 (Y=50…107.7379) and the PWR_0V rail at X=21.6505 (Y=54.9005…89.733).
+- The net-8 destination R3 pad at (52.92,116) is already close to the PWR_0V diagonal endpoint (52.4583,117.1317); estimated center distance is about 1.22 mm, leaving only about 0.32 mm between a 1.6 mm pad edge and a 0.2 mm track edge before any new route is added.
+
+Decision for this attempt:
+- No footprint or track was modified. No half-routed PCB candidate was created or committed.
+- The proposed 35.5 mm X placements are mechanically plausible, but a safe four-net single-layer reroute has not yet been demonstrated. The PWR_0V connected rail/diagonals are the dominant obstacle.
+- Do not interpret the rotation trial as completed. Continue with a route-around-end feasibility sketch or evaluate a different C5/C6 center that places both pads and their destination circuitry on the same side of the PWR_0V barrier.
+- If a safe route cannot be achieved without moving unrelated parts or violating single-sided construction, stop and evaluate approved notches in the CAB card. Do not silently add vias, jumpers, second-layer copper, or alter the electrical topology.
+
+This was a static text/geometry inspection only. KiCad DRC, 3D Viewer, and physical fit were not run.
