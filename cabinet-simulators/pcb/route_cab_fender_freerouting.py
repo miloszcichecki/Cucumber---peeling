@@ -8,8 +8,8 @@ LOG=os.path.join(ROOT,"CAB_FENDER_CARD_R07_FREEROUTING_LOG_R0.1.txt")
 WORKER=os.path.join(ROOT,"process_cab_fender_domain_worker.py")
 MASTER_BACKUP=os.path.join(ROOT,"CAB_FENDER_CARD_R07_PLACEMENT_PRE_PARTITIONED.kicad_pcb")
 BASELINE=os.path.join(ROOT,"CAB_FENDER_FOOTPRINT_SIGNATURE_R0.1.json")
-DOMAINS=("TWIN","BASSMAN","SHARED")
-DOMAIN_TIMEOUT=720
+DOMAINS=("SHARED","TWIN","BASSMAN")
+DOMAIN_TIMEOUT=1020
 def append_report(message):
     with open(REPORT,"a",encoding="utf-8") as f:
         f.write("\nFREEROUTING ISOLATED DOMAIN ROUTING R0.7\n"+message.rstrip()+"\n")
@@ -42,7 +42,7 @@ def main():
         with open(LOG,"w",encoding="utf-8") as combined:
             combined.write("CAB-FENDER ISOLATED DOMAIN ROUTING R0.7\n")
             combined.write("Fresh pcbnew process per domain; parent process holds no SWIG board object.\n")
-            combined.write("Order TWIN -> BASSMAN -> SHARED; all-or-nothing rollback. F.Cu only; no vias.\n")
+            combined.write("Order SHARED -> TWIN -> BASSMAN; power/reference trunks route first, then isolated signal domains. All-or-nothing rollback. F.Cu only; no vias.\n")
             combined.flush()
             for domain in DOMAINS:
                 code,out,elapsed=run_worker(domain)
