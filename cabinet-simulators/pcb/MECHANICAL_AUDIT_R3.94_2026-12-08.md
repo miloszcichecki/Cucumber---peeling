@@ -1,67 +1,59 @@
-# MECHANICAL AUDIT R3.94 — 2026-12-08
+# MECHANICAL AUDIT R3.94 — CORRECTED — 2026-12-08
 
 Repository: `miloszcichecki/Cucumber---peeling`
 Branch: `cab-fender-twin-bassman`
-Basis: `RESTORE_MASTER_R3.93_2026-12-08.md`
-Status: mechanical review only; NOT a fabrication release.
+Authoritative baseline: `RESTORE_MASTER_R3.93_2026-12-08.md`
+Status: mechanical review; not yet a fabrication release.
 
-## User-approved arrangement recovered from prior project discussion
+## Correction
 
-- Four CAB cards stand vertically.
-- Card planes are parallel to the enclosure side walls and perpendicular to the enclosure bottom/front panel.
-- Cards are inserted and removed vertically from above.
-- Slot axes are on a common connector line.
-- Adjacent slot-axis pitch: 26.6 mm. With 1.6 mm card laminates this leaves 25.0 mm clear between adjacent card planes.
-- MAINBOARD nominal candidate envelope: 140 x 170 mm.
-- Slot connector centers in MAINBOARD R0.3: X = 24.0, 50.6, 77.2, 103.8 mm; Y = 137.0 mm.
-- Card edge interface: one active 1x8 finger row on F.Cu; the second 805 spring row is electrically unused.
-- Mainboard is single-sided F.Cu; no vias or B.Cu tracks/zones.
+The approved CAB card envelope is **58 x 175 mm**. This is the current approved dimension and matches the committed CAB-FENDER PCB outline. The 120 x 58 mm dimension previously inserted into the first R3.94 audit was stale and incorrect. It is withdrawn and must not be used in any further design work.
 
-## Verified current PCB geometry
+The CAB-FENDER 58 x 175 mm outline is not a conflict and must not be shortened or rotated to satisfy that obsolete dimension.
+
+## Verified baseline geometry
+
+### CAB-FENDER card
+File: `CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb`
+- Edge.Cuts: 58 x 175 mm.
+- J1 datum: X=29 mm, Y=175 mm.
+- Eight F.Cu card fingers: 2.8 x 5.5 mm, 3.96 mm pitch, reaching the board edge.
+- 5.5 mm is the existing copper-pad length, not yet a verified spring engagement depth.
 
 ### MAINBOARD R0.3
-- Edge.Cuts rectangle: 140 x 170 mm.
-- No NPTH mounting holes are defined in the current export (the checkpoint also records an empty NPTH drill file).
-- Four HONGQIWEI 805 16P placeholder footprints are at the slot centers listed above.
-- Electrical DRC report: 0 violations, 0 unconnected pads, 0 footprint errors. This does not validate mechanical fit.
+File: `MAINBOARD_4SLOT_PLACEMENT_R0.3.kicad_pcb`
+- Edge.Cuts: 140 x 170 mm.
+- Four HONGQIWEI 805 16P slot footprints at X=24.0, 50.6, 77.2, 103.8 mm; Y=137.0 mm.
+- Adjacent slot pitch: 26.6 mm.
+- Card laminate thickness: 1.6 mm; nominal free space between adjacent card planes: 25.0 mm.
+- No NPTH chassis mounting holes are currently defined in the MAINBOARD export.
+- Electrical DRC at R3.93: 0 violations, 0 unconnected pads, 0 footprint errors. This does not certify mechanical clearance.
 
-### CAB-FENDER card currently present in the branch
-File: `CAB_FENDER_CARD_R07_PLACEMENT_R0.1.kicad_pcb`
-- Actual Edge.Cuts rectangle: 58 x 175 mm.
-- J1 is located at X=29 mm, Y=175 mm.
-- Eight F.Cu fingers are 2.8 x 5.5 mm, pitch 3.96 mm; the pads reach the board edge.
-- Thus 5.5 mm is the present exposed contact-pad length in the PCB model. It is not a verified insertion depth or connector spring engagement height.
+## Mechanical tasks to complete without changing the approved card envelope
 
-## Blocking dimensional conflict — do not silently resolve
+1. **MAINBOARD chassis mounting:** establish and add mounting holes to MAINBOARD R0.3, keeping clear of all components, tracks, connector bodies and cable access. Hole coordinates must be derived from the actual rack/chassis mounting datum, not guessed.
+2. **Card finger / 805 engagement:** verify the actual delivered HONGQIWEI 805 connector geometry and determine the correct card seating datum, contact engagement length, finger exposed height and stop position. Do not equate the current 5.5 mm copper-pad length with proven engagement.
+3. **Full card insertion swept volume:** check the entire 58 x 175 mm card during insertion/removal against all MAINBOARD components, connector housings, solder tails, cable plugs and wires. Check all four slot positions, not just the final seated pose.
+4. **Upper card retention:** define the retaining bar/guide position and groove height/width for the 1.6 mm laminate, including sliding clearance and positive retention. Preserve vertical insertion/removal from above.
+5. **2U stack-up:** verify actual usable enclosure height, panel/base thickness, standoffs, MAINBOARD position, connector height, card top edge and retaining-bar clearance.
+6. Re-run mechanical checks and KiCad DRC after edits. Preserve the R3.93 electrical topology, single-sided F.Cu routing and approved card outline.
 
-Prior user-approved hard card envelope recovered from project discussion: 120 x 58 mm, with a 5 mm mounting zone.
+## 805 connector data — provisional only
 
-The currently committed CAB-FENDER R07 board is 58 x 175 mm. Its component placement extends to approximately Y=151 mm, so simply shortening Edge.Cuts to 120 mm would cut through the existing populated/routed layout. The 58 x 175 mm outline is therefore not interchangeable with the earlier 120 x 58 mm requirement. The R3.93 restore master does not document a user-approved change of that hard envelope.
+A seller listing for a 16P 805-series part states 53 x 8.7 x 16.3 mm overall size, 46 mm mounting-hole spacing and 3.96 mm contact pitch:
+https://www.harfington.com/en-ca/products/p-1311300
 
-Mechanical work must use the user-approved 120 x 58 mm envelope unless a later explicit user decision supersedes it. The CAB-FENDER component placement/routing must be reconciled with that envelope before a final card outline, top guide or chassis mounting pattern can be released.
+This is not a manufacturer-controlled drawing for the exact delivered HONGQIWEI connector. Treat dimensions other than the confirmed 3.96 mm contact pitch as provisional until checked against the actual part. Do not finalize mounting holes from this listing alone.
 
-## 805 connector data — provisional external listing only
+## Release state
 
-A currently found 16P 805-series listing states:
-- overall size: 53 x 8.7 x 16.3 mm,
-- mounting-hole spacing: 46 mm,
-- contact pitch: 3.96 mm.
+- CAB card outline: **APPROVED — 58 x 175 mm**.
+- Vertical insertion/removal from above: **APPROVED**.
+- Four slot positions and 26.6 mm pitch: **baseline preserved**.
+- MAINBOARD chassis mounting holes: OPEN.
+- Exact 805 seating/engagement and finger exposure: OPEN.
+- Full insertion-path clearance: OPEN.
+- Upper retaining bar/guide dimensions: OPEN.
+- 2U stack-up: OPEN.
 
-Source: https://www.harfington.com/en-ca/products/p-1311300
-
-This is seller catalogue data, not a manufacturer-controlled drawing for the exact delivered HONGQIWEI 805 part. Treat the 46 mm hole spacing and 16.3 mm height as provisional until checked against the actual connector in hand. Do not drill the carrier/backplane from this listing alone.
-
-## Mechanical checks still required
-
-1. Reconcile CAB-FENDER R07's 58 x 175 mm outline and populated area with the 120 x 58 mm hard card envelope.
-2. Model the complete insertion/removal swept volume of each card, not only its final seated position. The path must clear all MAINBOARD components, connector bodies, solder tails, cable plugs and wires along the full card depth.
-3. Establish the exact card datum at the connector mouth and measure the actual 805 contact engagement depth. Keep the existing 5.5 mm finger length as a current PCB fact only; do not infer spring engagement from it.
-4. Verify the 805 housing height, hole spacing, board seating height and card retention against the delivered connector.
-5. Add rack/chassis mounting holes only after the actual enclosure mounting datum and available edge margins are fixed. The present MAINBOARD has no mounting-hole pattern.
-6. Verify the 2U vertical stack-up using actual enclosure clear height, base/top plate thickness, standoffs, MAINBOARD thickness, connector height, upper retaining bar and insertion/removal clearance.
-7. Verify the upper retaining bar groove width against the measured 1.6 mm laminate and its required sliding clearance; do not assume nominal 2.0 mm is validated.
-8. Re-run mechanical clearance checks and KiCad DRC after geometry changes; preserve electrical topology and the validated R0.3 routing.
-
-## Release rule
-
-No chassis-hole coordinates, card tongue height, upper-guide height or final 805 footprint is marked APPROVED in this audit. No guessed mechanical dimensions are to be committed as production geometry. The R3.93 electrical candidate remains preserved unchanged.
+No obsolete 120 x 58 mm requirement is applicable. Do not alter the CAB card outline to match it.
