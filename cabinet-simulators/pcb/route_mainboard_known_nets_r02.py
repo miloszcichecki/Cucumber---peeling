@@ -101,6 +101,29 @@ route(a, b, [a.GetPosition(), pcbnew.VECTOR2I(mm(70), mm(105)),
              pcbnew.VECTOR2I(mm(80), mm(92)), pcbnew.VECTOR2I(mm(103.25), mm(92)),
              b.GetPosition()])
 
+# Close the two supply/reference nets that Freerouting left open.
+# U6 positive rail: route around the upper side of the DIP, clear of J_MODE.
+route(pad("C3", 1), pad("U6", 7), [
+    pad("C3", 1).GetPosition(),
+    pcbnew.VECTOR2I(mm(11.045), mm(18.00)),
+    pcbnew.VECTOR2I(mm(36.00), mm(18.00)),
+    pcbnew.VECTOR2I(mm(36.00), mm(36.73)),
+    pad("U6", 7).GetPosition(),
+])
+# Complete MODE_SELECTED as copper, approaching U7.5 from the left on its row.
+route(pad("J_MODE", 2), pad("U7", 5), [
+    pad("J_MODE", 2).GetPosition(),
+    pcbnew.VECTOR2I(mm(44.00), mm(25.00)),
+    pcbnew.VECTOR2I(mm(44.00), mm(107.54)),
+    pcbnew.VECTOR2I(mm(84.195), mm(107.54)),
+    pad("U7", 5).GetPosition(),
+])
+# Extend the slot-3 PWR_0V branch to the U7 decoupler; the slot bus script
+# creates the matching branch endpoint at x=72.70, y=141.20.
+route(pad("C8", 1), pad("C8", 1), [
+    pad("C8", 1).GetPosition(), pcbnew.VECTOR2I(mm(72.70), mm(141.20))
+])
+
 # Local rail bypass connections only. Long rail feeds are left to the router.
 route(pad("U6", 4), pad("C2", 2))
 route(pad("U7", 11), pad("C7", 1))
