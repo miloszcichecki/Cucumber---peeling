@@ -19,6 +19,7 @@ with open(MANIFEST,newline="",encoding="utf-8") as f:
 
 board=pcbnew.BOARD()
 board.SetFileName(OUT)
+board.GetDesignSettings().SetCopperLayerCount(1)  # Native single-sided F.Cu-only board.
 outline=[(0,0),(BOARD_W,0),(BOARD_W,BOARD_H),(0,BOARD_H)]
 for a,b in zip(outline,outline[1:]+outline[:1]):
     edge=pcbnew.PCB_SHAPE()
