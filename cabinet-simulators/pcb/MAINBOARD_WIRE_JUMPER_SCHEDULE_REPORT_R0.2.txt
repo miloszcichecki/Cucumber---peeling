@@ -1,0 +1,10 @@
+MAINBOARD R0.2 DRC-DERIVED INSULATED JUMPER SCHEDULE
+Generated direct THT-to-THT proposals: 3
+Parsed DRC open pairs: 3
+Unresolved pairs: 0
+
+WJ1 S1_TWIN_OUT: J_SLOT1.5 [PTH] -> J_SEL.1 [PTH], 45.1mm straight, 58mm cut
+WJ2 S2_BASSMAN_OUT: J_SLOT2.7 [PTH] -> J_SEL.4 [PTH], 28.7mm straight, 41mm cut
+WJ3 S2_TWIN_OUT: J_SLOT2.5 [PTH] -> J_SEL.3 [PTH], 35.7mm straight, 48mm cut
+
+All entries are proposals, not installed copper. Install and continuity-test before sign-off.
