@@ -53,7 +53,7 @@ Distances below were measured from each hole centre to the nearest geometry in t
 | H1 | 5.98 mm | 4.38 mm | 6.36 mm | 4.76 mm | 4.00 mm (J_PWR) |
 | H2 | 32.43 mm | 30.83 mm | 31.00 mm | 29.40 mm | 74.99 mm |
 | H3 | 6.92 mm | 5.32 mm | 13.05 mm | 11.45 mm | 12.65 mm (J_SLOT1) |
-| H4 | 9.92 mm | 8.32 mm | 9.39 mm | 7.79 mm | 8.95 mm (J_SLOT4) |
+| H4 | 9.85 mm | 8.25 mm | 9.29 mm | 7.69 mm | 8.85 mm (J_SLOT4) |
 
 Minimum distances to the nearest Edge.Cuts boundary:
 - H1: 4.0 mm centre-to-edge; 2.4 mm from the 3.2 mm hole edge.
