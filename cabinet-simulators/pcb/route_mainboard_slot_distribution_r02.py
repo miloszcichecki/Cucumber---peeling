@@ -59,7 +59,7 @@ buses = [
     ("+12V", 1, 150.86, 152.50, 110.00, 10.00, [(88.00,10.00),(116.00,10.00),(116.00,152.50),(99.30,152.50)]),
     ("-12V", 2, 146.90, 145.20, 112.00, 26.00, [(88.00,26.00),(112.00,26.00),(112.00,145.20),(99.30,145.20)]),
     ("PWR_0V", 3, 142.94, 141.20, 114.00, 28.00, [(88.00,18.00),(84.00,18.00),(84.00,28.00),(110.00,28.00),(110.00,141.20),(99.30,141.20)]),
-    ("AGND", 8, 123.14, 121.40, 120.00, 34.00, [(88.00,34.00),(120.00,34.00),(120.00,121.40),(99.30,121.40)]),
+    ("AGND", 8, 123.14, 121.40, 70.00, 34.00, [(88.00,34.00),(70.00,34.00),(70.00,121.40),(99.30,121.40)]),
 ]
 for net_name, pad_no, pad_y, bus_y, outer_x, source_y, feed_path in buses:
     pads = [find_pad("J_SLOT%d" % slot, pad_no) for slot, _, _ in slots]
@@ -90,6 +90,6 @@ with open(REPORT_PATH, "a", encoding="utf-8") as f:
     f.write("\nSLOT POWER/REFERENCE DISTRIBUTION R0.2A\n")
     f.write("Closed all four active slot connector buses: +12V, -12V, PWR_0V and AGND.\n")
     f.write("Each bus uses an offset F.Cu lane and left-side pad escapes; unused opposing spring-row pads remain uncontacted.\n")
-    f.write("Buses are fed from TP1/TP3/TP2/TP4 respectively via non-crossing outer x=116/112/110/120 mm corridors.\n")
+    f.write("Buses are fed from TP1/TP3/TP2/TP4 respectively via non-crossing outer x=116/112/110/70 mm corridors.\n")
     f.write("Current F.Cu track count: %d; vias: 0.\n" % track_count)
 print("ROUTED four shared slot buses (+12V, -12V, PWR_0V, AGND); vias=0 tracks=%d" % track_count)

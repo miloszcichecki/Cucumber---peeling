@@ -116,19 +116,29 @@ def main():
     # GetTracks after Remove() can yield an invalid SwigPyObject in KiCad 9.
     imported_tracks = list(board.GetTracks())
     zero_tracks = []
+    dangling_stubs = []
     min_len = pcbnew.FromMM(0.01)
+    stub_len = pcbnew.FromMM(0.50)
     for track in imported_tracks:
         if track.GetClass() == "PCB_VIA":
             continue
         dx = track.GetEnd().x - track.GetStart().x
         dy = track.GetEnd().y - track.GetStart().y
-        if dx * dx + dy * dy <= min_len * min_len:
+        length_sq = dx * dx + dy * dy
+        if length_sq <= min_len * min_len:
             zero_tracks.append(track)
-    for track in zero_tracks:
+            continue
+        # The previous SES created one 0.2355 mm AGND stub beside U7. A
+        # direct U7.8-to-bus link is now installed before routing, so discard
+        # only that exact residual short stub if it reappears.
+        if (track.GetNetname() == "AGND" and length_sq < stub_len * stub_len and
+            {round(pcbnew.ToMM(track.GetStart().x),3), round(pcbnew.ToMM(track.GetEnd().x),3)} == {91.815,91.649}):
+            dangling_stubs.append(track)
+    for track in zero_tracks + dangling_stubs:
         board.Remove(track)
-    remaining_tracks = [t for t in imported_tracks if t not in zero_tracks]
-    if zero_tracks:
-        append_report("Removed %d zero-length SES track artifacts (<0.01 mm)."%len(zero_tracks))
+    remaining_tracks = [t for t in imported_tracks if t not in zero_tracks and t not in dangling_stubs]
+    if zero_tracks or dangling_stubs:
+        append_report("Removed %d zero-length and %d known sub-0.50 mm AGND stub artifacts."%(len(zero_tracks),len(dangling_stubs)))
     if before != signature(board):
         raise RuntimeError("Freerouting moved MAINBOARD footprints")
     vias = [t for t in remaining_tracks if t.GetClass() == "PCB_VIA"]

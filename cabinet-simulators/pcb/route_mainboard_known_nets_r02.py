@@ -46,8 +46,9 @@ route(pad("R8",1),pad("U7",3),[
 route(pad("U7",13),pad("J_MODE",3))
 # CAB_SELECTED selector common to MIC-card input test point.
 route(pad("J_SEL",9),pad("TP6",1))
-# Connect the second power terminal's PWR_0V branch into the main PWR_0V trunk.
-route_to_point(pad("J_PWR_OUT",2),[pt(43.8659,19.8825)])
+# U7 channel-B reference pin 8 is tied directly into the AGND bus lane.
+# Slot distribution later adds the horizontal bus at y=121.40 mm.
+route_to_point(pad("U7",8),[pt(91.815,121.40)])
 # Local rail bypasses. U6 +12V bypass C1 is a short direct THT wire link
 # to avoid crossing the U6 feedback loop.
 route(pad("U6",4),pad("C2",2))
@@ -57,7 +58,7 @@ if not pcbnew.SaveBoard(BOARD,b): raise RuntimeError("Could not save MAINBOARD R
 tracks=len([t for t in b.GetTracks() if t.GetClass()!="PCB_VIA"])
 if any(t.GetClass()=="PCB_VIA" for t in b.GetTracks()): raise RuntimeError("Unexpected via in local routes")
 with open(REPORT,"a",encoding="utf-8") as f:
-    f.write("\nMAINBOARD R0.2 local routes: U6 feedback; U7 SENSE feedback; symmetric LINE_COLD/HOT into U7; LINE_OUT to J_MODE.3; J_SEL.9 to TP6.1; J_PWR_OUT.2 to PWR_0V trunk.\n")
+    f.write("\nMAINBOARD R0.2 local routes: U6 feedback; U7 SENSE feedback; symmetric LINE_COLD/HOT into U7; LINE_OUT to J_MODE.3; J_SEL.9 to TP6.1; U7.8 AGND reference directly to the AGND bus lane.\n")
     f.write("U6 pin7 to C1.1 remains a deliberate direct THT wire-link proposal; PWR_0V returns routed by Freerouting.\n")
     f.write("No dummy anchor/testpoint parts added. Tracks=%d; vias=0.\n"%tracks)
 print("MAINBOARD_R0.2_LOCAL_LINKS tracks=%d vias=0"%tracks)
