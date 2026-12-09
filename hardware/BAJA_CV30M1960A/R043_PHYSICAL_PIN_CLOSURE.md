@@ -6,23 +6,20 @@ Date: 2026-12-09
 
 ## Q1 — Toshiba 2SK117, package 2-5F1D / JEITA SC-43 / TO-92
 
-The Toshiba manufacturer drawing numbers the leads, viewed from the marked/flat face with leads pointing down:
+Viewed from the marked/flat face with leads pointing down, Toshiba numbers:
+- Physical pin 1 (left) = DRAIN → +9V (rail remains a design hold point).
+- Physical pin 2 (middle) = GATE → Q1_G.
+- Physical pin 3 (right) = SOURCE → Q1_S.
 
-| Physical lead | Toshiba terminal | Schematic net |
-|---:|---|---|
-| 1 (left) | DRAIN | +9V (subject to final supply reconciliation) |
-| 2 (middle) | GATE | Q1_G |
-| 3 (right) | SOURCE | Q1_S |
+Manufacturer references:
+- https://agelectronica.lat/pdfs/textos/2/2SK117.PDF
+- https://www.eserviceinfo.com/pdfjsviewer.php?fileid=149837
 
-This matches the manufacturer's drawing: 1=Drain, 2=Gate, 3=Source. Do not substitute pinouts copied from unrelated 2SK117 reseller listings or other JFET families. Confirm the purchased part is actually Toshiba 2-5F1D or a traceable equivalent before using this physical pad map.
+This is specifically Toshiba's 2-5F1D package drawing. Do not copy alternate reseller pinouts.
 
-Primary datasheet references:
-- Toshiba 2SK117 PDF: https://agelectronica.lat/pdfs/textos/2/2SK117.PDF
-- Text extraction also available at https://www.eserviceinfo.com/pdfjsviewer.php?fileid=149837
+## S1 — Taiway Series FS 3P-1, M1 solder-lug variant
 
-## S1 — Taiway Series FS 3P-1, solder-lug variant M1
-
-The manufacturer's terminal numbering and contact table are definitive. The numbered terminal view is a 3×3 grid:
+Taiway's numbered terminal-side view is:
 
 ```
 1   2   3
@@ -30,45 +27,41 @@ The manufacturer's terminal numbering and contact table are definitive. The numb
 7   8   9
 ```
 
-Commons: 2, 5, 8. Throws: 1/3, 4/6, 7/9.
+Commons: 2, 5, 8. Throws: 1/3, 4/6, 7/9. For this netlist, define the effect-active state as 2-1 / 5-4 / 8-7 and bypass as 2-3 / 5-6 / 8-9.
 
-For this design, assign the circuit-active state to the 2-1 / 5-4 / 8-7 set, and bypass to the 2-3 / 5-6 / 8-9 set:
+**Corrected electrical assignment, read directly from the Rev.1 schematic switch poles:**
 
-| S1 lug | Function | Net |
+| Lug | Function | Net |
 |---:|---|---|
-| 1 | Effect input throw | IN_C1 |
-| 2 | Input common | IN_JACK |
-| 3 | Bypass input/output link throw | BYPASS_LINK |
-| 4 | Effect output throw | EFFECT_OUT |
-| 5 | Output common | OUT_JACK |
-| 6 | Bypass input/output link throw | BYPASS_LINK |
-| 7 | LED-on throw (ground) | GND |
-| 8 | LED common | LED_SW |
-| 9 | LED-off throw | NC (no copper connection) |
+| 1 | S1a effect throw, from input jack | IN_JACK |
+| 2 | S1a common, to circuit input node before C1 | IN_SW |
+| 3 | S1a bypass throw, grounds circuit input | GND |
+| 4 | S1b effect throw, from level control through 1k | EFFECT_OUT |
+| 5 | S1b common, to output jack tip | OUT_JACK |
+| 6 | S1b bypass throw, direct from input jack tip | IN_JACK |
+| 7 | S1c effect throw, LED return | GND |
+| 8 | S1c common, LED resistor/cathode switching node | LED_SW |
+| 9 | S1c bypass throw | NC (unconnected) |
 
-Fit a copper link between lugs 3 and 6 (or the equivalent two PCB pads). In effect state, contacts 2-1, 5-4 and 8-7 close. In bypass state, contacts 2-3, 5-6 and 8-9 close; because 3 and 6 are linked, input connects directly to output and the LED return is open.
+Important: **there is no link between lugs 3 and 6.** In bypass, S1a connects the circuit input to ground (2-3), while S1b independently connects input jack to output jack (5-6). In effect, S1a connects input jack to circuit input (2-1), S1b connects circuit output to output jack (5-4), and S1c grounds the LED return (8-7).
 
-**Footprint orientation:** use the manufacturer's terminal-side numbering view. Do not mirror this 3×3 numbering when transferring to a PCB footprint. Taiway lists both M1 solder lug and M2 PC-through-hole variants; this project needs the exact M1 or M2 mechanical drawing selected before footprint coordinates are frozen.
+This corrects the earlier erroneous draft map which linked lugs 3 and 6. Do not use that earlier map.
 
-Manufacturer datasheet: https://www.taiway.com/userfiles/files/products/09.Foot_Switches/Series%20FS_20241231.pdf (pages 154–156; 3PDT contact table and terminal layout).
+Manufacturer datasheet: https://www.taiway.com/userfiles/files/products/09.Foot_Switches/Series%20FS_20241231.pdf, pages 154–156. The datasheet lists commons 2/5/8 and throws 1/3, 4/6, 7/9 and supplies the terminal-side numbering.
 
 ## S2 — SPDT selector
 
-The circuit's electrical roles are:
-- Common = S2_OUT
-- PRE throw = corrected Vero row G / PRE OUT
-- TUBE throw = TUBE_OUT after the 2×4k7 level trim
+Logical circuit roles:
+- Common = S2_OUT, feeding the tube-filter input path.
+- PRE throw = IC1a pre-out connection, corrected Vero row G.
+- TUBE throw = output of the two-4k7 tube-output attenuator.
 
-Do not assign physical footprint pad numbers yet: the source materials identify S2 as SPDT but do not specify a manufacturer/model or its physical terminal numbering/orientation. Use a logical symbol pin map only until the actual toggle part is selected and its datasheet is checked. This is a deliberate hold point, not a missing electrical function.
+Physical pad numbering remains unassigned until the exact mini-toggle manufacturer/model is selected. Keep a logical 1=PRE, 2=COM, 3=TUBE symbol only; do not freeze a footprint from a generic assumed toggle pinout.
 
 ## Phantom power
 
-No phantom-power generator, phantom-power feed, phantom-power switch, or phantom-power rail is part of this design. Do not add one. The unit is a balanced line-output device. The earlier mention of phantom power was only an external-connection risk note and must not be interpreted as a requested mixer feature or as circuitry to include in this pedal.
+No phantom-power generator, feed, switch, rail, or feature is part of this design. Do not add one. The unit is a balanced line-output device.
 
-## Corrections to previous draft files
+## Netlist integrity warning
 
-The earlier generated candidate netlist included guessed inter-stage nodes and op-amp connections that were not yet traced pin-by-pin against the corrected author schematic and Vero. Therefore it is **not approved as the source of truth** and must not be used to route or fabricate a PCB. Keep the author-source audit as authority. This pin-closure document closes the Q1 Toshiba pinout and S1 Taiway lug numbering only; it does not falsely certify the remaining analog topology or S2 physical pads.
-
-## Next netlist rule
-
-Every component pin must be assigned from the corrected Bajaman schematic, then cross-checked against the corrected Vero rows/strips and cuts. Each net row must include all endpoints and a source-evidence locator. No net is marked VERIFIED merely because a guessed circuit topology has no singleton nodes.
+The earlier generated candidate netlist contained guessed analog-stage connections and is not approved as the source of truth. This pin-closure file closes Q1 and S1 only. The remaining component pins must be traced from the corrected Bajaman schematic and independently cross-checked against the corrected Vero layout and cuts before any PCB routing.
