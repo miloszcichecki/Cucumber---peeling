@@ -71,7 +71,13 @@ jobs:
                   if node and node[0]==key: yield node
                   for child in node: yield from walk(child,key)
           tree=parse_sexpr(text)
-          added=0; nets=0; vias=0; missing=[]
+          # Freerouting SES uses resolution um 10: 1 coordinate unit = 0.1 um = 0.0001 mm.
+          # The route geometry is encoded as bare numeric x/y pairs inside (path ...), not (xy ...) nodes.
+          resolution=list(walk(tree,"resolution"))
+          if not resolution or resolution[0][1:3] != ["um","10"]:
+              raise SystemExit("Unexpected SES coordinate resolution; refusing unsafe scaling")
+          scale_mm=0.0001
+          added=0; nets=0; vias=0; missing=[]; paths_seen=0
           for netnode in walk(tree,"net"):
               if len(netnode)<2: continue
               name=netnode[1]; net=board.FindNet(name)
@@ -80,20 +86,23 @@ jobs:
               nets+=1
               for path in walk(netnode,"path"):
                   if len(path)<3: continue
+                  paths_seen+=1
                   layer=path[1]
                   if layer!="B.Cu": raise SystemExit("Unexpected layer: "+str(layer))
-                  width_mm=float(path[2])
+                  width_mm=float(path[2])*scale_mm
                   coords=[]
                   for item in path[3:]:
                       if isinstance(item,list) and item:
                           if item[0]=="via":
                               vias+=1
                               raise SystemExit("Via found; one-sided PCB forbids vias")
-                          if item[0]=="xy" and len(item)>=3:
-                              coords.append((float(item[1]),float(item[2])))
-                          elif item[0]=="qarc":
-                              raise SystemExit("Curved route segment found; refusing lossy straight-line conversion")
-                  for (x1,y1),(x2,y2) in zip(coords,coords[1:]):
+                          raise SystemExit("Unsupported SES path element: "+str(item[0]))
+                      if isinstance(item,str):
+                          try: coords.append(float(item))
+                          except ValueError: raise SystemExit("Unexpected non-numeric SES path token: "+item)
+                  if len(coords)%2: raise SystemExit("Malformed SES path coordinate count")
+                  points=[(coords[i]*scale_mm,coords[i+1]*scale_mm) for i in range(0,len(coords),2)]
+                  for (x1,y1),(x2,y2) in zip(points,points[1:]):
                       tr=pcbnew.PCB_TRACK(board)
                       tr.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(x1),pcbnew.FromMM(y1)))
                       tr.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(x2),pcbnew.FromMM(y2)))
@@ -105,7 +114,7 @@ jobs:
           if not added: raise SystemExit("No straight B.Cu segments parsed from SES")
           out=base+"BAJA_CV30M1960A_R043_ROUTED_CANDIDATE.kicad_pcb"
           pcbnew.SaveBoard(out,board)
-          print("SES nets:",nets,"imported B.Cu segments:",added,"vias:",vias)
+          print("SES nets:",nets,"paths:",paths_seen,"imported B.Cu segments:",added,"vias:",vias)
           PY
       - name: Run KiCad DRC
         run: |
