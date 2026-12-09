@@ -1,0 +1,19 @@
+Reference,Value,KiCad_Footprint,Status,Reason
+Q1,2SK117,Package_TO_SOT_THT:TO-92_Inline,PROVISIONAL,Only valid for the Toshiba 2-5F1D lead order verified in R043_PHYSICAL_PIN_CLOSURE; confirm purchased maker/package before freeze
+IC1,TL072,Package_DIP:DIP-8_W7.62mm,ASSIGNED,Use turned-pin or machined DIP-8 socket; THT
+IC2,TL072,Package_DIP:DIP-8_W7.62mm,ASSIGNED,Use turned-pin or machined DIP-8 socket; THT
+IC3,TL072,Package_DIP:DIP-8_W7.62mm,ASSIGNED,Use turned-pin or machined DIP-8 socket; THT
+IC4,TL072,Package_DIP:DIP-8_W7.62mm,ASSIGNED,Use turned-pin or machined DIP-8 socket; THT
+S1,Taiway FS 3P-1 M1,UNASSIGNED_HOLD,DO_NOT_PLACE,Use verified 3x3 terminal grid and manufacturer mechanical drawing to make dedicated footprint; do not guess pitch
+S2,SPDT ON-ON,UNASSIGNED_HOLD,DO_NOT_PLACE,Exact manufacturer/model and lug layout not selected
+R01-R30,Axial resistors,BAJA_THT:R_Axial_DIN0207_P7.62mm_Horizontal,PROVISIONAL,Generic DIN0207 body and 7.62mm pitch; verify purchased resistor lead diameter and body clearance
+C01-C22,Radial/film THT capacitors,BAJA_THT:C_Radial_D5.0mm_P2.50mm,PROVISIONAL,Generic 2.5mm pitch footprint only; actual package dimensions vary and must be checked against purchased series
+C23,220uF electrolytic,UNASSIGNED_HOLD,DO_NOT_PLACE,Determine output-leg DC bias and capacitor polarity first; then select actual can diameter and lead pitch
+C24,220uF electrolytic,UNASSIGNED_HOLD,DO_NOT_PLACE,Determine output-leg DC bias and capacitor polarity first; then select actual can diameter and lead pitch
+P1,100kB LEVEL,UNASSIGNED_HOLD,DO_NOT_PLACE,Exact potentiometer manufacturer, body and pin geometry not selected
+P2,25kB MID,UNASSIGNED_HOLD,DO_NOT_PLACE,Exact potentiometer manufacturer, body and pin geometry not selected; wiper-to-right-lug strap is electrical, not footprint geometry
+LED1,3mm orange LED,BAJA_THT:LED_D3.0mm_P2.54mm,PROVISIONAL,Verify lens diameter, lead pitch and cathode flat
+J1,input jack,UNASSIGNED_HOLD,DO_NOT_PLACE,Board-vs-panel mount and exact jack model not selected
+J2,output jack,UNASSIGNED_HOLD,DO_NOT_PLACE,Board-vs-panel mount and exact jack model not selected
+J3,XLR-M3,UNASSIGNED_HOLD,DO_NOT_PLACE,Exact XLR connector series and board/panel mount not selected
+R31,1M5 optional restoration,BAJA_THT:R_Axial_DIN0207_P7.62mm_Horizontal,ASSIGNED_DNP,Optional open 2-pad restoration position only; DNP in corrected design; never bridge with 0R
