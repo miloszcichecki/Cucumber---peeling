@@ -1,6 +1,6 @@
 # BAJA CV30M1960A — reconstruction workspace
 
-Status: Restore R0.4.1 — source reconciliation updated with Bajaman's Oct 2018 corrected Vero cuts. **Not released for fabrication.**
+Status: Restore R0.4.2 — Gmail files downloaded and compared; they are duplicate early Rev.1 images, not the October 2018 corrected pair. **Not released for fabrication.**
 
 ## Scope
 Reconstruct Bajaman's actual corrected CV30M1960A cabinet simulator as a single-sided, home-etched PCB. Do not reproduce Rev.1 literally: the author subsequently corrected the schematic and Vero implementation. The author-confirmed corrections are recorded in `RESTORE_R0.4_BAJAMAN_CHANGE_AUDIT.md`. No speculative circuit changes.
@@ -43,4 +43,4 @@ The user confirms no further PCB files are available from the forum account. The
 - `fab/BAJA_CV30M1960A_COPPER_1to1_MIRRORED.pdf`
 - BOM, drill drawing, DRC report, and Gerbers.
 
-Restore checkpoints: `restore/baja-r0.4`, `restore/baja-r0.4-mod`, and `restore/baja-r0.4.1`. The Oct 2018 corrected Vero layout/cuts attachments are not yet present in the repository; earlier R03 geometry is not fabrication-ready.
+Restore checkpoints: `restore/baja-r0.4`, `restore/baja-r0.4-mod`, `restore/baja-r0.4.1`, and `restore/baja-r0.4.2-gmail-verified`. Gmail attachment verification is documented in `GMAIL_ATTACHMENT_VERIFICATION_R0.4.2.md`; the received images are byte-identical to earlier Rev.1 files, so the October 2018 corrected Vero layout/cuts are still missing. Earlier R03 geometry is not fabrication-ready.
