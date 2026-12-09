@@ -1,4 +1,4 @@
-name: LS-Cab TL072 model run R1.3
+name: LS-Cab TL072 model run R1.4
 on:
   push:
     branches:
@@ -23,12 +23,12 @@ jobs:
         run: |
           set -euxo pipefail
           cd cabinet-simulators/ls-cab
-          ngspice -b LS_CAB_TL072_R1.3.cir | tee LS_CAB_TL072_R1.3.log
-          test -s LS_CAB_TL072_R1.3_AC.dat
+          ngspice -b LS_CAB_TL072_R1.4.cir | tee LS_CAB_TL072_R1.4.log
+          test -s LS_CAB_TL072_R1.4_AC.dat
           python3 - <<'PY'
           import math
           rows=[]
-          for line in open("LS_CAB_TL072_R1.3_AC.dat"):
+          for line in open("LS_CAB_TL072_R1.4_AC.dat"):
               p=line.split()
               if len(p)>=3:
                   try:
@@ -47,8 +47,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ls-cab-tl072-r1.0
+          name: ls-cab-tl072-r1.4
           path: |
-            cabinet-simulators/ls-cab/LS_CAB_TL072_R1.3.*
-            cabinet-simulators/ls-cab/LS_CAB_TL072_R1.3_AC.dat
+            cabinet-simulators/ls-cab/LS_CAB_TL072_R1.4.*
+            cabinet-simulators/ls-cab/LS_CAB_TL072_R1.4_AC.dat
           if-no-files-found: warn
