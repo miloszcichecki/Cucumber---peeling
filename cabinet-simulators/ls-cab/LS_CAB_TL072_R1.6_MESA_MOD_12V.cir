@@ -1,0 +1,109 @@
+* LS-Cab source-topology reconstruction R1.6 Mesa MOD — 12 V
+* Source: user-provided LS-Cab Build Doc (EN).pdf, page 2.
+* TL072 macro-model: TI SLOJ067, unchanged; pin order + - V+ V- OUT.
+* Corrected from the high-resolution source schematic:
+*   A2.1 is a voltage follower; R27/R28/C24 form its input/bias network.
+*   A3.1 is a voltage follower; R20/R17 are external loading/bias elements.
+*   C27 connects from the R24/R29 junction to A3.2 output (pin 7), not ground.
+* Unknown source conditions retained as explicit assumptions:
+*   500k trim = 50%; output load = 1Meg; capacitors nominal.
+.include TL072_TI.lib
+.title LS-Cab Mesa 4x12 V30 — three-component Mesa MOD R1.6 12V
+
+.param VSUP=12
+.param WIP=0.5
+VCC vcc 0 {VSUP}
+R9 vref 0 22k
+R11 vcc vref 22k
+C6 vref 0 100n
+C10 vref 0 100u
+C12 vcc 0 100n
+C15 vcc 0 100u
+
+VIN in 0 AC 1
+R2A in trim {500k*WIP}
+R2B trim 0 {500k*(1-WIP)}
+C2 trim c2out 10n
+R5 c2out n1 240k
+
+* U1A / A1.1 — inverting filter, non-inverting input at VREF
+XU1A vref n1 vcc 0 o1 TL072
+R7 n1 nmid 20k
+R10 nmid o1 36k
+C7 n1 nb 1.5n
+R8 nb 0 1.8k
+C8 nb nmid 4.7n
+C11 nmid nc 4.7n
+R12 nc 0 820
+C13 nc o1 4.7n
+
+* U1B / A1.2 — non-inverting active stage
+R14 o1 p1 18k
+C16 p1 0 2.2n
+R18 p1 pplus 20k
+C17 o1 p2 1n
+R15 p2 0 39k
+C19 p2 pplus 1n
+XU1B pplus nminus vcc 0 o2 TL072
+C21 o2 nminus 10n
+R21 nminus nfb 36k
+R22 nfb o2 36k
+C22 nfb 0 100n
+
+* U2A / A2.1 — source schematic shows pin 2 tied directly to pin 1.
+* R25 joins the C23/C28 node to the R23/R26 junction.
+* C24 couples that junction to the R27/R28 bias node.
+C23 o2 a21 1n
+R25 a21 a2x 13k
+C28 a21 a22 1n
+R23 o2 a2x 24k
+R26 a2x a22 24k
+C24 a2x a2low 2.2n
+R27 a2low o3 100
+R28 a2low vref 4.3k
+XU2A a22 o3 vcc 0 o3 TL072
+C30 o3 lowin 22n
+
+* U2B / A2.2 — voltage follower
+R1 lowin 0 82k
+C1 lowin low1 22n
+R3 vref low1 200k
+R4 low1 low2 22k
+C5 low2 0 2.2n
+R6 low2 low3 22k
+C9 low3 vref 470p
+XU2B low3 lowret vcc 0 lowret TL072
+
+* U3A / A3.1 — voltage follower; R20 is external path to output node.
+C14 lowret low4 1n
+R16 low4 low5 6.2k
+C20 low5 low6 1n
+R13 lowret low5 11k
+R19 low5 low6 15k
+C18 low5 low7 2.2n
+R17 low7 vref 1.8k
+R20 low7 a31o 150
+XU3A low6 a31o vcc 0 a31o TL072
+
+* U3B / A3.2 — voltage follower; C27 returns to output/pin 7.
+R24 a31o a32a 20k
+C27 a32a a32o 2.2n
+R29 a32a a32p 20k
+C29 a32p 0 470p
+XU3B a32p a32o vcc 0 a32o TL072
+C31 a32o outc 1u
+R30 outc 0 100k
+R31 outc out 1k
+RLOAD out 0 1Meg
+
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+op
+print v(vcc) v(vref) v(n1) v(o1) v(o2) v(o3) v(lowret) v(a31o) v(a32o) v(outc)
+ac dec 133 20 20k
+wrdata LS_CAB_TL072_R1.6_MESA_MOD_12V_AC.dat v(out)
+quit
+.endc
+.end
