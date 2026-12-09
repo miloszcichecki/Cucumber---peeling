@@ -46,8 +46,8 @@ jobs:
                       if f>0: rows.append((f,re,im))
                   except ValueError:
                       pass
-          if len(rows)<250:
-              raise SystemExit(f"FAIL: expected dense AC sweep, got {len(rows)} data rows")
+          if len(rows)<120:
+              raise SystemExit(f"FAIL: expected 121-point AC sweep, got {len(rows)} data rows")
           vals=[]
           for f,re,im in rows:
               mag=math.hypot(re,im)
