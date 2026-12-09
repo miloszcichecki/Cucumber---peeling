@@ -96,7 +96,7 @@ set noaskquit
 set wr_singlescale
 set wr_vecnames
 op
-print v(vref) v(o1) v(o2) v(o3) v(lowret) v(a31o) v(a32o) v(outc)
+print v(vcc) v(vref) v(trim) v(n1) v(o1) v(o2) v(o3) v(lowret) v(a31o) v(a32o) v(outc) i(VCC) i(R9) i(R11)
 ac dec 40 20 20k
 wrdata LS_CAB_TL072_R1.3_AC.dat v(out)
 quit
