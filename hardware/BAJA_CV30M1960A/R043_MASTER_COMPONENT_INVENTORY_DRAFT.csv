@@ -67,4 +67,4 @@ J2,output jack,J,1,provisional source transcription,Value/part from current draf
 J3,XLR-M3,J,1,provisional source transcription,Value/part from current draft register; full source inventory audit pending
 P2,25kB MID CONTROL,Potentiometer,1,author/user correction graphic,Mid-peaking rheostat; wiper strapped to right/end terminal; physical pin numbering pending exact part
 R31,1M5 optional restoration link,R,1,OPTIONAL THT 2-pad footprint; DNP by default,Two accessible through-hole pads on IN_SW and GND; leave open for corrected build; fit 1M5 resistor to restore Rev.1 input shunt. NEVER fit a 0R wire jumper because it shorts signal to ground.
-SJ1,2-pad solder jumper (OPEN),Option,1,optional DNP/open,Parallel option across IN_SW and GND; closing hard-shorts input to ground; not equivalent to R31=1M5
+
