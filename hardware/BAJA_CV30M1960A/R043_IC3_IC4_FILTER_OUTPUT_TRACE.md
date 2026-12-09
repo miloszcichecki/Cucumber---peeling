@@ -15,10 +15,11 @@ Source: complete Rev.1 schematic image (3934×1076), right-hand speaker-response
 
 ## Mid-peaking network between IC3a and IC4a
 
-- `IC3A_OUT` → R=15k series → `MID_IN`.
+- `IC3A_OUT` → R12=12k series → `MID_IN` (author/user correction graphic; supersedes old 15k draft value).
 - `IC3A_OUT` → C=33n → `MID_N1`.
 - `MID_N1` → R=5k6 → VBIAS.
-- `MID_N1` → C=33n → `MID_IN`.
+- `MID_N1` → C13=33n → `MID_IN`.
+- P2=25kB rheostat is connected between `IC3A_OUT` and `MID_IN`; its wiper is strapped to the `MID_IN` end (logical pins P2.1=IC3A_OUT, P2.2/P2.3=MID_IN). Exact physical pot pin numbering awaits selected part.
 - `MID_IN` → R=12k → `IC4_N1`.
 - `IC4_N1` → C=6n8 → GND.
 - `IC4_N1` → R=12k → `IC4A_PLUS`.
