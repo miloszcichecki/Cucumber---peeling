@@ -1,0 +1,15 @@
+Reference,Value,Footprint,Status,Reason
+R01-R30,Axial resistors,BAJA_THT:R_Axial_DIN0207_P7.62mm_Horizontal,PROVISIONAL,Generic DIN0207 pitch; body and lead diameter to confirm
+C01-C22,Nonpolar capacitors,BAJA_THT:C_Radial_D5.0mm_P2.50mm,PROVISIONAL,Generic radial 2.5mm pitch; actual film/ceramic package dimensions not specified
+C23-C24,220uF electrolytic,UNASSIGNED_HOLD,DO_NOT_PLACE,Polarity/DC operating point and can dimensions not verified
+IC1-IC4,TL072 DIP8,BAJA_THT:DIP-8_W7.62mm,ASSIGNED,Use socket; standard 7.62mm row spacing and 2.54mm pitch
+Q1,2SK117,UNASSIGNED_HOLD,DO_NOT_PLACE,Exact Toshiba package variant/pin geometry not confirmed from stock part
+S1,Taiway FS 3P-1,UNASSIGNED_HOLD,DO_NOT_PLACE,Exact switch physical dimensions and solder lug positions require manufacturer's mechanical drawing
+S2,SPDT ON-ON,UNASSIGNED_HOLD,DO_NOT_PLACE,Exact manufacturer/model and pad map not selected
+P1,100kB LEVEL,UNASSIGNED_HOLD,DO_NOT_PLACE,Pot body, bushing and pin layout unknown
+P2,25kB MID,UNASSIGNED_HOLD,DO_NOT_PLACE,Pot body, bushing and pin layout unknown
+LED1,Orange LED,BAJA_THT:LED_D3.0mm_P2.54mm,PROVISIONAL,Generic 3mm LED; verify actual LED diameter and cathode marking
+J1,Input jack,UNASSIGNED_HOLD,DO_NOT_PLACE,Exact jack model and switched-contact geometry unknown
+J2,Output jack,UNASSIGNED_HOLD,DO_NOT_PLACE,Exact jack model and switched-contact geometry unknown
+J3,XLR-M3,UNASSIGNED_HOLD,DO_NOT_PLACE,Panel vs PCB mount and exact connector series unknown
+R31,1M5 optional DNP,BAJA_THT:R_Axial_DIN0207_P7.62mm_Horizontal,ASSIGNED_DNP,Optional restoration resistor only; open pads for corrected build
