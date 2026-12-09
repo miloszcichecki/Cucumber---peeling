@@ -1,0 +1,47 @@
+name: BAJA KiCad validation
+on:
+  push:
+    branches:
+      - rebuild/baja-cv30m1960a-schematic-first
+    paths:
+      - 'hardware/BAJA_CV30M1960A/**'
+      - '.github/workflows/baja-kicad.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install KiCad CLI and Python tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y kicad-cli kicad
+          python3 -m pip install --break-system-packages sexpdata
+      - name: Validate register, netlist and THT footprint syntax
+        run: |
+          python3 hardware/BAJA_CV30M1960A/ci_validate.py
+      - name: Export schematic and PCB manufacturing files when native files exist
+        shell: bash
+        run: |
+          set -e
+          D=hardware/BAJA_CV30M1960A
+          mkdir -p build/baja
+          if [ -f "$D/BAJA_CV30M1960A.kicad_sch" ]; then
+            kicad-cli sch export netlist "$D/BAJA_CV30M1960A.kicad_sch" -o build/baja/BAJA_CV30M1960A.net
+            kicad-cli sch export pdf "$D/BAJA_CV30M1960A.kicad_sch" -o build/baja/BAJA_CV30M1960A_schematic.pdf
+            kicad-cli sch erc "$D/BAJA_CV30M1960A.kicad_sch" -o build/baja/erc.txt || true
+          fi
+          if [ -f "$D/BAJA_CV30M1960A.kicad_pcb" ]; then
+            kicad-cli pcb export gerbers "$D/BAJA_CV30M1960A.kicad_pcb" -o build/baja/gerber/
+            kicad-cli pcb export drill "$D/BAJA_CV30M1960A.kicad_pcb" -o build/baja/drill/
+            kicad-cli pcb drc "$D/BAJA_CV30M1960A.kicad_pcb" -o build/baja/drc.txt || true
+          fi
+          cp "$D/BAJA_CV30M1960A_REGISTER_DERIVED_DRAFT.net" build/baja/ 2>/dev/null || true
+          cp "$D/BAJA_CV30M1960A_BOM_DRAFT.csv" build/baja/ 2>/dev/null || true
+          tar -czf build/BAJA_CV30M1960A-validation.tar.gz -C build baja
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BAJA-CV30M1960A-validation
+          path: build/
