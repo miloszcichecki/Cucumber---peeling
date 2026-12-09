@@ -68,8 +68,8 @@ R10,12k,p1,FILTER_IN,schematic
 R10,12k,p2,FILTER_N1,schematic
 R11,12k,p1,FILTER_N1,schematic
 R11,12k,p2,IC3A_PLUS,schematic
-R12,12k,p1,MID_IN,author/user correction graphic; corrected role: right-hand series resistor after MID rheostat
-R12,12k,p2,IC4_N1,author/user correction graphic; corrected role: right-hand series resistor after MID rheostat
+R12,12k,p1,MID_POT_RIGHT,original Rev1 plus user B25k correction: series resistor after tied P2 wiper/right lug
+R12,12k,p2,MID_IN,original Rev1 plus user B25k correction: series resistor after tied P2 wiper/right lug
 R13,5k6,p1,MID_N1,schematic
 R13,5k6,p2,VBIAS,schematic
 R14,12k,p1,MID_IN,schematic
