@@ -1,9 +1,9 @@
 # BAJA CV30M1960A — reconstruction workspace
 
-Status: source intake / schematic transcription. **Not released for fabrication.**
+Status: Restore R0.4 — corrected Bajaman implementation audit. **Not released for fabrication.**
 
 ## Scope
-Reconstruct Bajaman's CV30M1960A cabinet simulator as a single-sided, home-etched PCB. Preserve the published circuit and incorporate only corrections explicitly confirmed in the forum thread. No speculative circuit changes.
+Reconstruct Bajaman's actual corrected CV30M1960A cabinet simulator as a single-sided, home-etched PCB. Do not reproduce Rev.1 literally: the author subsequently corrected the schematic and Vero implementation. The author-confirmed corrections are recorded in `RESTORE_R0.4_BAJAMAN_CHANGE_AUDIT.md`. No speculative circuit changes.
 
 ## User-supplied source material (Gmail attachments, 2026-12-09)
 - `Baja CV30M1960A tube driven cabinet simulator rev 1 060418.GIF` — Rev.1 schematic.
@@ -22,9 +22,9 @@ The user confirms no further PCB files are available from the forum account. The
 - This is a stripboard layout, **not** a copper artwork for a conventional PCB. A new PCB must be independently routed and checked against a complete netlist.
 
 ## Revision policy
-1. Transcribe the Rev.1 schematic into a pin-to-pin netlist.
-2. Compare the Vero layout and cuts against the schematic; resolve every discrepancy.
-3. Audit the entire Freestompboxes discussion for author-confirmed corrections. Do not treat forum guesses or measurement-interface artifacts as circuit corrections.
+1. Transcribe the author-corrected schematic and confirmed final circuit into a pin-to-pin netlist; Rev.1 is only the starting historical document.
+2. Compare corrected Vero layout/cuts and prototype gutshot against the corrected schematic; resolve every discrepancy.
+3. Preserve only Bajaman-author-confirmed changes; keep suggestions from other participants separate and do not silently apply them.
 4. Record each accepted change in `CHANGELOG.md` with its source post and rationale.
 5. Route a single copper layer with through-hole components and DIP-8 sockets.
 6. Run ERC/DRC and netlist equivalence checks. Check thermal-transfer clearances and print scale.
@@ -43,4 +43,4 @@ The user confirms no further PCB files are available from the forum account. The
 - `fab/BAJA_CV30M1960A_COPPER_1to1_MIRRORED.pdf`
 - BOM, drill drawing, DRC report, and Gerbers.
 
-This branch is the dedicated checkpoint for the BAJA work.
+Restore checkpoint: `restore/baja-r0.4`. This branch is the dedicated checkpoint for the corrected BAJA work.
