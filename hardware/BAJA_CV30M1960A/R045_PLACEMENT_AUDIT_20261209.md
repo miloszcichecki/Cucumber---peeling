@@ -1,0 +1,39 @@
+# BAJA CV30M1960A — R0.4.5 THT placement audit
+Date: 2026-12-09
+Source branch: `restore/baja-master-20261209-r045-component-pcb`
+Source file: `hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R045_THT_PLACEMENT.kicad_pcb`
+Source blob: `7bdd37b1aac121b5d0854c6de4047c5ad8c6d14b`
+
+## Correct target identified
+This is the actual R0.4.5 THT component-placement board. It supersedes the earlier assistant's mistaken identification of a separate `R045_ROUTED_CANDIDATE` file from the Library as the working PCB. That separate file is not the R045 placement source and must not be used to continue this design.
+
+## Machine inspection
+- Board outline in source: 100 × 200 mm (provisional).
+- Footprints: 68.
+- Pads: 172.
+- Net definitions (excluding net 0): 220.
+- Copper track segments: 0.
+- Vias: 0.
+- Footprint families: `C_THT_DRAFT` × 24, `DIP8_THT_DRAFT` × 4, `HDR2_THT_DRAFT` × 2, `HDR3_THT_DRAFT` × 3, `LED_THT_DRAFT` × 1, `TO92_THT_DRAFT` × 1, `R_THT_DRAFT` × 31, `HDR9_THT_DRAFT` × 1, `S2_OFFBOARD_THT_DRAFT` × 1.
+
+## Mechanical placement state
+- S1 9-way off-board control header origin: (40, 121) mm.
+- S2 3-way selector header origin: (72, 121) mm.
+- P1 level-pot header origin: (62, 121) mm.
+- P2 mid-pot header origin: (85, 121) mm.
+- The previous R044 overlap between S1 pads 7–9 and S2 pads 1–3 is addressed in R045.
+- P1 at (62,121) avoids the P2 footprint at (85,121) and S2 at (72,121) at the current 2.54 mm header pitch.
+
+## Electrical / fabrication status
+This file is a **placement candidate**, not a routed or fabrication-ready board. It contains 172 net-assigned through-hole pads but no copper tracks or vias. The generic `*_THT_DRAFT` footprints are placeholders, not validated physical footprints for the exact switches, potentiometers, connectors, or passive lead spans. The 100 × 200 mm outline is provisional and must be revisited for a compact pedal enclosure.
+
+Do not generate fabrication artwork from this placement alone. Next steps are:
+1. Confirm the full pad-to-node register against the corrected Rev.1 schematic and author-confirmed forum changes.
+2. Replace generic footprints with physical, lead-spacing-correct THT footprints for resistors, capacitors, DIP-8 sockets, JFET, switches, pots, and connectors.
+3. Review component spacing, board outline, mounting holes, jack/pot/switch harness, and service clearances.
+4. Route one copper layer with no vias; preserve wide +9V/GND paths and home-etch clearances.
+5. Import routing and run KiCad DRC plus independent netlist-equivalence checks.
+6. Only after those pass, generate mirrored 1:1 copper and drill files.
+
+## Placement inventory
+See `BAJA_CV30M1960A_R045_PLACEMENT_COORDINATES.csv` for all 68 reference positions.
