@@ -54,15 +54,23 @@ jobs:
           ses=base+"BAJA_R043_AUTOROUTED.ses"
           if not os.path.exists(ses):
               raise SystemExit("Freerouting produced no SES file")
+          print("KiCad version:", pcbnew.GetBuildVersion())
+          print("ImportSpecctraSES API:", pcbnew.ImportSpecctraSES.__doc__)
           try:
-              ok=pcbnew.ImportSpecctraSES(board, ses)
-          except TypeError:
-              # KiCad 9 Python bindings expose only the one-argument overload.
-              ok=pcbnew.ImportSpecctraSES(ses)
-              if ok:
-                  board=pcbnew.LoadBoard(base+"BAJA_CV30M1960A_R043_THT_PLACEMENT_DRAFT.kicad_pcb")
+              result=pcbnew.ImportSpecctraSES(board, ses)
+              print("ImportSpecctraSES(board, ses) returned:", repr(result))
+              ok=bool(result)
+          except Exception as e:
+              print("Two-argument import raised:", repr(e))
+              try:
+                  result=pcbnew.ImportSpecctraSES(ses)
+                  print("ImportSpecctraSES(ses) returned:", repr(result))
+                  ok=bool(result)
+              except Exception as e2:
+                  print("One-argument import raised:", repr(e2))
+                  raise
           if not ok:
-              raise SystemExit("KiCad rejected the Specctra session")
+              raise SystemExit("KiCad rejected the Specctra session; inspect API diagnostics above")
           tracks=[x for x in board.GetTracks() if x.GetClass()=="PCB_TRACK"]
           vias=[x for x in board.GetTracks() if x.GetClass()=="PCB_VIA"]
           wrong=[x for x in tracks if x.GetLayer()!=pcbnew.B_Cu]
