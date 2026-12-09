@@ -1,0 +1,1 @@
+Schematic audit correction: A3.1 is wired as a voltage follower. Its inverting input is tied directly to its output; R20 (150 ohm) connects the C18/R17 junction to that output/inverting-input node. This correction is present in LS_CAB_TL072_R1.0.cir.
