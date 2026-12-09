@@ -19,6 +19,14 @@ Relevant author posts: 7 Apr 2018 11:23; 7 Apr 2018 21:27; 8 Apr 2018 10:57; 9 A
 7. **Supply headroom note:** Bajaman states a higher supply rail is beneficial, giving 18 V up to 30 V as a range. Treat this as an author design recommendation to be checked against the complete power/signal schematic and device ratings before choosing the final supply; do not silently replace the documented supply.
 8. **Schematic typo:** Bajaman says the schematic typo was corrected in his 7 Apr 2018 post. The corrected schematic attachment is the reference over the earlier typo.
 
+## Source-image cross-check performed for R0.4
+
+- Both supplied Vero layout PNG files are 640×577 and are pixel-identical; the second filename is a duplicate, not a later revision.
+- The supplied Vero cuts image is 480×640 and defines the 26-row A–Z strip/cut map.
+- The prototype gutshot is 369×640 and shows the physical perfboard build; Bajaman states the gutshot differs in physical layout from the Vero but is electronically the same.
+- The supplied schematic GIF is 3934×1076. It shows the 1M5 input resistor and 1k5/orange LED as historical drawing values, while Bajaman later confirms the final build omits 1M5 and uses blue LED + 33k. The 5k6 mid-notch value is separate from the other 6k8 resistor in the 22n filter network; do not globally replace every 6k8.
+- The supplied partial drawing independently confirms the 25k control detail and the corrected 33n / 5k6 / 33n network.
+
 ## Circuit behaviour documented by the author
 
 - Two Sallen-Key, slightly underdamped low-pass filters are cascaded; the second is modified to add a small mid peak around 1 kHz.
