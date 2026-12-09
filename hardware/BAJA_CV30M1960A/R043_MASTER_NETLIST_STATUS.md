@@ -44,3 +44,18 @@ This list is a direct visual transcription of the supplied cut map; compare it t
 
 ## Do not use
 The old generated `BAJA_R043.net` candidate and its CSVs as fabrication data. They were made before the full original schematic and Vero image were re-opened and contain incorrect guessed connections. This status file supersedes them.
+
+## Pin-to-node register draft generated in checkpoint restore/baja-master-20261209-1745
+
+File: `R043_MASTER_PIN_NODE_REGISTER_DRAFT.csv`
+
+- 86 component/pin rows.
+- 48 named nodes.
+- Every TL072 DIP8 pin 1–8 is represented for IC1–IC4.
+- Q1 pins 1/2/3 are represented.
+- S1 all nine physical lugs are represented with corrected bypass logic.
+- S2 logical PRE/COM/TUBE terminals are represented; physical pads remain pending exact switch part.
+- Jack/XLR, LED, LEVEL pot, bias and output-driver blocks are represented.
+- Endpoint-count sanity check found one intentional singleton: S1 lug 9 / NC. All other nodes have two or more endpoints.
+
+This is the first unified register draft, not yet the release netlist. Before generating KiCad XML/SPICE, finish the independent Vero strip-to-node endpoint audit, correct any node aliases where Vero disagrees, then freeze designators. In particular, check the IC2a active shaping network and the 25kB mid-peaking control shown in the separate user correction graphic against the latest author-approved version; the Rev.1 Vero image itself shows the fixed 33n–5k6–33n network, not an installed pot.
