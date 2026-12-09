@@ -91,3 +91,8 @@ This closes numbering for the currently reconstructed draft, not the complete so
 ## Inventory update / B25k correction
 
 The corrected mid-peaking network from the recovered correction graphic is now integrated in the draft: R12=12k (not 15k), P2=25kB with wiper strapped to MID_IN, C12/C13=33n, R13=5k6 to VBIAS. New source note: `R043_MID_NETWORK_CORRECTION_B25K.md`. Updated component inventory has 67 unique refs with family counts Q=1, IC=4, S=2, R=30, C=24, P=2, LED=1, J=3. Duplicate reference audit: PASS. This remains a draft pending complete schematic and Vero cross-check.
+
+
+## Full source inventory reconciliation — 2026-12-09
+
+See `R043_FULL_SOURCE_COMPONENT_RECONCILIATION.md`. Full Rev.1 schematic plus B25k correction graphic reconciled to 68 numbered references: Q=1, IC=4, S=2, R=31, C=24, P=2, LED=1, J=3. R31=1M5 is retained as a traceability-only DNP reference because it appears on Rev.1 but is excluded from the final circuit per the author-confirmed correction. Active fitted inventory is 30 resistors, 24 capacitors, 4 TL072, 1 JFET, 2 switches, 2 pots, 1 LED and 3 connectors. Duplicate reference audit: PASS. Electrical netlist/Vero validation remains open.
