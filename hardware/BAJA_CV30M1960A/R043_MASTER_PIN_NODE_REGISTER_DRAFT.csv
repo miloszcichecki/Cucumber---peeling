@@ -77,4 +77,11 @@ C21,1u,p1,IC4B_OUT,p2,LEVEL_TOP,schematic
 C22,1u,p1,VBIAS_RAW,p2,GND,schematic
 C23,220u,p1,XLR2_AC,p2,XLR2_PIN2,polarity pending DC check
 C24,220u,p1,XLR3_AC,p2,XLR3_PIN3,polarity pending DC check
-C25,1u,p1,IC1A_OUT,p2,TUBE_SERIES,schematic
+R30,4k7,p1,TUBE_SERIES,p2,TUBE_ATTEN,schematic
+P1,100kB LEVEL,pin1,LEVEL_TOP,pin2,LEVEL_WIPER,schematic; pin3 to GND
+P1,100kB LEVEL,pin3,GND,,,schematic
+LED1,orange LED,anode,+9V,cathode,LED_K,schematic
+J1,input jack,pin TIP,IN_JACK,pin SLEEVE,GND,schematic
+J2,output jack,pin TIP,OUT_JACK,pin SLEEVE,GND,schematic
+J3,XLR-M3,pin1,GND,pin2,XLR2_PIN2,schematic
+J3,XLR-M3,pin3,XLR3_PIN3,,,schematic
