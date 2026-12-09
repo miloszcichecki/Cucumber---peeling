@@ -26,7 +26,7 @@ jobs:
           sudo /usr/bin/python3 - <<'PY'
           import pcbnew, os
           base="hardware/BAJA_CV30M1960A/"
-          board=pcbnew.LoadBoard(base+"BAJA_CV30M1960A_R045_THT_PLACEMENT_DRAFT.kicad_pcb")
+          board=pcbnew.LoadBoard(base+"BAJA_CV30M1960A_R045_THT_PLACEMENT.kicad_pcb")
           # KiCad's DSN exporter can dereference a null net object for pads on
           # netcode 0. Give each electrically-unconnected pad its own isolated,
           # uniquely named export-only net. This does not join pads together and
@@ -42,7 +42,7 @@ jobs:
                       pad.SetNet(item)
                       isolated+=1
           print("Export-only isolated no-connect pads:",isolated)
-          out=base+"BAJA_CV30M1960A_R045_THT_PLACEMENT_DRAFT.dsn"
+          out=base+"BAJA_CV30M1960A_R045_THT_PLACEMENT.dsn"
           ok=pcbnew.ExportSpecctraDSN(board, out)
           if not ok or not os.path.exists(out) or os.path.getsize(out)==0:
               raise SystemExit("pcbnew Specctra DSN export failed")
@@ -62,13 +62,13 @@ jobs:
           test -s freerouting.jar
       - name: Autoroute
         run: |
-          java -Xmx4G -jar freerouting.jar -de hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R045_THT_PLACEMENT_DRAFT.dsn -do hardware/BAJA_CV30M1960A/BAJA_R045_AUTOROUTED.ses -mp 100 --router.layers.routable=false,true --router.vias.allowed=false
+          java -Xmx4G -jar freerouting.jar -de hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R045_THT_PLACEMENT.dsn -do hardware/BAJA_CV30M1960A/BAJA_R045_AUTOROUTED.ses -mp 100 --router.layers.routable=false,true --router.vias.allowed=false
       - name: Import routed copper paths from Specctra SES
         run: |
           sudo /usr/bin/python3 - <<'PY'
           import pcbnew, os, re
           base="hardware/BAJA_CV30M1960A/"
-          board=pcbnew.LoadBoard(base+"BAJA_CV30M1960A_R045_THT_PLACEMENT_DRAFT.kicad_pcb")
+          board=pcbnew.LoadBoard(base+"BAJA_CV30M1960A_R045_THT_PLACEMENT.kicad_pcb")
           text=open(base+"BAJA_R045_AUTOROUTED.ses",encoding="utf-8").read()
           def parse_sexpr(src):
               tokens=re.findall(r'"(?:\\.|[^"\\])*"|[()]|[^\s()]+',src)
@@ -147,4 +147,4 @@ jobs:
             hardware/BAJA_CV30M1960A/BAJA_R045_AUTOROUTED.ses
             hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R045_ROUTED_CANDIDATE.kicad_pcb
             hardware/BAJA_CV30M1960A/BAJA_R045_DRC.rpt
-            hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R045_THT_PLACEMENT_DRAFT.dsn
+            hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R045_THT_PLACEMENT.dsn
