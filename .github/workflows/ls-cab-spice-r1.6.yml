@@ -54,12 +54,18 @@ jobs:
           set -euxo pipefail
           cd cabinet-simulators/ls-cab
           python3 run_r1_6_sensitivity.py
-      - name: Scan one-component replacement options without changing reference design\n        run: |\n          set -euxo pipefail\n          cd cabinet-simulators/ls-cab\n          python3 run_r1_6_mod_scan.py\n      - uses: actions/upload-artifact@v4
+      - name: Scan one-component replacement options without changing reference design
+        run: |
+          set -euxo pipefail
+          cd cabinet-simulators/ls-cab
+          python3 run_r1_6_mod_scan.py
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ls-cab-tl072-r1.6-corrected
           path: |
             cabinet-simulators/ls-cab/LS_CAB_TL072_R1.6*
             cabinet-simulators/ls-cab/LS_CAB_R1.6_SENSITIVITY.csv
-            cabinet-simulators/ls-cab/LS_CAB_R1.6_SENSITIVITY_SUMMARY.txt\n            cabinet-simulators/ls-cab/LS_CAB_R1.6_MOD_SCAN_*.csv
+            cabinet-simulators/ls-cab/LS_CAB_R1.6_SENSITIVITY_SUMMARY.txt
+            cabinet-simulators/ls-cab/LS_CAB_R1.6_MOD_SCAN_*.csv
           if-no-files-found: warn
