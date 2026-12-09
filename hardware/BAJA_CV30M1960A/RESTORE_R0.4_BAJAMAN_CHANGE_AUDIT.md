@@ -6,14 +6,14 @@ Scope: preserve Bajaman's author-confirmed CV30M1960A implementation, not a lite
 
 ## Primary source
 Freestompboxes thread: https://www.freestompboxes.org/viewtopic.php?t=28982
-Relevant author posts: 7 Apr 2018 11:23; 7 Apr 2018 21:27; 8 Apr 2018 10:57; 9 Apr 2018 10:30; 10 Apr 2018 22:00.
+Relevant author posts: 7 Apr 2018 11:23; 7 Apr 2018 21:27; 8 Apr 2018 10:57; 9 Apr 2018 10:30; 10 Apr 2018 22:00; 11 Apr 2018 20:56.
 
 ## Accepted author-confirmed implementation details
 
 1. **Input 1M5 resistor omitted.** Bajaman explicitly confirms it is not present in his pedal or corrected Vero layout. It only suppresses DC switching pulses; because the input capacitor is grounded in bypass, omitting it has no effect on frequency or phase response.
 2. **Mid-notch resistor = 5k6, not 6k8.** This is the resistor connected to the pair of 33 nF capacitors. Bajaman calls 6k8 an error on the earlier Vero drawing. The 6k8 version causes about +0.75 dB extra mid boost around 1 kHz.
 3. **Blue status LED series resistor = 33k, not 1k5.** Explicitly confirmed for the prototype.
-4. **S2 PRE OUT connection:** corrected Vero routing connects it to row G.
+4. **S2 PRE OUT connection:** corrected Vero routing connects it to row G. Bajaman reconfirmed this on 11 Apr 2018 after a forum user noticed the PRE OUT trace was otherwise unconnected in the earlier drawing; the corrected layout was reposted.
 5. **Tube-driven output level trim:** the output section was lowered using a divider made from two 4k7 resistors, to match PRE OUT and avoid clipping following filter stages.
 6. **Op-amp choice:** Bajaman's actual build used four OPA2134 dual op-amps because that was what he had available. He explicitly says TL072, NE5532 and LM833 also work; TL062 is another low-current option. These are alternatives, not additional parallel devices. PCB footprint should support a socketed DIP-8 dual op-amp.
 7. **Supply headroom note:** Bajaman states a higher supply rail is beneficial, giving 18 V up to 30 V as a range. Treat this as an author design recommendation to be checked against the complete power/signal schematic and device ratings before choosing the final supply; do not silently replace the documented supply.
