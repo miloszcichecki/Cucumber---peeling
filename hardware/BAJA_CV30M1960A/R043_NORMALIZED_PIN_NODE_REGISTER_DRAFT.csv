@@ -68,8 +68,8 @@ R10,12k,p1,FILTER_IN,schematic
 R10,12k,p2,FILTER_N1,schematic
 R11,12k,p1,FILTER_N1,schematic
 R11,12k,p2,IC3A_PLUS,schematic
-R12,15k,p1,IC3A_OUT,schematic
-R12,15k,p2,MID_IN,schematic
+R12,12k,p1,IC3A_OUT,author/user correction graphic
+R12,12k,p1,IC3A_OUT,author/user correction graphic
 R13,5k6,p1,MID_N1,schematic
 R13,5k6,p2,VBIAS,schematic
 R14,12k,p1,MID_IN,schematic
@@ -166,3 +166,6 @@ J2,output jack,pin SLEEVE,GND,schematic
 J3,XLR-M3,pin1,GND,schematic
 J3,XLR-M3,pin2,XLR2_PIN2,schematic
 J3,XLR-M3,pin3,XLR3_PIN3,schematic
+P2,25kB MID CONTROL,pin1/end left,IC3A_OUT,author/user correction graphic
+P2,25kB MID CONTROL,pin2/wiper,MID_IN,author/user correction graphic; strap to pin3
+P2,25kB MID CONTROL,pin3/end right,MID_IN,author/user correction graphic; strap to pin2
