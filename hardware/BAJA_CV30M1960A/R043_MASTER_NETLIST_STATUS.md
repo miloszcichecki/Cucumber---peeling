@@ -146,3 +146,20 @@ Register verification: active rows=172, normalized rows=172, duplicate reference
 ## Cross-register reconciliation — restore/baja-master-20261209-1945
 
 Normalized Q1 active node labels to Q1_G/Q1_S; corrected S2 common to FILTER_SW (C09 then connects FILTER_SW to FILTER_IN); removed unapproved SJ1 hard-short option from inventory. R31 remains the sole optional 1M5 two-pad restoration position. See R043_CROSS_REGISTER_RECONCILIATION_1945.md. This remains a logical-file correction, not a placed/routed PCB release.
+
+
+## Source recheck continuation — 2026-12-09
+
+The original component-side Vero layout and cuts images were recovered from the user's Gmail attachments and visually reopened. The 31 cut coordinates are now independently re-recorded in `R043_VERO_CUT_COORDINATES_SOURCE_RECHECK.csv`; the copper-strip intervals derived from those cut holes are in `R043_VERO_STRIP_SEGMENTS_DERIVED.csv` (57 continuous intervals, 26 rows).
+
+The cut hole itself is excluded from both adjacent copper intervals. This is a geometry/topology transcription only.
+
+### Do not treat the later register-derived export as a validated netlist
+`BAJA_CV30M1960A_R043_REGISTER_DERIVED_R1.net` was mechanically serialized from the active CSV register. It was not generated from a native KiCad schematic, and the 172/172 comparison against the pad-assignment CSV only establishes that two CSV tables have matching keys; it does not establish correct electrical nets or actual PCB pad mapping. The THT placement draft has unassigned pads (net 0) and no routed copper. No manufacturing release.
+
+### Next active work
+1. Digitize the component-side Vero image lead-by-lead into row/column coordinates.
+2. Associate each visible lead with the corrected component inventory and pin-node register.
+3. Build connected components from the verified cut positions plus any explicit wire links shown in the layout.
+4. Compare the resulting Vero connectivity with the corrected Rev.1 schematic; record every disagreement.
+5. Only then complete the native KiCad schematic and route the one-sided THT PCB.
