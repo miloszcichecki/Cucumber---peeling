@@ -84,7 +84,7 @@ with (HERE/"LS_CAB_R1.6_MESA_MOD_MC.csv").open("w",newline="") as f:
 
 # Transient: 1 kHz sine, amplitude sweep. Analyze steady-state last 5 ms.
 trans=[]
-for amp in (.01,.1,.5,1.0,2.0,4.0,8.0,12.0,16.0,24.0,32.0):
+for amp in (.01,.1,.5,1.0,2.0,4.0,8.0,12.0,16.0,24.0,32.0,40.0,48.0,56.0,64.0):
     t=BASE.replace("VIN in 0 AC 1",f"VIN in 0 SIN(0 {amp} 1000)")
     t=t.replace("ac dec 133 20 20k", "tran 2u 100m 0 2u")
     t=t.replace("wrdata LS_CAB_TL072_R1.6_MESA_MOD_12V_AC.dat v(out)",
@@ -113,6 +113,22 @@ for amp in (.01,.1,.5,1.0,2.0,4.0,8.0,12.0,16.0,24.0,32.0):
 with (HERE/"LS_CAB_R1.6_MESA_MOD_TRANSIENT.csv").open("w",newline="") as f:
     w=csv.DictWriter(f,fieldnames=list(trans[0])); w.writeheader(); w.writerows(trans)
 
+# Output-load and capacitive-load checks at 12 V.
+load_records=[]
+for load in ("10k","47k","100k","470k","1Meg","10Meg"):
+    t=BASE.replace("RLOAD out 0 1Meg",f"RLOAD out 0 {load}")
+    rows,_=run(t,"LS_CAB_TL072_R1.6_MESA_MOD_12V_AC.dat",f"LOAD-{load}")
+    m=ac_metrics(rows)
+    load_records.append({"load":load,**m})
+for cap in ("100p","1n","10n"):
+    t=BASE.replace("RLOAD out 0 1Meg","RLOAD out 0 1Meg\nCLOAD out 0 "+cap)
+    rows,_=run(t,"LS_CAB_TL072_R1.6_MESA_MOD_12V_AC.dat",f"CLOAD-{cap}")
+    m=ac_metrics(rows)
+    load_records.append({"load":"1Meg+C"+cap,**m})
+with (HERE/"LS_CAB_R1.6_MESA_MOD_LOADS.csv").open("w",newline="") as f:
+    fields=["load"]+[f"g{x}" for x in (50,100,150,200,500,1000,2000,3000,5000,7000,10000,15000,20000)]
+    w=csv.DictWriter(f,fieldnames=fields); w.writeheader(); w.writerows(load_records)
+
 with (HERE/"LS_CAB_R1.6_MESA_MOD_VALIDATION_SUMMARY.txt").open("w") as f:
     f.write("LS-Cab Mesa MOD 12 V independent validation\n")
     f.write("Circuit values: C7=1.5nF, R8=1.8k, R15=39k; C29=470pF unchanged.\n")
@@ -124,4 +140,7 @@ with (HERE/"LS_CAB_R1.6_MESA_MOD_VALIDATION_SUMMARY.txt").open("w") as f:
     f.write("\nTransient 1 kHz input amplitude sweep (amplitude is sine peak):\n")
     for x in trans:
         f.write(f"{x['input_peak_V']:.3f} Vpk: output {x['output_pp_V']:.4f} Vpp, output THD={x['output_THD_percent']:.3f}%, internal-node THD max={x['max_internal_node_THD_percent']:.3f}%, internal node range={x['max_internal_node_min_V']:.3f}..{x['max_internal_node_max_V']:.3f} V\n")
+    f.write("\nOutput load checks (normalized to 1 kHz):\n")
+    for x in load_records:
+        f.write(f"{x['load']}: 50Hz={x['g50']:.2f}dB, 5kHz={x['g5000']:.2f}dB, 10kHz={x['g10000']:.2f}dB, 20kHz={x['g20000']:.2f}dB\n")
 print((HERE/"LS_CAB_R1.6_MESA_MOD_VALIDATION_SUMMARY.txt").read_text())
