@@ -55,6 +55,7 @@
  (net 49 "MID_POT_RIGHT")
  (gr_rect (start 0 0) (end 100 200) (stroke (width 0.05) (type default)) (fill none) (layer "Edge.Cuts"))
  (gr_text "BAJA CV30M1960A R0.4.5 — COMPONENT PCB PLACEMENT" (at 50 4) (layer "F.SilkS") (effects (font (size 1.2 1.2) (thickness 0.18))))
+ (gr_text "R045: autoroute CI trigger 2026-12-10; not fabrication released" (at 50 190) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (gr_text "R045: S1/S2 connector clearance corrected; route pending" (at 50 195) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
  (footprint "BAJA_THT:R_Axial_DIN0207_P7.62mm_Horizontal" (layer "F.Cu") (at 8 10) (attr through_hole)
  (fp_text reference "R01" (at 1.905 -2.2) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
