@@ -1,0 +1,16 @@
+Reference,Part basis,Physical pin/lug,Function,Net,Status
+Q1,Toshiba 2SK117 2-5F1D TO-92,1,DRAIN,+9V,manufacturer pinout verified
+Q1,Toshiba 2SK117 2-5F1D TO-92,2,GATE,Q1_G,manufacturer pinout verified
+Q1,Toshiba 2SK117 2-5F1D TO-92,3,SOURCE,Q1_S,manufacturer pinout verified
+S1,Taiway FS 3P-1 M1,1,Effect input throw,IN_C1,manufacturer terminal number verified; circuit role assigned
+S1,Taiway FS 3P-1 M1,2,Input common,IN_JACK,manufacturer terminal number verified; circuit role assigned
+S1,Taiway FS 3P-1 M1,3,Bypass throw,BYPASS_LINK,manufacturer terminal number verified; circuit role assigned
+S1,Taiway FS 3P-1 M1,4,Effect output throw,EFFECT_OUT,manufacturer terminal number verified; circuit role assigned
+S1,Taiway FS 3P-1 M1,5,Output common,OUT_JACK,manufacturer terminal number verified; circuit role assigned
+S1,Taiway FS 3P-1 M1,6,Bypass throw,BYPASS_LINK,manufacturer terminal number verified; circuit role assigned
+S1,Taiway FS 3P-1 M1,7,LED-on throw,GND,manufacturer terminal number verified; circuit role assigned
+S1,Taiway FS 3P-1 M1,8,LED common,LED_SW,manufacturer terminal number verified; circuit role assigned
+S1,Taiway FS 3P-1 M1,9,LED-off throw,NC,manufacturer terminal number verified; leave unconnected
+S2,SPDT selector,COM,Common,S2_OUT,logical function verified; physical part/pad numbering unresolved
+S2,SPDT selector,THROW_PRE,PRE output,VERO_ROW_G,author corrected routing verified
+S2,SPDT selector,THROW_TUBE,Tube output,TUBE_OUT,logical function verified; physical part/pad numbering unresolved
