@@ -393,7 +393,7 @@
  (pad "1" thru_hole circle (at 0 0) (size 2 2) (drill 1) (layers "*.Cu" "*.Mask") (net 10 "IC1A_PLUS"))
  (pad "2" thru_hole circle (at 2.54 0) (size 2 2) (drill 1) (layers "*.Cu" "*.Mask") (net 5 "FILTER_SW"))
  (pad "3" thru_hole circle (at 5.08 0) (size 2 2) (drill 1) (layers "*.Cu" "*.Mask") (net 41 "TUBE_ATTEN")))
-(footprint "HDR3_THT_DRAFT" (layer "F.Cu") (at 62 121) (attr through_hole)
+(footprint "HDR3_THT_DRAFT" (layer "F.Cu") (at 64 121) (attr through_hole)
  (fp_text reference "P1" (at 2.54 -2.2) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
  (fp_text value "HDR3_THT_DRAFT" (at 2.54 4) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
  (pad "1" thru_hole circle (at 0 0) (size 2 2) (drill 1) (layers "*.Cu" "*.Mask") (net 32 "LEVEL_TOP"))
