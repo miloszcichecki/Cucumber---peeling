@@ -102,3 +102,19 @@ Any exception (for example a jumper wire or a narrower trace) is a FAIL against 
 ## Historical geometry recollection — user-provided, not yet independently verified
 
 The user recalls an earlier 58 x 175 mm attempt where the two CAB modules (Twin and Bassman) were assessed as unlikely to fit together. The board was then lengthened toward 200 mm to provide more room. Work later shifted to MAINBOARD issues before this CAB placement/routing question was closed. The precise failure mechanism is not yet established. Treat this recollection as a lead to investigate, not as a verified technical conclusion.
+
+
+## Verified historical placement evidence (read-only source branch)
+
+Commit inspection has established the following:
+
+- Commit `2399e871914cf3728bc6883991397583085a2b11` changed the earlier CAB generator outline from 58 x 120 mm to **58 x 175 mm**. The generator used a MaxRects placement approach and explicitly failed if its packing zones overflowed. Its report text stated that the result had zero tracks and was placement plus assigned pad-net data only, not a routed PCB.
+- Commit `ebbeca3f37cb6217d8d4dbe0921a3417a01beab5` records 58 x 175 mm as approved in the then-current mechanical design. This approval belongs to the old vertical-card / four-slot architecture and is historical context, not approval of the current 60 x 190 mm horizontal-stack concept.
+- A later 50 x 200 mm generator uses 112 manifest rows and three placement lanes per module, with a nominal internal placement gap of 0.80 mm. Its own report explicitly says: 0 copper tracks, 0 vias, 0 zones; placement/ratsnest only; gross body-box screening only; not a routed or fabrication-ready board.
+- The 50 x 200 mm generator's placement algorithm can raise a lane-capacity exhaustion error, but its existence alone does not establish that the earlier 58 x 175 mm design failed for one single specific reason.
+- A historical DRC diagnostic associated with the 58 x 175 mm candidate showed unconnected pads and routing remnants. It is not a clean manufacturing pass and must not be used as evidence of a finished one-layer route.
+- The exact causal chain from the 58 x 175 mm layout to the later 50 x 200 mm layout is not yet fully reconstructed. Do not state as fact that only area, only two-column packing, or only copper routing caused the change until the relevant generator revisions and reports have been compared.
+
+## Consequence for the current audit
+
+The historical 58 x 175 mm and 50 x 200 mm work is useful evidence of prior packing experiments, but neither proves feasibility under the user's current rules. The current trial must be a fresh, constraint-driven audit against 60 x 190 mm (unless the user later changes that target), with at least 1.0 mm track width and 1.0 mm copper clearance, one copper layer, home toner-transfer/etch margin, and THT assembly. The older 0.80 mm placement gap is not acceptable as a substitute for these routing rules.
