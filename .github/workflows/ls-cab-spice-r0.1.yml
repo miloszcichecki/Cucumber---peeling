@@ -24,11 +24,11 @@ jobs:
           set -euxo pipefail
           cd cabinet-simulators/ls-cab
           ngspice -b LS_CAB_TL072_R1.3.cir | tee LS_CAB_TL072_R1.3.log
-          test -s LS_CAB_TL072_R13_AC.dat
+          test -s LS_CAB_TL072_R1.3_AC.dat
           python3 - <<'PY'
           import math
           rows=[]
-          for line in open("LS_CAB_TL072_R13_AC.dat"):
+          for line in open("LS_CAB_TL072_R1.3_AC.dat"):
               p=line.split()
               if len(p)>=3:
                   try:
@@ -50,5 +50,5 @@ jobs:
           name: ls-cab-tl072-r1.0
           path: |
             cabinet-simulators/ls-cab/LS_CAB_TL072_R1.3.*
-            cabinet-simulators/ls-cab/LS_CAB_TL072_R13_AC.dat
+            cabinet-simulators/ls-cab/LS_CAB_TL072_R1.3_AC.dat
           if-no-files-found: warn
