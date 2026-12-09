@@ -7,7 +7,7 @@ Base commit: `cee1fdec97d23c4a8300c504509637a5faa605a0`
 - Active endpoint register retained at 172 rows / 68 references.
 - Register-derived KiCad-style netlist R1 generated from 171 assigned terminals across 47 named nets; S1 lug 9 remains NC.
 - Normalized endpoint CSV generated.
-- Pad-to-net assignment table extended to include P1 LEVEL pot and J3 XLR terminals.
+- Pad-to-net assignment table deduplicated and now matches all 172 register endpoints one-to-one, including P1 LEVEL and J3 XLR.
 - Duplicate P1/J3 rows from an intermediate edit removed.
 
 ## Important status
