@@ -1,0 +1,1 @@
+Run the corrected R1.4 netlist. A3.1 inverting input is the R17/R20 junction; C27 is shunted to signal ground as shown in the schematic.
