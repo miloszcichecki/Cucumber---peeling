@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+<design><source>BAJA_CV30M1960A_R043</source><date>2026-12-09</date><tool>R0.4.3 register-derived connectivity export</tool></design>
+<components>
+<comp ref="Q1"><value>2SK117</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="IC1"><value>TL072 DIP8</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="IC2"><value>TL072 DIP8</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="IC3"><value>TL072 DIP8</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="IC4"><value>TL072 DIP8</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="S1"><value>Taiway FS 3P-1</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="S2"><value>SPDT ON-ON</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R01"><value>1M</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R02"><value>100k</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R03"><value>1M</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R04"><value>10k</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R05"><value>3k3</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R06"><value>3k3</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R07"><value>1M</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R08"><value>4k7</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R09"><value>15k</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R10"><value>12k</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R11"><value>12k</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R12"><value>12k</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R13"><value>5k6</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R14"><value>12k</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R15"><value>12k</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R16"><value>15k</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R17"><value>6k8</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R18"><value>1k</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R19"><value>27k</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R20"><value>100k</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R21"><value>10k</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R22"><value>10k</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R23"><value>1k</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R24"><value>1k</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R25"><value>1k</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R26"><value>10k</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R27"><value>10k</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R28"><value>1k5</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R29"><value>10k</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C01"><value>1u</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C02"><value>1u</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C03"><value>330p</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C04"><value>27n</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C05"><value>270n</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C06"><value>2n2</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C07"><value>330p</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C08"><value>1u</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C09"><value>100n</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C10"><value>6n8</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C11"><value>820p</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C12"><value>33n</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C13"><value>33n</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C14"><value>6n8</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C15"><value>820p</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C16"><value>22n</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C17"><value>22n</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C18"><value>220n</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C19"><value>330n</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C20"><value>1u</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C21"><value>1u</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C22"><value>1u</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C23"><value>220u</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="C24"><value>220u</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R30"><value>4k7</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="P1"><value>100kB LEVEL</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="LED1"><value>orange LED</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="J1"><value>input jack</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="J2"><value>output jack</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="J3"><value>XLR-M3</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="P2"><value>25kB MID CONTROL</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+<comp ref="R31"><value>1M5 optional restoration link</value><libsource lib="Device" part="Passive_or_active"/><sheetpath names="/" tstamps="/"/></comp>
+</components>
+<nets>
+<net code="1" name="+9V"><node ref="Q1" pin="1 DRAIN" pinfunction="pin1 DRAIN" pintype="passive"/><node ref="IC1" pin="8 V+" pinfunction="pin8 V+" pintype="passive"/><node ref="IC2" pin="8 V+" pinfunction="pin8 V+" pintype="passive"/><node ref="IC3" pin="8 V+" pinfunction="pin8 V+" pintype="passive"/><node ref="IC4" pin="8 V+" pinfunction="pin8 V+" pintype="passive"/><node ref="R26" pin="1" pinfunction="p1" pintype="passive"/><node ref="LED1" pin="anode" pinfunction="anode" pintype="passive"/></net>
+<net code="2" name="Q1_G"><node ref="Q1" pin="2 GATE" pinfunction="pin2 GATE" pintype="passive"/><node ref="R01" pin="1" pinfunction="p1" pintype="passive"/><node ref="C01" pin="2" pinfunction="p2" pintype="passive"/></net>
+<net code="3" name="Q1_S"><node ref="Q1" pin="3 SOURCE" pinfunction="pin3 SOURCE" pintype="passive"/><node ref="R02" pin="1" pinfunction="p1" pintype="passive"/><node ref="C02" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="4" name="IC1A_OUT"><node ref="IC1" pin="1 OUT" pinfunction="pin1 OUT" pintype="passive"/><node ref="R04" pin="1" pinfunction="p1" pintype="passive"/><node ref="C03" pin="1" pinfunction="p1" pintype="passive"/><node ref="C08" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="5" name="IC1A_FB"><node ref="IC1" pin="2 IN-" pinfunction="pin2 IN-" pintype="passive"/><node ref="R04" pin="2" pinfunction="p2" pintype="passive"/><node ref="R05" pin="1" pinfunction="p1" pintype="passive"/><node ref="C03" pin="2" pinfunction="p2" pintype="passive"/><node ref="C05" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="6" name="IC1A_PLUS"><node ref="IC1" pin="3 IN+" pinfunction="pin3 IN+" pintype="passive"/><node ref="S2" pin="1 THROW_PRE" pinfunction="pin1 THROW_PRE" pintype="passive"/><node ref="R03" pin="1" pinfunction="p1" pintype="passive"/><node ref="C02" pin="2" pinfunction="p2" pintype="passive"/></net>
+<net code="7" name="GND"><node ref="IC1" pin="4 V-" pinfunction="pin4 V-" pintype="passive"/><node ref="IC2" pin="4 V-" pinfunction="pin4 V-" pintype="passive"/><node ref="IC3" pin="4 V-" pinfunction="pin4 V-" pintype="passive"/><node ref="IC4" pin="4 V-" pinfunction="pin4 V-" pintype="passive"/><node ref="S1" pin="3" pinfunction="pin3/lug3" pintype="passive"/><node ref="S1" pin="7" pinfunction="pin7/lug7" pintype="passive"/><node ref="R02" pin="2" pinfunction="p2" pintype="passive"/><node ref="R27" pin="2" pinfunction="p2" pintype="passive"/><node ref="C10" pin="2" pinfunction="p2" pintype="passive"/><node ref="C14" pin="2" pinfunction="p2" pintype="passive"/><node ref="C22" pin="2" pinfunction="p2" pintype="passive"/><node ref="P1" pin="3" pinfunction="pin3" pintype="passive"/><node ref="J1" pin=" SLEEVE" pinfunction="pin SLEEVE" pintype="passive"/><node ref="J2" pin=" SLEEVE" pinfunction="pin SLEEVE" pintype="passive"/><node ref="J3" pin="1" pinfunction="pin1" pintype="passive"/><node ref="R31" pin="2" pinfunction="pad2" pintype="passive"/></net>
+<net code="8" name="VBIAS_RAW"><node ref="IC1" pin="5 IN+" pinfunction="pin5 IN+" pintype="passive"/><node ref="R26" pin="2" pinfunction="p2" pintype="passive"/><node ref="R27" pin="1" pinfunction="p1" pintype="passive"/><node ref="C22" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="9" name="VBIAS"><node ref="IC1" pin="6 IN-" pinfunction="pin6 IN-" pintype="passive"/><node ref="IC1" pin="7 OUT" pinfunction="pin7 OUT" pintype="passive"/><node ref="IC2" pin="5 IN+" pinfunction="pin5 IN+" pintype="passive"/><node ref="R01" pin="2" pinfunction="p2" pintype="passive"/><node ref="R03" pin="2" pinfunction="p2" pintype="passive"/><node ref="R07" pin="2" pinfunction="p2" pintype="passive"/><node ref="R08" pin="2" pinfunction="p2" pintype="passive"/><node ref="R09" pin="2" pinfunction="p2" pintype="passive"/><node ref="R13" pin="2" pinfunction="p2" pintype="passive"/><node ref="R17" pin="2" pinfunction="p2" pintype="passive"/><node ref="R19" pin="2" pinfunction="p2" pintype="passive"/><node ref="R20" pin="2" pinfunction="p2" pintype="passive"/><node ref="C04" pin="2" pinfunction="p2" pintype="passive"/><node ref="C11" pin="2" pinfunction="p2" pintype="passive"/><node ref="C15" pin="2" pinfunction="p2" pintype="passive"/></net>
+<net code="10" name="IC2A_OUT"><node ref="IC2" pin="1 OUT" pinfunction="pin1 OUT" pintype="passive"/><node ref="R29" pin="1" pinfunction="p1" pintype="passive"/><node ref="C07" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="11" name="IC2A_MINUS"><node ref="IC2" pin="2 IN-" pinfunction="pin2 IN-" pintype="passive"/><node ref="R06" pin="2" pinfunction="p2" pintype="passive"/><node ref="R29" pin="2" pinfunction="p2" pintype="passive"/><node ref="C07" pin="2" pinfunction="p2" pintype="passive"/></net>
+<net code="12" name="IC2A_PLUS"><node ref="IC2" pin="3 IN+" pinfunction="pin3 IN+" pintype="passive"/><node ref="R07" pin="1" pinfunction="p1" pintype="passive"/><node ref="C06" pin="2" pinfunction="p2" pintype="passive"/></net>
+<net code="13" name="IC2B_MINUS"><node ref="IC2" pin="6 IN-" pinfunction="pin6 IN-" pintype="passive"/><node ref="R21" pin="2" pinfunction="p2" pintype="passive"/><node ref="R22" pin="2" pinfunction="p2" pintype="passive"/></net>
+<net code="14" name="IC2B_OUT"><node ref="IC2" pin="7 OUT" pinfunction="pin7 OUT" pintype="passive"/><node ref="R22" pin="1" pinfunction="p1" pintype="passive"/><node ref="R24" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="15" name="IC3A_OUT"><node ref="IC3" pin="1 OUT" pinfunction="pin1 OUT" pintype="passive"/><node ref="IC3" pin="2 IN-" pinfunction="pin2 IN-" pintype="passive"/><node ref="R12" pin="1" pinfunction="p1" pintype="passive"/><node ref="C12" pin="1" pinfunction="p1" pintype="passive"/><node ref="P2" pin="1" pinfunction="pin1/end left" pintype="passive"/></net>
+<net code="16" name="IC3A_PLUS"><node ref="IC3" pin="3 IN+" pinfunction="pin3 IN+" pintype="passive"/><node ref="R11" pin="2" pinfunction="p2" pintype="passive"/><node ref="C11" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="17" name="IC3B_PLUS"><node ref="IC3" pin="5 IN+" pinfunction="pin5 IN+" pintype="passive"/><node ref="R20" pin="1" pinfunction="p1" pintype="passive"/><node ref="C20" pin="2" pinfunction="p2" pintype="passive"/></net>
+<net code="18" name="IC3B_OUT"><node ref="IC3" pin="6 IN-" pinfunction="pin6 IN-" pintype="passive"/><node ref="IC3" pin="7 OUT" pinfunction="pin7 OUT" pintype="passive"/><node ref="R21" pin="1" pinfunction="p1" pintype="passive"/><node ref="R23" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="19" name="IC4A_OUT"><node ref="IC4" pin="1 OUT" pinfunction="pin1 OUT" pintype="passive"/><node ref="R16" pin="2" pinfunction="p2" pintype="passive"/><node ref="C17" pin="2" pinfunction="p2" pintype="passive"/><node ref="C18" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="20" name="IC4A_MINUS"><node ref="IC4" pin="2 IN-" pinfunction="pin2 IN-" pintype="passive"/><node ref="R16" pin="1" pinfunction="p1" pintype="passive"/><node ref="C16" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="21" name="IC4A_PLUS"><node ref="IC4" pin="3 IN+" pinfunction="pin3 IN+" pintype="passive"/><node ref="R15" pin="2" pinfunction="p2" pintype="passive"/><node ref="C15" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="22" name="IC4B_PLUS"><node ref="IC4" pin="5 IN+" pinfunction="pin5 IN+" pintype="passive"/><node ref="R19" pin="1" pinfunction="p1" pintype="passive"/><node ref="C19" pin="2" pinfunction="p2" pintype="passive"/></net>
+<net code="23" name="IC4B_OUT"><node ref="IC4" pin="6 IN-" pinfunction="pin6 IN-" pintype="passive"/><node ref="IC4" pin="7 OUT" pinfunction="pin7 OUT" pintype="passive"/><node ref="R18" pin="2" pinfunction="p2" pintype="passive"/><node ref="C20" pin="1" pinfunction="p1" pintype="passive"/><node ref="C21" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="24" name="IN_JACK"><node ref="S1" pin="1" pinfunction="pin1/lug1" pintype="passive"/><node ref="S1" pin="6" pinfunction="pin6/lug6" pintype="passive"/><node ref="J1" pin=" TIP" pinfunction="pin TIP" pintype="passive"/></net>
+<net code="25" name="IN_SW"><node ref="S1" pin="2" pinfunction="pin2/lug2" pintype="passive"/><node ref="C01" pin="1" pinfunction="p1" pintype="passive"/><node ref="R31" pin="1" pinfunction="pad1" pintype="passive"/></net>
+<net code="26" name="EFFECT_OUT"><node ref="S1" pin="4" pinfunction="pin4/lug4" pintype="passive"/><node ref="R25" pin="2" pinfunction="p2" pintype="passive"/></net>
+<net code="27" name="OUT_JACK"><node ref="S1" pin="5" pinfunction="pin5/lug5" pintype="passive"/><node ref="J2" pin=" TIP" pinfunction="pin TIP" pintype="passive"/></net>
+<net code="28" name="LED_SW"><node ref="S1" pin="8" pinfunction="pin8/lug8" pintype="passive"/><node ref="R28" pin="2" pinfunction="p2" pintype="passive"/></net>
+<net code="29" name="FILTER_SW"><node ref="S2" pin="2 COMMON" pinfunction="pin2 COMMON" pintype="passive"/><node ref="C09" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="30" name="TUBE_ATTEN"><node ref="S2" pin="3 THROW_TUBE" pinfunction="pin3 THROW_TUBE" pintype="passive"/><node ref="R08" pin="1" pinfunction="p1" pintype="passive"/><node ref="R30" pin="2" pinfunction="p2" pintype="passive"/></net>
+<net code="31" name="IC1A_BIAS_SERIES"><node ref="R05" pin="2" pinfunction="p2" pintype="passive"/><node ref="C04" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="32" name="SHAPE_N1"><node ref="R06" pin="1" pinfunction="p1" pintype="passive"/><node ref="C05" pin="2" pinfunction="p2" pintype="passive"/><node ref="C06" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="33" name="FILTER_IN"><node ref="R09" pin="1" pinfunction="p1" pintype="passive"/><node ref="R10" pin="1" pinfunction="p1" pintype="passive"/><node ref="C09" pin="2" pinfunction="p2" pintype="passive"/></net>
+<net code="34" name="FILTER_N1"><node ref="R10" pin="2" pinfunction="p2" pintype="passive"/><node ref="R11" pin="1" pinfunction="p1" pintype="passive"/><node ref="C10" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="35" name="MID_IN"><node ref="R12" pin="2" pinfunction="p2" pintype="passive"/><node ref="R14" pin="1" pinfunction="p1" pintype="passive"/><node ref="C13" pin="2" pinfunction="p2" pintype="passive"/><node ref="P2" pin="2" pinfunction="pin2/wiper" pintype="passive"/><node ref="P2" pin="3" pinfunction="pin3/end right" pintype="passive"/></net>
+<net code="36" name="MID_N1"><node ref="R13" pin="1" pinfunction="p1" pintype="passive"/><node ref="C12" pin="2" pinfunction="p2" pintype="passive"/><node ref="C13" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="37" name="IC4_N1"><node ref="R14" pin="2" pinfunction="p2" pintype="passive"/><node ref="R15" pin="1" pinfunction="p1" pintype="passive"/><node ref="C14" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="38" name="IC4_FB_MID"><node ref="R17" pin="1" pinfunction="p1" pintype="passive"/><node ref="C16" pin="2" pinfunction="p2" pintype="passive"/><node ref="C17" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="39" name="IC4B_PRE"><node ref="R18" pin="1" pinfunction="p1" pintype="passive"/><node ref="C18" pin="2" pinfunction="p2" pintype="passive"/><node ref="C19" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="40" name="XLR2_AC"><node ref="R23" pin="2" pinfunction="p2" pintype="passive"/><node ref="C23" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="41" name="XLR3_AC"><node ref="R24" pin="2" pinfunction="p2" pintype="passive"/><node ref="C24" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="42" name="LEVEL_WIPER"><node ref="R25" pin="1" pinfunction="p1" pintype="passive"/><node ref="P1" pin="2" pinfunction="pin2" pintype="passive"/></net>
+<net code="43" name="LED_K"><node ref="R28" pin="1" pinfunction="p1" pintype="passive"/><node ref="LED1" pin="cathode" pinfunction="cathode" pintype="passive"/></net>
+<net code="44" name="TUBE_SERIES"><node ref="C08" pin="2" pinfunction="p2" pintype="passive"/><node ref="R30" pin="1" pinfunction="p1" pintype="passive"/></net>
+<net code="45" name="LEVEL_TOP"><node ref="C21" pin="2" pinfunction="p2" pintype="passive"/><node ref="P1" pin="1" pinfunction="pin1" pintype="passive"/></net>
+<net code="46" name="XLR2_PIN2"><node ref="C23" pin="2" pinfunction="p2" pintype="passive"/><node ref="J3" pin="2" pinfunction="pin2" pintype="passive"/></net>
+<net code="47" name="XLR3_PIN3"><node ref="C24" pin="2" pinfunction="p2" pintype="passive"/><node ref="J3" pin="3" pinfunction="pin3" pintype="passive"/></net>
+</nets>
+</export>
