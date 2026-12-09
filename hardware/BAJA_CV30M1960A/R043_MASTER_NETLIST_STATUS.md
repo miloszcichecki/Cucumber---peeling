@@ -101,3 +101,8 @@ See `R043_FULL_SOURCE_COMPONENT_RECONCILIATION.md`. Full Rev.1 schematic plus B2
 ## Normalized register structural check after R31/P2 integration
 
 The normalized terminal register now contains 172 terminal rows across 68 unique references. Structural checks: no duplicate (reference, terminal) keys; no blank node assignments. This only checks CSV structure, not electrical correctness. R12's two terminals are now separately represented as IC3A_OUT and MID_IN. R31 is marked DNP; P2 is the B25k rheostat with wiper strap.
+
+
+## Electrical pin audit — stage 1 closed, restore/baja-master-20261209-1830
+
+Created `R043_ACTIVE_PIN_NODE_REGISTER_DRAFT.csv` (170 active terminal rows; 67 fitted references; 48 named nets) and `R043_ELECTRICAL_PIN_AUDIT_STAGE1.md`. Structural audit: zero duplicate reference/terminal keys, zero blank nodes, and only one singleton `NC` (S1 lug 9). DNP R31 has been removed from the active electrical register; it remains in the source inventory only as not fitted. Topology review covered Q1 input follower, all TL072 sections, IC2a active shaping, PRE/TUBE selection, mid-peaking B25k correction, IC4 filters/buffer, balanced output, VBIAS and LED. This is a schematic-level closure only; Vero pad/strip mapping, physical switch/pot footprints, output electrolytic polarity, ERC/DRC and PCB routing remain open.
