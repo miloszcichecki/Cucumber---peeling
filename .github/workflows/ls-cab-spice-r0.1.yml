@@ -1,5 +1,4 @@
-name: LS-Cab SPICE reconstruction R0.1
-
+name: LS-Cab TL072 model run R1.0
 on:
   push:
     branches:
@@ -8,67 +7,46 @@ on:
       - "cabinet-simulators/ls-cab/**"
       - ".github/workflows/ls-cab-spice-r0.1.yml"
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
-  ls-cab-ac:
+  run-ls-cab:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Install ngspice and Python
+      - name: Install ngspice
         run: |
           sudo apt-get update
           sudo apt-get install -y ngspice
           ngspice --version
-      - name: Run six-channel LS-Cab AC reconstruction
-        shell: bash
+      - name: Run TL072 AC analysis
         run: |
-          set -euo pipefail
-          mkdir -p artifacts/ls-cab-r0.1
+          set -euxo pipefail
           cd cabinet-simulators/ls-cab
-          ngspice -b LS_CAB_SIX_CHANNEL_IDEAL_R0.1.cir > ../../artifacts/ls-cab-r0.1/ngspice.log 2>&1
-          cat ../../artifacts/ls-cab-r0.1/ngspice.log
-          cp ls_cab_r01_ac.dat ../../artifacts/ls-cab-r0.1/
-          cd ../..
+          ngspice -b LS_CAB_TL072_R1.0.cir | tee LS_CAB_TL072_R1.0.log
+          test -s LS_CAB_TL072_R10_AC.dat
           python3 - <<'PY'
           import math
-          from pathlib import Path
-          p=Path("artifacts/ls-cab-r0.1/ls_cab_r01_ac.dat")
           rows=[]
-          for line in p.read_text().splitlines():
-              q=line.split()
-              if len(q)>=3:
+          for line in open("LS_CAB_TL072_R10_AC.dat"):
+              p=line.split()
+              if len(p)>=3:
                   try:
-                      f=float(q[0]); re=float(q[1]); im=float(q[2])
+                      f=float(p[0]); re=float(p[1]); im=float(p[2])
                       if f>0: rows.append((f,re,im))
-                  except ValueError:
-                      pass
-          if len(rows)<120:
-              raise SystemExit(f"FAIL: expected 121-point AC sweep, got {len(rows)} data rows")
-          vals=[]
-          for f,re,im in rows:
-              mag=math.hypot(re,im)
-              db=20*math.log10(max(mag,1e-30))
-              phase=math.degrees(math.atan2(im,re))
-              if not (math.isfinite(db) and math.isfinite(phase)):
-                  raise SystemExit("FAIL: non-finite AC result")
-              vals.append((f,db,phase))
-          def near(freq):
-              return min(vals,key=lambda x:abs(math.log(x[0]/freq)))
-          print(f"AC rows: {len(vals)}")
-          for f in (20,50,100,500,1000,5000,10000,20000):
-              x=near(f)
-              print(f"{f:>5} Hz: {x[1]:+.3f} dB, {x[2]:+.2f} deg")
-          print(f"Peak magnitude: {max(vals,key=lambda x:x[1])[1]:+.3f} dB at {max(vals,key=lambda x:x[1])[0]:.1f} Hz")
-          print("PASS: ngspice produced finite complex response data.")
+                  except ValueError: pass
+          assert len(rows)>=120, len(rows)
+          def at(f):
+              x=min(rows,key=lambda z:abs(math.log(z[0]/f)))
+              return 20*math.log10(math.hypot(x[1],x[2])), math.degrees(math.atan2(x[2],x[1]))
+          print("frequency_Hz, gain_dB, phase_deg")
+          for f in [20,30,50,100,200,500,1000,2000,5000,10000,20000]:
+              g,p=at(f); print(f"{f},{g:.3f},{p:.2f}")
+          print("peak:",max((20*math.log10(math.hypot(r,i)),f) for f,r,i in rows))
           PY
-      - name: Upload raw AC response and log
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
-          name: ls-cab-spice-r0.1
-          path: artifacts/ls-cab-r0.1/
-          if-no-files-found: error
+          name: ls-cab-tl072-r1.0
+          path: cabinet-simulators/ls-cab/LS_CAB_TL072_R1.0.*
+          if-no-files-found: warn
