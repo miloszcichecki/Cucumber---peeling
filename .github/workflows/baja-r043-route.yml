@@ -105,9 +105,9 @@ jobs:
                   coords=[(pts[i],pts[i+1]) for i in range(0,len(pts),2)]
                   for a,b in zip(coords,coords[1:]):
                       tr=pcbnew.PCB_TRACK(board)
-                      tr.SetStart(pcbnew.VECTOR2I(int(round(a[0]*1000)),int(round(a[1]*1000))))
+                      tr.SetStart(pcbnew.VECTOR2I(int(round(a[0]*100)),int(round(-a[1]*100))))
                       tr.SetEnd(pcbnew.VECTOR2I(int(round(b[0]*1000)),int(round(b[1]*1000))))
-                      tr.SetWidth(pcbnew.FromMM(0.5))
+                      tr.SetWidth(pcbnew.FromMM(float(width)*0.0001))
                       tr.SetLayer(pcbnew.B_Cu)
                       tr.SetNetCode(net.GetNetCode())
                       board.Add(tr); segments+=1
