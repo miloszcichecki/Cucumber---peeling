@@ -4,6 +4,7 @@
 - Created continuation restore branch `restore/baja-r0.4-mod` from the verified R0.4 checkpoint.
 - Reconciled op-amp documentation: supplied Vero is TL072-labelled; Bajaman's prototype used OPA2134; TL072, NE5532 and LM833 are author-approved alternatives; TL062 is a low-current option.
 - Added `R0.4_MOD_SOURCE_RECONCILIATION.md` with evidence hierarchy, locked corrections, electrical block transcription plan, and unresolved power/XLR/switch risks.
+- Added Bajaman's 8 Apr filter targets (fc 5616.65 Hz, Q 1.43985, damping ratio 0.34726; expected peak limits) and 9 Apr clarification that TL072 simulations and OPA2134 prototype agree closely.
 - Inspected R03 KiCad transfer: 56 copper segments, 0 footprints, 0 pads, 0 nets, 0 vias. It is geometry only, not a component PCB or fabrication-ready board.
 - No fabricated netlist or speculative component-to-pin mapping was introduced.
 
