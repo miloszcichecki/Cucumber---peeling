@@ -43,3 +43,10 @@ This is a numbered inventory closure pass for the *currently reconstructed draft
 - Sequences are contiguous: R01–R30 and C01–C24.
 - No reference renumbering performed.
 - Inventory file: `R043_MASTER_COMPONENT_INVENTORY_DRAFT.csv`.
+
+
+## Revision update — B25k correction graphic integrated
+
+The author/user correction graphic was recovered and inspected. It adds P2=25kB rheostat to the mid-peaking network, with the wiper strapped to the MID_IN end. It also confirms R12=12k, superseding the earlier draft's 15k. C12/C13 remain 33n each; R13 remains 5k6 to VBIAS. See `R043_MID_NETWORK_CORRECTION_B25K.md`.
+
+Updated draft inventory: 67 references; Q=1, IC=4, S=2, R=30, C=24, P=2, LED=1, J=3. Duplicate refs: none. Physical P2 terminal numbering is deliberately not frozen until exact potentiometer part is selected.
