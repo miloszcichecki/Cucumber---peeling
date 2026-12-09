@@ -54,3 +54,14 @@ The earlier assistant described the project as a “lamp column” and also pres
 
 ## Checkpoint discipline
 Create a new `restore/baja-master-YYYYMMDD-HHMM` branch at every significant milestone and at least every five minutes of active work. Never overwrite or force-push a restore branch. Update this master restore document with the newest verified state.
+
+
+## R0.4.5 THT placement recovery — 2026-12-09 23:40 CET
+- Correct active engineering source identified: `hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R045_THT_PLACEMENT.kicad_pcb` from `restore/baja-master-20261209-r045-component-pcb`, blob `7bdd37b1aac121b5d0854c6de4047c5ad8c6d14b`.
+- The earlier chat incorrectly treated a separately imported `BAJA_CV30M1960A_R045_ROUTED_CANDIDATE.kicad_pcb` Library file as the R045 working PCB. Do not use that file as the active source; it is not the 39,707-byte R045 THT placement board.
+- R045 source facts: 68 THT footprints, 172 pads, 48 named net definitions, zero copper segments, zero vias; 100 × 200 mm provisional outline.
+- Programmatic comparison of all 172 PCB pad assignments against `R043_PAD_TO_NET_ASSIGNMENT.csv`: exact match, zero mismatches, zero extra/missing pads. This validates CSV-to-PCB parity only, not the underlying schematic correctness.
+- R045 connector origins: S1 (40,121), S2 (72,121), P1 (62,121), P2 (85,121) mm. This removes the prior S1/S2 overlap and the earlier P1/P2 collision.
+- Corrected placement still uses generic draft footprints and has no routed copper. No fabrication release.
+- Actions #40 and #41 are routing attempts on the corrected placement. Earlier run #39 is stale (P1 at 88,121), failed DRC with 77 violations and 38 unconnected items; see `R045_PLACEMENT_AUDIT_20261209.md`.
+- Current continuation checkpoint: `restore/baja-master-20261209-r045-placement-audit`.
