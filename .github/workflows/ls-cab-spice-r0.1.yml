@@ -24,7 +24,9 @@ jobs:
           set -euxo pipefail
           cd cabinet-simulators/ls-cab
           ngspice -b LS_CAB_TL072_R1.4.cir | tee LS_CAB_TL072_R1.4.log
+          ngspice -b LS_CAB_TL072_R1.4_12V.cir | tee LS_CAB_TL072_R1.4_12V.log
           test -s LS_CAB_TL072_R1.4_AC.dat
+          test -s LS_CAB_TL072_R1.4_12V_AC.dat
           python3 - <<'PY'
           import math
           rows=[]
@@ -49,6 +51,6 @@ jobs:
         with:
           name: ls-cab-tl072-r1.4
           path: |
-            cabinet-simulators/ls-cab/LS_CAB_TL072_R1.4.*
+            cabinet-simulators/ls-cab/LS_CAB_TL072_R1.4*
             cabinet-simulators/ls-cab/LS_CAB_TL072_R1.4_AC.dat
           if-no-files-found: warn
