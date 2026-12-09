@@ -1,0 +1,168 @@
+Reference,Value,Physical_Pin_or_Terminal,Node,Source_Status
+Q1,2SK117,pin1 DRAIN,+9V,verified Toshiba package drawing
+Q1,2SK117,pin2 GATE,Q1_GATE,verified Toshiba package drawing
+Q1,2SK117,pin3 SOURCE,Q1_SOURCE,verified Toshiba package drawing
+IC1,TL072 DIP8,pin1 OUT,IC1A_OUT,schematic pin mapping
+IC1,TL072 DIP8,pin2 IN-,IC1A_FB,schematic pin mapping
+IC1,TL072 DIP8,pin3 IN+,IC1A_PLUS,schematic pin mapping
+IC1,TL072 DIP8,pin4 V-,GND,schematic pin mapping
+IC1,TL072 DIP8,pin5 IN+,VBIAS_RAW,schematic pin mapping
+IC1,TL072 DIP8,pin6 IN-,VBIAS,schematic pin mapping
+IC1,TL072 DIP8,pin7 OUT,VBIAS,schematic pin mapping
+IC1,TL072 DIP8,pin8 V+,+9V,schematic pin mapping
+IC2,TL072 DIP8,pin1 OUT,IC2A_OUT,schematic pin mapping
+IC2,TL072 DIP8,pin2 IN-,IC2A_MINUS,schematic pin mapping
+IC2,TL072 DIP8,pin3 IN+,IC2A_PLUS,schematic pin mapping
+IC2,TL072 DIP8,pin4 V-,GND,schematic pin mapping
+IC2,TL072 DIP8,pin5 IN+,VBIAS,schematic pin mapping
+IC2,TL072 DIP8,pin6 IN-,IC2B_MINUS,schematic pin mapping
+IC2,TL072 DIP8,pin7 OUT,IC2B_OUT,schematic pin mapping
+IC2,TL072 DIP8,pin8 V+,+9V,schematic pin mapping
+IC3,TL072 DIP8,pin1 OUT,IC3A_OUT,schematic pin mapping
+IC3,TL072 DIP8,pin2 IN-,IC3A_OUT,schematic pin mapping
+IC3,TL072 DIP8,pin3 IN+,IC3A_PLUS,schematic pin mapping
+IC3,TL072 DIP8,pin4 V-,GND,schematic pin mapping
+IC3,TL072 DIP8,pin5 IN+,IC3B_PLUS,schematic pin mapping
+IC3,TL072 DIP8,pin6 IN-,IC3B_OUT,schematic pin mapping
+IC3,TL072 DIP8,pin7 OUT,IC3B_OUT,schematic pin mapping
+IC3,TL072 DIP8,pin8 V+,+9V,schematic pin mapping
+IC4,TL072 DIP8,pin1 OUT,IC4A_OUT,schematic pin mapping
+IC4,TL072 DIP8,pin2 IN-,IC4A_MINUS,schematic pin mapping
+IC4,TL072 DIP8,pin3 IN+,IC4A_PLUS,schematic pin mapping
+IC4,TL072 DIP8,pin4 V-,GND,schematic pin mapping
+IC4,TL072 DIP8,pin5 IN+,IC4B_PLUS,schematic pin mapping
+IC4,TL072 DIP8,pin6 IN-,IC4B_OUT,schematic pin mapping
+IC4,TL072 DIP8,pin7 OUT,IC4B_OUT,schematic pin mapping
+IC4,TL072 DIP8,pin8 V+,+9V,schematic pin mapping
+S1,Taiway FS 3P-1,pin1/lug1,IN_JACK,verified manufacturer lug numbering
+S1,Taiway FS 3P-1,pin2/lug2,IN_SW,verified manufacturer lug numbering
+S1,Taiway FS 3P-1,pin3/lug3,GND,verified manufacturer lug numbering
+S1,Taiway FS 3P-1,pin4/lug4,EFFECT_OUT,verified manufacturer lug numbering
+S1,Taiway FS 3P-1,pin5/lug5,OUT_JACK,verified manufacturer lug numbering
+S1,Taiway FS 3P-1,pin6/lug6,IN_JACK,verified manufacturer lug numbering
+S1,Taiway FS 3P-1,pin7/lug7,GND,verified manufacturer lug numbering
+S1,Taiway FS 3P-1,pin8/lug8,LED_SW,verified manufacturer lug numbering
+S1,Taiway FS 3P-1,pin9/lug9,NC,verified manufacturer lug numbering
+S2,SPDT ON-ON,pin1 THROW_PRE,IC1A_PLUS,logical switch map; physical model pending
+S2,SPDT ON-ON,pin2 COMMON,FILTER_SW,logical switch map; physical model pending
+S2,SPDT ON-ON,pin3 THROW_TUBE,TUBE_ATTEN,logical switch map; physical model pending
+R01,1M,p1,Q1_GATE,schematic
+R01,1M,p2,VBIAS,schematic
+R02,100k,p1,Q1_SOURCE,schematic
+R02,100k,p2,GND,schematic
+R03,1M,p1,IC1A_PLUS,schematic
+R03,1M,p2,VBIAS,schematic
+R04,10k,p1,IC1A_OUT,schematic
+R04,10k,p2,IC1A_FB,schematic
+R05,3k3,p1,IC1A_FB,schematic
+R05,3k3,p2,IC1A_BIAS_SERIES,schematic
+R06,3k3,p1,SHAPE_N1,schematic
+R06,3k3,p2,IC2A_MINUS,schematic
+R07,1M,p1,IC2A_PLUS,schematic
+R07,1M,p2,VBIAS,schematic
+R08,4k7,p1,TUBE_ATTEN,schematic
+R08,4k7,p2,VBIAS,schematic
+R09,15k,p1,FILTER_IN,schematic
+R09,15k,p2,VBIAS,schematic
+R10,12k,p1,FILTER_IN,schematic
+R10,12k,p2,FILTER_N1,schematic
+R11,12k,p1,FILTER_N1,schematic
+R11,12k,p2,IC3A_PLUS,schematic
+R12,15k,p1,IC3A_OUT,schematic
+R12,15k,p2,MID_IN,schematic
+R13,5k6,p1,MID_N1,schematic
+R13,5k6,p2,VBIAS,schematic
+R14,12k,p1,MID_IN,schematic
+R14,12k,p2,IC4_N1,schematic
+R15,12k,p1,IC4_N1,schematic
+R15,12k,p2,IC4A_PLUS,schematic
+R16,15k,p1,IC4A_MINUS,schematic
+R16,15k,p2,IC4A_OUT,schematic
+R17,6k8,p1,IC4_FB_MID,schematic
+R17,6k8,p2,VBIAS,schematic
+R18,1k,p1,IC4B_PRE,schematic
+R18,1k,p2,IC4B_OUT,schematic
+R19,27k,p1,IC4B_PLUS,schematic
+R19,27k,p2,VBIAS,schematic
+R20,100k,p1,IC3B_PLUS,schematic
+R20,100k,p2,VBIAS,schematic
+R21,10k,p1,IC3B_OUT,schematic
+R21,10k,p2,IC2B_MINUS,schematic
+R22,10k,p1,IC2B_OUT,schematic
+R22,10k,p2,IC2B_MINUS,schematic
+R23,1k,p1,IC3B_OUT,schematic
+R23,1k,p2,XLR2_AC,schematic
+R24,1k,p1,IC2B_OUT,schematic
+R24,1k,p2,XLR3_AC,schematic
+R25,1k,p1,LEVEL_WIPER,schematic
+R25,1k,p2,EFFECT_OUT,schematic
+R26,10k,p1,+9V,schematic
+R26,10k,p2,VBIAS_RAW,schematic
+R27,10k,p1,VBIAS_RAW,schematic
+R27,10k,p2,GND,schematic
+R28,1k5,p1,LED_K,schematic
+R28,1k5,p2,LED_SW,schematic
+R29,10k,p1,IC2A_OUT,schematic
+R29,10k,p2,IC2A_MINUS,schematic
+C01,1u,p1,IN_SW,schematic
+C01,1u,p2,Q1_GATE,schematic
+C02,1u,p1,Q1_SOURCE,schematic
+C02,1u,p2,IC1A_PLUS,schematic
+C03,330p,p1,IC1A_OUT,schematic
+C03,330p,p2,IC1A_FB,schematic
+C04,27n,p1,IC1A_BIAS_SERIES,schematic
+C04,27n,p2,VBIAS,schematic
+C05,270n,p1,IC1A_FB,schematic
+C05,270n,p2,SHAPE_N1,schematic
+C06,2n2,p1,SHAPE_N1,schematic
+C06,2n2,p2,IC2A_PLUS,schematic
+C07,330p,p1,IC2A_OUT,schematic
+C07,330p,p2,IC2A_MINUS,schematic
+C08,1u,p1,IC1A_OUT,schematic
+C08,1u,p2,TUBE_SERIES,schematic
+C09,100n,p1,FILTER_SW,schematic
+C09,100n,p2,FILTER_IN,schematic
+C10,6n8,p1,FILTER_N1,schematic
+C10,6n8,p2,GND,schematic
+C11,820p,p1,IC3A_PLUS,schematic
+C11,820p,p2,VBIAS,schematic
+C12,33n,p1,IC3A_OUT,schematic
+C12,33n,p2,MID_N1,schematic
+C13,33n,p1,MID_N1,schematic
+C13,33n,p2,MID_IN,schematic
+C14,6n8,p1,IC4_N1,schematic
+C14,6n8,p2,GND,schematic
+C15,820p,p1,IC4A_PLUS,schematic
+C15,820p,p2,VBIAS,schematic
+C16,22n,p1,IC4A_MINUS,schematic
+C16,22n,p2,IC4_FB_MID,schematic
+C17,22n,p1,IC4_FB_MID,schematic
+C17,22n,p2,IC4A_OUT,schematic
+C18,220n,p1,IC4A_OUT,schematic
+C18,220n,p2,IC4B_PRE,schematic
+C19,330n,p1,IC4B_PRE,schematic
+C19,330n,p2,IC4B_PLUS,schematic
+C20,1u,p1,IC4B_OUT,schematic
+C20,1u,p2,IC3B_PLUS,schematic
+C21,1u,p1,IC4B_OUT,schematic
+C21,1u,p2,LEVEL_TOP,schematic
+C22,1u,p1,VBIAS_RAW,schematic
+C22,1u,p2,GND,schematic
+C23,220u,p1,XLR2_AC,polarity pending DC check
+C23,220u,p2,XLR2_PIN2,polarity pending DC check
+C24,220u,p1,XLR3_AC,polarity pending DC check
+C24,220u,p2,XLR3_PIN3,polarity pending DC check
+R30,4k7,p1,TUBE_SERIES,schematic
+R30,4k7,p2,TUBE_ATTEN,schematic
+P1,100kB LEVEL,pin1,LEVEL_TOP,schematic; pin3 to GND
+P1,100kB LEVEL,pin2,LEVEL_WIPER,schematic; pin3 to GND
+P1,100kB LEVEL,pin3,GND,schematic
+LED1,orange LED,anode,+9V,schematic
+LED1,orange LED,cathode,LED_K,schematic
+J1,input jack,pin TIP,IN_JACK,schematic
+J1,input jack,pin SLEEVE,GND,schematic
+J2,output jack,pin TIP,OUT_JACK,schematic
+J2,output jack,pin SLEEVE,GND,schematic
+J3,XLR-M3,pin1,GND,schematic
+J3,XLR-M3,pin2,XLR2_PIN2,schematic
+J3,XLR-M3,pin3,XLR3_PIN3,schematic
