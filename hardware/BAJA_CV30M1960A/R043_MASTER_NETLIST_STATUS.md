@@ -1,0 +1,46 @@
+# BAJA R0.4.3 — master netlist reconstruction status
+
+## Source-of-truth assets now present
+- Full Bajaman Rev.1 schematic: `Baja CV30M1960A tube driven cabinet simulator rev 1 060418.GIF` (3934×1076).
+- Corrected Vero layout: `Baja CV30M1960A speaker simulator rev 1 vero layout (1).png`.
+- Vero cut map: `Baja CV30M1960A speaker simulator rev 1 vero cuts.png`.
+- User-provided correction graphic for the mid-peaking network/pot section.
+
+## Source corrections locked in
+- Q1 Toshiba 2SK117: physical pin 1 D, 2 G, 3 S for the selected 2-5F1D package.
+- S1 Taiway FS 3P-1: common lugs 2/5/8; effect pairs 2-1, 5-4, 8-7; bypass pairs 2-3, 5-6, 8-9.
+- S1a: lug 2 = IN_SW; lug 1 = IN_JACK; lug 3 = GND.
+- S1b: lug 5 = OUT_JACK; lug 4 = EFFECT_OUT; lug 6 = IN_JACK. No link between lugs 3 and 6.
+- S1c: lug 8 = LED_SW; lug 7 = GND; lug 9 = NC.
+- S2 PRE = IC1 pin 3 node after second 1uF coupling cap. S2 TUBE = 4k7/4k7 attenuator junction. S2 common feeds 100n tube-filter input.
+- IC1a is a non-inverting gain stage; 10k || 330p feedback. PRE is its non-inverting input node.
+- IC2a is an active shaping stage, not a follower.
+- IC3a and IC4b are unity buffers.
+- IC4a is active filter with 15k feedback and 22n–6k8–22n lower branch.
+- Balanced output: IC3b buffer to XLR pin 2 through 1k/220u; IC2b unity inverter about VBIAS to XLR pin 3 through 1k/220u; XLR pin 1 ground. No phantom power.
+- The Rev.1 schematic shows 1M5 input shunt, but Bajaman's author correction says omit it in final circuit. Keep it out of final netlist/BOM.
+- The original schematic shows an orange LED and 1k5 series resistor; preserve this source value unless the later user-approved LED colour change is separately documented.
+
+## Vero cut map
+The uploaded cut image has cuts at:
+A16, B10, D14, E8, F8, G9, H8, H12, H17, I5, J4, K8, K14, L8, M8, N8, P11, P17, Q8, R8, S8, S13, T8, U13, W8, X9, Y9, Y15, Z4, Z8, Z13.
+This list is a direct visual transcription of the supplied cut map; compare it to each Vero strip endpoint when generating final pin-to-node rows.
+
+## Trace documents
+- `R043_PHYSICAL_PIN_CLOSURE.md`
+- `R043_PHYSICAL_PIN_MAP.csv`
+- `R043_INPUT_JFET_BYPASS_TRACE.md`
+- `R043_IC1A_S2_CORRECTED_TRACE.md`
+- `R043_IC3_IC4_FILTER_OUTPUT_TRACE.md`
+- `R043_BALANCED_OUTPUT_TRACE.md`
+
+## Remaining work before a fabrication netlist
+1. Transcribe the bias/VBIAS generator and LED/power switching pins from full schematic.
+2. Assign new reference designators to every resistor/capacitor/pot/switch in a stable signal-flow order (Rev.1 has values but no reference labels).
+3. Build pin-to-node table for every part, retaining the exact TL072 DIP8 pin map.
+4. Cross-check every endpoint against Vero rows and cut map, especially the four DIP8 packages and the dense lower output section.
+5. Generate KiCad schematic/netlist and run electrical ERC plus visual net-by-net audit.
+6. Only after that freeze footprints and route the one-sided THT PCB.
+
+## Do not use
+The old generated `BAJA_R043.net` candidate and its CSVs as fabrication data. They were made before the full original schematic and Vero image were re-opened and contain incorrect guessed connections. This status file supersedes them.
