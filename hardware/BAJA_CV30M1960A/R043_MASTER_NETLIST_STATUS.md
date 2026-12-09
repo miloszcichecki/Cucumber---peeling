@@ -122,3 +122,15 @@ The user explicitly rejects Vero/stripboard/perfboard as the final build. Final 
 ## Next validation gates
 
 The 170-row active schematic endpoint register is retained as a logical source table only. Next work is to freeze exact THT footprints and their physical pad numbering, then generate a proper KiCad schematic/netlist and route the single-sided copper board. S2 exact physical model, P1/P2 physical terminal orientation, jack footprints, output electrolytic polarity and all board pad assignments remain release holds. No Vero mapping is required or intended for the final PCB. No final Gerbers/PDF copper artwork claimed yet.
+
+
+## R31 restoration option — physical pads retained (checkpoint restore/baja-master-20261209-1845)
+
+R31 is an optional two-pad THT restoration position, not deleted:
+- pad 1 = IN_SW; pad 2 = GND.
+- Default assembly: DNP / OPEN, preserving the corrected circuit.
+- Fit a 1M5 axial resistor across the pads to restore the original Rev.1 input shunt.
+- Never bridge with 0R wire: that hard-shorts IN_SW to GND and is not the original circuit.
+- Footprint target: two THT pads, 7.62 mm axial lead pitch, nominal 1.8 mm finished drill (verify against selected fabrication process).
+- Silkscreen: "R31 RESTORE 1M5 — OPEN=MOD".
+- The PCB footprint and both net assignments are mandatory even when unpopulated. BOM marks the part optional/DNP.
