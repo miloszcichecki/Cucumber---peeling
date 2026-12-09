@@ -106,3 +106,19 @@ The normalized terminal register now contains 172 terminal rows across 68 unique
 ## Electrical pin audit — stage 1 closed, restore/baja-master-20261209-1830
 
 Created `R043_ACTIVE_PIN_NODE_REGISTER_DRAFT.csv` (170 active terminal rows; 67 fitted references; 48 named nets) and `R043_ELECTRICAL_PIN_AUDIT_STAGE1.md`. Structural audit: zero duplicate reference/terminal keys, zero blank nodes, and only one singleton `NC` (S1 lug 9). DNP R31 has been removed from the active electrical register; it remains in the source inventory only as not fitted. Topology review covered Q1 input follower, all TL072 sections, IC2a active shaping, PRE/TUBE selection, mid-peaking B25k correction, IC4 filters/buffer, balanced output, VBIAS and LED. This is a schematic-level closure only; Vero pad/strip mapping, physical switch/pot footprints, output electrolytic polarity, ERC/DRC and PCB routing remain open.
+
+
+## User PCB fabrication decision — binding
+
+The user explicitly rejects Vero/stripboard/perfboard as the final build. Final deliverable is a newly routed, ordinary single-sided copper-trace PCB suitable for home toner-transfer and etching, THT components, DIP8 sockets for all TL072 devices, no SMD. The Bajaman Vero drawing/cut map is only a reference for checking source topology; no Vero pad/strip layout is to be carried into PCB geometry. See `R043_FINAL_PCB_REQUIREMENTS_TONER_TRANSFER.md`.
+
+## R31 restoration option and optional jumper
+
+- R31=1M5 is retained as a THT DNP footprint between IN_SW and GND for possible later restoration of the original source circuit.
+- Added SJ1 as a separate two-pad solder jumper, open by default, also between IN_SW and GND.
+- Critical electrical distinction recorded in `R043_R31_OPTIONAL_FOOTPRINT_AND_SJ1.md`: closing SJ1 is a hard short from input to ground and mutes the signal; it is NOT equivalent to fitting R31=1M5. To restore the 1M5 shunt, fit R31 and leave SJ1 open. Neither is populated/bridged by default.
+- SJ1 added to master inventory.
+
+## Next validation gates
+
+The 170-row active schematic endpoint register is retained as a logical source table only. Next work is to freeze exact THT footprints and their physical pad numbering, then generate a proper KiCad schematic/netlist and route the single-sided copper board. S2 exact physical model, P1/P2 physical terminal orientation, jack footprints, output electrolytic polarity and all board pad assignments remain release holds. No Vero mapping is required or intended for the final PCB. No final Gerbers/PDF copper artwork claimed yet.
