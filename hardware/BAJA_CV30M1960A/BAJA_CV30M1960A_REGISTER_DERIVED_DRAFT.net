@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
- <design><source>BAJA_CV30M1960A</source><date>2026-12-10</date><tool>Register-derived draft; not schematic-verified</tool></design>
+ <design><source>BAJA_CV30M1960A</source><date>2026-12-10</date><tool>Register-derived draft; not ERC verified</tool></design>
  <components>
   <comp ref="Q1"><value>2SK117</value></comp>
   <comp ref="IC1"><value>TL072 DIP8</value></comp>
@@ -180,7 +180,6 @@
   <net code="15" name="IC3A_OUT">
    <node ref="IC3" pin="pin1 OUT"/>
    <node ref="IC3" pin="pin2 IN-"/>
-   <node ref="R12" pin="p1"/>
    <node ref="C12" pin="p1"/>
    <node ref="P2" pin="pin1/end left"/>
   </net>
@@ -281,62 +280,65 @@
    <node ref="R11" pin="p1"/>
    <node ref="C10" pin="p1"/>
   </net>
-  <net code="36" name="MID_IN">
-   <node ref="R12" pin="p2"/>
-   <node ref="R14" pin="p1"/>
-   <node ref="C13" pin="p2"/>
+  <net code="36" name="MID_POT_RIGHT">
+   <node ref="R12" pin="p1"/>
    <node ref="P2" pin="pin2/wiper"/>
    <node ref="P2" pin="pin3/end right"/>
   </net>
-  <net code="37" name="MID_N1">
+  <net code="37" name="MID_IN">
+   <node ref="R12" pin="p2"/>
+   <node ref="R14" pin="p1"/>
+   <node ref="C13" pin="p2"/>
+  </net>
+  <net code="38" name="MID_N1">
    <node ref="R13" pin="p1"/>
    <node ref="C12" pin="p2"/>
    <node ref="C13" pin="p1"/>
   </net>
-  <net code="38" name="IC4_N1">
+  <net code="39" name="IC4_N1">
    <node ref="R14" pin="p2"/>
    <node ref="R15" pin="p1"/>
    <node ref="C14" pin="p1"/>
   </net>
-  <net code="39" name="IC4_FB_MID">
+  <net code="40" name="IC4_FB_MID">
    <node ref="R17" pin="p1"/>
    <node ref="C16" pin="p2"/>
    <node ref="C17" pin="p1"/>
   </net>
-  <net code="40" name="IC4B_PRE">
+  <net code="41" name="IC4B_PRE">
    <node ref="R18" pin="p1"/>
    <node ref="C18" pin="p2"/>
    <node ref="C19" pin="p1"/>
   </net>
-  <net code="41" name="XLR2_AC">
+  <net code="42" name="XLR2_AC">
    <node ref="R23" pin="p2"/>
    <node ref="C23" pin="p1"/>
   </net>
-  <net code="42" name="XLR3_AC">
+  <net code="43" name="XLR3_AC">
    <node ref="R24" pin="p2"/>
    <node ref="C24" pin="p1"/>
   </net>
-  <net code="43" name="LEVEL_WIPER">
+  <net code="44" name="LEVEL_WIPER">
    <node ref="R25" pin="p1"/>
    <node ref="P1" pin="pin2"/>
   </net>
-  <net code="44" name="LED_K">
+  <net code="45" name="LED_K">
    <node ref="R28" pin="p1"/>
    <node ref="LED1" pin="cathode"/>
   </net>
-  <net code="45" name="TUBE_SERIES">
+  <net code="46" name="TUBE_SERIES">
    <node ref="C08" pin="p2"/>
    <node ref="R30" pin="p1"/>
   </net>
-  <net code="46" name="LEVEL_TOP">
+  <net code="47" name="LEVEL_TOP">
    <node ref="C21" pin="p2"/>
    <node ref="P1" pin="pin1"/>
   </net>
-  <net code="47" name="XLR2_PIN2">
+  <net code="48" name="XLR2_PIN2">
    <node ref="C23" pin="p2"/>
    <node ref="J3" pin="pin2"/>
   </net>
-  <net code="48" name="XLR3_PIN3">
+  <net code="49" name="XLR3_PIN3">
    <node ref="C24" pin="p2"/>
    <node ref="J3" pin="pin3"/>
   </net>
