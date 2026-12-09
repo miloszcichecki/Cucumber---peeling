@@ -30,11 +30,20 @@ jobs:
               raise SystemExit("pcbnew Specctra DSN export failed")
           print("Exported DSN bytes:",os.path.getsize(out))
           PY
-      - name: Pull Freerouting container
-        run: docker pull ghcr.io/freerouting/freerouting:latest
+      - name: Set up Java 25 for Freerouting
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Download pinned Freerouting release
+        run: |
+          curl --retry 4 --retry-all-errors -fL \
+            https://github.com/freerouting/freerouting/releases/download/v2.6.0/freerouting-2.6.0.jar \
+            -o freerouting.jar
+          echo "11c8ef301fbb6fc1f62da4be629bb663acd57ae55d4f8fbe54d4b9bb1b071ed5  freerouting.jar" | sha256sum -c -
       - name: Autoroute
         run: |
-          docker run --rm -v "$PWD:/work" -w /work ghcr.io/freerouting/freerouting:latest -de hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R043_THT_PLACEMENT_DRAFT.dsn -do hardware/BAJA_CV30M1960A/BAJA_R043_AUTOROUTED.ses -mp 20 --router.layers.routable=false,true --router.vias.allowed=false
+          java -Xmx4G -jar freerouting.jar -de hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R043_THT_PLACEMENT_DRAFT.dsn -do hardware/BAJA_CV30M1960A/BAJA_R043_AUTOROUTED.ses -mp 20 --router.layers.routable=false,true --router.vias.allowed=false
       - name: Import session into KiCad board
         run: |
           sudo /usr/bin/python3 - <<'PY'
