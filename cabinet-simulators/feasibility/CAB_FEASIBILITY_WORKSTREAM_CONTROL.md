@@ -71,3 +71,34 @@ The following files were fetched successfully from `cab-fender-twin-bassman` and
 ## Immediate next task
 
 Inspect the complete legacy CAB manifest, generator, placement plan, mechanical envelope, relevant KiCad board files, and available validation workflows. Identify which artifacts are electrically authoritative, which are historical, and which claims about the 58 x 175 / 50 x 200 geometry are actually supported. Do not create or modify a production PCB during this source-reconciliation step.
+
+
+## Additional user-confirmed home-etching constraints (2026-12-09)
+
+These are mandatory feasibility constraints for the CAB placement/routing audit:
+
+- Copper layer: exactly one routed copper layer (single-sided PCB).
+- Minimum finished track width target: 1.0 mm.
+- Minimum copper-to-copper clearance target: 1.0 mm.
+- The design must be realistically manufacturable by the user's home toner-transfer and etching process. Do not treat nominal CAD geometry as sufficient; account for undercut/over-etch and practical process margin. Prefer wider tracks and larger clearances wherever feasible.
+- THT assembly only, except a specifically user-approved IC-on-DIP-adapter case. No SMD soldering by the user.
+- Axial resistors may be mounted vertically where electrically, mechanically, thermally, and serviceably acceptable; do not assume all resistors must lie flat.
+- Tall capacitors may be laid horizontally where the actual part geometry, lead spacing, solder access, polarity, and mechanical restraint permit.
+- Right-angle / horizontal connectors may be used where a suitable THT part exists and the connector body/cable exit clears the enclosure and neighbouring boards.
+- All panel controls (selectors, switches, potentiometers, jacks) are panel-mounted, not PCB-mounted. PCB-mounted interconnect connectors and their cable access still consume real board area and require keep-outs.
+
+## Area-feasibility gate
+
+A placement is not a pass merely because footprints fit inside the outline. It must also demonstrate:
+1. all required components and connectors are present;
+2. no body, pad, drill, courtyard, solder-side lead, or mounting collision;
+3. enough usable routing channels for one-sided routing;
+4. every track and copper clearance meets the 1.0 mm minimum, with additional process margin where practicable;
+5. the proposed routing topology is achievable without hidden jumpers, unapproved wire links, extra copper layers, or reduced electrical functionality;
+6. the assembly can be built and soldered by the user with the stated home process.
+
+Any exception (for example a jumper wire or a narrower trace) is a FAIL against the current constraint unless the user explicitly approves a design-rule change. Do not quietly waive constraints.
+
+## Historical geometry recollection — user-provided, not yet independently verified
+
+The user recalls an earlier 58 x 175 mm attempt where the two CAB modules (Twin and Bassman) were assessed as unlikely to fit together. The board was then lengthened toward 200 mm to provide more room. Work later shifted to MAINBOARD issues before this CAB placement/routing question was closed. The precise failure mechanism is not yet established. Treat this recollection as a lead to investigate, not as a verified technical conclusion.
