@@ -27,6 +27,21 @@ jobs:
           import pcbnew, os
           base="hardware/BAJA_CV30M1960A/"
           board=pcbnew.LoadBoard(base+"BAJA_CV30M1960A_R044_THT_PLACEMENT_DRAFT.kicad_pcb")
+          # KiCad's DSN exporter can dereference a null net object for pads on
+          # netcode 0. Give each electrically-unconnected pad its own isolated,
+          # uniquely named export-only net. This does not join pads together and
+          # is applied only to the in-memory board used for DSN generation.
+          isolated=0
+          for fp in board.GetFootprints():
+              ref=fp.GetReference().replace(" ","_")
+              for pad in fp.Pads():
+                  if pad.GetNetCode()==0:
+                      name="__NC_"+ref+"_"+pad.GetNumber()
+                      item=pcbnew.NETINFO_ITEM(board,name)
+                      board.Add(item)
+                      pad.SetNet(item)
+                      isolated+=1
+          print("Export-only isolated no-connect pads:",isolated)
           out=base+"BAJA_CV30M1960A_R044_THT_PLACEMENT_DRAFT.dsn"
           ok=pcbnew.ExportSpecctraDSN(board, out)
           if not ok or not os.path.exists(out) or os.path.getsize(out)==0:
