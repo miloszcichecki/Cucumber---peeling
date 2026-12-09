@@ -7,6 +7,7 @@ on:
       - "cabinet-simulators/ls-cab/LS_CAB_TL072_R1.6*.cir"
       - "cabinet-simulators/ls-cab/run_r1_6_sensitivity.py"
       - "cabinet-simulators/ls-cab/run_r1_6_combo_scan.py"
+      - "cabinet-simulators/ls-cab/run_r1_6_mesa_mod_validation.py"
       - "cabinet-simulators/ls-cab/TL072_TI.lib"
       - ".github/workflows/ls-cab-spice-r1.6.yml"
   workflow_dispatch:
@@ -61,6 +62,11 @@ jobs:
           set -euxo pipefail
           cd cabinet-simulators/ls-cab
           python3 run_r1_6_mod_scan.py
+      - name: Validate 12 V Mesa MOD tolerances and transient headroom
+        run: |
+          set -euxo pipefail
+          cd cabinet-simulators/ls-cab
+          python3 run_r1_6_mesa_mod_validation.py
       - name: Scan pair and triple component replacements
         run: |
           set -euxo pipefail
@@ -77,4 +83,6 @@ jobs:
             cabinet-simulators/ls-cab/LS_CAB_R1.6_MOD_SCAN_*.csv
             cabinet-simulators/ls-cab/LS_CAB_R1.6_COMBO_SCAN_*.csv
             cabinet-simulators/ls-cab/LS_CAB_R1.6_EXHAUSTIVE_*.csv
+            cabinet-simulators/ls-cab/LS_CAB_R1.6_MESA_MOD_*.csv
+            cabinet-simulators/ls-cab/LS_CAB_R1.6_MESA_MOD_VALIDATION_SUMMARY.txt
           if-no-files-found: warn
