@@ -1,4 +1,4 @@
-name: BAJA KiCad validation
+name: BAJA KiCad validation and fabrication export
 on:
   push:
     branches:
@@ -14,34 +14,44 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install KiCad CLI and Python tools
+      - name: Install KiCad CLI
         run: |
           sudo apt-get update
-          sudo apt-get install -y kicad-cli kicad
-          python3 -m pip install --break-system-packages sexpdata
-      - name: Validate register, netlist and THT footprint syntax
-        run: |
-          python3 hardware/BAJA_CV30M1960A/ci_validate.py
-      - name: Export schematic and PCB manufacturing files when native files exist
+          sudo apt-get install -y kicad
+      - name: Structural register validation
+        run: python3 hardware/BAJA_CV30M1960A/ci_validate.py
+      - name: Export only verified native design files
         shell: bash
         run: |
-          set -e
+          set -euo pipefail
           D=hardware/BAJA_CV30M1960A
-          mkdir -p build/baja
-          if [ -f "$D/BAJA_CV30M1960A.kicad_sch" ]; then
-            kicad-cli sch export netlist "$D/BAJA_CV30M1960A.kicad_sch" -o build/baja/BAJA_CV30M1960A.net
-            kicad-cli sch export pdf "$D/BAJA_CV30M1960A.kicad_sch" -o build/baja/BAJA_CV30M1960A_schematic.pdf
-            kicad-cli sch erc "$D/BAJA_CV30M1960A.kicad_sch" -o build/baja/erc.txt || true
+          B=build/BAJA_CV30M1960A
+          mkdir -p "$B"
+          BOARD="$D/BAJA_CV30M1960A_R045_THT_PLACEMENT.kicad_pcb"
+          SCHEM="$D/BAJA_CV30M1960A.kicad_sch"
+          if [ -f "$SCHEM" ]; then
+            kicad-cli sch export pdf "$SCHEM" -o "$B/BAJA_CV30M1960A_schematic.pdf"
+            kicad-cli sch export netlist "$SCHEM" -o "$B/BAJA_CV30M1960A_native.net"
+            kicad-cli sch erc "$SCHEM" -o "$B/ERC.txt"
+          else
+            echo "BLOCKED: native .kicad_sch does not exist; no schematic PDF/ERC claimed." > "$B/SCHEMATIC_EXPORT_BLOCKED.txt"
           fi
-          if [ -f "$D/BAJA_CV30M1960A.kicad_pcb" ]; then
-            kicad-cli pcb export gerbers "$D/BAJA_CV30M1960A.kicad_pcb" -o build/baja/gerber/
-            kicad-cli pcb export drill "$D/BAJA_CV30M1960A.kicad_pcb" -o build/baja/drill/
-            kicad-cli pcb drc "$D/BAJA_CV30M1960A.kicad_pcb" -o build/baja/drc.txt || true
+          if [ -f "$BOARD" ]; then
+            kicad-cli pcb drc "$BOARD" -o "$B/PCB_DRC.txt" || true
+            SEGMENTS=$(grep -c '^(segment' "$BOARD" || true)
+            if [ "$SEGMENTS" -gt 0 ]; then
+              mkdir -p "$B/gerber" "$B/drill"
+              kicad-cli pcb export gerbers "$BOARD" -o "$B/gerber/" --layers F.Cu,Edge.Cuts
+              kicad-cli pcb export drill "$BOARD" -o "$B/drill/"
+              kicad-cli pcb export pdf "$BOARD" -o "$B/BAJA_CV30M1960A_COPPER_1to1.pdf" --layers F.Cu,Edge.Cuts
+            else
+              echo "BLOCKED: R045 is placement-only (zero copper segments); copper PDF/Gerber intentionally not emitted." > "$B/COPPER_EXPORT_BLOCKED.txt"
+            fi
           fi
-          cp "$D/BAJA_CV30M1960A_REGISTER_DERIVED_DRAFT.net" build/baja/ 2>/dev/null || true
-          cp "$D/BAJA_CV30M1960A_BOM_DRAFT.csv" build/baja/ 2>/dev/null || true
-          tar -czf build/BAJA_CV30M1960A-validation.tar.gz -C build baja
+          cp "$D/FOOTPRINT_ASSIGNMENTS_R1.csv" "$B/" || true
+          cp "$D/BAJA_CV30M1960A_BOM_DRAFT.csv" "$B/" || true
+          tar -czf build/BAJA_CV30M1960A_artifacts.tar.gz -C build BAJA_CV30M1960A
       - uses: actions/upload-artifact@v4
         with:
-          name: BAJA-CV30M1960A-validation
+          name: BAJA-CV30M1960A-artifacts
           path: build/
