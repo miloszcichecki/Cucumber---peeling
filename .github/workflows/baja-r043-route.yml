@@ -53,7 +53,7 @@ jobs:
           board=pcbnew.LoadBoard(base+"BAJA_CV30M1960A_R043_THT_PLACEMENT_DRAFT.kicad_pcb")
           text=open(base+"BAJA_R043_AUTOROUTED.ses",encoding="utf-8").read()
           def parse_sexpr(src):
-              tokens=re.findall(r'"(?:\\\\.|[^"\\\\])*"|[()]|[^\\s()]+',src)
+              tokens=re.findall(r'"(?:\\.|[^"\\])*"|[()]|[^\s()]+',src)
               root=[]; stack=[]; cur=root
               for token in tokens:
                   if token=="(":
