@@ -1,5 +1,12 @@
 # BAJA CV30M1960A change log
 
+## R0.4.1 — October 2018 corrected Vero source update
+- Added Bajaman's 6 Oct 2018 correction: the earlier Vero cuts image had a mirroring error affecting the bottom six rows; he reposted corrected layout and cuts.
+- Promoted the October 2018 corrected Vero/cuts pair above the earlier Rev.1 Vero image in the source hierarchy.
+- Corrected earlier audit language: the two earlier layout images being pixel-identical does not establish that the early cuts image was the final/correct one.
+- Marked the October 2018 corrected attachments as missing from the current repository and R03 KiCad transfer as non-fabrication geometry only.
+- No fabricated netlist or unsafe PCB release created. Next required input: the actual October 2018 corrected layout and cuts image files, plus corrected schematic attachment, so the component and pad mapping can be transcribed without guessing.
+
 ## R0.4 MOD — source reconciliation continuation
 - Created continuation restore branch `restore/baja-r0.4-mod` from the verified R0.4 checkpoint.
 - Reconciled op-amp documentation: supplied Vero is TL072-labelled; Bajaman's prototype used OPA2134; TL072, NE5532 and LM833 are author-approved alternatives; TL062 is a low-current option.
