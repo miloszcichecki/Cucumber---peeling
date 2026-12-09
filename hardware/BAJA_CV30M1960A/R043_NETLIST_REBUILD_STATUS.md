@@ -22,3 +22,10 @@ Checkpoint commit: `dd8b4541246dbf0d81263b0d2f3c4176eb2a5c4f`
 3. Build pin-to-node register with per-endpoint source/evidence and confidence.
 4. Compare the two independently derived netlists; resolve mismatches before KiCad schematic.
 5. Then assign all component footprints and route the one-sided THT PCB.
+
+## Additional trace completed in checkpoint 2026-12-09 17:17
+
+- Corrected S1a/S1b logic after tracing the schematic: S1a common is the circuit input and is grounded in bypass; S1b independently routes input jack directly to output jack in bypass. **Do not link S1 lugs 3 and 6.**
+- Input/JFET block traced: IN_SW → C1 1u → Q1 gate; Q1 gate bias 1M to VBIAS; Q1 drain to +9V; source to 100k to GND and C2 1u to IC1a pin 3; IC1a pin 3 bias 1M to VBIAS.
+- The 1M5 shunt is omitted per Bajaman's author-confirmed correction.
+- Full evidence note: `R043_INPUT_JFET_BYPASS_TRACE.md`.
