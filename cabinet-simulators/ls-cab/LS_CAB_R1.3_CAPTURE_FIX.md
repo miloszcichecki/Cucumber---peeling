@@ -1,0 +1,1 @@
+Capture fix: output file is LS_CAB_TL072_R1.3_AC.dat (not R13_AC). Workflow updated to collect the exact filename and require its presence.
