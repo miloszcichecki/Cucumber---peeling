@@ -46,11 +46,18 @@ jobs:
               g,p=at(f); print(f"{f},{g:.3f},{p:.2f}")
           print("peak:",max((20*math.log10(math.hypot(r,i)),f) for f,r,i in rows))
           PY
-      - name: Run trimmer, load and Monte Carlo sensitivity\n        run: |\n          set -euxo pipefail\n          cd cabinet-simulators/ls-cab\n          python3 run_r1_4_sensitivity.py\n      - uses: actions/upload-artifact@v4
+      - name: Run trimmer, load and Monte Carlo sensitivity
+        run: |
+          set -euxo pipefail
+          cd cabinet-simulators/ls-cab
+          python3 run_r1_4_sensitivity.py
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ls-cab-tl072-r1.4
           path: |
             cabinet-simulators/ls-cab/LS_CAB_TL072_R1.4*
-            cabinet-simulators/ls-cab/LS_CAB_TL072_R1.4_AC.dat\n            cabinet-simulators/ls-cab/LS_CAB_R1.4_SENSITIVITY.csv\n            cabinet-simulators/ls-cab/LS_CAB_R1.4_SENSITIVITY_SUMMARY.txt
+            cabinet-simulators/ls-cab/LS_CAB_TL072_R1.4_AC.dat
+            cabinet-simulators/ls-cab/LS_CAB_R1.4_SENSITIVITY.csv
+            cabinet-simulators/ls-cab/LS_CAB_R1.4_SENSITIVITY_SUMMARY.txt
           if-no-files-found: warn
