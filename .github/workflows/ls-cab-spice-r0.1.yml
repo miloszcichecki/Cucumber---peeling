@@ -48,5 +48,7 @@ jobs:
         if: always()
         with:
           name: ls-cab-tl072-r1.0
-          path: cabinet-simulators/ls-cab/LS_CAB_TL072_R1.0.*
+          path: |
+            cabinet-simulators/ls-cab/LS_CAB_TL072_R1.0.*
+            cabinet-simulators/ls-cab/LS_CAB_TL072_R10_AC.dat
           if-no-files-found: warn
