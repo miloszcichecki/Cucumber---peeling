@@ -29,3 +29,10 @@ Checkpoint commit: `dd8b4541246dbf0d81263b0d2f3c4176eb2a5c4f`
 - Input/JFET block traced: IN_SW → C1 1u → Q1 gate; Q1 gate bias 1M to VBIAS; Q1 drain to +9V; source to 100k to GND and C2 1u to IC1a pin 3; IC1a pin 3 bias 1M to VBIAS.
 - The 1M5 shunt is omitted per Bajaman's author-confirmed correction.
 - Full evidence note: `R043_INPUT_JFET_BYPASS_TRACE.md`.
+
+## Additional trace completed in checkpoint 2026-12-09 17:22
+
+- IC1a/IC2a network traced from the schematic: IC1a pin 2 feedback uses 10k || 330p; 270n / 3k3 / 2n2 network feeds IC2a follower; IC2a pins 1-2 are tied; pin 3 has 1M to VBIAS.
+- PRE is the JFET_OUT node (IC1a pin 3 / JFET coupling-capacitor output), **not IC1A_OUT**. Corrected S2 PRE path is row G.
+- TUBE path is IC1A_OUT through 1uF and 4k7 to TUBE_ATTEN, with a second 4k7 from TUBE_ATTEN to VBIAS; S2 common then feeds the 100n tube-filter coupling capacitor.
+- Trace: `R043_IC1A_IC2A_S2_TRACE.md`. This supersedes guessed IC1a/IC2a/S2 nodes in the earlier candidate netlist.
