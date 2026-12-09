@@ -11,6 +11,7 @@ on:
       - "cabinet-simulators/ls-cab/run_r1_6_mesa_mod_validation.py"
       - "cabinet-simulators/ls-cab/run_r1_6_mesa_mod_addon_sweep.py"
       - "cabinet-simulators/ls-cab/run_r1_6_mesa_mod_output_rc_sweep.py"
+      - "cabinet-simulators/ls-cab/run_r1_6_mesa_mod_series_rc_r29_sweep.py"
       - "cabinet-simulators/ls-cab/TL072_TI.lib"
       - ".github/workflows/ls-cab-spice-r1.6.yml"
   workflow_dispatch:
@@ -80,6 +81,11 @@ jobs:
           set -euxo pipefail
           cd cabinet-simulators/ls-cab
           python3 run_r1_6_mesa_mod_output_rc_sweep.py
+      - name: Sweep series-RC bypass across R29
+        run: |
+          set -euxo pipefail
+          cd cabinet-simulators/ls-cab
+          python3 run_r1_6_mesa_mod_series_rc_r29_sweep.py
       - name: Scan pair and triple component replacements
         run: |
           set -euxo pipefail
@@ -102,4 +108,6 @@ jobs:
             cabinet-simulators/ls-cab/LS_CAB_R1.6_MESA_MOD_R29_ADDON_SUMMARY.txt
             cabinet-simulators/ls-cab/LS_CAB_R1.6_MESA_MOD_OUTPUT_RC_SWEEP.csv
             cabinet-simulators/ls-cab/LS_CAB_R1.6_MESA_MOD_OUTPUT_RC_SUMMARY.txt
+            cabinet-simulators/ls-cab/LS_CAB_R1.6_MESA_MOD_SERIES_RC_R29_SWEEP.csv
+            cabinet-simulators/ls-cab/LS_CAB_R1.6_MESA_MOD_SERIES_RC_R29_SUMMARY.txt
           if-no-files-found: warn
