@@ -28,9 +28,10 @@ jobs:
           cd cabinet-simulators/ls-cab
           ngspice -b LS_CAB_TL072_R1.6.cir | tee LS_CAB_TL072_R1.6_9V.log
           ngspice -b LS_CAB_TL072_R1.6_12V.cir | tee LS_CAB_TL072_R1.6_12V.log
+          ngspice -b LS_CAB_TL072_R1.6_MESA_MOD_12V.cir | tee LS_CAB_TL072_R1.6_MESA_MOD_12V.log
           python3 - <<'PY'
           import math
-          for label, path in [('9V','LS_CAB_TL072_R1.6_9V_AC.dat'),('12V','LS_CAB_TL072_R1.6_12V_AC.dat')]:
+          for label, path in [('9V original','LS_CAB_TL072_R1.6_9V_AC.dat'),('12V original','LS_CAB_TL072_R1.6_12V_AC.dat'),('12V Mesa MOD','LS_CAB_TL072_R1.6_MESA_MOD_12V_AC.dat')]:
               rows=[]
               for line in open(path):
                   p=line.split()
