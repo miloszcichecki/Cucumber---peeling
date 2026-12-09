@@ -7,7 +7,7 @@ netfile=root/"BAJA_CV30M1960A_REGISTER_DERIVED_DRAFT.net"
 errors=[]
 with register.open(newline="") as f: rows=list(csv.DictReader(f))
 with inventory.open(newline="") as f: inv=list(csv.DictReader(f))
-keys=[(r.get("Reference"),r.get("Pin")) for r in rows]
+keys=[(r.get("Reference"),r.get("Physical_Pin_or_Terminal")) for r in rows]
 if len(keys)!=len(set(keys)): errors.append("Duplicate (reference,pin) endpoint")
 if any(not r.get("Node","").strip() for r in rows): errors.append("Blank node assignment")
 refs={r[0] for r in keys}
@@ -31,9 +31,9 @@ tree=ET.parse(netfile)
 nets=tree.findall(".//net")
 nodes={(n.attrib.get("ref"),n.attrib.get("pin")): net.attrib.get("name") for net in nets for n in net.findall("node")}
 if len(nodes)!=len(rows): errors.append(f"Netlist endpoint count {len(nodes)} != register {len(rows)}")
-if nodes.get(("R12","1"))!="MID_POT_RIGHT" or nodes.get(("R12","2"))!="MID_IN":
+if nodes.get(("R12","p1"))!="MID_POT_RIGHT" or nodes.get(("R12","p2"))!="MID_IN":
     errors.append("R12 is not MID_POT_RIGHT -> MID_IN in exported netlist")
-if nodes.get(("R14","1"))==nodes.get(("R12","1")): errors.append("R14 starts at pot-right node; MID resistor split collapsed")
+if nodes.get(("R14","p1"))==nodes.get(("R12","p1")): errors.append("R14 starts at pot-right node; MID resistor split collapsed")
 print(f"register endpoints={len(rows)} refs={len(refs)} inventory rows={len(inv)} net_count={len(nets)}")
 print("footprints:", ", ".join(p.name for p in (root/"BAJA_THT.pretty").glob("*.kicad_mod")))
 if errors:
