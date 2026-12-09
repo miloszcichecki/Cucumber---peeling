@@ -1,0 +1,5 @@
+Reference,Value,Pad,Net,Default_State,Notes
+R31,1M5,pad1,IN_SW,DNP,THT resistor footprint; populate only to restore original 1M5 input shunt
+R31,1M5,pad2,GND,DNP,THT resistor footprint; populate only to restore original 1M5 input shunt
+SJ1,OPEN solder jumper,pad1,IN_SW,OPEN,Optional hard-short link; do not bridge at assembly
+SJ1,OPEN solder jumper,pad2,GND,OPEN,Bridging SJ1 shorts input to ground; not equivalent to 1M5 resistor
