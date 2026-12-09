@@ -1,5 +1,12 @@
 # BAJA CV30M1960A change log
 
+## R0.4.2 — Gmail attachment verification
+- Accessed the connected Gmail mailbox and downloaded the latest 15:25 UTC message's two Vero PNG attachments.
+- Compared SHA-256 hashes and dimensions against the earlier 13:51 UTC message attachments: latest layout is byte-identical to both earlier Rev.1 layout copies; latest cuts is byte-identical to the earlier Rev.1 cuts image.
+- Inspected the separate 33nF / 5k6 / 33nF detail image from the earlier message; it confirms the corrected mid-network and b25k control detail.
+- Determined that the latest email does not contain the October 2018 corrected Vero layout/cuts. Its layout still shows historical 1M5 and its cuts are the earlier pattern.
+- Added `GMAIL_ATTACHMENT_VERIFICATION_R0.4.2.md`; retained all files as historical source evidence. No fabrication release.
+
 ## R0.4.1 — October 2018 corrected Vero source update
 - Added Bajaman's 6 Oct 2018 correction: the earlier Vero cuts image had a mirroring error affecting the bottom six rows; he reposted corrected layout and cuts.
 - Promoted the October 2018 corrected Vero/cuts pair above the earlier Rev.1 Vero image in the source hierarchy.
