@@ -5,6 +5,8 @@
 - Locked the corrected implementation: omit 1M5 input resistor; 5k6 (not 6k8) in the 33nF mid-notch network; 33k blue LED resistor; S2 PRE OUT to Vero row G; 2×4k7 tube-driven output divider.
 - Recorded author-approved dual op-amp alternatives and the 18–30 V headroom recommendation as a verification item, not an unreviewed power-supply change.
 - Explicitly excluded unconfirmed Greenback conversion suggestions from another participant.
+- Re-inspected the supplied schematic, corrected detail drawing, Vero layout/cuts and prototype gutshot; confirmed the two Vero layout PNGs are pixel-identical duplicates.
+- Updated `BOM_PRELIMINARY.md` to remove the omitted 1M5 and obsolete 1k5 LED value, distinguish the corrected 5k6 mid-notch resistor from the separate 6k8 network, and record op-amp alternatives.
 - This is a source-audit checkpoint, not a fabrication release; complete KiCad netlist/routing and ERC/DRC remain outstanding.
 
 ## R0.3 — Vero topology transfer draft
