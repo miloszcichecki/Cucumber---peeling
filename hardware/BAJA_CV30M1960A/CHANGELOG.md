@@ -1,5 +1,12 @@
 # BAJA CV30M1960A change log
 
+## R0.4 MOD — source reconciliation continuation
+- Created continuation restore branch `restore/baja-r0.4-mod` from the verified R0.4 checkpoint.
+- Reconciled op-amp documentation: supplied Vero is TL072-labelled; Bajaman's prototype used OPA2134; TL072, NE5532 and LM833 are author-approved alternatives; TL062 is a low-current option.
+- Added `R0.4_MOD_SOURCE_RECONCILIATION.md` with evidence hierarchy, locked corrections, electrical block transcription plan, and unresolved power/XLR/switch risks.
+- Inspected R03 KiCad transfer: 56 copper segments, 0 footprints, 0 pads, 0 nets, 0 vias. It is geometry only, not a component PCB or fabrication-ready board.
+- No fabricated netlist or speculative component-to-pin mapping was introduced.
+
 ## R0.4 — Bajaman correction audit / restore checkpoint
 - Added `RESTORE_R0.4_BAJAMAN_CHANGE_AUDIT.md` with author-confirmed circuit corrections from the original Freestompboxes thread.
 - Locked the corrected implementation: omit 1M5 input resistor; 5k6 (not 6k8) in the 33nF mid-notch network; 33k blue LED resistor; S2 PRE OUT to Vero row G; 2×4k7 tube-driven output divider.
