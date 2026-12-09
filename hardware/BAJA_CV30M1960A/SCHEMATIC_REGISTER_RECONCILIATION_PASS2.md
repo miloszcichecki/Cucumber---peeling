@@ -68,3 +68,19 @@ A direct comparison with `R043_MASTER_COMPONENT_INVENTORY_DRAFT.csv` resolves on
 - Do not silently swap R12/R14: first identify the 15k position on the original Rev.1 drawing and establish which correction replaces it. The electrical node model needs an explicit pre-network node, mid-network right node, and post-network ladder node.
 
 This replaces the earlier overly-specific proposed node interpretation. The reliable conclusion is the ref/value/location conflict; the exact repaired endpoint pair remains pending source-level tracing.
+
+
+## Pass 3 — narrowed MID section using the exact endpoint rows
+
+Exact register assignments:
+- C12: `IC3A_OUT ↔ MID_N1` (33n)
+- C13: `MID_N1 ↔ MID_IN` (33n)
+- R13: `MID_N1 ↔ VBIAS` (5k6)
+- P2: pin1=`IC3A_OUT`, pin2/pin3=`MID_IN` (wiper strapped to right lug)
+- R12: `IC3A_OUT ↔ MID_IN` (12k)
+- R14: `MID_IN ↔ IC4_N1` (12k)
+- R15: `IC4_N1 ↔ IC4A_PLUS` (12k)
+
+This confirms P2 is across the complete two-capacitor/5k6 mid network, which agrees with the correction image. It also confirms R12 is in parallel with that entire network, not the right-hand series resistor. Inventory labels R12 as the corrected right-hand series resistor, while the register puts R14 in that physical series position. Thus the strongest likely issue is a **reference designator/value-position mismatch**, not necessarily a missing node. The correction's "R12=12k replaces 15k" likely means the right-hand series position is R12; if so the register's R14 endpoint row and component identity must be reconciled, and the original 15k position must be located. Do not duplicate R12 in parallel or simply swap IDs without confirming source annotation.
+
+The adjacent filter ladder is structurally represented as R14 + R15 (both 12k), with C14/C15 and IC4A input. Need source-level confirmation whether the correction intended R12 to replace the first or second 15k resistor, and whether the existing R14/R15 are the original ladder parts. This is the last MID blocker; the endpoint topology is now mapped explicitly above.
