@@ -54,3 +54,19 @@ The earlier assistant described the project as a “lamp column” and also pres
 
 ## Checkpoint discipline
 Create a new `restore/baja-master-YYYYMMDD-HHMM` branch at every significant milestone and at least every five minutes of active work. Never overwrite or force-push a restore branch. Update this master restore document with the newest verified state.
+
+
+## Current continuation state — Vero source recheck (2026-12-09)
+
+Latest continuation branch: `restore/baja-master-20261209-2048-vero-source-audit` (branched from `restore/baja-master-20261209-2110`).
+
+The original component-side Vero layout and cuts images were recovered again from the user's Gmail attachments and visually inspected. The cut map was re-transcribed into:
+- `hardware/BAJA_CV30M1960A/R043_VERO_CUT_COORDINATES_SOURCE_RECHECK.csv`
+- `hardware/BAJA_CV30M1960A/R043_VERO_STRIP_SEGMENTS_DERIVED.csv`
+- `hardware/BAJA_CV30M1960A/R043_VERO_SOURCE_RECHECK_2048.md`
+
+Verified source cuts (31): A16, B10, D14, E8, F8, G9, H8, H12, H17, I5, J4, K8, K14, L8, M8, N8, P11, P17, Q8, R8, S8, S13, T8, U13, W8, X9, Y9, Y15, Z4, Z8, Z13. Derived strip continuity is 57 separate copper segments over rows A–Z.
+
+Important: the register-derived `R043_REGISTER_DERIVED_R1.net` and the placement-only THT PCB are NOT manufacturing data. The register-to-pad CSV equality check is structural only and does not prove electrical connectivity. Do not route a fabricated PCB from that export.
+
+Next task is the independent component-lead-to-hole crosswalk from the original component-side Vero layout, followed by strip-segment connectivity and comparison against the corrected Rev.1 schematic. Only after resolving mismatches should a native KiCad schematic/netlist and true single-sided PCB routing be produced.
