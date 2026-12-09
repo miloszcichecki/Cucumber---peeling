@@ -47,3 +47,25 @@ Checkpoint commit: `dd8b4541246dbf0d81263b0d2f3c4176eb2a5c4f`
 ## Full-page source recovery and master audit
 
 The original 3934×1076 Rev.1 schematic and both corrected Vero images have now been retrieved from the user's supplied email attachments and inspected. Use `R043_MASTER_NETLIST_STATUS.md` as the active source-of-truth status. Earlier partial traces have been corrected where full-page inspection revealed wrong claims. In particular, PRE OUT is IC1a pin 3, not the Q1 source node; IC2a is an active shaping stage, not a follower; S1a common is circuit input and its bypass throw is GND.
+
+
+## Critical correction — S1 bypass topology (2026-12-09 18:32)
+
+The earlier bullet above saying “link lugs 3 and 6” is WRONG and is explicitly superseded.
+
+Correct connection from the full Rev.1 schematic and Taiway FS 3P-1 terminal-side numbering:
+- S1 lug 3 = GND (S1a bypass throw).
+- S1 lug 6 = IN_JACK (S1b bypass throw).
+- There is NO wire or solder link between lugs 3 and 6.
+- Effect: contacts 2–1, 5–4, 8–7.
+- Bypass: contacts 2–3, 5–6, 8–9.
+- The S1a pole grounds the circuit input in bypass; the independent S1b pole routes input jack directly to output jack.
+
+The corrected endpoint assignments are already in `R043_ACTIVE_PIN_NODE_REGISTER_DRAFT.csv` and `R043_PHYSICAL_PIN_MAP.csv`. Any candidate netlist/layout that shorts lugs 3 and 6 must be rejected.
+
+## Current release blockers
+1. The R03 KiCad transfer file is copper geometry/cuts only; it has no component footprints, pads, or electrical nets.
+2. The supplied Vero correction image must be transcribed into an explicit strip/hole/cut coordinate map before the PCB can be considered a true Vero-derived implementation.
+3. S2 exact physical switch model/pad numbers remain unresolved.
+4. C23/C24 polarity remains unresolved pending DC operating-point confirmation.
+5. The complete schematic-derived netlist still requires independent cross-check against the corrected Vero map. No manufacturing-ready KiCad schematic/PCB or netlist is released yet.
