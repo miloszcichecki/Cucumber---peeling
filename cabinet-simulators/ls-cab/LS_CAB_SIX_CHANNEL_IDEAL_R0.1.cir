@@ -1,0 +1,102 @@
+* LS-Cab reconstruction from "LS-Cab Build Doc (EN).pdf", page 2
+* Experimental transcription R0.1. All six TL072 sections represented by
+* high-gain voltage-controlled op-amp macromodels for small-signal topology check.
+* Single-supply 9 V; VREF=4.5 V. Input trim R2 set to 50% (250k/250k).
+* This is a schematic transcription, not a validated TL072 nonlinear model.
+.title LS-Cab six-channel ideal-opamp reconstruction R0.1
+
+VCC vcc 0 9
+VREF vref 0 4.5
+VIN in 0 AC 1
+
+* Input trim, coupling and first active filter A1.1
+R2A in trim 250k
+R2B trim 0 250k
+C2 trim c2out 10n
+R5 c2out n1 240k
+XU1 vref n1 o1 OPAMP
+R7 n1 nmid 20k
+R10 nmid o1 36k
+C7 n1 nb 4.7n
+R8 nb 0 6.8k
+C8 nb nmid 4.7n
+C11 nmid nc 4.7n
+R12 nc 0 820
+C13 nc o1 4.7n
+
+* A1.1 output coupling/RC feed and A1.2 feedback network
+R14 o1 p1 18k
+C16 p1 0 2.2n
+R18 p1 pplus 20k
+C17 o1 p2 1n
+R15 p2 0 10k
+C19 p2 pplus 1n
+XU2 pplus nminus o2 OPAMP
+C21 o2 nminus 10n
+R21 nminus nfb 36k
+R22 nfb o2 36k
+C22 nfb 0 100n
+
+* A2.1 active filter, component interconnections transcribed from drawing
+C23 o2 a21 1n
+R25 a21 vref 13k
+C28 a21 a22 1n
+R23 o2 a2x 24k
+R26 a2x a22 24k
+C24 a2x vref 2.2n
+R27 o3 a2x 100
+R28 a2x vref 4.3k
+XU3 a22 a2fb o3 OPAMP
+R?dummy a2fb a2fb 1e12
+C30 o3 lowin 22n
+
+* A2.2 unity buffer and low-frequency shaping network
+R1 lowin lowret 82k
+C1 lowin low1 22n
+R3 vref low1 200k
+R4 low1 low2 22k
+C5 low2 lowret 2.2n
+R6 low2 low3 22k
+C9 low3 vref 470p
+XU4 low3 lowret lowret OPAMP
+
+* A3.1 active band shaping section
+C14 lowret low4 1n
+R16 low4 low5 6.2k
+C20 low5 low6 1n
+R13 lowret low5 11k
+R19 low5 low6 15k
+C18 low5 low7 2.2n
+R17 low7 0 1.8k
+R20 low7 a31m 150
+XU5 low6 a31m a31o OPAMP
+
+* A3.2 unity buffer/output low-pass and output coupling
+R24 a31o a32a 20k
+C27 a32a a32m 2.2n
+R29 a32a a32p 20k
+C29 a32p 0 470p
+XU6 a32p a32o a32o OPAMP
+C31 a32o outc 1u
+R30 outc 0 100k
+R31 outc out 1k
+RLOAD out 0 100k
+
+* TL072 idealized linear opamp. Output resistance included for numerical stability.
+.subckt OPAMP vp vm vo
+EGAIN nint 0 vp vm 1e6
+ROUT nint vo 20
+.ends OPAMP
+
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+ac dec 40 20 20k
+wrdata ls_cab_r01_ac.dat v(out)
+meas ac gain_1k FIND vm(out) AT=1k
+meas ac gain_100 FIND vm(out) AT=100
+meas ac gain_10k FIND vm(out) AT=10k
+quit
+.endc
+.end
