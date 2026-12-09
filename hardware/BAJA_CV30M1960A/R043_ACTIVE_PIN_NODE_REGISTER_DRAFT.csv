@@ -171,3 +171,9 @@ P2,25kB MID CONTROL,pin2/wiper,MID_IN,author/user correction graphic; strap to p
 P2,25kB MID CONTROL,pin3/end right,MID_IN,author/user correction graphic; strap to pin2
 R31,1M5 optional restoration link,pad1,IN_SW,OPTIONAL DNP; THT pad provided; fit 1M5 only to restore original Rev.1 shunt
 R31,1M5 optional restoration link,pad2,GND,OPTIONAL DNP; THT pad provided; fit 1M5 only to restore original Rev.1 shunt
+P1,100kB LEVEL,pin1,LEVEL_TOP,schematic; physical lug orientation pending
+P1,100kB LEVEL,pin2,LEVEL_WIPER,schematic; physical lug orientation pending
+P1,100kB LEVEL,pin3,GND,schematic; physical lug orientation pending
+J3,XLR-M3,pin1,GND,schematic; XLR pinout
+J3,XLR-M3,pin2,XLR2_PIN2,schematic; XLR pinout
+J3,XLR-M3,pin3,XLR3_PIN3,schematic; XLR pinout
