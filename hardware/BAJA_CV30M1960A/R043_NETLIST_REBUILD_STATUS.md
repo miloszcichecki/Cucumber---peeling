@@ -1,0 +1,24 @@
+# BAJA R0.4.3 — netlist rebuild status
+
+Checkpoint: `restore/baja-master-20261209-1711`
+Checkpoint commit: `dd8b4541246dbf0d81263b0d2f3c4176eb2a5c4f`
+
+## Closed in this checkpoint
+- Q1 Toshiba 2SK117 package lead numbers: 1=D, 2=G, 3=S.
+- S1 Taiway Series FS 3P-1 lug numbers: commons 2/5/8; throws 1/3, 4/6, 7/9.
+- S1 chosen pedal logic: effect = 2-1, 5-4, 8-7; bypass = 2-3, 5-6, 8-9; link lugs 3 and 6.
+- S2 electrical role and corrected PRE connection to Vero row G.
+- No phantom-power circuit is included or requested.
+
+## Explicitly not closed
+- S2 physical pads: exact toggle manufacturer/model is not in source; keep logical symbol pins only.
+- Complete analog component-to-pin topology: must be re-traced from the corrected author schematic and checked against the corrected Vero layout and cuts. Do not rely on the previous generated candidate netlist as an authority; it contained guessed stage connections.
+- Supply rail: preserve source evidence and reconcile the +9 V Vero reference against Bajaman's later 18–30 V headroom recommendation and component ratings before choosing final power.
+- XLR: transcribe the balanced line-output connections from the schematic. No phantom power is to be generated or passed into the design.
+
+## Next execution sequence
+1. Trace corrected schematic signal chain block-by-block with image coordinates.
+2. Independently transcribe each connection from Vero row/strip and cut map.
+3. Build pin-to-node register with per-endpoint source/evidence and confidence.
+4. Compare the two independently derived netlists; resolve mismatches before KiCad schematic.
+5. Then assign all component footprints and route the one-sided THT PCB.
