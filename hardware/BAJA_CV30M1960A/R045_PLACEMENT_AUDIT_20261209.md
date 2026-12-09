@@ -11,7 +11,7 @@ This is the actual R0.4.5 THT component-placement board. It supersedes the earli
 - Board outline in source: 100 × 200 mm (provisional).
 - Footprints: 68.
 - Pads: 172.
-- Net definitions (excluding net 0): 220.
+- Net definitions (excluding net 0): 48.
 - Copper track segments: 0.
 - Vias: 0.
 - Footprint families: `C_THT_DRAFT` × 24, `DIP8_THT_DRAFT` × 4, `HDR2_THT_DRAFT` × 2, `HDR3_THT_DRAFT` × 3, `LED_THT_DRAFT` × 1, `TO92_THT_DRAFT` × 1, `R_THT_DRAFT` × 31, `HDR9_THT_DRAFT` × 1, `S2_OFFBOARD_THT_DRAFT` × 1.
