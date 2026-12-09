@@ -1,7 +1,7 @@
 Reference,Value,Physical_Pin_or_Terminal,Node,Source_Status
 Q1,2SK117,pin1 DRAIN,+9V,verified Toshiba package drawing
-Q1,2SK117,pin2 GATE,Q1_GATE,verified Toshiba package drawing
-Q1,2SK117,pin3 SOURCE,Q1_SOURCE,verified Toshiba package drawing
+Q1,2SK117,pin2 GATE,Q1_G,verified Toshiba package drawing
+Q1,2SK117,pin3 SOURCE,Q1_S,verified Toshiba package drawing
 IC1,TL072 DIP8,pin1 OUT,IC1A_OUT,schematic pin mapping
 IC1,TL072 DIP8,pin2 IN-,IC1A_FB,schematic pin mapping
 IC1,TL072 DIP8,pin3 IN+,IC1A_PLUS,schematic pin mapping
@@ -46,9 +46,9 @@ S1,Taiway FS 3P-1,pin9/lug9,NC,verified manufacturer lug numbering
 S2,SPDT ON-ON,pin1 THROW_PRE,IC1A_PLUS,logical switch map; physical model pending
 S2,SPDT ON-ON,pin2 COMMON,FILTER_SW,logical switch map; physical model pending
 S2,SPDT ON-ON,pin3 THROW_TUBE,TUBE_ATTEN,logical switch map; physical model pending
-R01,1M,p1,Q1_GATE,schematic
+R01,1M,p1,Q1_G,schematic
 R01,1M,p2,VBIAS,schematic
-R02,100k,p1,Q1_SOURCE,schematic
+R02,100k,p1,Q1_S,schematic
 R02,100k,p2,GND,schematic
 R03,1M,p1,IC1A_PLUS,schematic
 R03,1M,p2,VBIAS,schematic
@@ -105,8 +105,8 @@ R28,1k5,p2,LED_SW,schematic
 R29,10k,p1,IC2A_OUT,schematic
 R29,10k,p2,IC2A_MINUS,schematic
 C01,1u,p1,IN_SW,schematic
-C01,1u,p2,Q1_GATE,schematic
-C02,1u,p1,Q1_SOURCE,schematic
+C01,1u,p2,Q1_G,schematic
+C02,1u,p1,Q1_S,schematic
 C02,1u,p2,IC1A_PLUS,schematic
 C03,330p,p1,IC1A_OUT,schematic
 C03,330p,p2,IC1A_FB,schematic
