@@ -134,3 +134,10 @@ R31 is an optional two-pad THT restoration position, not deleted:
 - Footprint target: two THT pads, 7.62 mm axial lead pitch, nominal 1.8 mm finished drill (verify against selected fabrication process).
 - Silkscreen: "R31 RESTORE 1M5 — OPEN=MOD".
 - The PCB footprint and both net assignments are mandatory even when unpopulated. BOM marks the part optional/DNP.
+
+
+## User-directed R31 restoration pads integrated — 2026-12-09 18:45
+
+R31 is no longer treated as a deleted/no-pad DNP. It is present in the active and normalized pin registers as a mandatory two-pad THT optional restoration position: pad1=IN_SW, pad2=GND. Default population is open/DNP; fit 1M5 to restore the original Rev.1 input shunt. Do not fit a 0R short, which would ground the signal. Nominal axial pitch 7.62 mm; nominal finished drill 1.8 mm pending fabrication process check. See `R043_R31_OPTIONAL_RESTORATION_FOOTPRINT.md` and `R043_R31_INTEGRATION_CHECK.md`.
+
+Register verification: active rows=172, normalized rows=172, duplicate reference/terminal keys=0; R31 has exactly two pad endpoints. This confirms logical register integration, not yet physical placement/routing in the KiCad PCB.
