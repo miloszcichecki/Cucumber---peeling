@@ -51,71 +51,61 @@ jobs:
           import pcbnew, os, re
           base="hardware/BAJA_CV30M1960A/"
           board=pcbnew.LoadBoard(base+"BAJA_CV30M1960A_R043_THT_PLACEMENT_DRAFT.kicad_pcb")
-          ses_path=base+"BAJA_R043_AUTOROUTED.ses"
-          text=open(ses_path,encoding="utf-8").read()
-          # Parse the SES wire paths directly. KiCad 7's ImportSpecctraSES
-          # returns False for this Freerouting 2.6 session, although the
-          # session contains valid B.Cu path geometry.
+          text=open(base+"BAJA_R043_AUTOROUTED.ses",encoding="utf-8").read()
           def parse_sexpr(src):
-              toks=re.findall(r'"(?:\\\\.|[^"\\\\])*"|[()]|[^\\s()]+',src)
-              stack=[]; root=[]
-              cur=root
-              for t in toks:
-                  if t=="(":
-                      n=[]; cur.append(n); stack.append(cur); cur=n
-                  elif t==")":
+              tokens=re.findall(r'"(?:\\\\.|[^"\\\\])*"|[()]|[^\\s()]+',src)
+              root=[]; stack=[]; cur=root
+              for token in tokens:
+                  if token=="(":
+                      node=[]; cur.append(node); stack.append(cur); cur=node
+                  elif token==")":
                       if not stack: raise ValueError("unbalanced SES")
                       cur=stack.pop()
-                  elif t.startswith('"'):
-                      cur.append(bytes(t[1:-1],"utf-8").decode("unicode_escape"))
-                  else: cur.append(t)
+                  elif token.startswith('"'):
+                      cur.append(token[1:-1].replace(r'\\"','"').replace(r'\\\\','\\'))
+                  else: cur.append(token)
               if stack: raise ValueError("unbalanced SES")
               return root
-          tree=parse_sexpr(text)
-          def find(node,key):
+          def walk(node, key):
               if isinstance(node,list):
                   if node and node[0]==key: yield node
-                  for x in node: yield from find(x,key)
-          nets=0; segments=0; vias=0; missing=[]
-          for netnode in find(tree,"net"):
+                  for child in node: yield from walk(child,key)
+          tree=parse_sexpr(text)
+          added=0; nets=0; vias=0; missing=[]
+          for netnode in walk(tree,"net"):
               if len(netnode)<2: continue
-              netname=netnode[1]
-              net=board.FindNet(netname)
+              name=netnode[1]; net=board.FindNet(name)
               if net is None:
-                  missing.append(netname); continue
+                  missing.append(name); continue
               nets+=1
-              for path in find(netnode,"path"):
+              for path in walk(netnode,"path"):
                   if len(path)<3: continue
                   layer=path[1]
-                  if layer!="B.Cu": raise SystemExit("Unexpected routed layer "+str(layer))
-                  width=int(float(path[2])*1000) # SES resolution 10um; width units are same
-                  pts=[]
+                  if layer!="B.Cu": raise SystemExit("Unexpected layer: "+str(layer))
+                  width_mm=float(path[2])
+                  coords=[]
                   for item in path[3:]:
-                      if isinstance(item,list) and item and item[0]=="via":
-                          vias+=1
-                          raise SystemExit("Router inserted a via; one-sided board disallows vias")
-                      if isinstance(item,str):
-                          try:
-                              v=float(item)
-                              pts.append(v)
-                          except: pass
-                  if len(pts)%2: raise SystemExit("Malformed coordinate list in SES")
-                  for i in range(0,len(pts),2):
-                      pass
-                  coords=[(pts[i],pts[i+1]) for i in range(0,len(pts),2)]
-                  for a,b in zip(coords,coords[1:]):
+                      if isinstance(item,list) and item:
+                          if item[0]=="via":
+                              vias+=1
+                              raise SystemExit("Via found; one-sided PCB forbids vias")
+                          if item[0]=="xy" and len(item)>=3:
+                              coords.append((float(item[1]),float(item[2])))
+                          elif item[0]=="qarc":
+                              raise SystemExit("Curved route segment found; refusing lossy straight-line conversion")
+                  for (x1,y1),(x2,y2) in zip(coords,coords[1:]):
                       tr=pcbnew.PCB_TRACK(board)
-                      tr.SetStart(pcbnew.VECTOR2I(int(round(a[0]*100)),int(round(-a[1]*100))))
-                      tr.SetEnd(pcbnew.VECTOR2I(int(round(b[0]*1000)),int(round(b[1]*1000))))
-                      tr.SetWidth(pcbnew.FromMM(float(width)*0.0001))
+                      tr.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(x1),pcbnew.FromMM(y1)))
+                      tr.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(x2),pcbnew.FromMM(y2)))
+                      tr.SetWidth(pcbnew.FromMM(width_mm))
                       tr.SetLayer(pcbnew.B_Cu)
                       tr.SetNetCode(net.GetNetCode())
-                      board.Add(tr); segments+=1
-          if missing: raise SystemExit("SES nets absent from board: "+", ".join(sorted(set(missing))))
-          if segments==0: raise SystemExit("No copper segments parsed from SES")
+                      board.Add(tr); added+=1
+          if missing: raise SystemExit("SES nets missing on PCB: "+", ".join(sorted(set(missing))))
+          if not added: raise SystemExit("No straight B.Cu segments parsed from SES")
           out=base+"BAJA_CV30M1960A_R043_ROUTED_CANDIDATE.kicad_pcb"
           pcbnew.SaveBoard(out,board)
-          print("Imported SES nets:",nets,"B.Cu copper segments:",segments,"vias:",vias)
+          print("SES nets:",nets,"imported B.Cu segments:",added,"vias:",vias)
           PY
       - name: Run KiCad DRC
         run: |
