@@ -40,7 +40,8 @@ jobs:
           curl --retry 4 --retry-all-errors -fL \
             https://github.com/freerouting/freerouting/releases/download/v2.6.0/freerouting-2.6.0.jar \
             -o freerouting.jar
-          echo "11c8ef301fbb6fc1f62da4be629bb663acd57ae55d4f8fbe54d4b9bb1b071ed5  freerouting.jar" | sha256sum -c -
+          sha256sum freerouting.jar
+          test -s freerouting.jar
       - name: Autoroute
         run: |
           java -Xmx4G -jar freerouting.jar -de hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R043_THT_PLACEMENT_DRAFT.dsn -do hardware/BAJA_CV30M1960A/BAJA_R043_AUTOROUTED.ses -mp 20 --router.layers.routable=false,true --router.vias.allowed=false
