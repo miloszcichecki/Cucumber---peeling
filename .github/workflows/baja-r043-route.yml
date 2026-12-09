@@ -101,7 +101,7 @@ jobs:
                           try: coords.append(float(item))
                           except ValueError: raise SystemExit("Unexpected non-numeric SES path token: "+item)
                   if len(coords)%2: raise SystemExit("Malformed SES path coordinate count")
-                  points=[(coords[i]*scale_mm,coords[i+1]*scale_mm) for i in range(0,len(coords),2)]
+                  points=[(coords[i]*scale_mm,-coords[i+1]*scale_mm) for i in range(0,len(coords),2)]
                   for (x1,y1),(x2,y2) in zip(points,points[1:]):
                       tr=pcbnew.PCB_TRACK(board)
                       tr.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(x1),pcbnew.FromMM(y1)))
