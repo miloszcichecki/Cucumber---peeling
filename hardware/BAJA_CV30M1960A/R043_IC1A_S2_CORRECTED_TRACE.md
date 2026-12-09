@@ -1,30 +1,27 @@
 # BAJA R0.4.3 — IC1a / IC2a / S2 corrected pin-to-node trace
 
-Source: complete Rev.1 schematic image (3934×1076), not a partial crop.
+Source: complete Rev.1 schematic image (3934×1076).
 
 ## IC1a — non-inverting gain stage and PRE OUT
 
-- C2 1uF output from Q1 source node → `IC1A_PLUS`.
+- Q1 source node → C2 1uF → `IC1A_PLUS`.
 - `IC1A_PLUS` → IC1 pin 3, R=1M to VBIAS, and S2 PRE throw.
-- Thus labelled PRE OUT is IC1a pin 3 input node, **not** Q1 source before C2 and not IC1a output.
+- Labelled PRE OUT is IC1a pin 3 input node, not Q1 source before C2 and not IC1a output.
 - IC1a pin 1 = `IC1A_OUT`.
 - R=10k and C=330p are in parallel from IC1 pin 1 to IC1 pin 2.
-- IC1 pin 2 node also connects to R=3k3 leading to the IC1/IC2 shaping network.
-- IC1a is not a unity follower.
+- IC1 pin 2 node also branches through R=3k3 in series with C=27n to VBIAS.
 
-## IC2a — shaping network
+## IC2a — active shaping stage
 
-- IC1 pin 2 / `IC1A_FB` connects to one end of C=270n.
-- Other end of C=270n = `SHAPE_N1`.
-- `SHAPE_N1` connects to:
-  - R=3k3 to IC2 pin 2 (inverting input);
-  - C=2n2 to IC2 pin 3 (non-inverting input);
-  - R=3k3 branch toward the 27n-to-VBIAS leg (the 27n and 3k3 form the separate bias-side branch shown at left of the junction).
-- IC2 pin 3 also has R=1M to VBIAS.
-- IC2 pin 1 output feeds IC2 pin 2 through R=10k in parallel with the upper small capacitor shown in the schematic (value 330p).
-- Therefore IC2a is an active shaping stage, not a unity follower. Its output and feedback branch must remain distinct from IC1A_FB.
+- IC1 pin 2 / `IC1A_FB` → C=270n → `SHAPE_N1`.
+- `SHAPE_N1` → R=3k3 → IC2 pin 2 (inverting input).
+- `SHAPE_N1` → C=2n2 → IC2 pin 3 (non-inverting input).
+- IC2 pin 3 → R=1M → VBIAS.
+- IC2 pin 1 output → R=10k in parallel with C=330p → IC2 pin 2.
+- IC2a is an active stage with frequency-dependent feedback; it is not a unity follower and IC2 pins 1 and 2 are not directly shorted.
+- The upper feedback pair (10k and 330p) runs from IC2 pin 1 to IC2 pin 2. The 3k3 from SHAPE_N1 runs to IC2 pin 2. The 27n/3k3 series branch from IC1A_FB goes to VBIAS.
 
-## S2 and tube output
+## Tube OUT attenuator and S2
 
 - IC1 pin 1 output → C=1uF → R=4k7 → `TUBE_ATTEN`.
 - `TUBE_ATTEN` → R=4k7 → VBIAS.
@@ -33,9 +30,6 @@ Source: complete Rev.1 schematic image (3934×1076), not a partial crop.
 - S2 common → C=100n series → `FILTER_IN`.
 - `FILTER_IN` → R=15k → VBIAS.
 
-## Corrected errors in previous traces
+## Superseded errors
 
-- PRE OUT is IC1 pin 3 node after the second 1u coupling capacitor.
-- IC2a is not a follower.
-- Do not connect IC2 pin 1 directly to pin 2; feedback is via 10k and the small capacitor.
-- The previous guessed 27n/2n2/3k3 junction wording is superseded by this full-page topology trace; verify exact node identity against the corrected Vero before final numeric node IDs.
+Earlier notes incorrectly put PRE at the Q1 source-side node and treated IC2a as a follower. Both are wrong. This full-page topology trace is the current authority for this block; the corrected Vero row/cut map remains the independent check before numeric net IDs are frozen.
