@@ -83,3 +83,12 @@ The separate user correction graphic was also recovered and inspected:
 6. Only then create new footprints/placement on a blank PCB and manually route a single copper layer.
 
 No Vero/stripboard geometry is to be used in the new PCB. The Rev.1 schematic and correction graphic are the electrical authorities; old Vero images are not the layout authority.
+
+
+## Pass 2 result — 2026-12-10 00:04 CET
+- Re-opened the exact original Rev.1 GIF from Gmail and visually inspected full-resolution crops of input/JFET, PRE/TUBE, VBIAS, filter and output stages.
+- Recovered the user's B25k correction image directly from the attachment. It confirms the pot wiper is strapped to the right/end terminal and that the 12k series resistor follows the joined pot node.
+- Ran structural validation on the active register: 172 rows, 68 refs, 48 nets, zero duplicate terminal keys, zero blank nodes, and only the intentional S1 lug9 NC singleton.
+- Found a concrete electrical mismatch: the active register currently places R12 directly across IC3A_OUT and MID_IN, in parallel with P2. The correction image instead shows P2 across the 33n mid network, with a 12k series resistor after the pot's joined wiper/end node. The exact mapping of R12/R14 and the adjacent filter ladder is not yet resolved; no speculative edit was made.
+- Full audit and exact conflicting assignments recorded in `SCHEMATIC_REGISTER_RECONCILIATION_PASS2.md`.
+- This mismatch is a hard stop for native schematic generation/PCB placement until corrected. This is a genuine circuit-level discrepancy, not a layout issue.
