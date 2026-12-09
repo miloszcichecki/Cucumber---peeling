@@ -1,0 +1,1 @@
+Rerun marker: capture raw LS_CAB_TL072_R10_AC.dat with the TI TL072 macromodel and the current 1% resistor nominal-value deck. The raw complex sweep is required for the numerical response report.
