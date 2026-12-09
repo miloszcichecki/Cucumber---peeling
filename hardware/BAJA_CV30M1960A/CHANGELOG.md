@@ -1,5 +1,12 @@
 # BAJA CV30M1960A change log
 
+## R0.4 — Bajaman correction audit / restore checkpoint
+- Added `RESTORE_R0.4_BAJAMAN_CHANGE_AUDIT.md` with author-confirmed circuit corrections from the original Freestompboxes thread.
+- Locked the corrected implementation: omit 1M5 input resistor; 5k6 (not 6k8) in the 33nF mid-notch network; 33k blue LED resistor; S2 PRE OUT to Vero row G; 2×4k7 tube-driven output divider.
+- Recorded author-approved dual op-amp alternatives and the 18–30 V headroom recommendation as a verification item, not an unreviewed power-supply change.
+- Explicitly excluded unconfirmed Greenback conversion suggestions from another participant.
+- This is a source-audit checkpoint, not a fabrication release; complete KiCad netlist/routing and ERC/DRC remain outstanding.
+
 ## R0.3 — Vero topology transfer draft
 - Added editable KiCad board copper strips and cut gaps derived from the supplied Rev.1 Vero cut map.
 - Added mirrored 1:1 copper artwork and a 1:1 drill template in the R03 working package.
