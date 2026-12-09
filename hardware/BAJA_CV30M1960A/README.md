@@ -1,6 +1,6 @@
 # BAJA CV30M1960A — reconstruction workspace
 
-Status: Restore R0.4 — corrected Bajaman implementation audit. **Not released for fabrication.**
+Status: Restore R0.4.1 — source reconciliation updated with Bajaman's Oct 2018 corrected Vero cuts. **Not released for fabrication.**
 
 ## Scope
 Reconstruct Bajaman's actual corrected CV30M1960A cabinet simulator as a single-sided, home-etched PCB. Do not reproduce Rev.1 literally: the author subsequently corrected the schematic and Vero implementation. The author-confirmed corrections are recorded in `RESTORE_R0.4_BAJAMAN_CHANGE_AUDIT.md`. No speculative circuit changes.
@@ -43,4 +43,4 @@ The user confirms no further PCB files are available from the forum account. The
 - `fab/BAJA_CV30M1960A_COPPER_1to1_MIRRORED.pdf`
 - BOM, drill drawing, DRC report, and Gerbers.
 
-Restore checkpoint: `restore/baja-r0.4`. This branch is the dedicated checkpoint for the corrected BAJA work.
+Restore checkpoints: `restore/baja-r0.4`, `restore/baja-r0.4-mod`, and `restore/baja-r0.4.1`. The Oct 2018 corrected Vero layout/cuts attachments are not yet present in the repository; earlier R03 geometry is not fabrication-ready.
