@@ -17,7 +17,7 @@ R08,4k7,R,1,provisional source transcription,Value/part from current draft regis
 R09,15k,R,1,provisional source transcription,Value/part from current draft register; full source inventory audit pending
 R10,12k,R,1,provisional source transcription,Value/part from current draft register; full source inventory audit pending
 R11,12k,R,1,provisional source transcription,Value/part from current draft register; full source inventory audit pending
-R12,15k,R,1,provisional source transcription,Value/part from current draft register; full source inventory audit pending
+R12,12k,Resistor,1,author/user correction graphic,Mid-peaking network right-hand series resistor; supersedes 15k
 R13,5k6,R,1,provisional source transcription,Value/part from current draft register; full source inventory audit pending
 R14,12k,R,1,provisional source transcription,Value/part from current draft register; full source inventory audit pending
 R15,12k,R,1,provisional source transcription,Value/part from current draft register; full source inventory audit pending
@@ -65,3 +65,4 @@ LED1,orange LED,LED,1,source schematic,Orange LED, series resistor R28=1k5; veri
 J1,input jack,J,1,provisional source transcription,Value/part from current draft register; full source inventory audit pending
 J2,output jack,J,1,provisional source transcription,Value/part from current draft register; full source inventory audit pending
 J3,XLR-M3,J,1,provisional source transcription,Value/part from current draft register; full source inventory audit pending
+P2,25kB MID CONTROL,Potentiometer,1,author/user correction graphic,Mid-peaking rheostat; wiper strapped to right/end terminal; physical pin numbering pending exact part
