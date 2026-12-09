@@ -1,0 +1,1 @@
+Schematic audit: R17 and C27 lower terminals are connected to the 1/2U bias rail, not ground/floating. Corrected in R1.3 deck.
