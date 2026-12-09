@@ -96,3 +96,8 @@ The corrected mid-peaking network from the recovered correction graphic is now i
 ## Full source inventory reconciliation — 2026-12-09
 
 See `R043_FULL_SOURCE_COMPONENT_RECONCILIATION.md`. Full Rev.1 schematic plus B25k correction graphic reconciled to 68 numbered references: Q=1, IC=4, S=2, R=31, C=24, P=2, LED=1, J=3. R31=1M5 is retained as a traceability-only DNP reference because it appears on Rev.1 but is excluded from the final circuit per the author-confirmed correction. Active fitted inventory is 30 resistors, 24 capacitors, 4 TL072, 1 JFET, 2 switches, 2 pots, 1 LED and 3 connectors. Duplicate reference audit: PASS. Electrical netlist/Vero validation remains open.
+
+
+## Normalized register structural check after R31/P2 integration
+
+The normalized terminal register now contains 172 terminal rows across 68 unique references. Structural checks: no duplicate (reference, terminal) keys; no blank node assignments. This only checks CSV structure, not electrical correctness. R12's two terminals are now separately represented as IC3A_OUT and MID_IN. R31 is marked DNP; P2 is the B25k rheostat with wiper strap.
