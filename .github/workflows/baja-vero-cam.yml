@@ -1,0 +1,31 @@
+name: BAJA CV30M1960A — Vero CAM reference pack
+on:
+  push:
+    branches:
+      - "restore/baja-master-20261209-continue-cam"
+    paths:
+      - "hardware/BAJA_CV30M1960A/R043_VERO_CUT_COORDINATES_SOURCE_RECHECK.csv"
+      - "tools/baja_vero_cam/generate_reference_pack.py"
+      - ".github/workflows/baja-vero-cam.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate-reference-pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PDF generator
+        run: python -m pip install reportlab
+      - name: Generate Vero reference outputs
+        run: python tools/baja_vero_cam/generate_reference_pack.py
+      - name: Upload CAM reference pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: BAJA-CV30M1960A-R043-VERO-REFERENCE
+          path: CAM/BAJA_CV30M1960A_R043_VERO_REFERENCE/
+          if-no-files-found: error
+          retention-days: 30
