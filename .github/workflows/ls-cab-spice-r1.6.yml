@@ -5,6 +5,7 @@ on:
       - experiment/ls-cab-spice-twin-method-r0.1
     paths:
       - "cabinet-simulators/ls-cab/LS_CAB_TL072_R1.6*.cir"
+      - "cabinet-simulators/ls-cab/run_r1_6_sensitivity.py"
       - "cabinet-simulators/ls-cab/TL072_TI.lib"
       - ".github/workflows/ls-cab-spice-r1.6.yml"
   workflow_dispatch:
@@ -48,10 +49,17 @@ jobs:
               peak=max((20*math.log10(math.hypot(re,im)),f) for f,re,im in rows)
               print('peak_dB,peak_Hz=',peak)
           PY
+      - name: Run BOM guard and tolerance, trimmer and load sensitivity
+        run: |
+          set -euxo pipefail
+          cd cabinet-simulators/ls-cab
+          python3 run_r1_6_sensitivity.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ls-cab-tl072-r1.6-corrected
           path: |
             cabinet-simulators/ls-cab/LS_CAB_TL072_R1.6*
+            cabinet-simulators/ls-cab/LS_CAB_R1.6_SENSITIVITY.csv
+            cabinet-simulators/ls-cab/LS_CAB_R1.6_SENSITIVITY_SUMMARY.txt
           if-no-files-found: warn

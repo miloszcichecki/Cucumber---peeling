@@ -36,8 +36,16 @@ These corrections are made in the R1.6 decks without changing any published comp
 
 ## BOM transcription guard
 
-Source BOM count: 30 fixed resistors, 25 capacitors, 1 × 500 kΩ trimmer, 3 × TL072 DIP-8. R2A/R2B in the deck represent one physical trimmer; RLOAD is a test load, not a BOM part.
+Source BOM count is **30 fixed resistors and 27 capacitors**, plus one 500 kΩ trimmer and three TL072 DIP-8 packages (six amplifier sections). R2A/R2B in the deck represent one physical trimmer; RLOAD is a test load, not a BOM part. The R1.6 sensitivity workflow now asserts exact value/count matches before running its 113-case sensitivity matrix.
+
+## First corrected simulation result
+
+- ngspice 45.2 run: PASS at 9 V and 12 V; 400 AC points per supply.
+- VREF: 4.500156 V at 9 V; 6.000154 V at 12 V.
+- Peak: -11.043 dB at 146.45 Hz (50% trimmer, 1 MΩ load).
+- The digitized comparison is normalized at 1 kHz because absolute plot reference level is unknown.
+- Preliminary shape RMS versus the green LS-Cab trace: about 2.7 dB over 20–500 Hz, 2.8 dB over 500 Hz–5 kHz, and 28.6 dB over 6–20 kHz; whole-band RMS about 12.3 dB. This is a pixel-derived estimate, not a laboratory measurement. The high-frequency mismatch remains unresolved.
 
 ## Acceptance
 
-R1.6 is a corrected source-topology candidate. It is not accepted until both ngspice runs converge, DC nodes are plausible, AC data are finite, and the digitized comparison is repeated. No component-value fitting to the Mesa plot is permitted.
+R1.6 has passed initial DC convergence and AC execution. It is a corrected source-topology candidate, not yet a final validation. The 1% resistor Monte Carlo, trimmer sweep, and output-load sweep are pending the R1.6 sensitivity workflow. No component-value fitting to the Mesa plot is permitted.
