@@ -44,10 +44,9 @@ C28 a21 a22 1n
 R23 o2 a2x 24k
 R26 a2x a22 24k
 C24 a2x vref 2.2n
-R27 o3 a2x 100
-R28 a2x vref 4.3k
 XU3 a22 a2fb o3 OPAMP
-R?dummy a2fb a2fb 1e12
+R27 o3 a2fb 100
+R28 a2fb vref 4.3k
 C30 o3 lowin 22n
 
 * A2.2 unity buffer and low-frequency shaping network
