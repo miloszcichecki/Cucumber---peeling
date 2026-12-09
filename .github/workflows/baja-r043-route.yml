@@ -159,3 +159,5 @@ jobs:
             hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R045_ROUTED_CANDIDATE.kicad_pcb
             hardware/BAJA_CV30M1960A/BAJA_R045_DRC.rpt
             hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R045_THT_PLACEMENT.dsn
+
+# Re-run routing pipeline after workflow trigger correction; inspect artifacts and DRC before release.
