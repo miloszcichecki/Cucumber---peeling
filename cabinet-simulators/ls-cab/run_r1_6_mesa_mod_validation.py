@@ -84,13 +84,13 @@ with (HERE/"LS_CAB_R1.6_MESA_MOD_MC.csv").open("w",newline="") as f:
 
 # Transient: 1 kHz sine, amplitude sweep. Analyze steady-state last 5 ms.
 trans=[]
-for amp in (.01,.03,.1,.2,.3,.5,1.0,1.5,2.0):
+for amp in (.01,.1,.5,1.0,2.0,4.0,8.0,12.0,16.0,24.0,32.0):
     t=BASE.replace("VIN in 0 AC 1",f"VIN in 0 SIN(0 {amp} 1000)")
     t=t.replace("ac dec 133 20 20k", "tran 2u 10m 0 2u")
     t=t.replace("wrdata LS_CAB_TL072_R1.6_MESA_MOD_12V_AC.dat v(out)",
       "wrdata LS_CAB_TL072_R1.6_MESA_MOD_12V_AC.dat v(out) v(o1) v(o2) v(o3) v(a31o) v(a32o)")
     rows,log=run(t,"LS_CAB_TL072_R1.6_MESA_MOD_12V_AC.dat",f"TRAN-{amp}")
-    rows=[x for x in rows if len(x)>=7 and x[0]>=.005]
+    rows=[x for x in rows if len(x)>=7 and x[0]>=.090]
     if len(rows)<100: raise RuntimeError(f"Transient {amp} V: insufficient points ({len(rows)})")
     # Estimate fundamental and harmonics by least-squares sine/cosine projection.
     dt=[x[0] for x in rows]
