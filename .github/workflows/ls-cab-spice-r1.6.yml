@@ -1,0 +1,57 @@
+name: LS-Cab corrected source topology R1.6
+on:
+  push:
+    branches:
+      - experiment/ls-cab-spice-twin-method-r0.1
+    paths:
+      - "cabinet-simulators/ls-cab/LS_CAB_TL072_R1.6*.cir"
+      - "cabinet-simulators/ls-cab/TL072_TI.lib"
+      - ".github/workflows/ls-cab-spice-r1.6.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run-ls-cab-r1-6:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ngspice
+          ngspice --version
+      - name: Run corrected 9 V and 12 V AC analysis
+        run: |
+          set -euxo pipefail
+          cd cabinet-simulators/ls-cab
+          ngspice -b LS_CAB_TL072_R1.6.cir | tee LS_CAB_TL072_R1.6_9V.log
+          ngspice -b LS_CAB_TL072_R1.6_12V.cir | tee LS_CAB_TL072_R1.6_12V.log
+          python3 - <<'PY'
+          import math
+          for label, path in [('9V','LS_CAB_TL072_R1.6_9V_AC.dat'),('12V','LS_CAB_TL072_R1.6_12V_AC.dat')]:
+              rows=[]
+              for line in open(path):
+                  p=line.split()
+                  if len(p)>=3:
+                      try:
+                          f,re,im=map(float,p[:3])
+                          if f>0: rows.append((f,re,im))
+                      except ValueError: pass
+              assert len(rows)>=400, (label,len(rows))
+              def at(target):
+                  f,re,im=min(rows,key=lambda z:abs(math.log(z[0]/target)))
+                  return 20*math.log10(math.hypot(re,im)), math.degrees(math.atan2(im,re))
+              print(label, 'rows=',len(rows))
+              print('frequency_Hz,gain_dB,phase_deg')
+              for f in [20,30,50,100,150,200,500,1000,2000,3000,5000,7000,10000,15000,20000]:
+                  g,p=at(f); print(f'{f},{g:.4f},{p:.2f}')
+              peak=max((20*math.log10(math.hypot(re,im)),f) for f,re,im in rows)
+              print('peak_dB,peak_Hz=',peak)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ls-cab-tl072-r1.6-corrected
+          path: |
+            cabinet-simulators/ls-cab/LS_CAB_TL072_R1.6*
+          if-no-files-found: warn
