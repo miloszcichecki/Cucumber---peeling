@@ -16,7 +16,7 @@ Reconstruct Bajaman's actual corrected CV30M1960A cabinet simulator as a single-
 The user confirms no further PCB files are available from the forum account. The prototype is built on perfboard; the Vero layout/cuts are the only complete placement/routing references presently supplied.
 
 ## Known design facts from the supplied images
-- Four TL072 dual op-amps (DIP-8 footprint target).
+- Four dual op-amps, DIP-8 socketed. Bajaman's actual prototype used OPA2134; he explicitly approved TL072, NE5532 and LM833 as alternatives, with TL062 as a low-current option. The supplied Vero layout labels TL072, so preserve that as its documented build variant; do not claim the gutshot proves OPA2134 without a readable device marking.
 - 26 strip rows (A–Z) × 19 columns in the supplied Vero layout.
 - External connections shown: input, ground, +9 V, S2 pre out, S2 tube out, S2 common, XLR pin 3, XLR pin 2, level-pot connection.
 - This is a stripboard layout, **not** a copper artwork for a conventional PCB. A new PCB must be independently routed and checked against a complete netlist.
