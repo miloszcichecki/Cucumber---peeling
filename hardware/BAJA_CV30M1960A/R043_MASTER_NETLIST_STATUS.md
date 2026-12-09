@@ -86,3 +86,8 @@ Created `R043_MASTER_COMPONENT_INVENTORY_DRAFT.csv` and `R043_COMPONENT_NUMBERIN
 Numbered references in the current draft: 66 total. Family counts: Q=1, IC=4, S=2, R=30, C=24, P=1, LED=1, J=3. Duplicate reference check: PASS — none. Existing sequence retained: R01–R30, C01–C24, IC1–IC4, Q1, S1–S2, P1, LED1, J1–J3.
 
 This closes numbering for the currently reconstructed draft, not the complete source inventory. The full drawing/correction-graphic reconciliation and Vero lead-by-lead audit remain open; no manufacturing release is implied. S2 physical pads, P1 terminal orientation and C23/C24 polarity remain on hold.
+
+
+## Inventory update / B25k correction
+
+The corrected mid-peaking network from the recovered correction graphic is now integrated in the draft: R12=12k (not 15k), P2=25kB with wiper strapped to MID_IN, C12/C13=33n, R13=5k6 to VBIAS. New source note: `R043_MID_NETWORK_CORRECTION_B25K.md`. Updated component inventory has 67 unique refs with family counts Q=1, IC=4, S=2, R=30, C=24, P=2, LED=1, J=3. Duplicate reference audit: PASS. This remains a draft pending complete schematic and Vero cross-check.
