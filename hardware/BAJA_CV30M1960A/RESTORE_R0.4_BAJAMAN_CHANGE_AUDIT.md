@@ -6,7 +6,7 @@ Scope: preserve Bajaman's author-confirmed CV30M1960A implementation, not a lite
 
 ## Primary source
 Freestompboxes thread: https://www.freestompboxes.org/viewtopic.php?t=28982
-Relevant author posts: 7 Apr 2018 11:23; 7 Apr 2018 21:27; 8 Apr 2018 10:57; 9 Apr 2018 10:30; 10 Apr 2018 22:00; 11 Apr 2018 20:56.
+Relevant author posts: 7 Apr 2018 11:23; 7 Apr 2018 21:27; 8 Apr 2018 10:57; 9 Apr 2018 01:17; 9 Apr 2018 05:48; 9 Apr 2018 10:30; 10 Apr 2018 22:00; 11 Apr 2018 20:56.
 
 ## Accepted author-confirmed implementation details
 
@@ -26,6 +26,14 @@ Relevant author posts: 7 Apr 2018 11:23; 7 Apr 2018 21:27; 8 Apr 2018 10:57; 9 A
 - The prototype gutshot is 369×640 and shows the physical perfboard build; Bajaman states the gutshot differs in physical layout from the Vero but is electronically the same.
 - The supplied schematic GIF is 3934×1076. It shows the 1M5 input resistor and 1k5/orange LED as historical drawing values, while Bajaman later confirms the final build omits 1M5 and uses blue LED + 33k. The 5k6 mid-notch value is separate from the other 6k8 resistor in the 22n filter network; do not globally replace every 6k8.
 - The supplied partial drawing independently confirms the 25k control detail and the corrected 33n / 5k6 / 33n network.
+
+## Additional author-confirmed design data
+
+- On 8 Apr 2018 10:57, Bajaman specifies two cascaded Sallen-Key low-pass filters, slightly underdamped; the second is modified to add a small mid peak around 1 kHz.
+- Per filter: fc = 5616.651827034 Hz; Q = 1.4398509407947; damping ratio ζ = 0.34725816807401.
+- He expects approximately +3 dB peaking around cutoff from one section, up to +6 dB for both in series, and states the total should not exceed +9 dB. He explicitly disputes an external measurement showing +15 dB at just over 5 kHz.
+- On 9 Apr 2018 10:30, he confirms simulations used TL072 while the actual pedal used 4 × OPA2134; he doubts the op-amp difference explains the measurement discrepancy and suggests checking the breadboard against the Vero layout.
+- On 9 Apr 2018 01:17 and 05:48 he posted measured response plots of the actual pedal, identifying black as PRE OUT and blue as power-tube-driven output. The plots are source evidence, not a component-value change.
 
 ## Circuit behaviour documented by the author
 
