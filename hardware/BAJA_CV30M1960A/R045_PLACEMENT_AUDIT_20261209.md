@@ -24,6 +24,15 @@ This is the actual R0.4.5 THT component-placement board. It supersedes the earli
 - The previous R044 overlap between S1 pads 7–9 and S2 pads 1–3 is addressed in R045.
 - P1 at (62,121) avoids the P2 footprint at (85,121) and S2 at (72,121) at the current 2.54 mm header pitch.
 
+## Electrical pad-map comparison
+The R045 board's 172 footprint pads were compared programmatically against `R043_PAD_TO_NET_ASSIGNMENT.csv`:
+- Expected endpoints: 172.
+- Extracted PCB endpoints: 172.
+- Pad-reference/pad-number mismatches: 0.
+- Extra PCB pads: 0.
+
+This confirms that the PCB's pad-to-net labels match the current assignment CSV exactly. It does **not** independently prove that the assignment CSV itself is electrically correct against the schematic.
+
 ## Electrical / fabrication status
 This file is a **placement candidate**, not a routed or fabrication-ready board. It contains 172 net-assigned through-hole pads but no copper tracks or vias. The generic `*_THT_DRAFT` footprints are placeholders, not validated physical footprints for the exact switches, potentiometers, connectors, or passive lead spans. The 100 × 200 mm outline is provisional and must be revisited for a compact pedal enclosure.
 
@@ -37,3 +46,7 @@ Do not generate fabrication artwork from this placement alone. Next steps are:
 
 ## Placement inventory
 See `BAJA_CV30M1960A_R045_PLACEMENT_COORDINATES.csv` for all 68 reference positions.
+
+
+## Active routing workflow
+GitHub Actions routing runs #40 and #41 were observed on 2026-12-09. Both completed KiCad installation, DSN export, Java setup and Freerouting download; autorouting was still running when this audit was updated. No DRC pass is claimed until the workflow finishes and its imported board/report are inspected.
