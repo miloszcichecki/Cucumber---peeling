@@ -77,3 +77,12 @@ File: `R043_NORMALIZED_PIN_NODE_REGISTER_DRAFT.csv`
 - No duplicate (reference, physical terminal) keys detected.
 - One singleton node is present: `NC` at S1 lug 9, intentionally unconnected in bypass.
 - This is a structural CSV check only. It does not validate the electrical correctness of each assignment or prove the component inventory complete.
+
+
+## Component numbering checkpoint — restore/baja-master-20261209-1805
+
+Created `R043_MASTER_COMPONENT_INVENTORY_DRAFT.csv` and `R043_COMPONENT_NUMBERING_AND_INVENTORY_AUDIT.md`.
+
+Numbered references in the current draft: 66 total. Family counts: Q=1, IC=4, S=2, R=30, C=24, P=1, LED=1, J=3. Duplicate reference check: PASS — none. Existing sequence retained: R01–R30, C01–C24, IC1–IC4, Q1, S1–S2, P1, LED1, J1–J3.
+
+This closes numbering for the currently reconstructed draft, not the complete source inventory. The full drawing/correction-graphic reconciliation and Vero lead-by-lead audit remain open; no manufacturing release is implied. S2 physical pads, P1 terminal orientation and C23/C24 polarity remain on hold.
