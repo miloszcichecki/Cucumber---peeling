@@ -59,3 +59,11 @@ File: `R043_MASTER_PIN_NODE_REGISTER_DRAFT.csv`
 - Endpoint-count sanity check found one intentional singleton: S1 lug 9 / NC. All other nodes have two or more endpoints.
 
 This is the first unified register draft, not yet the release netlist. Before generating KiCad XML/SPICE, finish the independent Vero strip-to-node endpoint audit, correct any node aliases where Vero disagrees, then freeze designators. In particular, check the IC2a active shaping network and the 25kB mid-peaking control shown in the separate user correction graphic against the latest author-approved version; the Rev.1 Vero image itself shows the fixed 33n–5k6–33n network, not an installed pot.
+
+## Independent R03 / netlist audit — checkpoint restore/baja-master-20261209-1725
+
+See `R043_R03_AND_NETLIST_INDEPENDENT_AUDIT.md`.
+
+Important finding: the existing R03 KiCad file is only a copper-strip/cut transfer (no footprints, pads, component refs, net declarations or routed component connections). Its companion PDF explicitly says it is not a newly routed PCB and is not netlist verified. It is geometry/cut reference only and must not be presented as a completed PCB or used to validate the component pin map.
+
+The 86-row draft register remains a worksheet, not a release netlist. Exact S2 and pot physical terminal assignments, capacitor polarity, complete passive inventory, and Vero strip-to-node crosswalk remain open.
