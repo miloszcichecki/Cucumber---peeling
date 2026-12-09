@@ -50,3 +50,13 @@ See `BAJA_CV30M1960A_R045_PLACEMENT_COORDINATES.csv` for all 68 reference positi
 
 ## Active routing workflow
 GitHub Actions routing runs #40 and #41 were observed on 2026-12-09. Both completed KiCad installation, DSN export, Java setup and Freerouting download; autorouting was still running when this audit was updated. No DRC pass is claimed until the workflow finishes and its imported board/report are inspected.
+
+## Superseded autoroute run #39 diagnostic
+The archived output from Actions run #39 (head commit `85e8cbed05e06806cec0676232ca6e58bb0a4728`) was inspected. It is **not the current R045 board**: it predates the P1 correction and has P1 at (88,121) mm, overlapping P2 at (85,121) mm. Its report showed:
+- 77 DRC violations.
+- 38 unconnected items.
+- Two shorts: LEVEL_TOP ↔ MID_IN and LEVEL_WIPER ↔ MID_IN.
+- P1/P2 hole-to-hole and clearance violations.
+- 68 missing-library warnings from the older `BAJA:` footprint nickname.
+
+This explains the old DRC failure and must not be confused with the corrected R045 placement. Actions runs #40 and #41 use the corrected P1 origin (62,121) mm and the cleaned embedded footprint names. Their autoroute steps were still running at the time of this update; no post-correction DRC result is yet available.
