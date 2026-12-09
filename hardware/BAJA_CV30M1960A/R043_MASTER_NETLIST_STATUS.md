@@ -146,3 +146,12 @@ Register verification: active rows=172, normalized rows=172, duplicate reference
 ## Cross-register reconciliation — restore/baja-master-20261209-1945
 
 Normalized Q1 active node labels to Q1_G/Q1_S; corrected S2 common to FILTER_SW (C09 then connects FILTER_SW to FILTER_IN); removed unapproved SJ1 hard-short option from inventory. R31 remains the sole optional 1M5 two-pad restoration position. See R043_CROSS_REGISTER_RECONCILIATION_1945.md. This remains a logical-file correction, not a placed/routed PCB release.
+
+
+## Clean schematic-first rebuild recovery — 2026-12-10 00:01 CET
+- User explicitly directed a new ordinary PCB from scratch; all Vero-derived placement/geometry is excluded.
+- Recovered and visually inspected the full original Rev.1 schematic GIF from the user's Gmail attachment (3934 × 1076 px), plus the separate B25k correction graphic.
+- Started clean branch `rebuild/baja-cv30m1960a-schematic-first`; controlling plan is `REBUILD_FROM_SCHEMATIC_PLAN.md`.
+- Found and corrected a substantive stale-trace error: IC2a is an active shaping stage, not a unity follower; IC2 pins 1 and 2 must NOT be shorted. Its feedback is R29=10k || C07=330p. Updated `R043_IC1A_IC2A_S2_TRACE.md` and recorded this as a mandatory schematic gate.
+- The active pin-node register remains draft only (170 active terminal rows, 67 fitted references, 48 nodes); it must be visually reconciled before native schematic/PCB generation.
+- No new PCB placement or routing has been generated yet. This is intentional: source topology and endpoint conflicts must be closed first.
