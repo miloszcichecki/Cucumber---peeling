@@ -75,4 +75,5 @@ jobs:
             cabinet-simulators/ls-cab/LS_CAB_R1.6_SENSITIVITY_SUMMARY.txt
             cabinet-simulators/ls-cab/LS_CAB_R1.6_MOD_SCAN_*.csv
             cabinet-simulators/ls-cab/LS_CAB_R1.6_COMBO_SCAN_*.csv
+            cabinet-simulators/ls-cab/LS_CAB_R1.6_EXHAUSTIVE_*.csv
           if-no-files-found: warn
