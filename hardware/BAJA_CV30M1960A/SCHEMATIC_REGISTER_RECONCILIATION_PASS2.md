@@ -56,3 +56,15 @@ Then P2 pin2/pin3 = MID_POT_RIGHT; series 12k from MID_POT_RIGHT to MID_IN; no r
 ## Decision
 
 The register passes structural integrity, but the B25k correction is not correctly represented by its current node assignments. This is the first concrete electrical mismatch identified in pass 2. Resolve the mid-network node model, then continue with every remaining pin endpoint. No PCB placement/routing has been started on this clean branch; old Vero geometry and R045 are excluded.
+
+
+## Fast cross-check against component inventory — correction to the interpretation above
+
+A direct comparison with `R043_MASTER_COMPONENT_INVENTORY_DRAFT.csv` resolves one important point and sharpens the mismatch:
+- Inventory explicitly labels **R12 = 12k**, "Mid-peaking network right-hand series resistor; supersedes 15k".
+- Active pin register instead assigns R12 between `IC3A_OUT` and `MID_IN`, i.e. directly in parallel with P2. This cannot be accepted as correct without a source drawing showing that exact shunt.
+- The correction graphic straps P2 wiper to its right lug. Therefore P2 pin2 and pin3 are one electrical terminal; that part is already represented correctly in the register.
+- The register currently gives R14 (12k) from `MID_IN` to `IC4_N1`, while inventory calls R12 the post-mid-network series element. This indicates the reference-to-position mapping is inconsistent: R12 and R14 may have been interchanged or an upstream 15k position is missing from the register.
+- Do not silently swap R12/R14: first identify the 15k position on the original Rev.1 drawing and establish which correction replaces it. The electrical node model needs an explicit pre-network node, mid-network right node, and post-network ladder node.
+
+This replaces the earlier overly-specific proposed node interpretation. The reliable conclusion is the ref/value/location conflict; the exact repaired endpoint pair remains pending source-level tracing.
