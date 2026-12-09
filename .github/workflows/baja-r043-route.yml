@@ -43,7 +43,7 @@ jobs:
       - name: Autoroute
         run: |
           java -version
-          java -Xmx4G -jar freerouting.jar -de hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R043_THT_PLACEMENT_DRAFT.dsn -do hardware/BAJA_CV30M1960A/BAJA_R043_AUTOROUTED.ses -mp 20
+          java -Xmx4G -jar freerouting.jar -de hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R043_THT_PLACEMENT_DRAFT.dsn -do hardware/BAJA_CV30M1960A/BAJA_R043_AUTOROUTED.ses -mp 20 --router.layers.routable=false,true --router.vias.allowed=false
       - name: Import session into KiCad board
         run: |
           sudo /usr/bin/python3 - <<'PY'
@@ -56,9 +56,14 @@ jobs:
           ok=pcbnew.ImportSpecctraSES(board, ses)
           if not ok:
               raise SystemExit("KiCad rejected the Specctra session")
+          tracks=[x for x in board.GetTracks() if x.GetClass()=="PCB_TRACK"]
+          vias=[x for x in board.GetTracks() if x.GetClass()=="PCB_VIA"]
+          wrong=[x for x in tracks if x.GetLayer()!=pcbnew.B_Cu]
+          if vias or wrong:
+              raise SystemExit("Single-sided thermotransfer check failed: vias=%d non-B.Cu tracks=%d"%(len(vias),len(wrong)))
           out=base+"BAJA_CV30M1960A_R043_ROUTED_CANDIDATE.kicad_pcb"
           pcbnew.SaveBoard(out, board)
-          print("Saved",out,"tracks",sum(1 for x in board.GetTracks() if x.GetClass()=="PCB_TRACK"),"vias",sum(1 for x in board.GetTracks() if x.GetClass()=="PCB_VIA"))
+          print("Saved",out,"B.Cu tracks",len(tracks),"vias",len(vias),"non-B.Cu tracks",len(wrong))
           PY
       - name: Run KiCad DRC
         run: |
