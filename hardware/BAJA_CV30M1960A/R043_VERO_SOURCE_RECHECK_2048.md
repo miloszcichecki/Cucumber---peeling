@@ -14,7 +14,7 @@ A16, B10, D14, E8, F8, G9, H8, H12, H17, I5, J4, K8, K14, L8, M8, N8, P11, P17, 
 Count: 31 cuts.
 
 ## Derived strip continuity
-Each cut interrupts one horizontal copper strip between the numbered hole at the cut coordinate and the next hole. The derived segment table has 57 continuous copper segments across 26 rows. Rows C, O and V have no cuts and each remains one continuous strip from hole 1 to 19.
+Each cut removes/isolate the copper at the marked hole coordinate; that cut hole is excluded from both neighboring continuous copper intervals. The derived segment table has 57 continuous copper segments across 26 rows. Rows C, O and V have no cuts and each remains one continuous strip from hole 1 to 19.
 
 ## Files
 - `R043_VERO_CUT_COORDINATES_SOURCE_RECHECK.csv`: one record per source cut.
