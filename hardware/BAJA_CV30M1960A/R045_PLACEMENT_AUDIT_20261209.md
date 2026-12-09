@@ -60,3 +60,21 @@ The archived output from Actions run #39 (head commit `85e8cbed05e06806cec067623
 - 68 missing-library warnings from the older `BAJA:` footprint nickname.
 
 This explains the old DRC failure and must not be confused with the corrected R045 placement. Actions runs #40 and #41 use the corrected P1 origin (62,121) mm and the cleaned embedded footprint names. Their autoroute steps were still running at the time of this update; no post-correction DRC result is yet available.
+
+## First completed R045 autoroute result — Actions run #41
+Artifact: `BAJA-R045-routing-output`, ID `16343119419`, run `48420726705`.
+- Freerouting completed; SES contained 35 nets and 119 routed paths.
+- Importer converted the SES into 520 B.Cu track segments, zero vias.
+- DRC: 3 violations, 39 unconnected items, 0 footprint errors.
+- The 3 violations all arise from one physical overlap: S1 pad 9 (NC) at (60.320,121.000) and P1 pad 1 (LEVEL_TOP) at (62.000,121.000). The report records both front and rear solder-mask bridges plus a short between NC and LEVEL_TOP. This is a true physical pad collision, not a routing-only issue.
+- DRC's 39 unconnected items show autorouting is incomplete; the candidate is not usable for fabrication.
+
+## Corrective placement R045-P1C
+Created branch `restore/baja-master-20261209-r045-p1-clearance`, commit `3f2d8356a0d06eb20a28d9f7b5556833edaceb1d`.
+- Moved only P1 footprint origin from X=62 to X=64 mm; all three pad nets and relative pad geometry are unchanged.
+- This increases S1 pad9 ↔ P1 pad1 center spacing from 1.68 mm (overlap of 0.32 mm for 2.00 mm pads) to 3.68 mm (1.68 mm copper/mask edge gap).
+- P1 pad3 at X=69.08 mm remains 2.92 mm from S2 pad1 at X=72 mm, so the 2 mm correction does not introduce a new pad overlap with S2.
+- A fresh autoroute/DRC run was triggered automatically: run `48423627227`. It is currently in progress. Inspect its DRC artifact before accepting this correction.
+
+## Important interpretation
+The pad-to-net CSV comparison still shows exact parity, but the KiCad schematic file is not present at the expected project path in this branch. Therefore, this audit does not claim independent schematic-to-PCB electrical verification. The authoritative source schematic must be recovered/checked before release.
