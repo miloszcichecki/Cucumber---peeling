@@ -68,6 +68,7 @@ jobs:
           sha256sum freerouting.jar
           test -s freerouting.jar
       - name: Autoroute
+        timeout-minutes: 20
         run: |
           java -Xmx4G -jar freerouting.jar -de hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R045_THT_PLACEMENT.dsn -do hardware/BAJA_CV30M1960A/BAJA_R045_AUTOROUTED.ses -mp 100 --router.layers.routable=false,true --router.vias.allowed=false
       - name: Import routed copper paths from Specctra SES
@@ -142,7 +143,10 @@ jobs:
           print("SES nets:",nets,"paths:",paths_seen,"imported B.Cu segments:",added,"vias:",vias)
           PY
       - name: Run KiCad DRC
+        env:
+          XDG_CONFIG_HOME: ${{ runner.temp }}/kicad-config
         run: |
+          mkdir -p "$XDG_CONFIG_HOME"
           kicad-cli version
           kicad-cli pcb drc --exit-code-violations --severity-all --output hardware/BAJA_CV30M1960A/BAJA_R045_DRC.rpt hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R045_ROUTED_CANDIDATE.kicad_pcb
       - name: Upload routing and DRC artifacts
