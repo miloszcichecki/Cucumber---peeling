@@ -1,0 +1,1 @@
+Trigger a new R1.3 run with supply and VREF DC diagnostics.
