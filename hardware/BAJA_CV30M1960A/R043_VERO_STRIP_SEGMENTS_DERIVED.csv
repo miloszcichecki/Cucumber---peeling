@@ -1,0 +1,58 @@
+Row,Segment,First_Hole,Last_Hole,Isolated_By_Cut_After,Continuous_Holes
+A,1,1,15,A16,15
+A,2,17,19,board edge,3
+B,3,1,9,B10,9
+B,4,11,19,board edge,9
+C,5,1,19,board edge,19
+D,6,1,13,D14,13
+D,7,15,19,board edge,5
+E,8,1,7,E8,7
+E,9,9,19,board edge,11
+F,10,1,7,F8,7
+F,11,9,19,board edge,11
+G,12,1,8,G9,8
+G,13,10,19,board edge,10
+H,14,1,7,H8,7
+H,15,9,11,H12,3
+H,16,13,16,H17,4
+H,17,18,19,board edge,2
+I,18,1,4,I5,4
+I,19,6,19,board edge,14
+J,20,1,3,J4,3
+J,21,5,19,board edge,15
+K,22,1,7,K8,7
+K,23,9,13,K14,5
+K,24,15,19,board edge,5
+L,25,1,7,L8,7
+L,26,9,19,board edge,11
+M,27,1,7,M8,7
+M,28,9,19,board edge,11
+N,29,1,7,N8,7
+N,30,9,19,board edge,11
+O,31,1,19,board edge,19
+P,32,1,10,P11,10
+P,33,12,16,P17,5
+P,34,18,19,board edge,2
+Q,35,1,7,Q8,7
+Q,36,9,19,board edge,11
+R,37,1,7,R8,7
+R,38,9,19,board edge,11
+S,39,1,7,S8,7
+S,40,9,12,S13,4
+S,41,14,19,board edge,6
+T,42,1,7,T8,7
+T,43,9,19,board edge,11
+U,44,1,12,U13,12
+U,45,14,19,board edge,6
+V,46,1,19,board edge,19
+W,47,1,7,W8,7
+W,48,9,19,board edge,11
+X,49,1,8,X9,8
+X,50,10,19,board edge,10
+Y,51,1,8,Y9,8
+Y,52,10,14,Y15,5
+Y,53,16,19,board edge,4
+Z,54,1,3,Z4,3
+Z,55,5,7,Z8,3
+Z,56,9,12,Z13,4
+Z,57,14,19,board edge,6
