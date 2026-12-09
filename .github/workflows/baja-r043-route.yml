@@ -14,13 +14,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install KiCad 9 and Python bindings
+        timeout-minutes: 18
+        env:
+          DEBIAN_FRONTEND: noninteractive
         run: |
-          sudo apt-get update
-          sudo apt-get install -y software-properties-common
-          sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
-          sudo apt-get update
-          sudo apt-get install -y kicad
+          set -euxo pipefail
+          # Bound every APT network operation so a stalled mirror/PPA cannot
+          # leave the routing job apparently running forever.
+          sudo timeout 5m apt-get update -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30
+          sudo timeout 3m apt-get install -y software-properties-common
+          sudo timeout 3m add-apt-repository --yes ppa:kicad/kicad-9.0-releases
+          sudo timeout 5m apt-get update -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30
+          sudo timeout 8m apt-get install -y kicad
           /usr/bin/python3 -c 'import pcbnew; print(pcbnew.GetBuildVersion())'
+          kicad-cli version
       - name: Export Specctra DSN using pcbnew API
         run: |
           sudo /usr/bin/python3 - <<'PY'
