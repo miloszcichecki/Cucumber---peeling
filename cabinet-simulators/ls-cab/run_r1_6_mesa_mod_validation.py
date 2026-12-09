@@ -86,11 +86,11 @@ with (HERE/"LS_CAB_R1.6_MESA_MOD_MC.csv").open("w",newline="") as f:
 trans=[]
 for amp in (.01,.1,.5,1.0,2.0,4.0,8.0,12.0,16.0,24.0,32.0):
     t=BASE.replace("VIN in 0 AC 1",f"VIN in 0 SIN(0 {amp} 1000)")
-    t=t.replace("ac dec 133 20 20k", "tran 2u 10m 0 2u")
+    t=t.replace("ac dec 133 20 20k", "tran 2u 100m 0 2u")
     t=t.replace("wrdata LS_CAB_TL072_R1.6_MESA_MOD_12V_AC.dat v(out)",
-      "wrdata LS_CAB_TL072_R1.6_MESA_MOD_12V_AC.dat v(out) v(o1) v(o2) v(o3) v(a31o) v(a32o)")
+      "wrdata LS_CAB_TL072_R1.6_MESA_MOD_12V_AC.dat time v(out) v(o1) v(o2) v(o3) v(a31o) v(a32o)")
     rows,log=run(t,"LS_CAB_TL072_R1.6_MESA_MOD_12V_AC.dat",f"TRAN-{amp}")
-    rows=[x for x in rows if len(x)>=7 and x[0]>=.090]
+    rows=[x for x in rows if len(x)>=8 and x[0]>=.090]
     if len(rows)<100: raise RuntimeError(f"Transient {amp} V: insufficient points ({len(rows)})")
     # Estimate fundamental and harmonics by least-squares sine/cosine projection.
     dt=[x[0] for x in rows]
@@ -103,13 +103,13 @@ for amp in (.01,.1,.5,1.0,2.0,4.0,8.0,12.0,16.0,24.0,32.0):
             return math.hypot(a,b)
         fundamental=mag(1)
         return math.sqrt(sum(mag(h)**2 for h in range(2,11)))/max(fundamental,1e-15)*100
-    outvals=[x[1] for x in rows]
-    stages=[[x[i] for x in rows] for i in range(2,7)]
+    outvals=[x[2] for x in rows]
+    stages=[[x[i] for x in rows] for i in range(3,8)]
     trans.append({"input_peak_V":amp,"output_min_V":min(outvals),"output_max_V":max(outvals),
-      "output_pp_V":max(outvals)-min(outvals),"output_THD_percent":thd(1),
+      "output_pp_V":max(outvals)-min(outvals),"output_THD_percent":thd(2),
       "max_internal_node_min_V":min(min(s) for s in stages),
       "max_internal_node_max_V":max(max(s) for s in stages),
-      "max_internal_node_THD_percent":max(thd(i) for i in range(2,7))})
+      "max_internal_node_THD_percent":max(thd(i) for i in range(3,8))})
 with (HERE/"LS_CAB_R1.6_MESA_MOD_TRANSIENT.csv").open("w",newline="") as f:
     w=csv.DictWriter(f,fieldnames=list(trans[0])); w.writeheader(); w.writerows(trans)
 
