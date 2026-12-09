@@ -39,3 +39,17 @@ print("footprints:", ", ".join(p.name for p in (root/"BAJA_THT.pretty").glob("*.
 if errors:
     print("\n".join("ERROR: "+e for e in errors)); sys.exit(1)
 print("PASS: structural checks only; this does NOT constitute electrical ERC or fabrication approval.")
+
+# Verify corrected R045 board MID pad assignment and resistor pitch.
+board=root/"BAJA_CV30M1960A_R045_THT_PLACEMENT.kicad_pcb"
+if board.exists():
+    b=board.read_text()
+    m=re.search(r'\\(footprint "[^"]+"[\\s\\S]*?\\(fp_text reference "R12"[\\s\\S]*?\\n\\)', b)
+    if not m or '(net 49 "MID_POT_RIGHT")' not in m.group(0):
+        errors.append("R045 R12 pad 1 is not assigned to MID_POT_RIGHT")
+    if '(net 49 "MID_POT_RIGHT")' not in b:
+        errors.append("R045 MID_POT_RIGHT net declaration missing")
+    if '(at 7.62 0)' not in b:
+        errors.append("R045 DIN0207 7.62mm resistor pitch missing")
+    if '(segment ' not in b:
+        print("WARNING: R045 is placement-only: no copper segments; no fabrication copper can be exported.")
