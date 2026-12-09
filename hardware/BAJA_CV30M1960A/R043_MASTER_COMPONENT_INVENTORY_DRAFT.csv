@@ -67,3 +67,4 @@ J2,output jack,J,1,provisional source transcription,Value/part from current draf
 J3,XLR-M3,J,1,provisional source transcription,Value/part from current draft register; full source inventory audit pending
 P2,25kB MID CONTROL,Potentiometer,1,author/user correction graphic,Mid-peaking rheostat; wiper strapped to right/end terminal; physical pin numbering pending exact part
 R31,1M5,Resistor,1,DNP per author-confirmed correction,Original input shunt shown in Rev.1; reference retained for traceability only; do not fit or include in final netlist
+SJ1,2-pad solder jumper (OPEN),Option,1,optional DNP/open,Parallel option across IN_SW and GND; closing hard-shorts input to ground; not equivalent to R31=1M5
