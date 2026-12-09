@@ -35,7 +35,7 @@ R08,4k7,p1,TUBE_ATTEN,p2,VBIAS,schematic
 R09,15k,p1,FILTER_IN,p2,VBIAS,schematic
 R10,12k,p1,FILTER_IN,p2,FILTER_N1,schematic
 R11,12k,p1,FILTER_N1,p2,IC3A_PLUS,schematic
-R12,15k,p1,IC3A_OUT,p2,MID_IN,schematic
+R12,12k,p1,IC3A_OUT,p2,MID_IN,author/user correction graphic
 R13,5k6,p1,MID_N1,p2,VBIAS,schematic
 R14,12k,p1,MID_IN,p2,IC4_N1,schematic
 R15,12k,p1,IC4_N1,p2,IC4A_PLUS,schematic
@@ -85,3 +85,5 @@ J1,input jack,pin TIP,IN_JACK,pin SLEEVE,GND,schematic
 J2,output jack,pin TIP,OUT_JACK,pin SLEEVE,GND,schematic
 J3,XLR-M3,pin1,GND,pin2,XLR2_PIN2,schematic
 J3,XLR-M3,pin3,XLR3_PIN3,,,schematic
+P2,25kB MID CONTROL,pin1/end left,IC3A_OUT,pin2/wiper,MID_IN,author/user correction graphic; pin3/end right strapped to MID_IN
+P2,25kB MID CONTROL,pin3/end right,MID_IN,,,author/user correction graphic; wiper pin2 strapped to this end
