@@ -1,0 +1,403 @@
+** Drc report for BAJA_CV30M1960A_R045_ROUTED_CANDIDATE.kicad_pcb **
+** Created on 2026-12-09T21:53:18+0000 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 79 DRC violations **
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(72.0000 mm, 121.0000 mm): PTH pad 1 [IC1A_PLUS] of S2
+    @(72.5400 mm, 121.0000 mm): PTH pad 2 [LEVEL_WIPER] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(72.0000 mm, 121.0000 mm): PTH pad 1 [IC1A_PLUS] of S2
+    @(72.5400 mm, 121.0000 mm): PTH pad 2 [LEVEL_WIPER] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(74.5400 mm, 121.0000 mm): PTH pad 2 [FILTER_SW] of S2
+    @(75.0800 mm, 121.0000 mm): PTH pad 3 [GND] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(74.5400 mm, 121.0000 mm): PTH pad 2 [FILTER_SW] of S2
+    @(75.0800 mm, 121.0000 mm): PTH pad 3 [GND] of P1
+[shorting_items]: Items shorting two nets (nets IC1A_PLUS and LEVEL_WIPER)
+    Local override; error
+    @(72.0000 mm, 121.0000 mm): PTH pad 1 [IC1A_PLUS] of S2
+    @(72.5400 mm, 121.0000 mm): PTH pad 2 [LEVEL_WIPER] of P1
+[shorting_items]: Items shorting two nets (nets IC1A_PLUS and LEVEL_TOP)
+    Local override; error
+    @(72.0000 mm, 121.0000 mm): PTH pad 1 [IC1A_PLUS] of S2
+    @(70.0000 mm, 121.0000 mm): PTH pad 1 [LEVEL_TOP] of P1
+[shorting_items]: Items shorting two nets (nets FILTER_SW and GND)
+    Local override; error
+    @(74.5400 mm, 121.0000 mm): PTH pad 2 [FILTER_SW] of S2
+    @(75.0800 mm, 121.0000 mm): PTH pad 3 [GND] of P1
+[shorting_items]: Items shorting two nets (nets FILTER_SW and LEVEL_WIPER)
+    Local override; error
+    @(74.5400 mm, 121.0000 mm): PTH pad 2 [FILTER_SW] of S2
+    @(72.5400 mm, 121.0000 mm): PTH pad 2 [LEVEL_WIPER] of P1
+[shorting_items]: Items shorting two nets (nets TUBE_ATTEN and GND)
+    Local override; error
+    @(77.0800 mm, 121.0000 mm): PTH pad 3 [TUBE_ATTEN] of S2
+    @(75.0800 mm, 121.0000 mm): PTH pad 3 [GND] of P1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(44.0000 mm, 106.0000 mm): Footprint IC1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(68.0000 mm, 34.0000 mm): Footprint R17
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(44.0000 mm, 82.0000 mm): Footprint C11
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(32.0000 mm, 82.0000 mm): Footprint C10
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(64.0000 mm, 106.0000 mm): Footprint IC2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(56.0000 mm, 94.0000 mm): Footprint C19
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(72.0000 mm, 121.0000 mm): Footprint S2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(23.0000 mm, 22.0000 mm): Footprint R08
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(23.0000 mm, 34.0000 mm): Footprint R14
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(32.0000 mm, 106.0000 mm): Footprint C24
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(80.0000 mm, 94.0000 mm): Footprint C21
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(23.0000 mm, 46.0000 mm): Footprint R20
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(8.0000 mm, 10.0000 mm): Footprint R01
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(38.0000 mm, 22.0000 mm): Footprint R09
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(32.0000 mm, 70.0000 mm): Footprint C03
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(8.0000 mm, 22.0000 mm): Footprint R07
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(68.0000 mm, 94.0000 mm): Footprint C20
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(53.0000 mm, 22.0000 mm): Footprint R10
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(8.0000 mm, 133.0000 mm): Footprint LED1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(68.0000 mm, 82.0000 mm): Footprint C13
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(8.0000 mm, 58.0000 mm): Footprint R25
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(8.0000 mm, 94.0000 mm): Footprint C15
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(83.0000 mm, 22.0000 mm): Footprint R12
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(68.0000 mm, 10.0000 mm): Footprint R05
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(38.0000 mm, 58.0000 mm): Footprint R27
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(68.0000 mm, 70.0000 mm): Footprint C06
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(53.0000 mm, 10.0000 mm): Footprint R04
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(32.0000 mm, 94.0000 mm): Footprint C17
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(44.0000 mm, 94.0000 mm): Footprint C18
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(53.0000 mm, 58.0000 mm): Footprint R28
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(56.0000 mm, 70.0000 mm): Footprint C05
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(83.0000 mm, 46.0000 mm): Footprint R24
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(80.0000 mm, 70.0000 mm): Footprint C07
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(38.0000 mm, 46.0000 mm): Footprint R21
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(23.0000 mm, 133.0000 mm): Footprint J1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(53.0000 mm, 133.0000 mm): Footprint J3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(80.0000 mm, 82.0000 mm): Footprint C14
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(28.0000 mm, 121.0000 mm): Footprint Q1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(20.0000 mm, 94.0000 mm): Footprint C16
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(8.0000 mm, 46.0000 mm): Footprint R19
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(20.0000 mm, 106.0000 mm): Footprint C23
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(70.0000 mm, 121.0000 mm): Footprint P1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(8.0000 mm, 82.0000 mm): Footprint C08
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(83.0000 mm, 34.0000 mm): Footprint R18
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(85.0000 mm, 121.0000 mm): Footprint P2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(68.0000 mm, 133.0000 mm): Footprint R31
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(56.0000 mm, 82.0000 mm): Footprint C12
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(38.0000 mm, 34.0000 mm): Footprint R15
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(20.0000 mm, 82.0000 mm): Footprint C09
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(8.0000 mm, 106.0000 mm): Footprint C22
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(20.0000 mm, 70.0000 mm): Footprint C02
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(84.0000 mm, 106.0000 mm): Footprint IC3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(68.0000 mm, 46.0000 mm): Footprint R23
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(23.0000 mm, 58.0000 mm): Footprint R26
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(38.0000 mm, 10.0000 mm): Footprint R03
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(23.0000 mm, 10.0000 mm): Footprint R02
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(8.0000 mm, 34.0000 mm): Footprint R13
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(8.0000 mm, 70.0000 mm): Footprint C01
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(68.0000 mm, 58.0000 mm): Footprint R29
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(53.0000 mm, 46.0000 mm): Footprint R22
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(38.0000 mm, 133.0000 mm): Footprint J2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(68.0000 mm, 22.0000 mm): Footprint R11
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(8.0000 mm, 121.0000 mm): Footprint IC4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(83.0000 mm, 10.0000 mm): Footprint R06
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(44.0000 mm, 70.0000 mm): Footprint C04
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(40.0000 mm, 121.0000 mm): Footprint S1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(83.0000 mm, 58.0000 mm): Footprint R30
+[lib_footprint_issues]: The current configuration does not include the footprint library 'BAJA'.
+    Local override; warning
+    @(53.0000 mm, 34.0000 mm): Footprint R16
+[hole_to_hole]: Drilled hole too close to other hole (board setup constraints min 0.2495 mm; actual 0.0000 mm)
+    Rule: board setup constraints; warning
+    @(72.0000 mm, 121.0000 mm): PTH pad 1 [IC1A_PLUS] of S2
+    @(72.5400 mm, 121.0000 mm): PTH pad 2 [LEVEL_WIPER] of P1
+[hole_to_hole]: Drilled hole too close to other hole (board setup constraints min 0.2495 mm; actual 0.0000 mm)
+    Rule: board setup constraints; warning
+    @(75.0800 mm, 121.0000 mm): PTH pad 3 [GND] of P1
+    @(74.5400 mm, 121.0000 mm): PTH pad 2 [FILTER_SW] of S2
+
+** Found 36 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(9.0655 mm, 127.4182 mm): Track [+9V] on B.Cu, length 2.0103 mm
+    @(15.6200 mm, 121.0000 mm): Track [+9V] on B.Cu, length 12.3800 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(15.6200 mm, 121.0000 mm): Track [+9V] on B.Cu, length 12.3800 mm
+    @(51.6200 mm, 106.0000 mm): PTH pad 8 [+9V] of IC1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(51.6200 mm, 106.0000 mm): PTH pad 8 [+9V] of IC1
+    @(71.6200 mm, 93.5748 mm): Track [+9V] on B.Cu, length 12.4252 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(18.1600 mm, 58.0000 mm): PTH pad 2 [EFFECT_OUT] of R25
+    @(47.6200 mm, 121.0000 mm): PTH pad 4 [EFFECT_OUT] of S1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(20.0000 mm, 82.0000 mm): PTH pad 1 [FILTER_SW] of C09
+    @(74.5400 mm, 121.0000 mm): PTH pad 2 [FILTER_SW] of S2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(21.6914 mm, 132.4126 mm): Track [GND] on B.Cu, length 11.0077 mm
+    @(11.0028 mm, 108.0772 mm): Track [GND] on B.Cu, length 23.7622 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(75.0800 mm, 121.0000 mm): PTH pad 3 [GND] of P1
+    @(82.0925 mm, 114.8217 mm): Track [GND] on B.Cu, length 5.1272 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(37.0800 mm, 70.0000 mm): PTH pad 2 [IC1A_FB] of C03
+    @(44.0000 mm, 108.5400 mm): PTH pad 2 [IC1A_FB] of IC1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(56.0000 mm, 70.0000 mm): Track [IC1A_FB] on B.Cu, length 2.3245 mm
+    @(37.0800 mm, 70.0000 mm): PTH pad 2 [IC1A_FB] of C03
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(42.2177 mm, 83.7541 mm): Track [IC1A_PLUS] on B.Cu, length 14.4604 mm
+    @(25.0800 mm, 70.0000 mm): PTH pad 2 [IC1A_PLUS] of C02
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(47.1261 mm, 109.1556 mm): Track [IC1A_PLUS] on B.Cu, length 20.4931 mm
+    @(72.0000 mm, 121.0000 mm): PTH pad 1 [IC1A_PLUS] of S2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(64.0000 mm, 111.0800 mm): PTH pad 3 [IC2A_PLUS] of IC2
+    @(73.0800 mm, 70.0000 mm): PTH pad 2 [IC2A_PLUS] of C06
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(73.0800 mm, 70.0000 mm): PTH pad 2 [IC2A_PLUS] of C06
+    @(8.0000 mm, 22.0000 mm): PTH pad 1 [IC2A_PLUS] of R07
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(63.1600 mm, 46.0000 mm): PTH pad 2 [IC2B_MINUS] of R22
+    @(48.1600 mm, 46.0000 mm): PTH pad 2 [IC2B_MINUS] of R21
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(71.6200 mm, 111.0800 mm): PTH pad 6 [IC2B_MINUS] of IC2
+    @(63.1600 mm, 46.0000 mm): PTH pad 2 [IC2B_MINUS] of R22
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(71.6200 mm, 108.5400 mm): PTH pad 7 [IC2B_OUT] of IC2
+    @(83.0000 mm, 46.0000 mm): PTH pad 1 [IC2B_OUT] of R24
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(56.0000 mm, 82.0000 mm): Track [IC3A_OUT] on B.Cu, length 1.9141 mm
+    @(84.0000 mm, 106.0000 mm): Track [IC3A_OUT] on B.Cu, length 1.2017 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(44.0000 mm, 82.0000 mm): Track [IC3A_PLUS] on B.Cu, length 8.8180 mm
+    @(84.0000 mm, 111.0800 mm): PTH pad 3 [IC3A_PLUS] of IC3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(68.0000 mm, 46.0000 mm): PTH pad 1 [IC3B_OUT] of R23
+    @(38.0000 mm, 46.0000 mm): PTH pad 1 [IC3B_OUT] of R21
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(91.6200 mm, 108.5400 mm): Track [IC3B_OUT] on B.Cu, length 1.3383 mm
+    @(68.0000 mm, 46.0000 mm): PTH pad 1 [IC3B_OUT] of R23
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(68.0000 mm, 94.0000 mm): PTH pad 1 [IC4B_OUT] of C20
+    @(80.0000 mm, 94.0000 mm): Track [IC4B_OUT] on B.Cu, length 1.9277 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(68.0000 mm, 94.0000 mm): PTH pad 1 [IC4B_OUT] of C20
+    @(15.6200 mm, 123.5400 mm): Track [IC4B_OUT] on B.Cu, length 2.5400 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(15.6200 mm, 128.6200 mm): Track [IC4B_PLUS] on B.Cu, length 1.2017 mm
+    @(61.0800 mm, 94.0000 mm): PTH pad 2 [IC4B_PLUS] of C19
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(8.0000 mm, 70.0000 mm): PTH pad 1 [IN_SW] of C01
+    @(36.2193 mm, 127.3207 mm): Track [IN_SW] on B.Cu, length 8.9388 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(57.7800 mm, 121.0000 mm): PTH pad 8 [LED_SW] of S1
+    @(63.1600 mm, 58.0000 mm): PTH pad 2 [LED_SW] of R28
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(8.0000 mm, 58.0000 mm): PTH pad 1 [LEVEL_WIPER] of R25
+    @(72.5400 mm, 121.0000 mm): PTH pad 2 [LEVEL_WIPER] of P1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(90.0800 mm, 121.0000 mm): Track [MID_IN] on B.Cu, length 2.5400 mm
+    @(75.7718 mm, 81.9999 mm): Track [MID_IN] on B.Cu, length 13.8000 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(8.0000 mm, 34.0000 mm): PTH pad 1 [MID_N1] of R13
+    @(61.0800 mm, 82.0000 mm): PTH pad 2 [MID_N1] of C12
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(61.0800 mm, 82.0000 mm): PTH pad 2 [MID_N1] of C12
+    @(68.0000 mm, 82.0000 mm): PTH pad 1 [MID_N1] of C13
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(20.0000 mm, 70.0000 mm): PTH pad 1 [Q1_S] of C02
+    @(33.0800 mm, 121.0000 mm): Track [Q1_S] on B.Cu, length 3.4278 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(93.1600 mm, 58.0000 mm): PTH pad 2 [TUBE_ATTEN] of R30
+    @(23.0000 mm, 22.0000 mm): PTH pad 1 [TUBE_ATTEN] of R08
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(13.0800 mm, 82.0000 mm): PTH pad 2 [TUBE_SERIES] of C08
+    @(83.0000 mm, 58.0000 mm): PTH pad 1 [TUBE_SERIES] of R30
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(48.1600 mm, 10.0000 mm): Track [VBIAS] on B.Cu, length 14.0924 mm
+    @(47.1877 mm, 7.5204 mm): Track [VBIAS] on B.Cu, length 0.7534 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(26.8173 mm, 82.7003 mm): Track [VBIAS_RAW] on B.Cu, length 10.1469 mm
+    @(51.6200 mm, 113.6200 mm): PTH pad 5 [VBIAS_RAW] of IC1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(25.0800 mm, 106.0000 mm): PTH pad 2 [XLR2_PIN2] of C23
+    @(55.5400 mm, 133.0000 mm): PTH pad 2 [XLR2_PIN2] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(37.0800 mm, 106.0000 mm): PTH pad 2 [XLR3_PIN3] of C24
+    @(58.0800 mm, 133.0000 mm): PTH pad 3 [XLR3_PIN3] of J3
+
+** Found 0 Footprint errors **
+
+** End of Report **
