@@ -1,0 +1,69 @@
+name: BAJA R043 copper autoroute and DRC
+on:
+  push:
+    branches:
+      - "restore/baja-master-20261209-*"
+    paths:
+      - "hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R043_THT_PLACEMENT_DRAFT.kicad_pcb"
+      - ".github/workflows/baja-r043-route.yml"
+  workflow_dispatch:
+jobs:
+  route:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install KiCad and Python bindings
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y kicad
+          /usr/bin/python3 -c 'import pcbnew; print(pcbnew.GetBuildVersion())'
+      - name: Export Specctra DSN using pcbnew API
+        run: |
+          sudo /usr/bin/python3 - <<'PY'
+          import pcbnew, os
+          base="hardware/BAJA_CV30M1960A/"
+          board=pcbnew.LoadBoard(base+"BAJA_CV30M1960A_R043_THT_PLACEMENT_DRAFT.kicad_pcb")
+          out=base+"BAJA_CV30M1960A_R043_THT_PLACEMENT_DRAFT.dsn"
+          ok=pcbnew.ExportSpecctraDSN(board, out)
+          if not ok or not os.path.exists(out) or os.path.getsize(out)==0:
+              raise SystemExit("pcbnew Specctra DSN export failed")
+          print("Exported DSN bytes:",os.path.getsize(out))
+          PY
+      - name: Download Freerouting
+        run: |
+          URL="$(curl -fsSL https://api.github.com/repos/freerouting/freerouting/releases/latest | jq -r '.assets[] | select(.name | endswith(".jar")) | .browser_download_url' | head -n1)"
+          test -n "$URL"
+          curl -fL "$URL" -o freerouting.jar
+      - name: Autoroute
+        run: |
+          java -Xmx4G -jar freerouting.jar -de hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R043_THT_PLACEMENT_DRAFT.dsn -do hardware/BAJA_CV30M1960A/BAJA_R043_AUTOROUTED.ses -mp 20
+      - name: Import session into KiCad board
+        run: |
+          sudo /usr/bin/python3 - <<'PY'
+          import pcbnew, os
+          base="hardware/BAJA_CV30M1960A/"
+          board=pcbnew.LoadBoard(base+"BAJA_CV30M1960A_R043_THT_PLACEMENT_DRAFT.kicad_pcb")
+          ses=base+"BAJA_R043_AUTOROUTED.ses"
+          if not os.path.exists(ses):
+              raise SystemExit("Freerouting produced no SES file")
+          ok=pcbnew.ImportSpecctraSES(board, ses)
+          if not ok:
+              raise SystemExit("KiCad rejected the Specctra session")
+          out=base+"BAJA_CV30M1960A_R043_ROUTED_CANDIDATE.kicad_pcb"
+          pcbnew.SaveBoard(out, board)
+          print("Saved",out,"tracks",sum(1 for x in board.GetTracks() if x.GetClass()=="PCB_TRACK"),"vias",sum(1 for x in board.GetTracks() if x.GetClass()=="PCB_VIA"))
+          PY
+      - name: Run KiCad DRC
+        run: |
+          kicad-cli pcb drc --exit-code-violations --severity-all --output hardware/BAJA_CV30M1960A/BAJA_R043_DRC.rpt hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R043_ROUTED_CANDIDATE.kicad_pcb
+      - name: Upload routing and DRC artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: BAJA-R043-routing-output
+          path: |
+            hardware/BAJA_CV30M1960A/BAJA_R043_AUTOROUTED.ses
+            hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R043_ROUTED_CANDIDATE.kicad_pcb
+            hardware/BAJA_CV30M1960A/BAJA_R043_DRC.rpt
+            hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R043_THT_PLACEMENT_DRAFT.dsn
