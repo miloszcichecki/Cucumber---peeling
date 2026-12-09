@@ -1,0 +1,98 @@
+* LS-Cab schematic transcription with TI TL072 model; R1.0
+* Source: LS-Cab Build Doc (EN), page 2 schematic/BOM.
+* Supply: single 9 V, midpoint from 22k/22k divider. Trimmer nominal 50%.
+* Resistors: metal film, 1/4 W, user-approved 1% tolerance (nominal AC run).
+* Capacitors: source types/values, nominal values; tolerances not specified by source.
+* This deck is a first explicit schematic transcription; check node audit before claims of exact match.
+.include TL072_TI.lib
+VCC VCC 0 9
+R9 VREF 0 22k
+R11 VCC VREF 22k
+C6 VREF 0 100n
+C10 VREF 0 100u
+C12 VCC 0 100n
+C15 VCC 0 100u
+
+VIN IN 0 AC 1
+R2A IN WIPER 250k
+R2B WIPER 0 250k
+C2 WIPER N1 10n
+R5 N1 N2 240k
+
+* A1.1 — first TL072 section
+XU1 VREF N2 VCC 0 N3 TL072
+R7 N2 N4 20k
+R10 N4 N3 36k
+C7 N2 N5 4.7n
+R8 N5 0 6.8k
+C8 N5 N4 4.7n
+C11 N4 N6 4.7n
+C13 N6 N3 4.7n
+R12 N6 0 820
+
+* A1.2 — second section
+R14 N3 N7 18k
+C16 N7 N8 2.2n
+R18 N7 N9 20k
+C17 N3 N8 1n
+R15 N8 0 10k
+C19 N8 N9 1n
+XU2 N9 N10 VCC 0 N11 TL072
+C21 N10 N11 10n
+R21 N10 N12 36k
+R22 N12 N11 36k
+C22 N12 0 100n
+
+* A2.1 — third section, non-inverting unity follower
+C23 N11 N13 1n
+R25 N13 VREF 13k
+C28 N13 N14 1n
+R23 N11 N15 24k
+R26 N15 N14 24k
+C24 N15 N16 2.2n
+R28 N16 VREF 4.3k
+R27 N16 N17 100
+XU3 N14 N17 VCC 0 N17 TL072
+C30 N17 N18 22n
+
+* A2.2 — fourth section, unity follower
+R1 N18 0 82k
+C1 N18 N19 22n
+R3 VREF N19 200k
+R4 N19 N20 22k
+C5 N20 0 2.2n
+R6 N20 N21 22k
+C9 N22 VREF 470p
+XU4 N21 N22 VCC 0 N22 TL072
+
+* A3.1 — fifth section and surrounding RC network
+C14 N22 N23 1n
+R16 N23 N24 6.2k
+C20 N24 N25 1n
+R13 N22 N24 11k
+R19 N24 N25 15k
+C18 N24 N26 2.2n
+R17 N26 VREF 1.8k
+R20 N26 N27 150
+XU5 N25 N27 VCC 0 N28 TL072
+
+* A3.2 — sixth section, output buffer/filter
+R24 N28 N29 20k
+C27 N29 VREF 2.2n
+R29 N29 N30 20k
+C29 N30 VREF 470p
+XU6 N30 N31 VCC 0 N31 TL072
+C31 N31 N32 1u
+R30 N32 0 100k
+R31 N32 OUT 1k
+RLOAD OUT 0 1Meg
+
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+ac dec 40 20 20k
+wrdata LS_CAB_TL072_R10_AC.dat v(OUT)
+quit
+.endc
+.end
