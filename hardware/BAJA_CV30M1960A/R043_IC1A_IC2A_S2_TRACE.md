@@ -1,37 +1,36 @@
-# BAJA R0.4.3 — IC1a / IC2a and S2 source trace
+# BAJA R0.4.3 — IC1a / IC2a and S2 source trace (corrected)
 
-Source: supplied Rev.1 schematic, middle-left section around IC1a, IC2a and S2. Corrected PRE OUT routing cross-checked with Bajaman's 11 Apr 2018 post (PRE OUT to Vero row G).
+Source: recovered full Bajaman Rev.1 schematic (3934 × 1076 px), checked against the active endpoint register and the stage-1 electrical audit.
 
-## Nodes and endpoints
+## Critical correction to the earlier version
+The earlier text in this file incorrectly described IC2a as a unity follower and said IC2 pins 1 and 2 were tied. That is WRONG. **IC2a is an active shaping stage. IC2 pin 1 is not shorted directly to pin 2.** Its feedback network is R29=10k in parallel with C07=330p from pin 1 to pin 2. This corrected note supersedes the earlier follower claim.
 
-- `JFET_OUT`: Q1 source-side 1uF coupling capacitor output; connects IC1a non-inverting input (IC1 pin 3), R3 1M to VBIAS, and the S2 PRE throw (corrected Vero row G).
-- `IC1A_OUT`: IC1 pin 1 output; connects one side of feedback R4 10k and C3 330p in parallel, and C5 1uF output coupling capacitor.
-- `IC1A_FB`: IC1 pin 2 inverting input; connects other ends of R4 10k and C3 330p in parallel, and the upper terminal of C4 270n.
-- `IC2A_FB`: IC2 pin 2 inverting input; connected to IC2 pin 1 output (voltage follower) and one terminal of R5 3k3.
-- `IC2A_PLUS`: IC2 pin 3 non-inverting input; connected to C6 2n2 and R6 1M to VBIAS.
-- `SHAPE_N1`: junction of C4 270n, R5 3k3 and C6 2n2.
-- C4 270n is between IC1A_FB and SHAPE_N1.
-- R5 3k3 is between SHAPE_N1 and IC2A_FB.
-- C6 2n2 is between SHAPE_N1 and IC2A_PLUS.
-- R6 1M is between IC2A_PLUS and VBIAS.
-- IC2a is a unity-gain follower: IC2 pin 1 connected directly to IC2 pin 2.
+## IC1a
+- IC1 pin 3 = `IC1A_PLUS`: output of Q1 source coupling capacitor C02; R03=1M from this node to VBIAS; it is also S2 PRE throw.
+- IC1 pin 1 = `IC1A_OUT`.
+- IC1 pin 2 = `IC1A_FB`.
+- R04=10k and C03=330p are in parallel between IC1A_OUT and IC1A_FB.
+- The additional 3k3 / 27n bias-shaping branch is retained as separately represented in the active endpoint register and must be verified pin-by-pin against the original drawing before schematic freeze.
+
+## IC2a active shaping stage
+- IC2 pin 1 = `IC2A_OUT`; IC2 pin 2 = `IC2A_MINUS`; IC2 pin 3 = `IC2A_PLUS`.
+- R29=10k and C07=330p are in parallel from IC2A_OUT to IC2A_MINUS.
+- R06=3k3 connects SHAPE_N1 to IC2A_MINUS.
+- C06=2n2 connects SHAPE_N1 to IC2A_PLUS.
+- R07=1M connects IC2A_PLUS to VBIAS.
+- C05=270n couples IC1A_FB to SHAPE_N1.
+- Do not short IC2 pins 1 and 2.
 
 ## S2 selection and tube attenuation
-
-- S2 PRE throw is `JFET_OUT`, not IC1A_OUT. This is the corrected row-G connection.
-- IC1A_OUT → C5 1uF → R7 4k7 → `TUBE_ATTEN`.
-- `TUBE_ATTEN` → R8 4k7 → VBIAS.
+- S2 PRE throw = `IC1A_PLUS` (the node after Q1 source coupling capacitor C02), not IC1A_OUT.
+- IC1A_OUT → C08=1uF → R30=4k7 → `TUBE_ATTEN`.
+- `TUBE_ATTEN` → R08=4k7 → VBIAS.
 - S2 TUBE throw = `TUBE_ATTEN`.
-- S2 common = `S2_OUT` → C7 100n → first tube-filter node, which has R9 15k to VBIAS.
-- Therefore S2 selects between JFET_OUT (PRE) and the attenuated IC1a output (TUBE), then feeds the 100n tube-filter coupling capacitor.
-
-## Important correction to earlier candidate netlist
-
-The earlier draft incorrectly treated PRE as IC1A_OUT and misrepresented the IC1a/IC2a shaping network (including 27n where the schematic shows 270n and 2n2). Those earlier guessed node connections must not be used. This trace supersedes them for this block only.
+- S2 common = `FILTER_SW` → C09=100nF → `FILTER_IN`.
+- R09=15k connects FILTER_IN to VBIAS.
 
 ## Pin numbering
+TL072 DIP-8: A output/inverting/non-inverting = pins 1/2/3; B output/inverting/non-inverting = pins 7/6/5; pin 4=V− (GND here); pin 8=V+ (+9V).
 
-TL072/OPA2134 dual op-amp DIP-8 standard:
-- A: pin 1 OUT, pin 2 IN−, pin 3 IN+.
-- B: pin 7 OUT, pin 6 IN−, pin 5 IN+.
-- pin 4 V− (ground in this single-supply schematic), pin 8 V+ (+9V).
+## Release hold
+The schematic is now recovered, but the complete passive endpoint table still requires a final visual cross-check before native KiCad schematic generation. This note corrects the IC2a topology error; it does not by itself certify the entire netlist.
