@@ -76,13 +76,13 @@ C20 low5 low6 1n
 R13 lowret low5 11k
 R19 low5 low6 15k
 C18 low5 low7 2.2n
-R17 low7 0 1.8k
+R17 low7 vref 1.8k
 R20 low7 a31o 150
 XU3A low6 a31o vcc 0 a31o TL072
 
 * U3B / A3.2 follower and output
 R24 a31o a32a 20k
-C27 a32a a32m 2.2n
+C27 a32a vref 2.2n
 R29 a32a a32p 20k
 C29 a32p 0 470p
 XU3B a32p a32o vcc 0 a32o TL072
@@ -96,7 +96,7 @@ set noaskquit
 set wr_singlescale
 set wr_vecnames
 op
-print v(vcc) v(vref) v(trim) v(n1) v(o1) v(o2) v(o3) v(lowret) v(a31o) v(a32o) v(outc) i(VCC) i(R9) i(R11)
+print v(vcc) v(vref) v(trim) v(n1) v(o1) v(o2) v(o3) v(lowret) v(a31o) v(a32o) v(outc)
 ac dec 40 20 20k
 wrdata LS_CAB_TL072_R1.3_AC.dat v(out)
 quit
