@@ -6,6 +6,7 @@
 - Inspected the separate 33nF / 5k6 / 33nF detail image from the earlier message; it confirms the corrected mid-network and b25k control detail.
 - Determined that the latest email does not contain the October 2018 corrected Vero layout/cuts. Its layout still shows historical 1M5 and its cuts are the earlier pattern.
 - Added `GMAIL_ATTACHMENT_VERIFICATION_R0.4.2.md`; retained all files as historical source evidence. No fabrication release.
+- Added `TL072_DIP8_PIN_MAP_R0.4.2.md` as the package-level pin reference for the four dual-op-amp sockets; circuit nets remain to be assigned from the corrected schematic.
 
 ## R0.4.1 — October 2018 corrected Vero source update
 - Added Bajaman's 6 Oct 2018 correction: the earlier Vero cuts image had a mirroring error affecting the bottom six rows; he reposted corrected layout and cuts.
