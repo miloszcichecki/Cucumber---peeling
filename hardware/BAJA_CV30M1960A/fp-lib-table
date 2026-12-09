@@ -1,0 +1,3 @@
+(fp_lib_table
+ (lib (name "BAJA_THT") (type "KiCad") (uri "${KIPRJMOD}/BAJA_THT.pretty") (options "") (descr "BAJA project generic THT footprints"))
+)
