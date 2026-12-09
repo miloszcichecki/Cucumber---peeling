@@ -36,3 +36,10 @@ Checkpoint commit: `dd8b4541246dbf0d81263b0d2f3c4176eb2a5c4f`
 - PRE is the JFET_OUT node (IC1a pin 3 / JFET coupling-capacitor output), **not IC1A_OUT**. Corrected S2 PRE path is row G.
 - TUBE path is IC1A_OUT through 1uF and 4k7 to TUBE_ATTEN, with a second 4k7 from TUBE_ATTEN to VBIAS; S2 common then feeds the 100n tube-filter coupling capacitor.
 - Trace: `R043_IC1A_IC2A_S2_TRACE.md`. This supersedes guessed IC1a/IC2a/S2 nodes in the earlier candidate netlist.
+
+## Additional trace completed in checkpoint restore/baja-master-20261209-1732
+
+- Added IC3a / IC4a filter and IC4b buffer trace from the supplied right-hand schematic crop.
+- Confirmed visible values and order: 12k / 12k with 6n8 and 820p at IC3a input; IC3a output into 15k plus 33n–5k6-to-VBIAS–33n mid-emphasis network; IC4a input ladder 12k / 12k with 6n8 and 820p; IC4a output through 220n, then 330n into IC4b follower, with 1k feedback leg and 27k to VBIAS.
+- IC4a 22n/22n feedback branch and the left-edge IC3a feedback return are only partially visible in the crop; deliberately left as hold points, not guessed.
+- Trace file: `R043_IC3_IC4_FILTER_OUTPUT_TRACE.md`.
