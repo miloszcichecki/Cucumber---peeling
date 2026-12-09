@@ -8,7 +8,7 @@ hole diameter and copper width are deliberately not asserted as manufacturing sp
 from pathlib import Path
 import csv, math, os
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "hardware/BAJA_CV30M1960A/R043_VERO_CUT_COORDINATES_SOURCE_RECHECK.csv"
 OUT = Path("CAM/BAJA_CV30M1960A_R043_VERO_REFERENCE")
 ROWS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
