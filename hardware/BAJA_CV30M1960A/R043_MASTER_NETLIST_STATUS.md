@@ -67,3 +67,13 @@ See `R043_R03_AND_NETLIST_INDEPENDENT_AUDIT.md`.
 Important finding: the existing R03 KiCad file is only a copper-strip/cut transfer (no footprints, pads, component refs, net declarations or routed component connections). Its companion PDF explicitly says it is not a newly routed PCB and is not netlist verified. It is geometry/cut reference only and must not be presented as a completed PCB or used to validate the component pin map.
 
 The 86-row draft register remains a worksheet, not a release netlist. Exact S2 and pot physical terminal assignments, capacitor polarity, complete passive inventory, and Vero strip-to-node crosswalk remain open.
+
+## Normalized pin register generated
+
+File: `R043_NORMALIZED_PIN_NODE_REGISTER_DRAFT.csv`
+
+- 167 terminal rows, one physical terminal per row.
+- 48 named nodes.
+- No duplicate (reference, physical terminal) keys detected.
+- One singleton node is present: `NC` at S1 lug 9, intentionally unconnected in bypass.
+- This is a structural CSV check only. It does not validate the electrical correctness of each assignment or prove the component inventory complete.
