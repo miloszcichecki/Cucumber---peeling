@@ -36,7 +36,7 @@ These corrections are made in the R1.6 decks without changing any published comp
 
 ## BOM transcription guard
 
-Source BOM count is **30 fixed resistors and 27 capacitors**, plus one 500 kΩ trimmer and three TL072 DIP-8 packages (six amplifier sections). R2A/R2B in the deck represent one physical trimmer; RLOAD is a test load, not a BOM part. The R1.6 sensitivity workflow now asserts exact value/count matches before running its 113-case sensitivity matrix.
+Source BOM count is **30 fixed resistors and 27 capacitors**, plus one 500 kΩ trimmer and three TL072 DIP-8 packages (six amplifier sections). R2A/R2B in the deck represent one physical trimmer; RLOAD is a test load, not a BOM part. The R1.6 sensitivity workflow asserts exact value/count matches before running its 113-case sensitivity matrix.
 
 ## First corrected simulation result
 
@@ -44,8 +44,16 @@ Source BOM count is **30 fixed resistors and 27 capacitors**, plus one 500 kΩ t
 - VREF: 4.500156 V at 9 V; 6.000154 V at 12 V.
 - Peak: -11.043 dB at 146.45 Hz (50% trimmer, 1 MΩ load).
 - The digitized comparison is normalized at 1 kHz because absolute plot reference level is unknown.
-- Preliminary shape RMS versus the green LS-Cab trace: about 2.7 dB over 20–500 Hz, 2.8 dB over 500 Hz–5 kHz, and 28.6 dB over 6–20 kHz; whole-band RMS about 12.3 dB. This is a pixel-derived estimate, not a laboratory measurement. The high-frequency mismatch remains unresolved.
+- The corrected model gives approximately 2.4 dB RMS versus the green LS-Cab trace over 50 Hz–5 kHz, but about 28.6 dB RMS over 6–20 kHz. Whole-band RMS is about 12.3 dB. This is pixel-derived, not laboratory metrology.
+
+## Sensitivity status
+
+- BOM guard: PASS (30 fixed resistors, 27 capacitors, one trimmer, six TL072 sections).
+- 100 seeded ±1% fixed-resistor Monte Carlo trials: PASS.
+- Seven-position trimmer sweep: PASS.
+- Six-load output-impedance sweep (10 kΩ–10 MΩ): PASS.
+- The resistor, trim, and load sensitivities do not explain the high-frequency mismatch.
 
 ## Acceptance
 
-R1.6 has passed initial DC convergence and AC execution. It is a corrected source-topology candidate, not yet a final validation. The 1% resistor Monte Carlo, trimmer sweep, and output-load sweep are pending the R1.6 sensitivity workflow. No component-value fitting to the Mesa plot is permitted.
+R1.6 has passed DC convergence, 9 V / 12 V AC execution, BOM guard, and the specified resistor/trimmer/load sensitivity matrix. It is a corrected source-topology candidate with a partial 50 Hz–5 kHz shape match; full-band response match is **NOT PASSED**. No component-value fitting to the Mesa plot is permitted. See `LS_CAB_R1.6_MEASUREMENT_AND_MESA_COMPARISON.md` for the detailed comparison.
