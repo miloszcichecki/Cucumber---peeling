@@ -43,3 +43,7 @@ Checkpoint commit: `dd8b4541246dbf0d81263b0d2f3c4176eb2a5c4f`
 - Confirmed visible values and order: 12k / 12k with 6n8 and 820p at IC3a input; IC3a output into 15k plus 33n–5k6-to-VBIAS–33n mid-emphasis network; IC4a input ladder 12k / 12k with 6n8 and 820p; IC4a output through 220n, then 330n into IC4b follower, with 1k feedback leg and 27k to VBIAS.
 - IC4a 22n/22n feedback branch and the left-edge IC3a feedback return are only partially visible in the crop; deliberately left as hold points, not guessed.
 - Trace file: `R043_IC3_IC4_FILTER_OUTPUT_TRACE.md`.
+
+## Full-page source recovery and master audit
+
+The original 3934×1076 Rev.1 schematic and both corrected Vero images have now been retrieved from the user's supplied email attachments and inspected. Use `R043_MASTER_NETLIST_STATUS.md` as the active source-of-truth status. Earlier partial traces have been corrected where full-page inspection revealed wrong claims. In particular, PRE OUT is IC1a pin 3, not the Q1 source node; IC2a is an active shaping stage, not a follower; S1a common is circuit input and its bypass throw is GND.
