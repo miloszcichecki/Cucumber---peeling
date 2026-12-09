@@ -67,8 +67,8 @@ R13 lowret low5 11k
 R19 low5 low6 15k
 C18 low5 low7 2.2n
 R17 low7 0 1.8k
-R20 low7 a31m 150
-XU5 low6 a31m a31o OPAMP
+R20 low7 a31o 150
+XU5 low6 a31o a31o OPAMP
 
 * A3.2 unity buffer/output low-pass and output coupling
 R24 a31o a32a 20k
