@@ -2,7 +2,7 @@ name: BAJA R045 copper autoroute and DRC
 on:
   push:
     branches:
-      - "restore/baja-master-20261209-*"
+      - "rebuild/baja-cv30m1960a-schematic-first"
     paths:
       - "hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R045_THT_PLACEMENT.kicad_pcb"
       - ".github/workflows/baja-r043-route.yml"
