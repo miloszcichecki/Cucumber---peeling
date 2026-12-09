@@ -18,9 +18,18 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y kicad
           /usr/bin/python3 -c 'import pcbnew; print(pcbnew.GetBuildVersion())'
-      - name: Export Specctra DSN
+      - name: Export Specctra DSN using pcbnew API
         run: |
-          kicad-cli pcb export dsn hardware/BAJA_CV30M1960A/BAJA_CV30M1960A_R043_THT_PLACEMENT_DRAFT.kicad_pcb
+          sudo /usr/bin/python3 - <<'PY'
+          import pcbnew, os
+          base="hardware/BAJA_CV30M1960A/"
+          board=pcbnew.LoadBoard(base+"BAJA_CV30M1960A_R043_THT_PLACEMENT_DRAFT.kicad_pcb")
+          out=base+"BAJA_CV30M1960A_R043_THT_PLACEMENT_DRAFT.dsn"
+          ok=pcbnew.ExportSpecctraDSN(board, out)
+          if not ok or not os.path.exists(out) or os.path.getsize(out)==0:
+              raise SystemExit("pcbnew Specctra DSN export failed")
+          print("Exported DSN bytes:",os.path.getsize(out))
+          PY
       - name: Download Freerouting
         run: |
           URL="$(curl -fsSL https://api.github.com/repos/freerouting/freerouting/releases/latest | jq -r '.assets[] | select(.name | endswith(".jar")) | .browser_download_url' | head -n1)"
