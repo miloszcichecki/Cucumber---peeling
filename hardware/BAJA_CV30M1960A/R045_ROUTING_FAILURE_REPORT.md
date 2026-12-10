@@ -38,7 +38,7 @@ The existing `GMAIL_ATTACHMENT_VERIFICATION_R0.4.2.md` is the saved evidence ind
 ## Next engineering actions
 
 1. Correct S1 pad geometry/net mapping and S1-to-P1 clearance before another autoroute.
-2. Resolve R12/R14 against the author correction and original source; independently audit the full terminal register.
+2. Use the already-closed R12/R14 mapping from `MID_R12_R14_RESOLUTION.md`; independently audit the full terminal register and correct stale pass-2 notes.
 3. Build the native `.kicad_sch` only from the reconciled netlist, then run ERC.
 4. Re-run single-sided routing, import SES, verify all nets connected, and run DRC.
 5. Export 1:1 copper PDF, Gerbers and drill files only after zero unresolved electrical/DRC blockers.
